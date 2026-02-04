@@ -1988,7 +1988,7 @@ package body VC_Kinds is
                  Get (Array_Val, "funliteral_elts");
                JS_Array_others : constant JSON_Value :=
                  Get (Array_Val, "funliteral_others");
-               Indexed_Values    : Cntexmp_Value_Maps.Map;
+               Indexed_Values  : Cntexmp_Value_Maps.Map;
                Other_Ptr       : Cntexmp_Value_Ptr;
 
             begin
@@ -3178,7 +3178,7 @@ package body VC_Kinds is
       function Create_Record (A : Cntexmp_Value_Maps.Map) return JSON_Value;
 
       function Create_Array
-        (Indices : Cntexmp_Value_Maps.Map; Other : Cntexmp_Value_Ptr)
+        (Indices : Cntexmp_Value_Maps.Map; Other : Cntexmp_Value)
          return JSON_Value;
 
       ------------------
@@ -3216,13 +3216,13 @@ package body VC_Kinds is
       ------------------
 
       function Create_Array
-        (Indices : Cntexmp_Value_Maps.Map; Other : Cntexmp_Value_Ptr)
+        (Indices : Cntexmp_Value_Maps.Map; Other : Cntexmp_Value)
          return JSON_Value
       is
          Res : constant JSON_Value := Create_Object;
       begin
          Set_Field (Res, "indices", Create_Record (Indices));
-         Set_Field (Res, "others", To_JSON (Other.all));
+         Set_Field (Res, "others", To_JSON (Other));
          return Res;
       end Create_Array;
 
@@ -3230,7 +3230,7 @@ package body VC_Kinds is
       return
         (case V.T is
            when Cnt_Array      =>
-             Create_Array (V.Array_Indices, V.Array_Others),
+             Create_Array (V.Array_Indices, V.Array_Others.all),
            when Cnt_Bitvector  => Create (V.B),
            when Cnt_Boolean    => Create (V.Bo),
            when Cnt_Decimal    => Create (V.D),
