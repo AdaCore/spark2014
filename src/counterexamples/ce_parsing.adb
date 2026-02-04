@@ -177,7 +177,7 @@ package body CE_Parsing is
       Cnt_Value  : Cntexmp_Value;
       AST_Ty     : Entity_Id) return Value_Type
    is
-      use Cntexmp_Value_Array;
+      use Cntexmp_Value_Maps;
       Ty  : constant Entity_Id := Retysp (AST_Ty);
       Val : Value_Type := New_Item (AST_Ty);
    begin
@@ -190,7 +190,7 @@ package body CE_Parsing is
 
             if Cnt_Value.T = Cnt_Record then
                declare
-                  C : Cntexmp_Value_Array.Cursor := Cnt_Value.Fi.First;
+                  C : Cntexmp_Value_Maps.Cursor := Cnt_Value.Fi.First;
                begin
                   while Has_Element (C) loop
                      declare
@@ -247,7 +247,7 @@ package body CE_Parsing is
                   end if;
 
                   declare
-                     C : Cntexmp_Value_Array.Cursor :=
+                     C : Cntexmp_Value_Maps.Cursor :=
                        Cnt_Value.Array_Indices.First;
                   begin
                      while Has_Element (C) loop
@@ -270,7 +270,7 @@ package body CE_Parsing is
 
             elsif Cnt_Value.T = Cnt_Record then
                declare
-                  C : Cntexmp_Value_Array.Cursor := Cnt_Value.Fi.First;
+                  C : Cntexmp_Value_Maps.Cursor := Cnt_Value.Fi.First;
                begin
                   while Has_Element (C) loop
                      declare
@@ -281,7 +281,7 @@ package body CE_Parsing is
                         --  with the bounds.
                         if Comp_Name = "rt" then
                            declare
-                              C : Cntexmp_Value_Array.Cursor :=
+                              C : Cntexmp_Value_Maps.Cursor :=
                                 Comp_Elem.Fi.First;
                            begin
                               while Has_Element (C) loop
@@ -325,7 +325,7 @@ package body CE_Parsing is
                               end if;
 
                               declare
-                                 C : Cntexmp_Value_Array.Cursor :=
+                                 C : Cntexmp_Value_Maps.Cursor :=
                                    Comp_Elem.Array_Indices.First;
                               begin
                                  while Has_Element (C) loop
@@ -451,7 +451,7 @@ package body CE_Parsing is
                   --  If we fail to parse an element, continue with the next.
 
                   declare
-                     C : Cntexmp_Value_Array.Cursor := Cnt_Value.Fi.First;
+                     C : Cntexmp_Value_Maps.Cursor := Cnt_Value.Fi.First;
                   begin
                      while Has_Element (C) loop
                         declare
@@ -510,7 +510,7 @@ package body CE_Parsing is
             --  element, continue with the next.
 
             declare
-               C : Cntexmp_Value_Array.Cursor := Cnt_Value.Fi.First;
+               C : Cntexmp_Value_Maps.Cursor := Cnt_Value.Fi.First;
             begin
                while Has_Element (C) loop
                   declare
@@ -1350,8 +1350,8 @@ package body CE_Parsing is
                --  store the fields inside Val.Record_Fields.
 
                declare
-                  use Cntexmp_Value_Array;
-                  C : Cntexmp_Value_Array.Cursor := Cnt_Value.Fi.First;
+                  use Cntexmp_Value_Maps;
+                  C : Cntexmp_Value_Maps.Cursor := Cnt_Value.Fi.First;
                begin
                   while Has_Element (C) loop
                      declare

@@ -1989,7 +1989,7 @@ package body VC_Kinds is
                  Get (Array_Val, "funliteral_elts");
                JS_Array_others : constant JSON_Value :=
                  Get (Array_Val, "funliteral_others");
-               Indice_Array    : Cntexmp_Value_Array.Map;
+               Indexed_Values    : Cntexmp_Value_Maps.Map;
                Other_Ptr       : Cntexmp_Value_Ptr;
 
             begin
@@ -2014,30 +2014,30 @@ package body VC_Kinds is
                      begin
                         case Indice_Type is
                            when Cnt_Bitvector =>
-                              Cntexmp_Value_Array.Insert
-                                (Indice_Array,
+                              Cntexmp_Value_Maps.Insert
+                                (Indexed_Values,
                                  Get
                                    (Get (Get (Json_Element, "indice"), "val"),
                                     "bv_value_as_decimal"),
                                  Elem_Ptr);
 
                            when Cnt_Boolean   =>
-                              Cntexmp_Value_Array.Insert
-                                (Indice_Array,
+                              Cntexmp_Value_Maps.Insert
+                                (Indexed_Values,
                                  Get (Get (Json_Element, "indice"), "val"),
                                  Elem_Ptr);
 
                            when Cnt_Decimal   =>
-                              Cntexmp_Value_Array.Insert
-                                (Indice_Array,
+                              Cntexmp_Value_Maps.Insert
+                                (Indexed_Values,
                                  Get
                                    (Get (Get (Json_Element, "indice"), "val"),
                                     "real_verbatim"),
                                  Elem_Ptr);
 
                            when Cnt_Integer   =>
-                              Cntexmp_Value_Array.Insert
-                                (Indice_Array,
+                              Cntexmp_Value_Maps.Insert
+                                (Indexed_Values,
                                  Get
                                    (Get (Get (Json_Element, "indice"), "val"),
                                     "int_verbatim"),
@@ -2055,7 +2055,7 @@ package body VC_Kinds is
                  new Cntexmp_Value'(Get_Typed_Cntexmp_Value (JS_Array_others));
                return
                  (T             => Cnt_Array,
-                  Array_Indices => Indice_Array,
+                  Array_Indices => Indexed_Values,
                   Array_Others  => Other_Ptr);
             end;
 
@@ -2136,8 +2136,8 @@ package body VC_Kinds is
 
          when Cnt_Record     =>
             declare
-               Record_Val       : constant JSON_Array := Get (V, "val");
-               Field_Value_List : Cntexmp_Value_Array.Map;
+               Record_Val   : constant JSON_Array := Get (V, "val");
+               Field_Values : Cntexmp_Value_Maps.Map;
 
             begin
 
@@ -2151,10 +2151,10 @@ package body VC_Kinds is
                        new Cntexmp_Value'
                          (Get_Typed_Cntexmp_Value (Json_Element));
                   begin
-                     Field_Value_List.Insert (Field_Name, Elem_Ptr);
+                     Field_Values.Insert (Field_Name, Elem_Ptr);
                   end;
                end loop;
-               return (T => Cnt_Record, Fi => Field_Value_List);
+               return (T => Cnt_Record, Fi => Field_Values);
             end;
       end case;
    end Get_Typed_Cntexmp_Value;
@@ -3169,10 +3169,10 @@ package body VC_Kinds is
 
       function Create_Float (F : Float_Value_Ptr) return JSON_Value;
 
-      function Create_Record (A : Cntexmp_Value_Array.Map) return JSON_Value;
+      function Create_Record (A : Cntexmp_Value_Maps.Map) return JSON_Value;
 
       function Create_Array
-        (Indices : Cntexmp_Value_Array.Map; Other : Cntexmp_Value_Ptr)
+        (Indices : Cntexmp_Value_Maps.Map; Other : Cntexmp_Value_Ptr)
          return JSON_Value;
 
       ------------------
@@ -3195,9 +3195,9 @@ package body VC_Kinds is
       -- Create_Record --
       -------------------
 
-      function Create_Record (A : Cntexmp_Value_Array.Map) return JSON_Value is
+      function Create_Record (A : Cntexmp_Value_Maps.Map) return JSON_Value is
          Res : constant JSON_Value := Create_Object;
-         use Cntexmp_Value_Array;
+         use Cntexmp_Value_Maps;
       begin
          for C in A.Iterate loop
             Set_Field (Res, Key (C), To_JSON (A (C).all));
@@ -3210,7 +3210,7 @@ package body VC_Kinds is
       ------------------
 
       function Create_Array
-        (Indices : Cntexmp_Value_Array.Map; Other : Cntexmp_Value_Ptr)
+        (Indices : Cntexmp_Value_Maps.Map; Other : Cntexmp_Value_Ptr)
          return JSON_Value
       is
          Res : constant JSON_Value := Create_Object;

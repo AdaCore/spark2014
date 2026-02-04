@@ -1894,7 +1894,7 @@ package VC_Kinds is
    type Cntexmp_Value;
    type Cntexmp_Value_Ptr is access constant Cntexmp_Value;
 
-   package Cntexmp_Value_Array is new
+   package Cntexmp_Value_Maps is new
      Ada.Containers.Indefinite_Ordered_Maps
        (Key_Type     => String, -- Indices can exceed MAX_INT
         Element_Type => Cntexmp_Value_Ptr);
@@ -1919,14 +1919,14 @@ package VC_Kinds is
             B : Unbounded_String;
 
          when Cnt_Record =>
-            Fi : Cntexmp_Value_Array.Map;
+            Fi : Cntexmp_Value_Maps.Map;
 
          when Cnt_Projection =>
             Er : Unbounded_String;
             --  Cnt_projection is an error case anywhere after vc_kinds
 
          when Cnt_Array =>
-            Array_Indices : Cntexmp_Value_Array.Map;
+            Array_Indices : Cntexmp_Value_Maps.Map;
             Array_Others  : Cntexmp_Value_Ptr;
 
          when Cnt_Invalid =>
