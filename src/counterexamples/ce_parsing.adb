@@ -61,7 +61,7 @@ package body CE_Parsing is
 
    function Parse_Cnt_Value
      (Cnt_Labels : String_Lists.List;
-      Cnt_Value  : Cntexmp_Value_Ptr;
+      Cnt_Value  : Cntexmp_Value;
       AST_Ty     : Entity_Id) return Value_Type;
    --  Parse the Why3 counterexample value Cnt_Value
 
@@ -102,15 +102,15 @@ package body CE_Parsing is
    --  values applying to Obj at the current line (with modifier None).
 
    procedure Parse_Valid_Flag
-     (Cnt_Value : Cntexmp_Value_Ptr; Val : in out Value_Type);
+     (Cnt_Value : Cntexmp_Value; Val : in out Value_Type);
    --  Parse a counterexample value for a validity tree and store the valid
    --  flags in Val.
 
    procedure Set_Boolean_Flag
-     (Cnt_Value : Cntexmp_Value_Ptr; Flag : in out Opt_Boolean);
+     (Cnt_Value : Cntexmp_Value; Flag : in out Opt_Boolean);
 
    procedure Set_Integer_Flag
-     (Cnt_Value : Cntexmp_Value_Ptr; Flag : in out Opt_Big_Integer);
+     (Cnt_Value : Cntexmp_Value; Flag : in out Opt_Big_Integer);
 
    function Size (S : String) return Integer
    is (if S (S'First + 1) = 'x' then 4 * (S'Length - 2) else (S'Length - 2));
@@ -174,7 +174,7 @@ package body CE_Parsing is
 
    function Parse_Cnt_Value
      (Cnt_Labels : String_Lists.List;
-      Cnt_Value  : Cntexmp_Value_Ptr;
+      Cnt_Value  : Cntexmp_Value;
       AST_Ty     : Entity_Id) return Value_Type
    is
       use Cntexmp_Value_Array;
@@ -199,7 +199,7 @@ package body CE_Parsing is
                      begin
                         if Comp_Name = "'" & Initialized_Label then
                            Set_Boolean_Flag
-                             (Element (C), Val.Initialized_Attr);
+                             (Element (C).all, Val.Initialized_Attr);
                         elsif Comp_Name = "'" & Init_Val_Label then
                            Val.Scalar_Content :=
                              new Scalar_Value_Type'
@@ -214,8 +214,7 @@ package body CE_Parsing is
 
             else
                Val.Scalar_Content :=
-                 new Scalar_Value_Type'
-                   (Parse_Scalar_Value (Cnt_Value.all, Ty));
+                 new Scalar_Value_Type'(Parse_Scalar_Value (Cnt_Value, Ty));
             end if;
 
          --  No counterexample values are expected for multi-dimensional arrays
@@ -239,7 +238,7 @@ package body CE_Parsing is
                      begin
                         Comp :=
                           Parse_Cnt_Value
-                            (Cnt_Labels, Cnt_Value.Array_Others, Comp_Ty);
+                            (Cnt_Labels, Cnt_Value.Array_Others.all, Comp_Ty);
                         Val.Array_Others := new Value_Type'(Comp);
                      exception
                         when Parse_Error =>
@@ -255,7 +254,7 @@ package body CE_Parsing is
                         begin
                            Comp :=
                              Parse_Cnt_Value
-                               (Cnt_Labels, Element (C), Comp_Ty);
+                               (Cnt_Labels, Element (C).all, Comp_Ty);
                            Val.Array_Values.Insert
                              (From_String (Key (C)), new Value_Type'(Comp));
                         exception
@@ -276,10 +275,10 @@ package body CE_Parsing is
                   while Has_Element (C) loop
                      declare
                         Comp_Name : String renames Key (C);
-                        Comp_Elem : Cntexmp_Value_Ptr renames Element (C);
+                        Comp_Elem : Cntexmp_Value_Ptr renames Cnt_Value.Fi (C);
                      begin
-                        --  if the key is "rt", then Element (C) is a record
-                        --  with the bounds
+                        --  If the key is "rt", then its element is a record
+                        --  with the bounds.
                         if Comp_Name = "rt" then
                            declare
                               C : Cntexmp_Value_Array.Cursor :=
@@ -291,10 +290,10 @@ package body CE_Parsing is
                                  begin
                                     if Comp_Name = "rec__first" then
                                        Set_Integer_Flag
-                                         (Element (C), Val.First_Attr);
+                                         (Element (C).all, Val.First_Attr);
                                     elsif Comp_Name = "rec__last" then
                                        Set_Integer_Flag
-                                         (Element (C), Val.Last_Attr);
+                                         (Element (C).all, Val.Last_Attr);
                                     else
                                        raise Parse_Error;
                                     end if;
@@ -316,7 +315,7 @@ package body CE_Parsing is
                                     Comp :=
                                       Parse_Cnt_Value
                                         (Cnt_Labels,
-                                         Comp_Elem.Array_Others,
+                                         Comp_Elem.Array_Others.all,
                                          Comp_Ty);
                                     Val.Array_Others := new Value_Type'(Comp);
                                  exception
@@ -333,7 +332,9 @@ package body CE_Parsing is
                                     begin
                                        Comp :=
                                          Parse_Cnt_Value
-                                           (Cnt_Labels, Element (C), Comp_Ty);
+                                           (Cnt_Labels,
+                                            Element (C).all,
+                                            Comp_Ty);
                                        Val.Array_Values.Insert
                                          (From_String (Key (C)),
                                           new Value_Type'(Comp));
@@ -469,7 +470,7 @@ package body CE_Parsing is
                               begin
                                  Comp :=
                                    Parse_Cnt_Value
-                                     (Cnt_Labels, Element (C), Comp_Ty);
+                                     (Cnt_Labels, Element (C).all, Comp_Ty);
                                  Val.Record_Fields.Insert
                                    (Comp_E_in_Ty, new Value_Type'(Comp));
                               exception
@@ -478,7 +479,7 @@ package body CE_Parsing is
                               end;
                            elsif Comp_Name = "'" & Constrained_Label then
                               Set_Boolean_Flag
-                                (Element (C), Val.Constrained_Attr);
+                                (Element (C).all, Val.Constrained_Attr);
                            end if;
                         end;
                         Next (C);
@@ -524,13 +525,14 @@ package body CE_Parsing is
                         begin
                            Val.Designated_Value :=
                              new Value_Type'
-                               (Parse_Cnt_Value (Cnt_Labels, Cnt_Elt, Des_Ty));
+                               (Parse_Cnt_Value
+                                  (Cnt_Labels, Cnt_Elt.all, Des_Ty));
                         exception
                            when Parse_Error =>
                               null;
                         end;
                      elsif Comp_Name = "'" & Is_Null_Label then
-                        Set_Boolean_Flag (Cnt_Elt, Val.Is_Null);
+                        Set_Boolean_Flag (Cnt_Elt.all, Val.Is_Null);
                      end if;
                   end;
                   Next (C);
@@ -859,7 +861,7 @@ package body CE_Parsing is
                      if Current_Val.K /= Access_K then
                         raise Parse_Error;
                      else
-                        Set_Boolean_Flag (Elt.Value, Current_Val.Is_Null);
+                        Set_Boolean_Flag (Elt.Value.all, Current_Val.Is_Null);
                      end if;
 
                   --  Regular attributes
@@ -868,14 +870,16 @@ package body CE_Parsing is
                      if Current_Val.K /= Array_K then
                         raise Parse_Error;
                      else
-                        Set_Integer_Flag (Elt.Value, Current_Val.First_Attr);
+                        Set_Integer_Flag
+                          (Elt.Value.all, Current_Val.First_Attr);
                      end if;
 
                   elsif Label = Last_Label then
                      if Current_Val.K /= Array_K then
                         raise Parse_Error;
                      else
-                        Set_Integer_Flag (Elt.Value, Current_Val.Last_Attr);
+                        Set_Integer_Flag
+                          (Elt.Value.all, Current_Val.Last_Attr);
                      end if;
 
                   elsif Is_Multidim_Label (Label, First_Label) then
@@ -890,7 +894,7 @@ package body CE_Parsing is
                            raise Parse_Error;
                         else
                            Set_Integer_Flag
-                             (Elt.Value,
+                             (Elt.Value.all,
                               Current_Val.Bounds.Content (Dim).First);
                         end if;
                      end;
@@ -907,7 +911,7 @@ package body CE_Parsing is
                            raise Parse_Error;
                         else
                            Set_Integer_Flag
-                             (Elt.Value,
+                             (Elt.Value.all,
                               Current_Val.Bounds.Content (Dim).Last);
                         end if;
                      end;
@@ -917,7 +921,7 @@ package body CE_Parsing is
                         raise Parse_Error;
                      else
                         Set_Boolean_Flag
-                          (Elt.Value, Current_Val.Constrained_Attr);
+                          (Elt.Value.all, Current_Val.Constrained_Attr);
                      end if;
 
                   elsif Label = Initialized_Label then
@@ -925,7 +929,7 @@ package body CE_Parsing is
                         raise Parse_Error;
                      else
                         Set_Boolean_Flag
-                          (Elt.Value, Current_Val.Initialized_Attr);
+                          (Elt.Value.all, Current_Val.Initialized_Attr);
                      end if;
 
                   elsif Label = Valid_Label then
@@ -938,7 +942,7 @@ package body CE_Parsing is
                         Delayed_Attributes.Append (Elt);
                         raise Parse_Error;
                      else
-                        Parse_Valid_Flag (Elt.Value, Current_Val.all);
+                        Parse_Valid_Flag (Elt.Value.all, Current_Val.all);
                      end if;
 
                   --  Some labels are currently parsed as First@result,
@@ -984,7 +988,7 @@ package body CE_Parsing is
                declare
                   use Entity_To_Value_Maps;
                   New_Val : constant Value_Type :=
-                    Parse_Cnt_Value (Elt.Labels, Elt.Value, Current_Ty);
+                    Parse_Cnt_Value (Elt.Labels, Elt.Value.all, Current_Ty);
                begin
                   pragma Assert (Current_Val.K = New_Val.K);
                   pragma Assert (Current_Val.AST_Ty = New_Val.AST_Ty);
@@ -1328,7 +1332,7 @@ package body CE_Parsing is
    ----------------------
 
    procedure Parse_Valid_Flag
-     (Cnt_Value : Cntexmp_Value_Ptr; Val : in out Value_Type) is
+     (Cnt_Value : Cntexmp_Value; Val : in out Value_Type) is
    begin
       case Val.K is
          when Scalar_K =>
@@ -1375,7 +1379,7 @@ package body CE_Parsing is
                                      (New_Item (Retysp (Etype (C_In_Ty))));
                               end if;
                               Parse_Valid_Flag
-                                (Element (C),
+                                (Element (C).all,
                                  Val.Record_Fields (Position).all);
                            end;
                         end if;
@@ -1395,11 +1399,11 @@ package body CE_Parsing is
    ----------------------
 
    procedure Set_Boolean_Flag
-     (Cnt_Value : Cntexmp_Value_Ptr; Flag : in out Opt_Boolean)
+     (Cnt_Value : Cntexmp_Value; Flag : in out Opt_Boolean)
    is
       Comp : Scalar_Value_Type;
    begin
-      Comp := Parse_Scalar_Value (Cnt_Value.all, Standard_Boolean);
+      Comp := Parse_Scalar_Value (Cnt_Value, Standard_Boolean);
       Flag := (True, Comp.Enum_Entity = Standard_True);
    exception
       when Parse_Error =>
@@ -1411,7 +1415,7 @@ package body CE_Parsing is
    ----------------------
 
    procedure Set_Integer_Flag
-     (Cnt_Value : Cntexmp_Value_Ptr; Flag : in out Opt_Big_Integer)
+     (Cnt_Value : Cntexmp_Value; Flag : in out Opt_Big_Integer)
    is
       Comp : Big_Integer;
    begin
