@@ -37,6 +37,7 @@
 
 with Ada.Characters.Handling;
 with Ada.Containers.Doubly_Linked_Lists;
+with Ada.Containers.Indefinite_Holders;
 with Ada.Containers.Indefinite_Ordered_Maps;
 with Ada.Containers.Ordered_Maps;
 with Ada.Strings.Fixed;     use Ada.Strings.Fixed;
@@ -1889,7 +1890,11 @@ package VC_Kinds is
       end case;
    end record;
 
-   type Float_Value_Ptr is not null access constant Float_Value;
+   package Float_Value_Holders is new
+     Ada.Containers.Indefinite_Holders (Float_Value);
+   --  Holders allow us to store an indefinite object as a record component.
+   --  Unlike with access types, the component will be deallocated when the
+   --  enclosing record goes out of scope.
 
    type Cntexmp_Value;
    type Cntexmp_Value_Ptr is access constant Cntexmp_Value;
@@ -1910,7 +1915,7 @@ package VC_Kinds is
             D : Unbounded_String;
 
          when Cnt_Float =>
-            F : Float_Value_Ptr;
+            F : Float_Value_Holders.Holder;
 
          when Cnt_Boolean =>
             Bo : Boolean;

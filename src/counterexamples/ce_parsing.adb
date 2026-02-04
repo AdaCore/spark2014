@@ -1083,7 +1083,7 @@ package body CE_Parsing is
      (Cnt_Value : Cntexmp_Value; Ty : Entity_Id) return Scalar_Value_Type
    is
       use Ada.Strings.Unbounded;
-      F : VC_Kinds.Float_Value renames Cnt_Value.F.all;
+      F : VC_Kinds.Float_Value renames Cnt_Value.F.Constant_Reference;
    begin
       case F.F_Type is
          when Float_Plus_Infinity | Float_Minus_Infinity | Float_NaN =>

@@ -2078,44 +2078,52 @@ package body VC_Kinds is
             declare
                Val        : constant JSON_Value := Get (V, "val");
                Float_Type : constant String := Get (Val, "float_type");
+
+               use Float_Value_Holders;
             begin
                if Float_Type = "Plus_infinity" then
                   return
                     (T => Cnt_Float,
-                     F => new Float_Value'(F_Type => Float_Plus_Infinity));
+                     F =>
+                       To_Holder
+                         (Float_Value'(F_Type => Float_Plus_Infinity)));
 
                elsif Float_Type = "Minus_infinity" then
                   return
                     (T => Cnt_Float,
-                     F => new Float_Value'(F_Type => Float_Minus_Infinity));
+                     F =>
+                       To_Holder
+                         (Float_Value'(F_Type => Float_Minus_Infinity)));
 
                elsif Float_Type = "Plus_zero" then
                   return
                     (T => Cnt_Float,
-                     F => new Float_Value'(F_Type => Float_Plus_Zero));
+                     F => To_Holder (Float_Value'(F_Type => Float_Plus_Zero)));
 
                elsif Float_Type = "Minus_zero" then
                   return
                     (T => Cnt_Float,
-                     F => new Float_Value'(F_Type => Float_Minus_Zero));
+                     F =>
+                       To_Holder (Float_Value'(F_Type => Float_Minus_Zero)));
 
                elsif Float_Type = "Not_a_number" then
                   return
                     (T => Cnt_Float,
-                     F => new Float_Value'(F_Type => Float_NaN));
+                     F => To_Holder (Float_Value'(F_Type => Float_NaN)));
 
                elsif Float_Type = "Float_value" then
                   return
                     (T => Cnt_Float,
                      F =>
-                       new Float_Value'
-                         (F_Type        => Float_Val,
-                          F_Sign        =>
-                            Get (Get (Val, "float_sign"), "bv_verbatim"),
-                          F_Exponent    =>
-                            Get (Get (Val, "float_exp"), "bv_verbatim"),
-                          F_Significand =>
-                            Get (Get (Val, "float_mant"), "bv_verbatim")));
+                       To_Holder
+                         (Float_Value'
+                            (F_Type        => Float_Val,
+                             F_Sign        =>
+                               Get (Get (Val, "float_sign"), "bv_verbatim"),
+                             F_Exponent    =>
+                               Get (Get (Val, "float_exp"), "bv_verbatim"),
+                             F_Significand =>
+                               Get (Get (Val, "float_mant"), "bv_verbatim"))));
                else
                   return (T => Cnt_Invalid, S => Null_Unbounded_String);
                end if;
@@ -3167,7 +3175,7 @@ package body VC_Kinds is
 
    function To_JSON (V : Cntexmp_Value) return JSON_Value is
 
-      function Create_Float (F : Float_Value_Ptr) return JSON_Value;
+      function Create_Float (F : Float_Value) return JSON_Value;
 
       function Create_Record (A : Cntexmp_Value_Maps.Map) return JSON_Value;
 
@@ -3179,7 +3187,7 @@ package body VC_Kinds is
       -- Create_Float --
       ------------------
 
-      function Create_Float (F : Float_Value_Ptr) return JSON_Value is
+      function Create_Float (F : Float_Value) return JSON_Value is
          Res : constant JSON_Value := Create_Object;
       begin
          Set_Field (Res, "type", Float_Type'Image (F.F_Type));
@@ -3228,7 +3236,7 @@ package body VC_Kinds is
            when Cnt_Bitvector  => Create (V.B),
            when Cnt_Boolean    => Create (V.Bo),
            when Cnt_Decimal    => Create (V.D),
-           when Cnt_Float      => Create_Float (V.F),
+           when Cnt_Float      => Create_Float (V.F.Constant_Reference),
            when Cnt_Integer    => Create (V.I),
            when Cnt_Invalid    => Create (V.S),
            when Cnt_Projection => Create (V.Er),
