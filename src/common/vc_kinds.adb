@@ -1887,10 +1887,9 @@ package body VC_Kinds is
    end From_JSON;
 
    function From_JSON (V : JSON_Value) return Cntexample_Elt is
-      Cnt_Value : constant Cntexmp_Value_Ptr :=
-        new Cntexmp_Value'
-          (Get_Typed_Cntexmp_Value
-             (Get (Get (V, "value"), "value_concrete_term")));
+      Cnt_Value : constant Cntexmp_Value :=
+        Get_Typed_Cntexmp_Value
+          (Get (Get (V, "value"), "value_concrete_term"));
    begin
       return
         Cntexample_Elt'
@@ -1898,7 +1897,7 @@ package body VC_Kinds is
            Kind   => From_JSON (Get (V, "kind")),
            Name   => Get (Get (V, "name")),
            Labels => From_JSON_Labels (Get (Get (V, "attrs"))),
-           Value  => Cnt_Value);
+           Value  => Cntexmp_Value_Holders.To_Holder (Cnt_Value));
    end From_JSON;
 
    function From_JSON (V : JSON_Value) return Cntexample_Elt_Lists.List is
@@ -3255,8 +3254,12 @@ package body VC_Kinds is
             Set_Field (Obj, "value", C.Val_Str.Str);
 
          when Raw            =>
-            Set_Field (Obj, "type", Cntexmp_Type'Image (C.Value.T));
-            Set_Field (Obj, "full_value", To_JSON (C.Value.all));
+            declare
+               V : Cntexmp_Value renames C.Value.Constant_Reference;
+            begin
+               Set_Field (Obj, "type", Cntexmp_Type'Image (V.T));
+               Set_Field (Obj, "full_value", To_JSON (V));
+            end;
       end case;
       return Obj;
    end To_JSON;

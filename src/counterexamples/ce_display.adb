@@ -1283,7 +1283,7 @@ package body CE_Display is
       procedure Search_Labels
         (S : in out Supp_Lines.Interval_Set;
          L : String_Lists.List;
-         V : Cntexmp_Value_Ptr);
+         V : Cntexmp_Value);
       --  This procedure fills S with new values corresponding to branches that
       --  should not be taken for display of counterexamples.
 
@@ -1490,7 +1490,7 @@ package body CE_Display is
       procedure Search_Labels
         (S : in out Supp_Lines.Interval_Set;
          L : String_Lists.List;
-         V : Cntexmp_Value_Ptr) is
+         V : Cntexmp_Value) is
       begin
          for Elt of L loop
             if Elt'Length > 10
@@ -1532,7 +1532,8 @@ package body CE_Display is
          --  Collect node_ids that remove lines in Suppressed_Lines
          for Lines of Files.Other_Lines loop
             for Elt of Lines loop
-               Search_Labels (Suppressed_Lines, Elt.Labels, Elt.Value);
+               Search_Labels
+                 (Suppressed_Lines, Elt.Labels, Elt.Value.Constant_Reference);
             end loop;
          end loop;
 

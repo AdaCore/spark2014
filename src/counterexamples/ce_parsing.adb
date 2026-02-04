@@ -275,7 +275,7 @@ package body CE_Parsing is
                   while Has_Element (C) loop
                      declare
                         Comp_Name : String renames Key (C);
-                        Comp_Elem : Cntexmp_Value_Ptr renames Cnt_Value.Fi (C);
+                        Comp_Elem : Cntexmp_Value renames Cnt_Value.Fi (C).all;
                      begin
                         --  If the key is "rt", then its element is a record
                         --  with the bounds.
@@ -515,7 +515,7 @@ package body CE_Parsing is
                while Has_Element (C) loop
                   declare
                      Comp_Name : String renames Key (C);
-                     Cnt_Elt   : Cntexmp_Value_Ptr renames Element (C);
+                     Cnt_Elt   : Cntexmp_Value renames Element (C).all;
 
                   begin
                      if Comp_Name = "'" & All_Label then
@@ -525,14 +525,13 @@ package body CE_Parsing is
                         begin
                            Val.Designated_Value :=
                              new Value_Type'
-                               (Parse_Cnt_Value
-                                  (Cnt_Labels, Cnt_Elt.all, Des_Ty));
+                               (Parse_Cnt_Value (Cnt_Labels, Cnt_Elt, Des_Ty));
                         exception
                            when Parse_Error =>
                               null;
                         end;
                      elsif Comp_Name = "'" & Is_Null_Label then
-                        Set_Boolean_Flag (Cnt_Elt.all, Val.Is_Null);
+                        Set_Boolean_Flag (Cnt_Elt, Val.Is_Null);
                      end if;
                   end;
                   Next (C);
@@ -861,7 +860,8 @@ package body CE_Parsing is
                      if Current_Val.K /= Access_K then
                         raise Parse_Error;
                      else
-                        Set_Boolean_Flag (Elt.Value.all, Current_Val.Is_Null);
+                        Set_Boolean_Flag
+                          (Elt.Value.Constant_Reference, Current_Val.Is_Null);
                      end if;
 
                   --  Regular attributes
@@ -871,7 +871,8 @@ package body CE_Parsing is
                         raise Parse_Error;
                      else
                         Set_Integer_Flag
-                          (Elt.Value.all, Current_Val.First_Attr);
+                          (Elt.Value.Constant_Reference,
+                           Current_Val.First_Attr);
                      end if;
 
                   elsif Label = Last_Label then
@@ -879,7 +880,8 @@ package body CE_Parsing is
                         raise Parse_Error;
                      else
                         Set_Integer_Flag
-                          (Elt.Value.all, Current_Val.Last_Attr);
+                          (Elt.Value.Constant_Reference,
+                           Current_Val.Last_Attr);
                      end if;
 
                   elsif Is_Multidim_Label (Label, First_Label) then
@@ -894,7 +896,7 @@ package body CE_Parsing is
                            raise Parse_Error;
                         else
                            Set_Integer_Flag
-                             (Elt.Value.all,
+                             (Elt.Value.Constant_Reference,
                               Current_Val.Bounds.Content (Dim).First);
                         end if;
                      end;
@@ -911,7 +913,7 @@ package body CE_Parsing is
                            raise Parse_Error;
                         else
                            Set_Integer_Flag
-                             (Elt.Value.all,
+                             (Elt.Value.Constant_Reference,
                               Current_Val.Bounds.Content (Dim).Last);
                         end if;
                      end;
@@ -921,7 +923,8 @@ package body CE_Parsing is
                         raise Parse_Error;
                      else
                         Set_Boolean_Flag
-                          (Elt.Value.all, Current_Val.Constrained_Attr);
+                          (Elt.Value.Constant_Reference,
+                           Current_Val.Constrained_Attr);
                      end if;
 
                   elsif Label = Initialized_Label then
@@ -929,7 +932,8 @@ package body CE_Parsing is
                         raise Parse_Error;
                      else
                         Set_Boolean_Flag
-                          (Elt.Value.all, Current_Val.Initialized_Attr);
+                          (Elt.Value.Constant_Reference,
+                           Current_Val.Initialized_Attr);
                      end if;
 
                   elsif Label = Valid_Label then
@@ -942,7 +946,8 @@ package body CE_Parsing is
                         Delayed_Attributes.Append (Elt);
                         raise Parse_Error;
                      else
-                        Parse_Valid_Flag (Elt.Value.all, Current_Val.all);
+                        Parse_Valid_Flag
+                          (Elt.Value.Constant_Reference, Current_Val.all);
                      end if;
 
                   --  Some labels are currently parsed as First@result,
@@ -988,7 +993,8 @@ package body CE_Parsing is
                declare
                   use Entity_To_Value_Maps;
                   New_Val : constant Value_Type :=
-                    Parse_Cnt_Value (Elt.Labels, Elt.Value.all, Current_Ty);
+                    Parse_Cnt_Value
+                      (Elt.Labels, Elt.Value.Constant_Reference, Current_Ty);
                begin
                   pragma Assert (Current_Val.K = New_Val.K);
                   pragma Assert (Current_Val.AST_Ty = New_Val.AST_Ty);

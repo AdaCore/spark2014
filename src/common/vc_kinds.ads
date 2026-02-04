@@ -1898,6 +1898,8 @@ package VC_Kinds is
 
    type Cntexmp_Value;
    type Cntexmp_Value_Ptr is access constant Cntexmp_Value;
+   --  We need an access type for the mutually recursive data types that
+   --  represent counterexample values.
 
    package Cntexmp_Value_Maps is new
      Ada.Containers.Indefinite_Ordered_Maps
@@ -1906,7 +1908,7 @@ package VC_Kinds is
    --  Map of counterexample values.
    --  In the case of counterexample array, the Key_Type represents the index.
 
-   type Cntexmp_Value (T : Cntexmp_Type := Cnt_Invalid) is record
+   type Cntexmp_Value (T : Cntexmp_Type) is record
       case T is
          when Cnt_Integer =>
             I : Unbounded_String;
@@ -1944,6 +1946,9 @@ package VC_Kinds is
    --  For example, floats are actually the concatenation of two numbers "d.n"
    --  This is present in why3 and can be mimicked in SPARK.
 
+   package Cntexmp_Value_Holders is new
+     Ada.Containers.Indefinite_Holders (Cntexmp_Value);
+
    type CNT_Unbounded_String is record
       Str   : Unbounded_String;
       Count : Natural := 0;
@@ -1963,7 +1968,7 @@ package VC_Kinds is
       case K is
          when Raw =>
             Labels : String_Lists.List;
-            Value  : Cntexmp_Value_Ptr;
+            Value  : Cntexmp_Value_Holders.Holder;
 
          when Pretty_Printed =>
             Val_Str : CNT_Unbounded_String;
