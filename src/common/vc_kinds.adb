@@ -1989,7 +1989,6 @@ package body VC_Kinds is
                JS_Array_others : constant JSON_Value :=
                  Get (Array_Val, "funliteral_others");
                Indexed_Values  : Cntexmp_Value_Maps.Map;
-               Other_Ptr       : Cntexmp_Value_Ptr;
 
             begin
                for Index in 1 .. Length (JS_Array_Elts) loop
@@ -2049,12 +2048,16 @@ package body VC_Kinds is
 
                   end;
                end loop;
-               Other_Ptr :=
-                 new Cntexmp_Value'(Get_Typed_Cntexmp_Value (JS_Array_others));
-               return
-                 (T             => Cnt_Array,
-                  Array_Indices => Indexed_Values,
-                  Array_Others  => Other_Ptr);
+               declare
+                  Other_Ptr : constant Cntexmp_Value_Ptr :=
+                    new Cntexmp_Value'
+                      (Get_Typed_Cntexmp_Value (JS_Array_others));
+               begin
+                  return
+                    (T             => Cnt_Array,
+                     Array_Indices => Indexed_Values,
+                     Array_Others  => Other_Ptr);
+               end;
             end;
 
          when Cnt_Bitvector  =>

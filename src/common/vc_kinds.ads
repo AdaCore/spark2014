@@ -36,7 +36,7 @@
 --    - GPS plug-in spark2014.py
 
 with Ada.Characters.Handling;
-with Ada.Containers.Doubly_Linked_Lists;
+with Ada.Containers.Indefinite_Doubly_Linked_Lists;
 with Ada.Containers.Indefinite_Holders;
 with Ada.Containers.Indefinite_Ordered_Maps;
 with Ada.Containers.Ordered_Maps;
@@ -1897,7 +1897,7 @@ package VC_Kinds is
    --  enclosing record goes out of scope.
 
    type Cntexmp_Value;
-   type Cntexmp_Value_Ptr is access constant Cntexmp_Value;
+   type Cntexmp_Value_Ptr is not null access constant Cntexmp_Value;
    --  We need an access type for the mutually recursive data types that
    --  represent counterexample values.
 
@@ -1962,7 +1962,7 @@ package VC_Kinds is
 
    type Cntexample_Kind is (Raw, Pretty_Printed, Json_Format);
 
-   type Cntexample_Elt (K : Cntexample_Kind := Raw) is record
+   type Cntexample_Elt (K : Cntexample_Kind) is record
       Kind : CEE_Kind;
       Name : Unbounded_String;
       case K is
@@ -1982,7 +1982,7 @@ package VC_Kinds is
    is (A.Name = B.Name);
 
    package Cntexample_Elt_Lists is new
-     Ada.Containers.Doubly_Linked_Lists
+     Ada.Containers.Indefinite_Doubly_Linked_Lists
        (Element_Type => Cntexample_Elt,
         "="          => Eq_List);
 

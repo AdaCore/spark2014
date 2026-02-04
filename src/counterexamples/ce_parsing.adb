@@ -234,17 +234,15 @@ package body CE_Parsing is
                   Comp_Ty : constant Entity_Id := Retysp (Component_Type (Ty));
                   Comp    : Value_Type;
                begin
-                  if Cnt_Value.Array_Others /= null then
-                     begin
-                        Comp :=
-                          Parse_Cnt_Value
-                            (Cnt_Labels, Cnt_Value.Array_Others.all, Comp_Ty);
-                        Val.Array_Others := new Value_Type'(Comp);
-                     exception
-                        when Parse_Error =>
-                           null;
-                     end;
-                  end if;
+                  begin
+                     Comp :=
+                       Parse_Cnt_Value
+                         (Cnt_Labels, Cnt_Value.Array_Others.all, Comp_Ty);
+                     Val.Array_Others := new Value_Type'(Comp);
+                  exception
+                     when Parse_Error =>
+                        null;
+                  end;
 
                   declare
                      C : Cntexmp_Value_Maps.Cursor :=
@@ -310,19 +308,17 @@ package body CE_Parsing is
                                 Retysp (Component_Type (Ty));
                               Comp    : Value_Type;
                            begin
-                              if Comp_Elem.Array_Others /= null then
-                                 begin
-                                    Comp :=
-                                      Parse_Cnt_Value
-                                        (Cnt_Labels,
-                                         Comp_Elem.Array_Others.all,
-                                         Comp_Ty);
-                                    Val.Array_Others := new Value_Type'(Comp);
-                                 exception
-                                    when Parse_Error =>
-                                       null;
-                                 end;
-                              end if;
+                              begin
+                                 Comp :=
+                                   Parse_Cnt_Value
+                                     (Cnt_Labels,
+                                      Comp_Elem.Array_Others.all,
+                                      Comp_Ty);
+                                 Val.Array_Others := new Value_Type'(Comp);
+                              exception
+                                 when Parse_Error =>
+                                    null;
+                              end;
 
                               declare
                                  C : Cntexmp_Value_Maps.Cursor :=
