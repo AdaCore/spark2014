@@ -1935,7 +1935,7 @@ package VC_Kinds is
             Array_Others  : Cntexmp_Value_Ptr;
 
          when Cnt_Invalid =>
-            S : Unbounded_String;
+            null;
       end case;
    end record;
    --  Counterexample values

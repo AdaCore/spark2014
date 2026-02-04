@@ -2044,8 +2044,7 @@ package body VC_Kinds is
                                  Elem_Ptr);
 
                            when others        =>
-                              return
-                                (T => Cnt_Invalid, S => Null_Unbounded_String);
+                              return (T => Cnt_Invalid);
                         end case;
                      end;
 
@@ -2125,7 +2124,7 @@ package body VC_Kinds is
                              F_Significand =>
                                Get (Get (Val, "float_mant"), "bv_verbatim"))));
                else
-                  return (T => Cnt_Invalid, S => Null_Unbounded_String);
+                  return (T => Cnt_Invalid);
                end if;
             end;
 
@@ -2134,7 +2133,7 @@ package body VC_Kinds is
               (T => Cnt_Integer, I => Get (Get (V, "val"), "int_verbatim"));
 
          when Cnt_Invalid    =>
-            return (T => Cnt_Invalid, S => Null_Unbounded_String);
+            return (T => Cnt_Invalid);
 
          when Cnt_Projection =>
             --  All projections that gets to here should be removed. They are
@@ -3238,7 +3237,7 @@ package body VC_Kinds is
            when Cnt_Decimal    => Create (V.D),
            when Cnt_Float      => Create_Float (V.F.Constant_Reference),
            when Cnt_Integer    => Create (V.I),
-           when Cnt_Invalid    => Create (V.S),
+           when Cnt_Invalid    => Create (""),
            when Cnt_Projection => Create (V.Er),
            when Cnt_Record     => Create_Record (V.Fi));
    end To_JSON;
