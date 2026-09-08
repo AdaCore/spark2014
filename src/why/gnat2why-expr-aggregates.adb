@@ -118,8 +118,18 @@ package body Gnat2Why.Expr.Aggregates is
    function Get_Name_For_Aggregate (Expr : Node_Id) return String;
    --  Return a suitable name for the aggregate Expr. If Expr is the
    --  initialization expression in an object declaration, then use the name of
-   --  the object as basis, which ensures stable naming across changes in
-   --  GNATprove. Otherwise, use a temporary name based on a counter.
+   --  the object as basis. Otherwise, use the name of the entity currently
+   --  being translated, followed by the rank of Expr among the aggregates of
+   --  that entity. Both schemes give names which are unaffected by changes
+   --  made elsewhere in the analyzed code.
+
+   function Rank_For_Aggregate (Expr : Node_Id) return Natural
+   with Pre => Present (Current_Subp) and then E_Module (Expr) = Why_Empty;
+   --  Return the rank of Expr among the aggregates of the entity currently
+   --  being translated. Ranks are attributed in the order in which aggregates
+   --  are encountered. The precondition expresses that an aggregate is named
+   --  only once, as callers only generate the modules of an aggregate which
+   --  does not have any yet.
 
    procedure Insert_Extra_Modules (Expr : Node_Id; Name : String);
    --  Insert new modules for the program and logic functions in the
@@ -129,6 +139,19 @@ package body Gnat2Why.Expr.Aggregates is
    --  the axiom module linked to the regular module, and a program
    --  function with an instance of the defining axiom inlined in its
    --  postcondition.
+
+   package Node_To_Natural_Maps is new
+     Ada.Containers.Hashed_Maps
+       (Key_Type        => Node_Id,
+        Element_Type    => Natural,
+        Hash            => Common_Containers.Node_Hash,
+        Equivalent_Keys => "=");
+
+   Aggregate_Counts : Node_To_Natural_Maps.Map;
+   --  Number of aggregates to which a rank was already attributed, per
+   --  entity. This is a map and not a single counter, so the code is
+   --  robust against revisiting the same entity multiple times, even
+   --  interleaved.
 
    -------------------------------------------
    -- Generate_VCs_For_Aggregate_Annotation --
@@ -1795,7 +1818,6 @@ package body Gnat2Why.Expr.Aggregates is
 
    function Get_Name_For_Aggregate (Expr : Node_Id) return String is
       Obj : constant Entity_Id := Get_Initialized_Object (Expr);
-
    begin
       --  If Expr is used to initialize an object, reuse the object name to get
       --  a stable name.
@@ -1804,8 +1826,18 @@ package body Gnat2Why.Expr.Aggregates is
          return
            Get_Module_Name (E_Module (Obj))
            & To_String (WNE_Aggregate_Def_Suffix);
+
+      --  Otherwise, name the aggregate after the entity whose translation
+      --  introduces it, and disambiguate aggregates of the same entity using
+      --  a counter.
+
       else
-         return New_Temp_Identifier (To_String (WNE_Aggregate_Def_Suffix));
+         return
+           Get_Module_Name (E_Module (Current_Subp))
+           & To_String (WNE_Aggregate_Def_Suffix)
+           & "_"
+           & Trimi (Natural'Image (Rank_For_Aggregate (Expr)), ' ');
+
       end if;
    end Get_Name_For_Aggregate;
 
@@ -1860,6 +1892,25 @@ package body Gnat2Why.Expr.Aggregates is
 
       return False;
    end Needs_Leak_Checks_For_Delta_Aggregate;
+
+   ------------------------
+   -- Rank_For_Aggregate --
+   ------------------------
+
+   function Rank_For_Aggregate (Expr : Node_Id) return Natural is
+      Position : Node_To_Natural_Maps.Cursor;
+      Inserted : Boolean;
+
+   begin
+      Aggregate_Counts.Insert
+        (Key      => Current_Subp,
+         New_Item => 0,
+         Position => Position,
+         Inserted => Inserted);
+
+      Aggregate_Counts (Position) := Aggregate_Counts (Position) + 1;
+      return Aggregate_Counts (Position);
+   end Rank_For_Aggregate;
 
    -------------------------------
    -- Transform_Array_Aggregate --
