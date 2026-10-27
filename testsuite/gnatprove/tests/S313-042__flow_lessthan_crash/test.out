@@ -116,4 +116,3 @@ spark-containers-parameter_checks.ads:249:36: high: "Config.State" must be liste
 spark-containers-parameter_checks.ads:252:50: high: "Config.State" must be listed in the Global aspect of "Eq_Reflexive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:144, in instantiation at moth.ads:127
 spark-containers-parameter_checks.ads:256:35: high: "Config.State" must be listed in the Global aspect of "Eq_Symmetric" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:144, in instantiation at moth.ads:127
 spark-containers-parameter_checks.ads:260:35: high: "Config.State" must be listed in the Global aspect of "Eq_Transitive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:144, in instantiation at moth.ads:127
-gnatprove: error during flow analysis and proof

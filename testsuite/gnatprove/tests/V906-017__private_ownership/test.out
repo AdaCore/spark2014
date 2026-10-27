@@ -4,4 +4,3 @@ private_ownership.ads:17:13: error: "Is_Null" shall be declared in same declarat
 private_ownership.ads:17:13: error: incorrect placement for entity with the "Ownership" annotation
 private_ownership.ads:23:07: warning: assuming "Is_D" has no effect on global items
 private_ownership.ads:23:07: warning: no Global contract available for "Is_D" [assumed-global-null]
-gnatprove: error during flow analysis and proof

@@ -1,2 +1,1 @@
 volatile_access.adb:3:29: error: access to volatile object cannot yield access-to-non-volatile type
-gnatprove: error during flow analysis and proof

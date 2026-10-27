@@ -25,4 +25,3 @@ test8.adb:6:20: info: unrolling loop [info-unrolling-inlining]
 test9.adb:3:10: info: implicit aspect Always_Terminates on "Test9" has been proved, subprogram will terminate
 test9.adb:5:04: warning: this statement is never reached
 test9.adb:5:11: warning: initialization of "X" has no effect
-gnatprove: error during flow analysis and proof

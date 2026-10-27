@@ -39,4 +39,3 @@ iterable.ads:19:13: info: during checks for quantification at iterable.ads:5
 iterable.ads:19:13: info: precondition proved (Trivial: 1 VC)
 iterable.ads:20:13: info: during checks for quantification at iterable.ads:5
 iterable.ads:20:13: info: precondition proved (Trivial: 1 VC)
-gnatprove: error during flow analysis and proof

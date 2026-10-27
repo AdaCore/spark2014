@@ -55,4 +55,3 @@ test_protected.ads:16:25: error: violation of pragma SPARK_Mode at test.adc:1
 test_protected.ads:19:25: error: outputs mentioned in the expression of an aspect Program_Exit shall be stand-alone objects
 test_protected.ads:19:25: error: reference to the implicit self parameter of the protected operation "Do_Nothing" in the expression of its "Program_Exit" aspect is not allowed in SPARK (SPARK RM 6.1.10(1))
 test_protected.ads:19:25: error: violation of pragma SPARK_Mode at test.adc:1
-gnatprove: error during flow analysis and proof

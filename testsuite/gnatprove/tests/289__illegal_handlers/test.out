@@ -11,4 +11,3 @@ test_illegal.ads:23:06: error: expected an access-to-subprogram type
 test_illegal.ads:23:06: error: wrong entity argument for aspect "Annotate => (GNATprove, Handler[, ...])"
 test_illegal.ads:28:15: error: an access-to-subprogram type with the "Handler" annotation shall not have contracts
 test_illegal.ads:32:16: error: an access-to-subprogram type with the "Handler" annotation shall not have contracts
-gnatprove: error during flow analysis and proof

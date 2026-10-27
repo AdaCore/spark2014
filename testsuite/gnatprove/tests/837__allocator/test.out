@@ -4,4 +4,3 @@ test.adb:10:20: error: move as part of an allocator or a conversion to an access
 test_bc.adb:16:24: error: launch "gnatprove --explain=E0010" for more information
 test_bc.adb:16:24: error: object was moved at line 15 [E0010]
 test_bc.adb:16:24: error: part of dereference from "X3" is not readable
-gnatprove: error during flow analysis and proof

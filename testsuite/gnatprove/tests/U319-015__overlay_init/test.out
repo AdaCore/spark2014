@@ -14,4 +14,3 @@ test_overlays.adb:28:04: warning: make sure that all overlapping objects have As
 test_overlays.adb:31:04: warning: address specification on "V7" is imprecisely supported: assuming no concurrent accesses to non-atomic object and no writes to or through a potential alias [imprecise-address-specification] [E0012]
 test_overlays.adb:31:04: warning: launch "gnatprove --explain=E0012" for more information
 test_overlays.adb:31:04: warning: make sure that all overlapping objects have Async_Writers set to True
-gnatprove: error during flow analysis and proof

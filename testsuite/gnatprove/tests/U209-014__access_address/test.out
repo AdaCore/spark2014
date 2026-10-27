@@ -9,4 +9,3 @@ deep_overlay.adb:11:06: error: overlay with an object of an ownership type is no
 deep_overlay.adb:13:04: error: "Z" is not allowed in SPARK (due to overlay involving an object of an ownership type)
 deep_overlay.adb:13:04: error: violation of aspect SPARK_Mode at line 3
 deep_overlay.adb:15:06: error: address clause on an object of an ownership type is not yet supported
-gnatprove: error during flow analysis and proof

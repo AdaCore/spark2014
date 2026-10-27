@@ -15,4 +15,3 @@ communication.ads:28:16: high: launch "gnatprove --explain=E0008" for more infor
 communication.ads:29:16: error: indicator Part_Of is required in this context: constant with variable input "Max9" is declared in the private part of package "Ring_Buffer" (SPARK RM 7.2.6(2))
 communication.ads:29:16: high: cannot write constant with variable input "Max9" during elaboration of "Communication" [E0008]
 communication.ads:29:16: high: launch "gnatprove --explain=E0008" for more information
-gnatprove: error during flow analysis and proof

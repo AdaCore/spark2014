@@ -16,4 +16,3 @@ collection.ads:116:12: error: consider overriding the following primitive subpro
 collection.ads:116:12: error: tagged type with inherited primitive subprograms with controlling result and hidden private extension is not yet supported
 reproducer.adb:10:12: error: consider overriding the following primitive subprogram: "P"
 reproducer.adb:10:12: error: tagged type with primitive subprograms inherited from a type declared in a private part with SPARK_Mode Off is not yet supported
-gnatprove: error during flow analysis and proof

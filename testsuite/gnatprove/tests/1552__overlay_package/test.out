@@ -16,4 +16,3 @@ nested_packages.adb:4:07: error: consider annotating "Y" with Import
 nested_packages.adb:4:07: error: overlay without Import in a declarative part containing a package is not yet supported
 package_before.adb:8:04: error: consider annotating "Y" with Import
 package_before.adb:8:04: error: overlay without Import in a declarative part containing a package is not yet supported
-gnatprove: error during flow analysis and proof

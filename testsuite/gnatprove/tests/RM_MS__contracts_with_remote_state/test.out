@@ -17,4 +17,3 @@ raw_data.ads:10:13: info: implicit aspect Always_Terminates on "Get_Value" has b
 raw_data.ads:12:11: info: data dependencies proved
 raw_data.ads:15:11: info: data dependencies proved
 raw_data.ads:16:11: info: flow dependencies proved
-gnatprove: error during flow analysis and proof

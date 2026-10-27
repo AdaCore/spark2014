@@ -24,4 +24,3 @@
       + violation of aspect SPARK_Mode at line 1
     1 |    procedure Main with SPARK_Mode is
       |                        ^
-gnatprove: error during flow analysis and proof

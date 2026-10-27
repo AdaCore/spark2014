@@ -21,4 +21,3 @@ test_move.adb:25:13: error: object was moved at line 26 [E0010]
 test_move.adb:25:13: error: return from "Create_5" with moved value for "Ptr"
 test_move.adb:25:13: info: implicit aspect Always_Terminates on "Create_5" has been proved, subprogram will terminate
 test_move.adb:28:14: info: initialization of "R" proved
-gnatprove: error during flow analysis and proof

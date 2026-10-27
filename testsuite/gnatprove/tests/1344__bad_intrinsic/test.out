@@ -17,4 +17,3 @@ very_bad_intrinsic.adb:29:16: error: incorrect intrinsic subprogram, see spec
 very_bad_intrinsic.adb:30:33: error: incorrect operands for intrinsic operator
 very_bad_intrinsic.adb:32:16: error: incorrect intrinsic subprogram, see spec
 very_bad_intrinsic.adb:33:33: error: incorrect operands for intrinsic operator
-gnatprove: error during flow analysis and proof

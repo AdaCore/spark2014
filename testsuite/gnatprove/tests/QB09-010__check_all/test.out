@@ -1,2 +1,1 @@
 broken.adb:1:14: error: missing body for "Dummy" declared at broken.ads:3
-gnatprove: error during full checking of SPARK legality rules

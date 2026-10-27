@@ -13,7 +13,6 @@ search_array.adb:12:07: medium: unexpected exception might be raised [reason for
 search_array.ads:5:13: info: implicit aspect Always_Terminates on "Search_Zero_P" has been proved, subprogram will terminate
 use_access.adb:3:41: medium: range check might fail, cannot prove lower bound for W (W'First) [reason for check: default component value must fit in the type] [possible fix: subprogram at use_access.ads:4 should mention W in a precondition]
 use_access.adb:3:45: high: array index check might fail (e.g. when W'First = 1 and W'Last = 0) [reason for check: value must be a valid index into the array]
-gnatprove: error during flow analysis and proof
 p.adb:8:09: info: data dependencies proved
 p.adb:13:41: info: index check proved (CVC5: 2 VC)
 p.adb:14:16: info: index check proved (CVC5: 2 VC)
@@ -465,7 +464,6 @@ volatile_variables.ads:14:13: error: consider using the Side_Effects aspect
 volatile_variables.ads:14:13: error: function "Read_ER" with output global "ER" is not allowed in SPARK (SPARK RM 6.1(6)) [E0005]
 volatile_variables.ads:14:13: error: launch "gnatprove --explain=E0005" for more information
 volatile_variables.ads:14:13: error: violation of aspect SPARK_Mode at line 4
-gnatprove: error during flow analysis and proof
 client.adb:10:10: warning: assuming "Extract" always terminates
 client.adb:10:10: warning: no Always_Terminates aspect available for "Extract" [assumed-always-terminates]
 client.adb:10:19: warning: "X" is set by "Extract" but not used after the call
@@ -521,7 +519,6 @@ trivial.ads:4:14: info: nontermination of task proved (CVC5: 1 VC)
 trivial.ads:5:04: high: possible data race when accessing variable "trivial.id"
 trivial.ads:5:04: high: task "trivial.t1" accesses "trivial.id"
 trivial.ads:5:04: high: task "trivial.t2" accesses "trivial.id"
-gnatprove: error during flow analysis and proof
 abstract_ints.adb:12:30: info: overflow check proved (CVC5: 2 VC)
 abstract_ints.adb:29:10: info: precondition proved (CVC5: 1 VC)
 abstract_ints.adb:33:08: medium: overflow check might fail, cannot prove upper bound for abs (Arg1.Value - Arg2.Value) [reason for check: result of absolute value must fit in a 32-bits machine integer] [possible fix: add precondition (abs (Arg1.Value - Arg2.Value) <= Integer'Last) to subprogram at abstract_ints.ads:21]

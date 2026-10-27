@@ -16,4 +16,3 @@ variables1.ads:18:13: error: violation of pragma SPARK_Mode at line 4
 variables1.ads:19:13: error: function "Func_3" with volatile input global "OK_2" with effective reads is not allowed in SPARK (SPARK RM 6.1(6)) [E0005]
 variables1.ads:19:13: error: launch "gnatprove --explain=E0005" for more information
 variables1.ads:19:13: error: violation of pragma SPARK_Mode at line 4
-gnatprove: error during flow analysis and proof

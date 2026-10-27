@@ -50,4 +50,3 @@ use_stacks.adb:36:07: info: initialization of "V" proved
 use_stacks.adb:49:25: info: cannot unroll loop (too many loop iterations) [unrolling-inlining-failures]
 use_stacks.adb:50:19: medium: "Stack_Vector" might not be initialized
 use_stacks.ads:6:14: warning: subprogram "Fill_Generic_Stack" has no effect
-gnatprove: error during flow analysis and proof

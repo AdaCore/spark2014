@@ -5,4 +5,3 @@ foo.adb:12:07: medium: range check might fail
 foo.ads:7:17: high: postcondition might fail (e.g. when A = (others => False))
 bar.ads:3:38: error: Constraint_Error would have been raised at run time
 bar.ads:3:38: error: static value out of range of type "Standard.Positive"
-gnatprove: error during flow analysis and proof

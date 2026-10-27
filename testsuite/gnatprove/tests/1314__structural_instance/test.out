@@ -4,4 +4,3 @@ main.adb:11:29: error: structural instantiation is not allowed in SPARK
 main.adb:11:29: error: structural instantiation is not allowed in SPARK
 main.adb:11:29: error: violation of aspect SPARK_Mode at gen.ads:4, instance at line 11
 main.adb:11:29: error: violation of aspect SPARK_Mode at gen.ads:4, instance at line 11
-gnatprove: error during flow analysis and proof

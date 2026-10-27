@@ -98,4 +98,3 @@ bad_moves_of_shallow.adb:30:04: error: object was moved at line 6 [E0010]
 bad_moves_of_shallow.adb:31:19: error: "X2" is not readable
 bad_moves_of_shallow.adb:31:19: error: launch "gnatprove --explain=E0010" for more information
 bad_moves_of_shallow.adb:31:19: error: object was moved at line 6 [E0010]
-gnatprove: error during flow analysis and proof

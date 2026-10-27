@@ -5,4 +5,3 @@ raisew.adb:4:07: error: GNAT extension for conditional raise is not yet supporte
 raisew.adb:5:07: error: GNAT extension for conditional raise is not yet supported
 retw.adb:3:04: warning: analyzing unreferenced function "X" [unreferenced-function]
 retw.adb:5:07: error: GNAT extension for conditional return is not yet supported
-gnatprove: error during flow analysis and proof

@@ -8,13 +8,11 @@ test_02.ads:9:09: info: invariant check proved on default value (CVC5: 1 VC)
 test_03.ads:13:39: error: invariant cannot depend on variable input "C" [E0007]
 test_03.ads:13:39: error: launch "gnatprove --explain=E0007" for more information
 test_03.ads:13:39: error: use instead a constant initialized to the expression with variable input
-gnatprove: error during flow analysis and proof
 
 === test_04.ads ===
 test_04.ads:13:39: error: invariant cannot depend on variable input "C" [E0007]
 test_04.ads:13:39: error: launch "gnatprove --explain=E0007" for more information
 test_04.ads:13:39: error: use instead a constant initialized to the expression with variable input
-gnatprove: error during flow analysis and proof
 
 === test_05.adb ===
 test_05.adb:4:20: info: initialization of "Y" proved
@@ -23,7 +21,6 @@ test_05.adb:24:07: info: no contextual analysis of "P_02" (nested package declar
 test_05.adb:31:43: error: invariant cannot depend on variable input "X" [E0007]
 test_05.adb:31:43: error: launch "gnatprove --explain=E0007" for more information
 test_05.adb:31:43: error: use instead a constant initialized to the expression with variable input
-gnatprove: error during flow analysis and proof
 
 === test_06.adb ===
 test_06.ads:5:13: info: implicit aspect Always_Terminates on "F" has been proved, subprogram will terminate

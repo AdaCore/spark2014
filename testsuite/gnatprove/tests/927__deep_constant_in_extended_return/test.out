@@ -6,4 +6,3 @@ test.adb:29:07: info: initialization of "I" proved, in call inlined at test.adb:
 test.adb:31:07: warning: "W" is set by "F" but not used after the call
 test.adb:33:15: warning: unused assignment
 test.adb:38:04: info: analyzing call to "Bad_Use_F" in context
-gnatprove: error during flow analysis and proof

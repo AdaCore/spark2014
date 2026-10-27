@@ -58,4 +58,3 @@ standalone.adb:17:20: info: initialization of "X" proved
 standalone.adb:18:06: info: data dependencies proved
 standalone.adb:19:14: info: postcondition proved (CVC5: 1 VC)
 standalone.adb:24:22: info: assertion proved (CVC5: 1 VC)
-gnatprove: error during flow analysis and proof

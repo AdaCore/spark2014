@@ -17,4 +17,3 @@ main.adb:36:10: info: no contextual analysis of "Set" (body not seen yet)
 main.adb:36:15: error: a qualified expression provides a constant view of an object
 main.adb:36:15: error: constant object as "in out" parameter is not allowed in SPARK (SPARK RM 3.10(3))
 main.adb:36:15: error: violation of aspect SPARK_Mode at line 1
-gnatprove: error during flow analysis and proof

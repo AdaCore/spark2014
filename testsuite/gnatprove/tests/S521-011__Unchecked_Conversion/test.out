@@ -1,2 +1,1 @@
 uc.adb:8:35: error: unknown value of object size is not yet supported
-gnatprove: error during flow analysis and proof

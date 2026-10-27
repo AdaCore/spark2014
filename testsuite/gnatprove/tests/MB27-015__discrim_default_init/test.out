@@ -14,4 +14,3 @@ discrims.ads:36:11: info: flow dependencies proved
 discrims.ads:43:30: error: default initialization cannot depend on variable input "V0" [E0007]
 discrims.ads:43:30: error: launch "gnatprove --explain=E0007" for more information
 discrims.ads:43:30: error: use instead a constant initialized to the expression with variable input
-gnatprove: error during flow analysis and proof

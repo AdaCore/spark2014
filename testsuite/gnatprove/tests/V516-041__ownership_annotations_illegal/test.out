@@ -71,4 +71,3 @@ test_reclaimed_value_illegal.adb:152:12: warning: checks for resource or memory 
 test_reclaimed_value_illegal.adb:152:12: warning: no reclamation function nor reclaimed value found for type with ownership "T" [no-reclamation-function]
 test_reclaimed_value_illegal.adb:166:07: error: "Null_T" shall be declared in same declaration list as "T"
 test_reclaimed_value_illegal.adb:166:07: error: incorrect placement for entity with the "Ownership" annotation
-gnatprove: error during flow analysis and proof

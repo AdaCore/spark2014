@@ -9,4 +9,3 @@ database.ads:18:13: info: implicit aspect Always_Terminates on overriding operat
 database.ads:23:04: error: "Item" is not writable
 database.ads:23:04: error: instantiation error at spark-containers-functional-sets.ads:427
 database.ads:23:04: error: object was declared as not writable at spark-containers-functional-sets.ads:426, instance at line 23
-gnatprove: error during flow analysis and proof

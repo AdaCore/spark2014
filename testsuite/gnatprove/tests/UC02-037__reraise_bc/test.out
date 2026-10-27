@@ -11,4 +11,3 @@ test_reraise.adb:115:07: info: initialization of "Tmp" proved
 test_reraise.adb:143:12: warning: this statement is never reached
 test_reraise.adb:151:07: info: initialization of "Tmp" proved
 test_reraise.adb:179:12: warning: this statement is never reached
-gnatprove: error during flow analysis and proof

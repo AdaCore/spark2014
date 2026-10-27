@@ -20,4 +20,3 @@ renam6.adb:12:06: info: length check proved (CVC5: 3 VC)
 renam_deep.adb:6:26: error: introduce a constant of an anonymous access type for the prefix of the dereference
 renam_deep.adb:6:26: error: launch "gnatprove --explain=E0007" for more information
 renam_deep.adb:6:26: error: renamed dereference cannot depend on variable input "Y" [E0007]
-gnatprove: error during flow analysis and proof

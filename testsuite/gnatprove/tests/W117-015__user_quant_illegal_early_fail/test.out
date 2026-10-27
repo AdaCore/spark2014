@@ -45,4 +45,3 @@ illegal_early_fail.adb:522:30: error: violation of aspect SPARK_Mode at line 1
 illegal_early_fail.adb:523:30: error: function with side effects associated with aspect Iterable is not allowed in SPARK (SPARK RM 5.5.2(12)) [E0031]
 illegal_early_fail.adb:523:30: error: launch "gnatprove --explain=E0031" for more information
 illegal_early_fail.adb:523:30: error: violation of aspect SPARK_Mode at line 1
-gnatprove: error during flow analysis and proof

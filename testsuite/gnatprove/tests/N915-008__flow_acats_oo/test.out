@@ -271,4 +271,3 @@ report.ads:139:15: info: implicit aspect Always_Terminates on "IDENT_WIDE_STR" h
 report.ads:142:18: info: data dependencies proved
 report.ads:144:15: info: implicit aspect Always_Terminates on "EQUAL" has been proved, subprogram will terminate
 report.ads:148:22: info: data dependencies proved
-gnatprove: error during flow analysis and proof

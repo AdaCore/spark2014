@@ -62,4 +62,3 @@ illegal_hidden_predefined_eq.ads:104:12: error: full view of "T_Priv_No_Eq" shal
 illegal_hidden_predefined_eq.ads:104:12: error: full view of a private type or deferred constant with the "Predefined_Equality" annotation shall comply with the annotation
 illegal_hidden_predefined_eq.ads:106:12: error: full view of  "T_Priv_Only_Null" shall allow equality on null
 illegal_hidden_predefined_eq.ads:106:12: error: full view of a private type or deferred constant with the "Predefined_Equality" annotation shall comply with the annotation
-gnatprove: error during flow analysis and proof

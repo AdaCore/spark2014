@@ -7,4 +7,3 @@ use_types_pred.adb:7:12: error: consider annotating "T" with Relaxed_Initializat
 use_types_pred.adb:7:12: error: subtype with a discriminant constraint containing only subcomponents whose type is annotated with Relaxed_Initialization is not yet supported
 use_types_pred.adb:13:22: error: "PP_True" is not allowed in SPARK (due to subtype with a discriminant constraint containing only subcomponents whose type is annotated with Relaxed_Initialization)
 use_types_pred.adb:13:22: error: violation of aspect SPARK_Mode at line 3
-gnatprove: error during flow analysis and proof

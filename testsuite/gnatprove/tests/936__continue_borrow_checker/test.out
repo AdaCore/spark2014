@@ -30,4 +30,3 @@ main.adb:221:32: error: launch "gnatprove --explain=E0010" for more information
 main.adb:221:32: error: loop iteration terminates with moved value for "Y"
 main.adb:221:32: error: object was moved at line 223 [E0010]
 main.adb:221:32: warning: loop condition is stable
-gnatprove: error during flow analysis and proof

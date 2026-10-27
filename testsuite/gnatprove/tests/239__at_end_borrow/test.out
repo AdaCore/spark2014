@@ -4,4 +4,3 @@ main.adb:20:31: error: "Y" was borrowed at line 16
 main.adb:30:31: error: "Y" is not readable
 main.adb:30:31: error: launch "gnatprove --explain=E0010" for more information
 main.adb:30:31: error: object was moved at line 26 [E0010]
-gnatprove: error during flow analysis and proof

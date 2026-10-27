@@ -96,4 +96,3 @@ test_bad_goto.adb:82:07: warning: no Global contract available for "B" [assumed-
 test_bad_goto.adb:83:07: error: backward goto statement is not allowed in SPARK (SPARK RM 5.8(1)) [E0023]
 test_bad_goto.adb:83:07: error: launch "gnatprove --explain=E0023" for more information
 test_bad_goto.adb:83:07: error: violation of aspect SPARK_Mode at line 1
-gnatprove: error during flow analysis and proof

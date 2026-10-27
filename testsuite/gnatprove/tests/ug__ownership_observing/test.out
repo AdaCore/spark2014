@@ -7,4 +7,3 @@
 --> ownership_observing.adb:14:09
    14 |          X.all := 1;          --  illegal
       |          ~~^~~
-gnatprove: error during flow analysis and proof

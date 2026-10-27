@@ -16,4 +16,3 @@ atom2.ads:7:13: info: implicit aspect Always_Terminates on "Get_Data_Plus_One" h
 atom3.ads:7:50: error: launch "gnatprove --explain=E0004" for more information
 atom3.ads:7:50: error: violation of aspect SPARK_Mode at line 1
 atom3.ads:7:50: error: volatile object or volatile function call in interfering context is not allowed in SPARK (SPARK RM 7.1.3(9)) [E0004]
-gnatprove: error during flow analysis and proof

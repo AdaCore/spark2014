@@ -15,7 +15,6 @@ analysis of bad_profile.gpr
       --> bad_profile.adc:1:01
     1 |    pragma SPARK_Mode (On);
       |    ^
-gnatprove: error during fast partial checking of SPARK legality rules
 
 analysis of bad_pep.gpr
 --------------------------
@@ -29,4 +28,3 @@ analysis of bad_pep.gpr
       --> bad_pep.adc:1:01
     1 |    pragma SPARK_Mode (On);
       |    ^
-gnatprove: error during fast partial checking of SPARK legality rules

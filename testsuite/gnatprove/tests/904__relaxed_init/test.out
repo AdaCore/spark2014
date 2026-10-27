@@ -35,4 +35,3 @@ test_volatile.ads:20:04: error: violation of aspect SPARK_Mode at line 1
 test_volatile.ads:24:04: error: launch "gnatprove --explain=E0046" for more information
 test_volatile.ads:24:04: error: part of effectively volatile object or type annotated with relaxed initialization is not allowed in SPARK (SPARK RM 6.10(7)) [E0046]
 test_volatile.ads:24:04: error: violation of aspect SPARK_Mode at line 1
-gnatprove: error during flow analysis and proof

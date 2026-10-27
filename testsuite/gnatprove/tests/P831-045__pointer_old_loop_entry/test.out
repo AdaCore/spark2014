@@ -108,4 +108,3 @@ old_loop_entry.ads:34:43: error: violation of pragma SPARK_Mode at line 1
 old_loop_entry.ads:35:32: error: call a deep copy function for type "P" as prefix of "Old" to avoid aliasing
 old_loop_entry.ads:35:32: error: prefix of "Old" attribute introducing aliasing is not allowed in SPARK (SPARK RM 3.10(13))
 old_loop_entry.ads:35:32: error: violation of pragma SPARK_Mode at line 1
-gnatprove: error during flow analysis and proof

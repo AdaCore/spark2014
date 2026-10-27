@@ -4,4 +4,3 @@ p.ads:13:34: high: "X" is not initialized
 p.ads:16:51: high: "Outp" is not initialized at subprogram entry
 p.ads:19:39: high: "X" is not initialized at subprogram entry
 p.ads:37:11: error: "Inp" is referenced in Pre but missing from the Global
-gnatprove: error during flow analysis and proof

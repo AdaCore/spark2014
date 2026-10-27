@@ -7,4 +7,3 @@ bound.adb:54:19: info: no contextual analysis of "Classify" (in assertion expres
 bound.adb:55:19: info: no contextual analysis of "Classify" (in assertion expression)
 bound.adb:56:19: info: no contextual analysis of "Classify" (in assertion expression)
 bound.adb:57:19: info: no contextual analysis of "Classify" (in assertion expression)
-gnatprove: error during flow analysis and proof

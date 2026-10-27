@@ -4,4 +4,3 @@ p.ads:7:46: error: "X" is referenced in expression function but missing from the
 p.ads:10:35: warning: postcondition does not mention function result [-gnatw.t]
 p.ads:10:50: error: "X" is referenced in Post but missing from the Global
 p.ads:10:50: error: "X" is referenced in Post but missing from the Global
-gnatprove: error during flow analysis and proof

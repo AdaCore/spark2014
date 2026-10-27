@@ -39,4 +39,3 @@ list_borrow.adb:20:30: info: pointer dereference check proved (CVC5: 1 VC)
 list_borrow.adb:21:19: info: assertion proved (CVC5: 1 VC)
 list_borrow.adb:21:20: info: pointer dereference check proved (CVC5: 1 VC)
 list_borrow.adb:21:25: info: pointer dereference check proved (CVC5: 1 VC)
-gnatprove: error during flow analysis and proof

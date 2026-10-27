@@ -1,2 +1,1 @@
 p.adb:3:57: error: "others" not allowed in delta aggregate
-gnatprove: error during flow analysis and proof

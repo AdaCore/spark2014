@@ -35,4 +35,3 @@ streamable_types.ads:12:21: info: initialization of "Item" proved
 streamable_types.ads:14:04: info: initialization of "V" proved
 streamable_types.ads:14:04: medium: null exclusion check might fail
 streamable_types.ads:15:04: medium: null exclusion check might fail
-gnatprove: error during flow analysis and proof

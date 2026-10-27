@@ -10,4 +10,3 @@ p.ads:4:04: error: instantiation error at a-coinho.ads:146
 p.ads:4:04: error: instantiation error at a-coinho.ads:56
 p.ads:4:04: error: instantiation error at a-coinho.ads:56
 p.ads:4:04: error: user-defined equality shall have a Global aspect of null (SPARK RM 6.6(1))
-gnatprove: error during flow analysis and proof

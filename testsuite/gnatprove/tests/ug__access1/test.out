@@ -6,4 +6,3 @@
     6 |       Y := X;                     --  ownership of X is transferred to Y
       |            ^
       + launch "gnatprove --explain=E0010" for more information
-gnatprove: error during flow analysis and proof
