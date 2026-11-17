@@ -3875,19 +3875,21 @@ Subprograms
 Global View
 ^^^^^^^^^^^
 
-The declaration of a SPARK subprogram will lead to the declaration of
-one or several Why function declarations and axioms located in one or
-several modules.
+The translation of a SPARK subprogram separates the interface used by callers
+from verification of its body. A call uses an abstract Why3 program function
+with effects and a contract. The body's verification context establishes that
+contract separately. This supports modular proof: callers need the contract
+even when the body is unavailable, and their verification contexts do not
+need to contain the implementation. Ordinary Ada functions also have a logic
+function for use in assertions, with axioms supplied in separate modules.
 
 Procedures
 """"""""""
 
-For procedures that are not primitives of tagged types, have no
-refined postcondition, and are not boundary subprograms of any type
-with an invariant, only one abstract program function is declared in
-Why (see ``Gnat2why.Subprograms.Generate_Subprogram_Fun``). It is supplied
-in a module named <my_subprogram_full_name>___program_fun and mimics as much
-as possible the effects and contracts of the Ada procedure.
+A procedure's call interface is declared in its ``___program_fun`` module by
+``Generate_Subprogram_Program_Fun`` in
+:file:`src/why/gnat2why-subprograms.adb`. It describes the procedure's effects
+and the conditions callers must establish and may assume.
 
 As an example, let us consider the following minimalist procedure declaration:
 
@@ -3905,66 +3907,65 @@ It leads to the declaration of a single Why program function as follows:
       ensures { true }
     end
 
-Since the procedure P has no parameters, its Why translation has a
-single unit argument. The pre and postconditions of the Why program
-function (introduced by requires and ensures) are set to True because
-the P procedure has no explicit or implicit contracts. Note that the
-Why declaration is introduced by the val keyword, which means that it
-won’t have a body. Indeed, in our translation, verification of a
-subprogram body is completely decorrelated from the declaration of the
-subprogram. Said otherwise, this declaration will be used to translate
-calls to the P procedure, but not to verify it.
+This example assumes that ``P`` has no global effects or contracts. The unit
+argument permits a call when there are no ordinary parameters. The ``val``
+declaration has no body: callers use its contract rather than the procedure's
+implementation.
+
+Some subprograms need additional call views, for example for dispatching calls,
+refined postconditions, or an expression-function body whose visibility varies
+between callers. Separate checking functions express obligations such as
+progress of a subprogram variant or a conditional termination requirement.
+These obligations depend on the calling context; they are not all required
+at every call. See :ref:`Contracts` and :ref:`Procedure Calls` for the contracts
+and checks. A lemma procedure annotated with ``Automatic_Instantiation`` can
+also supply an axiom, so procedures are not limited to program declarations.
 
 Functions
 """""""""
 
-For functions, declarations are separated in three modules to avoid
-circularity issues caused by forward references of other entities in
-function contracts. The first module, <my_subprogram_full_name>___logic_fun,
-contains a (generally abstract) logic function declaration for
-the Ada function, along with a guard predicate which is used to
-specifically determine when the function is actually called. This package is
-then exported as is in a module named by the subprogram full name. It is the
-logic function from this module which is used to transform function calls
-occurring in assertions in the generated Why code, as Why does not allow calling
-program functions in assertions. Since this function is logic, it is
-terminating and complete, unlike the translated Ada function. This
-means that special care should be taken when giving a meaning to such
-a function. More precisely, we only give information about the result
-of a why logic function in the context of its precondition. This information is
-supplied through axioms generated in separate modules named
-<my_subprogram_full_name>___post_axiom for the postcondition and
-<my_subprogram_full_name>___def_axiom for the body of expression functions.
-The additional axiom modules are included each time the logic function is used
-in VCs modules. In cases where we detect that the entity for which we generate
-VCs and the function are inter-dependent (for recursive functions in particular)
-the axioms are not included. The guard predicate is used to give
-additional protection against errors in function contracts by only
-assuming the information on actual calls of the subprogram. It is not
-required if all functions are thoroughly verified, which is why its
-usage can be disabled by the --function-sandboxing=off option.
+An ordinary Ada function has both a program function and a logic function.
+Why3 assertions use the logic function because they cannot call program
+functions. Volatile functions and functions with side effects are exceptions;
+see :ref:`Volatile Functions and Functions with Side Effects` below.
+
+The ``___logic_fun`` module declares the logic function and its guard predicate
+without the contract axioms. The module named by the Ada function exports these
+declarations. Postcondition axioms and expression-function definitions are
+supplied separately, after the entities they reference have been declared.
+This separation also allows a verification context to use a symbol without
+admitting axioms that would make its proof circular. Proof dependencies control
+which axioms are available, including cycles through contracts as well as
+recursive calls.
+
+A logic function is total, even when an Ada call would fail a check or not
+return. Input type conditions and the Ada precondition restrict the
+postcondition axiom to admissible inputs. These conditions alone do not
+establish termination or justify assuming a postcondition for a call that
+does not return; the treatment of contracts must account for that distinction.
+
+GNATprove can add a guard predicate as a condition of a function's
+postcondition axiom. The axiom then supplies the postcondition only when that
+guard is known to hold for the inputs and result. This mechanism is called
+*function sandboxing*.
 
 As an example, let us look at the following Ada function:
 
 .. code-block:: ada
 
-     function F return Boolean;
+     function F return Boolean with Post => F'Result;
 
 Here are the logic declarations introduced for F:
 
 .. code-block:: whyml
 
     module P__f___logic_fun
-     function f (__void_param : unit) : bool
-     predicate f__function_guard (result : bool) (__void_param : unit)
+     val function f (__void_param : unit) : bool
+     val predicate f__function_guard (result : bool) (__void_param : unit)
     end
 
-To avoid circularity issues, the contract of the logic function f is
-not given in this module, but is postponed until after all functions,
-types, and objects have been defined.
-
 Just like for procedures, a Why program function is defined for Ada
-functions in a second module named <my_subprogram_full_name>___program_fun:
+functions in a ``___program_fun`` module. Labels and imports are omitted here:
 
 .. code-block:: whyml
 
@@ -3972,7 +3973,8 @@ functions in a second module named <my_subprogram_full_name>___program_fun:
      val f (__void_param : unit) : bool
       requires { true }
       ensures { result = P__f___logic_fun.f ()
-	     /\ P__f___logic_fun.f__function_guard result () }
+                /\ P__f___logic_fun.f__function_guard result ()
+                /\ result = True }
     end
 
 Axioms are generated for the contract of the associated Why logic function and
@@ -3984,38 +3986,57 @@ for F:
     module P__f___post__axiom
 
      axiom f__post_axiom :
-      (forall __void_param : unit.
-       (let result = P__f.f __void_param in
-	  if P__f.f__function_guard result __void_param then
-	  true))
+       forall __void_param : unit.
+         let result = P__f___logic_fun.f __void_param in
+         if P__f___logic_fun.f__function_guard result __void_param then
+           result = True
     end
 
-Like procedure P, the function F has no contract. However, we can see
-that the associated Why program function has a postcondition. It is
-used to link the two definitions of f (the logic one and the program
-one). Each time the program function f is called, we will assume that
-F’s guard predicate is true, and that the result of the call is equal
-to the result of the logic function f. Remark that the symbols used in this
-postcondition are the symbols declared in P__f___logic_fun. This is so that
-programs using only the program function do not pull the axioms associated
-to the logic function.
+The program postcondition uses symbols from ``P__f___logic_fun`` so that a
+program call does not itself import the logic function's contract axioms.
+It already supplies the postcondition directly. When the logic axiom is
+available, the guard lets it describe the result of this call too. The program
+call establishes the guard in its postcondition, together with the equality
+connecting its result to the logic function.
 
-We see that the P__f___post__axiom module also contains a post axiom for the
-logic function f (see ``Gnat2why.Subprograms.Generate_Axiom_For_Post``).
-It is used to state that results of f are always compliant with its
-postcondition. Since F has no postcondition, this axiom is useless
-here (it allows to deduce True). However, we can see by its form how
-the guard predicate is used to protect against wrong contracts which
-could lead to false post axioms if the function is not verified.
+The guard takes the function's inputs and its result as arguments. It thus
+guards a relation over the same values as the postcondition, rather than
+expressing only a condition on admissible inputs.
+
+Sandboxing is a convenience for users working with incomplete or incorrect
+specifications. It is not needed for soundness when all proof obligations are
+discharged and the trusted assumptions and contracts at SPARK boundaries are
+correct. In practice, a user may accept a failed check, introduce an incorrect
+assumption, or give an infeasible contract to a function whose implementation
+is outside SPARK. An unguarded postcondition axiom could then make unrelated
+proofs succeed by contradiction. Sandboxing aims to limit the spread of such
+inconsistencies by guarding the axiom.
+
+This mechanism provides no guarantee of isolating an inconsistent contract.
+Logical uses can also introduce guard assumptions: using the function in a
+predicate can make its guard available without a returning program call.
+``New_Function_Call`` in :file:`src/why/why-gen-expr.adb` introduces these
+assumptions, with the logical form handled by
+:file:`why3/src/transform/eliminate_gnatprove_guard_epsilon.ml`. An inconsistent
+contract can therefore still affect the surrounding proof context.
+
+Guards are only needed when a function's explicit or implicit postcondition
+could be infeasible. For example, a Boolean result with no postcondition adds
+no such constraint, while an integer result can have an implicit range
+constraint. Trusted predefined and SPARK library functions are exempt.
+See ``Use_Guard_For_Function`` in
+:file:`src/why/gnat2why-util.adb`. The ``--function-sandboxing=off`` option
+disables this convenience; it does not remove the input conditions
+or the control of cyclic proof dependencies.
 
 Borrowing traversal functions (see ``Is_Borrowing_Traversal_Function``)
-return local borrowers. We need to be able to reconstruct the value of the
-borrowed parameter at the end of the borrow from the value of the part of
-the structure designated by the result of the function.
-In the main module of borrowing functions, we declare an
-additional function doing this reconstruction. It takes the same
-parameters as the regular function plus the value of the result at the end
-of the borrow.
+return access to a part of their first parameter. The caller can modify that
+part through the returned borrower after the function has returned. When the
+borrow ends, these modifications must be reflected in the original parameter.
+The ordinary logic function describes the returned value, but does not
+describe this later change to the parameter. We therefore add a reconstruction
+function that describes the final value of the borrowed parameter from the
+original inputs and the final value of the borrower.
 
 For example, let us consider a function borrowing an element of an array of
 access types:
@@ -4028,43 +4049,37 @@ access types:
 
    function F (X : Int_Acc_Arr_Acc; I : Integer) return access Integer;
 
-We generate for it a function which returns the reconstructed
-borrowed parameter from the value of the structure designated by the result
-of the function at the end of the borrow:
+If a caller writes through the result of ``F (X, I)``, it changes an integer
+inside the structure designated by ``X``. The caller needs a description of
+the whole structure when the borrow ends, not just the new integer value.
+The reconstruction function takes the original values of ``X`` and ``I`` and
+the final borrower value, and returns the final value of ``X``:
 
 .. code-block:: whyml
 
    val function f__borrowed_at_end
       (x: int_acc_arr_acc) (i: int) (f__result_at_end: t8b) : int_acc_arr_acc
 
+As for ordinary functions, the axiom supplies the type properties of the
+reconstructed value. It also states that immutable parts are preserved. In
+this example, these include the parameter's null flag and, when non-null, the
+designated array's bounds. If the borrower is unchanged, reconstruction gives
+back the original parameter. This also lets the postcondition's statements
+about end-of-borrow values apply immediately after the call: taking the final
+borrower value to be its current value gives the current borrowed parameter.
+Users therefore need not repeat these properties for the returned borrower
+now and at the end of the borrow; stating them for the end-of-borrow values
+is enough.
 
-Just like for usual functions, we don't assume much about what it
-actually returns unless the traversal function is an expression function.
-Here is the axiom generated for the function ``F`` above:
+For an expression function, the reconstruction function is inferred from its
+expression. For example, if ``F`` returns ``X (I)``, reconstruction puts the
+final borrower value at element ``I`` of the designated array, preserving the
+other elements and the array's bounds.
 
-.. code-block:: whyml
-
-   axiom f__post_axiom:
-      forall x : int_acc_arr_acc.
-      forall i : int [ f x i].
-         dynamic_invariant x /\ dynamic_invariant i ->
-         let result = f x i in
-         (forall f__result_at_end : t8b [ f__borrowed_at_end x i f__result_at_end].
-            f__result_at_end.is_null_pointer = result.is_null_pointer ->
-            let borrowed_at_end = f__borrowed_at_end x i f__result_at_end in
-               borrowed_at_end.is_null_pointer = x.is_null_pointer) /\
-          f__borrowed_at_end x i result = x
-
-It is made of two conjuncts. The first one describes what is known about the
-reconstructed borrowed parameter depending on the new value of the result
-``f_result_at_end``. Here since we have no postcondition and ``F`` is not an
-expression function, it is only that its ``is_null`` field cannot be
-modified. The second conjunct states that, if the result is unchanged, so is
-the borrowed parameter. If ``F`` has a postcondition, generated or user-defined,
-then it is translated inside the first conjunction, so that, if a user wants to
-give additional information about the value of the borrowed parameter at the
-end of the borrow using a call to a function annotated with ``At_End_Borrow``,
-we have a name for it.
+For other traversal functions, the regular postcondition axiom mentions the
+reconstruction function. The postcondition can describe how the final borrowed
+parameter relates to the final borrower using :ref:`At_End_Borrow Function
+Calls`. See :ref:`Local Borrows` for how callers use these predictions.
 
 Subprogram Signature
 ^^^^^^^^^^^^^^^^^^^^
@@ -4072,15 +4087,19 @@ Subprogram Signature
 Parameters and Return Type
 """"""""""""""""""""""""""
 
-When an Ada subprogram is converted into Why, its parameters are
-translated into parameters of the associated Why logic or program
-function. The translation of a subprogram parameter depend both on the
-mode and on the type of the parameter (see
-Gnat2why.Subprograms.Compute_Raw_Binders). More precisely, in
-parameters will be translated as constants, and thus, if they are of a
-composite type, be presented in closed form, whereas in out and out
-parameters will be translated as variables, and are therefore given in
-split form.
+Parameter representations follow the mutability of the modeled state, as
+described in :ref:`Objects`. Ordinary ``in`` parameters are values, using the
+closed representation for composites. Mutable parameters use references for
+their mutable parts and values for their immutable parts. This exposes the
+parts a call may change while preserving, for example, array bounds.
+
+Ada parameter modes alone do not determine this choice. An ``in`` access
+parameter of a procedure or side-effecting function can allow updates to its
+designated object while keeping its null flag constant. Parameters annotated
+as mutable and volatile inputs with asynchronous writers also need mutable
+state. Conversely, the borrowed parameter of a traversal function is passed
+as a value even when its Ada mode is ``in out``: its changes are described
+through the end-of-borrow reconstruction function.
 
 As an example, let us consider the following Ada subprograms:
 
@@ -4090,16 +4109,13 @@ As an example, let us consider the following Ada subprograms:
    procedure P
         (X : in out Integer; Y : in out My_Rec; Z : in out My_Array);
 
-Parameters F and P have the same type, but not the same mode, which
-will result in different translations in Why:
+The corresponding parameters of ``F`` and ``P`` have the same types but
+different modes. Assuming that ``My_Rec`` has mutable discriminants and
+``My_Array`` is unconstrained, their signatures have the following shape:
 
 .. code-block:: whyml
 
      function f (x : int) (y : my_rec) (z : my_array) : int
-
-     val f (x : int) (y : my_rec) (z : my_array) : int
-      requires { true }
-      ensures { ... }
 
      val p (x : int__ref)
 	   (y__split_fields : P__my_rec.__split_fields__ref)
@@ -4112,50 +4128,72 @@ will result in different translations in Why:
       ensures { ... }
       writes {x, y__split_fields, y__split_discrs, z}
 
-We can see that the parameters of F are given as a whole whereas the
-parameters of P that are of a composite type are splitted in different
-parts. Another difference between the two declarations, is of course
-that parameters of P that are mutable are given through a reference
-type, so that their value can be modified. Note that only mutable
-parts of mutable parameters are of a reference type. For Y, both the
-fields and discriminants are mutable because My_Rec has mutable
-discriminants, but the Constrained attribute is not. As for Z, the
-content of the array is mutable whereas the bounds are constant.
+``F`` receives complete values; ``P`` receives the separate parts of its
+composite parameters. Only mutable parts use reference types. For ``Y``,
+these are the fields and discriminants, while the object's constrainedness
+stays constant. For ``Z``, the array content is mutable and the bounds are
+constant. The program function for ``F`` uses the same value parameters as
+its logic function.
 
-NB: In the frontend, a specific (constrained) subtype is introduced
+In the frontend, a specific (constrained) subtype is introduced
 for parameters of an unconstrained record or array type (see
 ``Einfo.Actual_Subtype``). For subprogram declarations, we do not use this
 subtype but rather the nominal unconstrained type for the parameters
 to be able to call the function on any object of the type.
 
+Signatures also carry the initialization and validity information described
+in :ref:`Wrapper types for Relaxed_Initialization` and
+:ref:`Potentially Invalid Values`. A potentially invalid function result uses
+a wrapper to return both its value and its validity information in one call.
+
+:ref:`Move Trees` are omitted from formal signatures. SPARK's ownership policy
+prevents actuals from being in a moved state at subprogram entry or exit, so
+these trees would be entirely false at both boundaries. Passing them would
+convey no additional information.
+
+Dispatching functions have an additional tag argument. The controlling tag
+cannot always be recovered from the ordinary arguments: a function can
+dispatch on its result. The tag identifies the call view and constrains a
+controlling result. See :ref:`Alternative Views of Subprograms` for dispatching
+contracts.
+
+``Compute_Raw_Binders`` in :file:`src/why/gnat2why-subprograms.adb` builds the
+formal items. :file:`src/why/why-gen-binders.ads` describes their layouts and
+the conversion to individual Why3 parameters.
+
 Self Reference of Protected Objects
 """""""""""""""""""""""""""""""""""
 
-One special case worth noting: for subprograms located inside a
-protected type (see Sem_Util.Within_Protected_Type), an additional
-parameter named Self is added to the list of parameters to handle
-direct references to protected components (see call to
-``Why.Gen.Binders.Concurrent_Self_Binder`` in
-``Gnat2why.Subprograms.Compute_Raw_Binders``).
+Operations of a protected type receive an additional ``Self`` parameter
+representing the object on which the operation is called. References to
+protected components use this parameter.
+
+For functions, ``Self`` is an immutable value; procedures and entries receive
+a mutable reference. A protected function does not modify the protected state,
+and its protected action excludes concurrent modifying operations on the same
+object. The state can therefore be treated as an input value for that call,
+even though it may change between calls. Protected functions can therefore
+have a logic function that depends on ``Self``; being an operation of a
+protected object does not by itself select the ``Volatile_Function`` encoding.
+``Need_Self_Binder`` and ``Compute_Raw_Binders`` in
+:file:`src/why/gnat2why-subprograms.adb` define this interface.
 
 Global Variables
 """"""""""""""""
 
-In Ada, functions and procedures are allowed to access (and for
-procedures to modify) global variables. In Why, only program functions
-can access global variables, and so, only if they appear in an
-appropriate reads (or writes if the global variables are modified)
-annotation. Thus, when an Ada subprogram accessing variables is
-translated in Why, its program functions are annotated with
-appropriate reads and writes annotations (see
-``Gnat2why.Subprograms.Compute_Effects``) whereas its logic function (if
-any) will take additional parameters for each referenced variable (see
-``Gnat2why.Subprograms.Add_Logic_Binders``). Note that, unlike regular
-parameters, the parameters introduced for global variables will be in
-split form whenever the Why declaration of the variable is in split
-form, and so, even if the global mode in Input. Also, for global
-variables in split form, only the variable parts are given as
-parameters to the Why logic function.
+Program functions describe global state through ``reads`` and ``writes``
+effects. Why3 logic functions cannot read mutable global data, so the current
+values of global variables, or only their mutable parts when split, are passed
+as additional arguments. Logic functions can refer directly to constants,
+including immutable parts such as array bounds, so these need no parameters.
+
+``Compute_Effects`` builds the program effects, while ``Add_Logic_Binders``
+adds the logic parameters, both in
+:file:`src/why/gnat2why-subprograms.adb`.
+
+Unlike ordinary immutable formal parameters, global inputs retain the split
+layout used for those objects throughout the translation. Reusing that layout
+avoids an unnecessary reconstruction into closed values at each logic call.
 
 As an example, let us look at the following Ada subprograms:
 
@@ -4190,41 +4228,45 @@ As an example of effects of program function, we consider the translation of P:
       reads {x, y__split_fields, y__split_discrs, z}
       writes {x, y__split_fields, y__split_discrs, z}
 
-We can see that p has no parameter. Instead, global variables read and
-written by the subprogram are described in the reads and writes
-annotations. Note that global constants are not referenced here.
+``p`` has only the unit parameter. Global variables read and written by the
+subprogram appear in its effects, while immutable global parts do not.
 
-Volatile Functions
-""""""""""""""""""
+Volatile Functions and Functions with Side Effects
+""""""""""""""""""""""""""""""""""""""""""""""""""
 
-Volatile functions are functions which may read from a volatile
-variable. As a result, they may have effects which should be modeled
-in Why. First, since volatile functions cannot be called in
-assertions, they have no associated logic functions. Then, to model
-effects of volatile functions, a new global variable is introduced and
-added as a write effect of the subprogram.
+Volatile functions have a program call interface but no associated logic
+function or postcondition axiom. A volatile function may read externally
+modified state several times during a call. Passing the initial values as
+extra logic arguments would not capture changes between those reads. Its
+result therefore cannot be modeled as a mathematical function of those
+arguments. The program contract still supplies the applicable result
+properties.
 
 As an example, let us consider the following volatile function:
 
 .. code-block:: ada
 
-   function F_Vol return Integer with Volatile_Function;
+   V : Integer with Volatile, Async_Writers;
+   function F_Vol return Integer with Volatile_Function, Global => V;
 
 Here is the program function introduced for it:
 
 .. code-block:: whyml
 
- val volatile__effect : Main.__private__ref
-
  val f_vol (__void_param : unit) : int
+  reads {P__v.v}
   requires { true }
   ensures { Standard__integer___axiom.dynamic_invariant result
-                True False True }
-  writes {volatile__effect}
+                True False True True }
 
-Note that functions declared inside protected objects, though
-theoretically volatile, are not handled with this mechanism. Instead,
-the additional self parameter works as the mutable reference.
+Functions with side effects also have only a program interface. Their writes
+and possible exceptional exits must be represented as part of the call, so
+there is no ordinary logic function or postcondition axiom equating repeated
+applications. The call translation shares parameter updates and copy-back
+handling with procedures, while also producing a result. See
+:ref:`Procedure Calls` for that mechanism. Both exceptions to ordinary function
+translation are selected in ``Translate_Subprogram_Spec`` and
+``Generate_Subprogram_Program_Fun`` in :file:`src/why/gnat2why-subprograms.adb`.
 
 Contracts
 ^^^^^^^^^

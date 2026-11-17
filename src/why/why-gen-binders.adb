@@ -761,8 +761,9 @@ package body Why.Gen.Binders is
           else
             (Present => True,
              Id      => Is_Moved_Append (Name, Get_Move_Tree_Type (Ty))));
-      --  Create an identifier for the move tree of E if it can be moved. No
-      --  need for move trees in function declarations.
+      --  Create an identifier for the move tree of E if it can be moved.
+      --  Omit it when In_Fun_Decl is True: ownership requires actuals to be
+      --  unmoved at subprogram entry and exit, so every flag would be false.
 
       function New_Valid_Id (Name : W_Identifier_Id) return Opt_Id
       is (if Needs_Valid_Flag
