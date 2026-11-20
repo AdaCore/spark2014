@@ -8908,12 +8908,8 @@ package body SPARK_Definition is
                   then
                      if Emit_Warning_Info_Messages then
                         Warning_Msg_N
-                          (Warn_No_Possible_Termination,
-                           Id,
-                           Msg =>
-                             Create
-                               ("volatile function & has no volatile effects",
-                                Names => [Id]));
+                          (Warn_Volatile_Function_Without_Volatile_Effects,
+                           Id);
                      end if;
                   end if;
                end;

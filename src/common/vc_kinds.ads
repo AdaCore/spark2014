@@ -1128,7 +1128,7 @@ package VC_Kinds is
          when Warn_Variant_Not_Recursive                      =>
            "no recursive call visible",
          when Warn_Volatile_Function_Without_Volatile_Effects =>
-           "non-volatile function wrongly declared as volatile",
+           "volatile function & has no volatile effects",
 
          when Warn_Info_Unrolling_Inlining                    =>
            --  these messages are issued by the front-end

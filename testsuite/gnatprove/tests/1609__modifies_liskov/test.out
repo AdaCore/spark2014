@@ -22,7 +22,7 @@ dispatch_contracts.ads:6:19: warning: unused variable "X"
 dispatch_contracts.ads:7:28: info: postcondition proved (CVC5: 1 VC)
 dispatch_contracts.ads:8:13: info: implicit aspect Always_Terminates on "Volatile_Read" has been proved, subprogram will terminate
 dispatch_contracts.ads:8:13: warning: specific contracts of side-effecting or volatile functions are not available at dispatching calls, even when the controlling tag is known [dispatch-specific-post]
-dispatch_contracts.ads:8:13: warning: volatile function "Volatile_Read" has no volatile effects
+dispatch_contracts.ads:8:13: warning: volatile function "Volatile_Read" has no volatile effects [volatile-no-effects]
 dispatch_contracts.ads:8:28: warning: unused variable "X"
 dispatch_contracts.ads:9:33: info: postcondition proved (CVC5: 1 VC)
 dispatch_contracts.ads:10:13: info: implicit aspect Always_Terminates on "Pure_Read" has been proved, subprogram will terminate
