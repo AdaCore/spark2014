@@ -27,18 +27,18 @@ union_find_global.adb:61:04: warning: potentially missing automatically instanci
 union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:277, instance at line 61
 union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:249, instance at line 61
 union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:249, instance at line 61
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 union_find_global.adb:68:13: info: implicit aspect Always_Terminates on "Valid_Handles" has been proved, subprogram will terminate
 union_find_global.adb:69:40: info: precondition proved (CVC5: 1 VC)
 union_find_global.adb:70:26: info: data dependencies proved
@@ -91,7 +91,7 @@ union_find_global.adb:177:26: info: data dependencies proved
 union_find_global.adb:179:13: info: implicit aspect Always_Terminates on "Root_Of" has been proved, subprogram will terminate
 union_find_global.adb:179:13: warning: potentially missing automatically instanciated lemma "Lemma_Link" declared at line 140
 union_find_global.adb:179:13: warning: potentially missing automatically instanciated lemma "Lemma_Rooted_Frame" declared at line 114
-union_find_global.adb:179:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_global.adb:179:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 union_find_global.adb:179:13: warning: the body and contract of "Root_Of" might be missing
 union_find_global.adb:180:10: info: precondition proved (CVC5: 2 VC)
 union_find_global.adb:182:12: info: precondition proved (CVC5: 4 VC)
@@ -217,18 +217,18 @@ union_find_separate.adb:47:04: warning: potentially missing automatically instan
 union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:277, instance at line 47
 union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:249, instance at line 47
 union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:249, instance at line 47
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 union_find_separate.adb:54:13: info: implicit aspect Always_Terminates on "Valid_Handles" has been proved, subprogram will terminate
 union_find_separate.adb:55:40: info: precondition proved (CVC5: 1 VC)
 union_find_separate.adb:56:26: info: data dependencies proved
@@ -281,7 +281,7 @@ union_find_separate.adb:148:26: info: data dependencies proved
 union_find_separate.adb:150:13: info: implicit aspect Always_Terminates on "Root_Of" has been proved, subprogram will terminate
 union_find_separate.adb:150:13: warning: potentially missing automatically instanciated lemma "Lemma_Link" declared at line 111
 union_find_separate.adb:150:13: warning: potentially missing automatically instanciated lemma "Lemma_Rooted_Frame" declared at line 90
-union_find_separate.adb:150:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+union_find_separate.adb:150:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 union_find_separate.adb:150:13: warning: the body and contract of "Root_Of" might be missing
 union_find_separate.adb:151:10: info: precondition proved (CVC5: 2 VC)
 union_find_separate.adb:153:12: info: precondition proved (CVC5: 4 VC)

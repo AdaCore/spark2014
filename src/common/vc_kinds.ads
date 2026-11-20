@@ -988,7 +988,7 @@ package VC_Kinds is
            & "way",
 
          when Warn_Contracts_Recursive                        =>
-           "& is recursive; (implicit) contract of mutally recursive "
+           "& is recursive; (implicit) contract of mutually recursive "
            & "functions might not be available on calls from contracts and "
            & "assertions",
          when Warn_DIC_Ignored                                =>
@@ -1091,7 +1091,7 @@ package VC_Kinds is
            "no null value found for type with predefined equality &",
          when Warn_Proof_Module_Cyclic                        =>
            "references between entities introduce a cycle in proof "
-           & "dependencies; (implicit) contract of mutally dependent "
+           & "dependencies; (implicit) contract of mutually dependent "
            & "functions might not be available on calls from contracts and "
            & "assertions",
          when Warn_Record_Component_Attr                      =>

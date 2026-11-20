@@ -394,16 +394,16 @@ rec_ids.adb:32:35: high: "C" is not initialized
 rec_ids.ads:3:13: info: implicit aspect Always_Terminates on "P_Rec_Id" has been proved, subprogram will terminate
 rec_ids.ads:3:13: warning: potentially missing implicit contract for "Element" declared at p.ads:19
 rec_ids.ads:3:13: warning: potentially missing implicit contract for "P_Rec_Id" declared at line 3
-rec_ids.ads:3:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+rec_ids.ads:3:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 rec_ids.ads:4:13: info: implicit aspect Always_Terminates on "Contains_Through_Model_Id" has been proved, subprogram will terminate
 rec_ids.ads:4:13: warning: potentially missing implicit contract for "Contains_Through_Model_Id" declared at line 4
-rec_ids.ads:4:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+rec_ids.ads:4:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 rec_ids.ads:5:13: info: implicit aspect Always_Terminates on "Element_Through_Model_Id" has been proved, subprogram will terminate
 rec_ids.ads:5:13: warning: potentially missing implicit contract for "Element" declared at element_through_model.ads:19
 rec_ids.ads:5:13: warning: potentially missing implicit contract for "Element_Through_Model_Id" declared at line 5
-rec_ids.ads:5:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+rec_ids.ads:5:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 rec_ids.ads:6:13: info: implicit aspect Always_Terminates on "Has_Element_Through_Model_Id" has been proved, subprogram will terminate
 rec_ids.ads:6:13: warning: potentially missing implicit contract for "Element" declared at has_element_through_model.ads:19
 rec_ids.ads:6:13: warning: potentially missing implicit contract for "Has_Element_Through_Model_Id" declared at line 6
-rec_ids.ads:6:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+rec_ids.ads:6:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 gnatprove: error during flow analysis and proof

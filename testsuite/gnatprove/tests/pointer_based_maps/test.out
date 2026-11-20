@@ -177,7 +177,7 @@ my_map.ads:69:13: info: during checks for quantification at my_map.ads:108
 my_map.ads:69:13: info: implicit aspect Always_Terminates on "First" has been proved, subprogram will terminate
 my_map.ads:69:13: info: precondition proved
 my_map.ads:71:13: info: implicit aspect Always_Terminates on "Has_Element" has been proved, subprogram will terminate
-my_map.ads:71:13: warning: "Has_Element" is recursive; (implicit) contract of mutally recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
+my_map.ads:71:13: warning: "Has_Element" is recursive; (implicit) contract of mutually recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
 my_map.ads:71:13: warning: potentially missing contract for "Model_Contains" declared at line 13
 my_map.ads:74:13: info: during checks for quantification at my_map.ads:108
 my_map.ads:74:13: info: implicit aspect Always_Terminates on "Has_Element_No_Rec_Wrapper" has been proved, subprogram will terminate

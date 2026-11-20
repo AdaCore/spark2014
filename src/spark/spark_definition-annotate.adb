@@ -7184,7 +7184,7 @@ package body SPARK_Definition.Annotate is
                   E,
                   Continuations =>
                     [Create
-                       ("checks for ressource or memory reclamation will be"
+                       ("checks for resource or memory reclamation will be"
                         & " unprovable")]);
             end if;
          end;

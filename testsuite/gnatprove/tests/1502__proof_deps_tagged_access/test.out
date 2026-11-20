@@ -12,10 +12,10 @@ gnatprove: error during flow analysis and proof
 cycle_override_body_off.adb:5:16: info: implicit aspect Always_Terminates on "F" has been proved, subprogram will terminate
 cycle_override_body_off.adb:13:13: warning: potentially missing contract for "F" declared at line 18
 cycle_override_body_off.adb:13:13: warning: potentially missing contract for "Foo" declared at line 13
-cycle_override_body_off.adb:13:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+cycle_override_body_off.adb:13:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 cycle_override_body_off.adb:13:64: medium: postcondition might fail
 cycle_override_body_off.adb:18:16: warning: potentially missing contract for "F" declared at line 18
 cycle_override_body_off.adb:18:16: warning: potentially missing contract for "Foo" declared at line 13
-cycle_override_body_off.adb:18:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+cycle_override_body_off.adb:18:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 cycle_override_body_off.adb:19:09: warning: postcondition does not mention function result [-gnatw.t]
 cycle_override_body_off.adb:28:07: medium: implicit aspect Always_Terminates on "Foo" could be incorrect, dispatching call to "F" might be nonterminating [possible explanation: call could hide recursive calls]

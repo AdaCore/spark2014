@@ -68,11 +68,11 @@ main_bad.adb:28:50: info: predicate check proved (Trivial: 1 VC)
 main_bad.adb:28:50: info: subprogram variant proved (Trivial)
 main_bad.adb:28:61: info: pointer dereference check proved (CVC5: 1 VC)
 main_bad.adb:30:13: info: implicit aspect Always_Terminates on "Length_4" has been proved, subprogram will terminate
-main_bad.adb:30:13: warning: "Length_4" is recursive; (implicit) contract of mutally recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
+main_bad.adb:30:13: warning: "Length_4" is recursive; (implicit) contract of mutually recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
 main_bad.adb:30:13: warning: its implicit contract might be missing
 main_bad.adb:30:13: warning: potentially missing implicit contract for "Length_4_Ann" declared at line 33
 main_bad.adb:33:13: info: implicit aspect Always_Terminates on "Length_4_Ann" has been proved, subprogram will terminate
-main_bad.adb:33:13: warning: "Length_4_Ann" is recursive; (implicit) contract of mutally recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
+main_bad.adb:33:13: warning: "Length_4_Ann" is recursive; (implicit) contract of mutually recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
 main_bad.adb:33:13: warning: its implicit contract might be missing
 main_bad.adb:33:13: warning: potentially missing implicit contract for "Length_4" declared at line 30
 main_bad.adb:37:38: info: predicate check proved (CVC5: 1 VC; Trivial: 1 VC)

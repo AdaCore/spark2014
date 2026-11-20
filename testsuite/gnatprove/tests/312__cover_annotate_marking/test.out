@@ -24,7 +24,7 @@ iterable_for_proof_marking.adb:119:64: error: wrong entity argument for "pragma 
 ownership_marking.adb:18:62: error: "Is_Reclaimed" is not allowed in SPARK (due to entity declared with SPARK_Mode Off)
 ownership_marking.adb:18:62: error: violation of aspect SPARK_Mode at line 1
 ownership_marking.adb:26:12: error: a single "Ownership" annotation shall be specified for "T"
-ownership_marking.adb:38:12: warning: checks for ressource or memory reclamation will be unprovable
+ownership_marking.adb:38:12: warning: checks for resource or memory reclamation will be unprovable
 ownership_marking.adb:38:12: warning: no reclamation function nor reclaimed value found for type with ownership "Owned" [no-reclamation-function]
 pragma_placement.ads:12:04: error: "pragma Annotate (GNATprove, ...)" must be in aspect form for generic subprogram
 pragma_placement.ads:20:04: error: "pragma Annotate (GNATprove, Skip_Proof[, ...])" must immediately follow the beginning of package specification "Foo_P"
