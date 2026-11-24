@@ -26,6 +26,7 @@ with Ada.Characters.Handling; use Ada.Characters.Handling;
 with Atree;                   use Atree;
 with Einfo.Utils;             use Einfo.Utils;
 with Erroutc;
+with Flow_Error_Messages;     use Flow_Error_Messages;
 with Gnat2Why_Args;
 with Gnat2Why_Opts;           use Gnat2Why_Opts;
 with Namet;                   use Namet;
@@ -557,7 +558,8 @@ package body Errout_Wrapper is
       First         : Boolean := False;
       Continuations : Message_Lists.List := Message_Lists.Empty;
       Error_Entry   : Boolean := True;
-      Tag           : String := "unknown-error")
+      Tag           : String := "unknown-error";
+      Force         : Boolean := False)
    is
 
       procedure Node_Locate (Msg : String; First_Node : Node_Id);
@@ -570,11 +572,12 @@ package body Errout_Wrapper is
       -----------------
 
       procedure Node_Locate (Msg : String; First_Node : Node_Id) is
+         Text : constant String := Msg & (if Force then "!!" else "");
       begin
          if First then
-            Errout.Error_Msg_FE (Msg, N, First_Node);
+            Errout.Error_Msg_FE (Text, N, First_Node);
          else
-            Errout.Error_Msg_NE (Msg, N, First_Node);
+            Errout.Error_Msg_NE (Text, N, First_Node);
          end if;
       end Node_Locate;
 
@@ -641,7 +644,32 @@ package body Errout_Wrapper is
          N,
          First         => First,
          Continuations => Continuations,
-         Tag           => Message_Tag (Kind));
+         Tag           => Message_Tag (Kind),
+         Force         => Kind in Flow_Error_Kind);
+   end Error_Msg_N;
+
+   procedure Error_Msg_N
+     (Kind          : Flow_Error_Kind;
+      N             : Node_Id;
+      Msg           : String;
+      Names         : Flow_Id_Lists.List;
+      Secondary_Loc : Source_Ptr := No_Location;
+      First         : Boolean := False;
+      Continuations : Message_Lists.List := Message_Lists.Empty)
+   is
+      Text : Unbounded_String := To_Unbounded_String (Msg);
+   begin
+      for F of Names loop
+         Text := Substitute (Text, F, Sloc (N));
+      end loop;
+
+      Error_Msg_N
+        (Kind          => Kind,
+         N             => N,
+         Msg           =>
+           Create (To_String (Text), Secondary_Loc => Secondary_Loc),
+         First         => First,
+         Continuations => Continuations);
    end Error_Msg_N;
 
    ------------

@@ -71,7 +71,6 @@ procedure Table_Generator is
 
    function Flow_Msg_Type (Tag : Valid_Flow_Tag_Kind) return Class_Tag
    is (case Tag is
-         when Flow_Error_Kind   => 'E',
          when Flow_Check_Kind   => 'C',
          when Flow_Warning_Kind => 'W');
 
@@ -99,6 +98,9 @@ procedure Table_Generator is
 
    procedure Produce_Flow_Checks_Table is
       File : File_Type;
+
+      function Quote (S : String) return String
+      is ('"' & S & '"');
    begin
       Create (File, Name => Flow_Target);
       Put_Line (File, "Messages reported by Flow Analysis");
@@ -118,6 +120,13 @@ procedure Table_Generator is
          & """Explanation""");
       Put_Line (File, "   :widths: 1, 1, 1, 6");
       New_Line (File);
+      for Kind in Flow_Error_Kind loop
+         Put (File, "    ");
+         Put (File, Quote (Kind_Name (Kind)) & ", ");
+         Put (File, Quote ("E") & ", ");
+         Put (File, Quote ("") & ", ");
+         Put_Line (File, Quote (Description (Kind)));
+      end loop;
       for Kind in Valid_Flow_Tag_Kind loop
          Put (File, "    ");
          Put (File, """" & Kind_Name (Kind) & """, ");

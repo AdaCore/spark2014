@@ -1918,7 +1918,7 @@ package body Flow is
       --  If an error was found then print all errors/warnings and return
       --  with an error status.
 
-      if Found_Flow_Error then
+      if Compilation_Errors then
          Found_Error := True;
       end if;
 

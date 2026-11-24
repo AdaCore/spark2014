@@ -25,7 +25,6 @@
 with Ada.Containers;
 with Ada.Float_Text_IO;
 with Ada.Strings.Fixed;
-with Ada.Strings.Unbounded;       use Ada.Strings.Unbounded;
 with Ada.Text_IO;                 use Ada.Text_IO;
 with Aspects;                     use Aspects;
 with CE_Display;                  use CE_Display;
@@ -177,15 +176,6 @@ package body Flow_Error_Messages is
    --  Obtain the location for the given vertex as in "foo.adb:12"
 
    use type Flow_Graphs.Vertex_Id;
-
-   function Substitute
-     (S : Unbounded_String; F : Flow_Id; Flag : Source_Ptr)
-      return Unbounded_String
-   with Pre => not Is_Internal (F);
-   --  Find the first '&' or '%' and substitute with the given flow id, with or
-   --  without enclosing quotes respectively. Alternatively, '#' works like
-   --  '&', but is followed by a line reference. Use '@' to substitute only
-   --  with sloc of F.
 
    File_Counter : Natural := 0;
 
@@ -391,17 +381,10 @@ package body Flow_Error_Messages is
 
       if Inserted then
 
-         --  In check_all mode, report only marking messages, identified by
-         --  Severity_Error.
+         --  Checks and warnings are not emitted in check_all mode
 
          if Check_All_Mode then
-            case Severity is
-               when Severity_Error =>
-                  Suppressed := False;
-
-               when others         =>
-                  Suppressed := True;
-            end case;
+            Suppressed := True;
          else
             case Severity is
                when Severity_Warning =>
@@ -437,15 +420,7 @@ package body Flow_Error_Messages is
                   end if;
 
                when Severity_Error   =>
-
-                  --  Set the error flag if we have an error message. Note that
-                  --  warnings do not count as errors here, they should not
-                  --  prevent us going to proof. The errout mechanism already
-                  --  deals with the warnings-as-errors handling for the whole
-                  --  unit.
-
-                  Suppressed := False;
-                  Found_Flow_Error := True;
+                  raise Program_Error;
             end case;
          end if;
 

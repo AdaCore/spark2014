@@ -123,6 +123,19 @@ routines only deal with one "kind" of thing at a time.
 Graphs are created in ``flow-control-flow-graph.adb`` and analysed in
 ``flow-analysis.adb``.
 
+Flow diagnostics
+****************
+
+Flow errors use the ``Flow_Error_Kind`` subtype of the shared
+``Error_Message_Kind`` enumeration. Analysis routines call
+``Errout_Wrapper.Error_Msg_N`` with an explicit message and an error kind.
+The wrapper derives the reporting rule, SRM reference, and explain code from
+that kind. Callers pass substitutions through ``Names``. The overload for
+flow objects uses the existing flow translator inside the wrapper, preserving
+qualified names, descriptions, and source references. These errors use the
+ordinary error reporting path and stop further analysis through the compiler error
+state. Unlike marking, they do not record roots of cascading SPARK violations.
+
 At snapshots
 ************
 

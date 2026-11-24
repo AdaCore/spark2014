@@ -4633,30 +4633,22 @@ package body Flow.Analysis is
             --  variables, so we only need to worry about constants.
 
             if Ekind (E) = E_Constant and then Is_Private_State (E) then
-               declare
-                  Context : constant Entity_Id := Scope (E);
-                  Msg     : constant String :=
-                    (if Is_Child_Unit (Context)
-                     then "visible part of the private child"
-                     else "private part of package");
-                  SRM_Ref : constant String :=
-                    (if Is_Child_Unit (Context)
-                     then "7.2.6(3)"
-                     else "7.2.6(2)");
-               begin
-                  Error_Msg_Flow
-                    (FA       => FA,
-                     Msg      =>
-                       "indicator Part_Of is required in this "
-                       & "context: & is declared in the "
-                       & Msg
-                       & " &",
-                     SRM_Ref  => SRM_Ref,
-                     N        => E,
-                     Severity => Severity_Error,
-                     F1       => Direct_Mapping_Id (Unique_Entity (E)),
-                     F2       => Direct_Mapping_Id (Owner));
-               end;
+               Error_Msg_N
+                 (Kind  =>
+                    (if Is_Child_Unit (Scope (E))
+                     then Flow_Part_Of_Private_Child
+                     else Flow_Part_Of_Private_Part),
+                  Msg   =>
+                    "indicator Part_Of is required in this context: "
+                    & "& is declared "
+                    & (if Is_Child_Unit (Scope (E))
+                       then "in the visible part of the private child &"
+                       else "in the private part of package &"),
+                  N     => E,
+                  Names =>
+
+                    [Direct_Mapping_Id (Unique_Entity (E)),
+                     Direct_Mapping_Id (Owner)]);
             else
                --  ??? This is a legality and not a verification rule, so the
                --  violation should be reported as an error and not as a check.
@@ -4730,14 +4722,14 @@ package body Flow.Analysis is
                      if Refinement_Exists (Parent_State)
                        and then not Find_In_Refinement (Parent_State, E)
                      then
-                        Error_Msg_Flow
-                          (FA       => FA,
-                           Msg      => "refinement of % shall mention %",
-                           Severity => Severity_Error,
-                           F1       => Direct_Mapping_Id (Parent_State),
-                           F2       => Direct_Mapping_Id (E),
-                           N        => Scope (Parent_State),
-                           SRM_Ref  => "7.2.6(6)");
+                        Error_Msg_N
+                          (Kind  => Flow_Refinement_Missing_Constituent,
+                           Msg   => "refinement of % shall mention %",
+                           N     => Scope (Parent_State),
+                           Names =>
+
+                             [Direct_Mapping_Id (Parent_State),
+                              Direct_Mapping_Id (E)]);
                      end if;
                   else
                      Illegal_Constituent;
@@ -5782,18 +5774,16 @@ package body Flow.Analysis is
 
                      if Is_Volatile (Var) then
                         pragma Assert (Present (Atr.Error_Location));
-                        Error_Msg_Flow
-                          (FA       => FA,
-                           Msg      =>
+                        Error_Msg_N
+                          (Kind  => Flow_Volatile_Global,
+                           Msg   =>
                              "volatile variable & cannot act as global "
                              & "item of nonvolatile function &",
-                           N        => Atr.Error_Location,
-                           F1       => Var,
-                           F2       => Direct_Mapping_Id (FA.Spec_Entity),
-                           Severity => Severity_Error,
-                           Tag      =>
-                             Non_Volatile_Function_With_Volatile_Effects,
-                           Vertex   => V);
+                           N     => Atr.Error_Location,
+                           Names =>
+
+                             [Var,
+                              Direct_Mapping_Id (FA.Spec_Entity)]);
 
                      --  Case 2: We up-project the variable to determine if
                      --  it is a constituent of an abstract state.
@@ -5802,20 +5792,18 @@ package body Flow.Analysis is
                         Repr := Up_Project (Var, FA.S_Scope);
 
                         if Repr /= Var and then Is_Volatile (Repr) then
-                           Error_Msg_Flow
-                             (FA       => FA,
-                              Msg      =>
+                           Error_Msg_N
+                             (Kind  => Flow_Volatile_State_Global,
+                              Msg   =>
                                 "external state abstraction & "
                                 & "of variable & cannot act as global item "
                                 & "of nonvolatile function & ",
-                              N        => Atr.Error_Location,
-                              F1       => Repr,
-                              F2       => Var,
-                              F3       => Direct_Mapping_Id (FA.Spec_Entity),
-                              Severity => Severity_Error,
-                              Tag      =>
-                                Non_Volatile_Function_With_Volatile_Effects,
-                              Vertex   => V);
+                              N     => Atr.Error_Location,
+                              Names =>
+
+                                [Repr,
+                                 Var,
+                                 Direct_Mapping_Id (FA.Spec_Entity)]);
                         end if;
                      end if;
                   end loop;

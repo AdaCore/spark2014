@@ -100,10 +100,11 @@ package body Flow_Sanity is
            (Expr          : Node_Id;
             Proof_Context : Flow_Id_Sets.Set;
             Error_Loc     : Node_Id;
+            Kind          : Flow_Error_Kind;
             Msg           : String)
          with Pre => Nkind (Expr) in N_Subexpr;
          --  Check expression Expr for references objects that are not in the
-         --  Proof_Context and post message at Error_Loc using Msg for any
+         --  Proof_Context and post message at Error_Loc using Kind for any
          --  violations.
 
          function Get_Vars (N : Node_Id) return Flow_Id_Sets.Set
@@ -122,19 +123,16 @@ package body Flow_Sanity is
            (Expr          : Node_Id;
             Proof_Context : Flow_Id_Sets.Set;
             Error_Loc     : Node_Id;
-            Msg           : String)
-         is
-            Unused : Boolean;
+            Kind          : Flow_Error_Kind;
+            Msg           : String) is
          begin
             for Var of Get_Vars (Expr) loop
                if not Proof_Context.Contains (Var) then
-                  Error_Msg_Flow
-                    (E          => E,
-                     Msg        => Msg,
-                     F1         => To_Global (Var),
-                     Severity   => Severity_Error,
-                     N          => Error_Loc,
-                     Suppressed => Unused);
+                  Error_Msg_N
+                    (Kind  => Kind,
+                     Msg   => Msg,
+                     N     => Error_Loc,
+                     Names => [To_Global (Var)]);
                end if;
             end loop;
          end Check_Expr;
@@ -202,8 +200,6 @@ package body Flow_Sanity is
          Proof_Context : Flow_Id_Sets.Set;
          --  Entities listed in the Global contract and formal parameters
 
-         Unused : Boolean;
-
          use type Flow_Id_Sets.Set;
 
       begin
@@ -234,9 +230,9 @@ package body Flow_Sanity is
                  (Expr          => Pre,
                   Proof_Context => Proof_Context,
                   Error_Loc     => Error_Loc,
+                  Kind          => Flow_Pre_Class_Global,
                   Msg           =>
-                    "reference to global & in Pre'Class "
-                    & "is not yet supported");
+                    "reference to global & in Pre'Class is not yet supported");
             end loop;
 
             for Post of Get_Postcondition_Expressions (E, Refined => False)
@@ -245,6 +241,7 @@ package body Flow_Sanity is
                  (Expr          => Post,
                   Proof_Context => Proof_Context,
                   Error_Loc     => Error_Loc,
+                  Kind          => Flow_Post_Class_Global,
                   Msg           =>
                     "reference to global & in Post'Class "
                     & "is not yet supported");
@@ -262,6 +259,7 @@ package body Flow_Sanity is
               (Expr          => Expression (Get_Expression_Function (E)),
                Proof_Context => Proof_Context,
                Error_Loc     => Error_Loc,
+               Kind          => Flow_Expression_Function_Global,
                Msg           =>
                  "& is referenced in expression function "
                  & "but missing from the Global");
@@ -272,6 +270,7 @@ package body Flow_Sanity is
               (Expr          => Pre,
                Proof_Context => Proof_Context,
                Error_Loc     => Error_Loc,
+               Kind          => Flow_Pre_Global,
                Msg           =>
                  "& is referenced in Pre but missing from the Global");
          end loop;
@@ -281,6 +280,7 @@ package body Flow_Sanity is
               (Expr          => Post,
                Proof_Context => Proof_Context,
                Error_Loc     => Error_Loc,
+               Kind          => Flow_Post_Global,
                Msg           =>
                  "& is referenced in Post but missing from the Global");
          end loop;
