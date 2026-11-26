@@ -12,12 +12,12 @@ procedure Test with SPARK_Mode is
 
    procedure Proc is
    begin
-      Ghost_Proc;
+      Ghost_Proc; --  @TERMINATION:FAIL
    end Proc;
 
    procedure Ghost_A_Proc is
    begin
-      Ghost_B_Proc;
+      Ghost_B_Proc; --  @TERMINATION:FAIL
    end Ghost_A_Proc;
 
    procedure Ghost_Proc is begin
@@ -27,5 +27,5 @@ procedure Test with SPARK_Mode is
    loop null; end loop; end;
 begin
    Proc;
-   Ghost_A_Proc;
+   Ghost_A_Proc; --  @TERMINATION:FAIL
 end Test;
