@@ -1,0 +1,14 @@
+test.adb:8:14: info: add a contract to analyze it separately from calling contexts
+test.adb:8:14: info: local subprogram "Proc" only analyzed in the context of calls [info-unrolling-inlining]
+test.adb:8:14: warning: subprogram "Proc" has no effect
+test.adb:10:14: info: add a contract to analyze it separately from calling contexts
+test.adb:10:14: info: local subprogram "Ghost_A_Proc" only analyzed in the context of calls [info-unrolling-inlining]
+test.adb:15:07: info: no contextual analysis of "Ghost_Proc" (body not seen yet)
+test.adb:15:07: medium: call to ghost subprogram "Ghost_Proc" might be nonterminating [possible fix: annotate "Ghost_Proc" with aspect Always_Terminates]
+test.adb:20:07: info: no contextual analysis of "Ghost_B_Proc" (body not seen yet)
+test.adb:29:04: info: analyzing call to "Ghost_Proc" in context
+test.adb:29:04: info: analyzing call to "Proc" in context
+test.adb:29:04: info: in inlined body at line 15
+test.adb:30:04: info: analyzing call to "Ghost_A_Proc" in context
+test.adb:30:04: info: analyzing call to "Ghost_B_Proc" in context
+test.adb:30:04: info: in inlined body at line 20
