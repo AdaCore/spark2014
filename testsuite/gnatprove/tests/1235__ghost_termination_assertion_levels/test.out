@@ -1,0 +1,7 @@
+levels.adb:16:18: info: data dependencies proved
+levels.adb:19:07: info: conditional call termination proved (CVC5: 1 VC)
+levels.adb:20:07: info: conditional call termination proved (CVC5: 1 VC)
+levels.adb:21:07: medium: call might not terminate (e.g. when Terminates = False) [reason for check: procedure "Caller_A" has an Always_Terminates aspect]
+levels.adb:22:07: info: conditional call termination proved (Trivial: 1 VC)
+levels.adb:26:18: info: data dependencies proved
+levels.adb:29:07: medium: call might not terminate [reason for check: procedure "Caller_B" has an Always_Terminates aspect]

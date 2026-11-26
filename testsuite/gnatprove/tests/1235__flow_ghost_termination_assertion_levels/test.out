@@ -1,3 +1,34 @@
+checked_indirect_calls.adb:11:34: info: data dependencies proved
+checked_indirect_calls.adb:18:51: info: null exclusion check proved (Trivial: 1 VC)
+checked_indirect_calls.adb:19:51: info: null exclusion check proved (Trivial: 1 VC)
+checked_indirect_calls.adb:20:51: info: null exclusion check proved (Trivial: 1 VC)
+checked_indirect_calls.adb:21:51: info: null exclusion check proved (Trivial: 1 VC)
+checked_indirect_calls.adb:25:40: info: data dependencies proved
+checked_indirect_calls.adb:27:17: medium: call to ghost access-to-procedure might be nonterminating
+checked_indirect_calls.adb:28:17: medium: call to ghost access-to-procedure might be nonterminating
+checked_indirect_calls.adb:29:17: medium: call to ghost access-to-procedure might be nonterminating
+indirect_calls.adb:13:34: info: data dependencies proved
+indirect_calls.adb:20:58: info: null exclusion check proved (Trivial: 1 VC)
+indirect_calls.adb:21:51: info: null exclusion check proved (Trivial: 1 VC)
+indirect_calls.adb:22:51: info: null exclusion check proved (Trivial: 1 VC)
+indirect_calls.adb:23:51: info: null exclusion check proved (Trivial: 1 VC)
+indirect_calls.adb:24:51: info: null exclusion check proved (Trivial: 1 VC)
+indirect_calls.adb:26:40: info: data dependencies proved
+indirect_calls.adb:30:17: medium: call to ghost access-to-procedure might be nonterminating
+indirect_calls.adb:33:40: info: data dependencies proved
+indirect_calls.adb:35:17: medium: call to ghost access-to-procedure might be nonterminating
+indirect_calls.adb:38:40: info: data dependencies proved
+indirect_calls.adb:44:14: medium: call to ghost access-to-procedure might be nonterminating
+indirect_calls.adb:45:14: medium: call to ghost access-to-procedure might be nonterminating
+levels.adb:18:40: info: data dependencies proved
+levels.adb:22:07: medium: call to ghost subprogram "Stop_C" is nonterminating
+levels.adb:25:40: info: data dependencies proved
+levels.adb:27:07: medium: call to ghost subprogram "Stop_A" is nonterminating
+levels.adb:30:47: info: data dependencies proved
+levels.adb:35:29: medium: call to ghost subprogram "Stop" is nonterminating
+levels.adb:38:35: info: data dependencies proved
+levels.adb:41:16: medium: call to ghost subprogram "Stop" is nonterminating
+levels.adb:42:07: medium: call to ghost subprogram "Stop_A" is nonterminating
 test.adb:8:14: info: add a contract to analyze it separately from calling contexts
 test.adb:8:14: info: local subprogram "Proc" only analyzed in the context of calls [info-unrolling-inlining]
 test.adb:8:14: warning: subprogram "Proc" has no effect
@@ -5,10 +36,14 @@ test.adb:10:14: info: add a contract to analyze it separately from calling conte
 test.adb:10:14: info: local subprogram "Ghost_A_Proc" only analyzed in the context of calls [info-unrolling-inlining]
 test.adb:15:07: info: no contextual analysis of "Ghost_Proc" (body not seen yet)
 test.adb:15:07: medium: call to ghost subprogram "Ghost_Proc" might be nonterminating [possible fix: annotate "Ghost_Proc" with aspect Always_Terminates]
+test.adb:15:07: medium: call to ghost subprogram "Ghost_Proc" might be nonterminating, in call inlined at test.adb:29 [possible fix: annotate "Ghost_Proc" with aspect Always_Terminates]
 test.adb:20:07: info: no contextual analysis of "Ghost_B_Proc" (body not seen yet)
+test.adb:20:07: medium: call to ghost subprogram "Ghost_B_Proc" might be nonterminating [possible fix: annotate "Ghost_B_Proc" with aspect Always_Terminates]
+test.adb:20:07: medium: call to ghost subprogram "Ghost_B_Proc" might be nonterminating, in call inlined at test.adb:30 [possible fix: annotate "Ghost_B_Proc" with aspect Always_Terminates]
 test.adb:29:04: info: analyzing call to "Ghost_Proc" in context
 test.adb:29:04: info: analyzing call to "Proc" in context
 test.adb:29:04: info: in inlined body at line 15
 test.adb:30:04: info: analyzing call to "Ghost_A_Proc" in context
 test.adb:30:04: info: analyzing call to "Ghost_B_Proc" in context
 test.adb:30:04: info: in inlined body at line 20
+test.adb:30:04: medium: call to ghost subprogram "Ghost_A_Proc" might be nonterminating [possible fix: annotate "Ghost_A_Proc" with aspect Always_Terminates]
