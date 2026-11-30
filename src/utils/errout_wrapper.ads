@@ -54,8 +54,8 @@ package Errout_Wrapper is
    --  * Check messages are for unproved VCs, and soundness-related flow
    --    analysis messages. Checks come with a priority low, medium or high.
 
-   function To_JSON (Kind : Msg_Severity) return GNATCOLL.JSON.JSON_Value;
-   --  Return a JSON object (string) for the message kind
+   function To_JSON (Severity : Msg_Severity) return GNATCOLL.JSON.JSON_Value;
+   --  Return a JSON object (string) for the message severity
 
    type Message is record
       Names         : Node_Lists.List;
@@ -190,12 +190,12 @@ package Errout_Wrapper is
    procedure Error_Msg_N
      (Msg           : Message;
       N             : Node_Id;
-      Kind          : Msg_Severity := Error_Kind;
+      Severity      : Msg_Severity := Error_Kind;
       First         : Boolean := False;
       Continuations : Message_Lists.List := Message_Lists.Empty;
       Error_Entry   : Boolean := True;
       Tag           : String := "unknown-error");
-   --  Issue a message using Kind as the message type. If First is True, locate
+   --  Issue a message with the given Severity. If First is True, locate
    --  the message at the start of the sloc range of the node, otherwise at the
    --  sloc of the node. Continuations are issued at the same location.
    --  If Error_Entry is set, generate an entry in the table of
@@ -204,7 +204,7 @@ package Errout_Wrapper is
    procedure Error_Msg_N
      (Msg           : String;
       N             : Node_Id;
-      Kind          : Msg_Severity := Error_Kind;
+      Severity      : Msg_Severity := Error_Kind;
       Names         : Node_Lists.List := Node_Lists.Empty;
       Secondary_Loc : Source_Ptr := No_Location;
       Explain_Code  : Explain_Code_Kind := EC_None;
@@ -217,7 +217,7 @@ package Errout_Wrapper is
    procedure Error_Msg
      (Msg           : Message;
       Span          : Source_Span;
-      Kind          : Msg_Severity := Error_Kind;
+      Severity      : Msg_Severity := Error_Kind;
       Continuations : Message_Lists.List := Message_Lists.Empty;
       Error_Entry   : Boolean := True);
    --  Same as Error_Msg_N but accepts a Source_Span as location

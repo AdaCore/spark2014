@@ -1496,7 +1496,7 @@ package body Gnat2Why.Driver is
                         & " only analyzed in the context of calls"
                         & Tag_Suffix (Warn_Info_Unrolling_Inlining),
                         E,
-                        Kind          => Info_Kind,
+                        Severity      => Info_Kind,
                         Continuations =>
                           ["add a contract to"
                            & " analyze it separately from calling contexts"]);

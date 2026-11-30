@@ -9296,7 +9296,7 @@ package body Gnat2Why.Expr is
                     ("& cannot be used in SPARK",
                      Subp,
                      Names         => [Rep_Ty],
-                     Kind          => Error_Kind,
+                     Severity      => Error_Kind,
                      Continuations =>
                        ["access to incomplete or private type which needs"
                         & " an invariant check is not yet supported"]);
