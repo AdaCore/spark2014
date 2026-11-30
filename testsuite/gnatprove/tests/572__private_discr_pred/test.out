@@ -1,0 +1,5 @@
+inner_pkg.ads:3:09: info: in default value of private type at inner_pkg.ads:3
+inner_pkg.ads:3:09: info: predicate check proved on default value (CVC5: 1 VC)
+inner_pkg.ads:10:07: info: range check proved (CVC5: 2 VC)
+main.adb:12:16: info: range check proved (CVC5: 1 VC)
+probe.ads:5:28: info: range check proved (CVC5: 2 VC)
