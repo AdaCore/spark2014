@@ -4152,8 +4152,6 @@ package body Flow_Error_Messages is
             Error_Entry => False);
       end Wrap_Error_Msg;
 
-      --  Beginning of processing for Print_Regular_Msg
-
    begin
       case Gnat2Why_Args.Output_Mode is
          --  In brief mode, just print the check message
