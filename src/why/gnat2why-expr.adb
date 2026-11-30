@@ -17964,7 +17964,7 @@ package body Gnat2Why.Expr is
                Warning_Msg_N
                  (Warn_Imprecise_Image,
                   Expr,
-                  Create_N
+                  Create
                     (Warn_Imprecise_Image,
                      Names => [To_String (Aname, Sloc (Expr))]));
             end;
@@ -18021,7 +18021,7 @@ package body Gnat2Why.Expr is
                            Warning_Msg_N
                              (Warn_Imprecise_Size,
                               Expr,
-                              Create_N
+                              Create
                                 (Warn_Imprecise_Size,
                                  Names => [To_String (Aname, Sloc (Expr))]),
                               Continuations => Conts);
@@ -18051,7 +18051,7 @@ package body Gnat2Why.Expr is
                            Warning_Msg_N
                              (Warn_Imprecise_Size,
                               Expr,
-                              Create_N
+                              Create
                                 (Warn_Imprecise_Size,
                                  Names => [To_String (Aname, Sloc (Expr))]),
                               Continuations => Conts);
@@ -18257,7 +18257,7 @@ package body Gnat2Why.Expr is
                Warning_Msg_N
                  (Warn_Attribute_Valid,
                   Expr,
-                  Create_N
+                  Create
                     (Warn_Attribute_Valid,
                      Names => [To_String (Aname, Sloc (Expr))]),
                   First => True);
@@ -18443,7 +18443,7 @@ package body Gnat2Why.Expr is
                Warning_Msg_N
                  (Warn_Record_Component_Attr,
                   Expr,
-                  Create_N
+                  Create
                     (Warn_Record_Component_Attr,
                      Names => [To_String (Aname, Sloc (Expr))]));
 
@@ -18470,7 +18470,7 @@ package body Gnat2Why.Expr is
                Warning_Msg_N
                  (Warn_Record_Component_Attr,
                   Expr,
-                  Create_N
+                  Create
                     (Warn_Record_Component_Attr,
                      Names => [To_String (Aname, Sloc (Expr))]));
 
@@ -18497,7 +18497,7 @@ package body Gnat2Why.Expr is
                Warning_Msg_N
                  (Warn_Record_Component_Attr,
                   Expr,
-                  Create_N
+                  Create
                     (Warn_Record_Component_Attr,
                      Names => [To_String (Aname, Sloc (Expr))]));
 
@@ -28379,7 +28379,7 @@ package body Gnat2Why.Expr is
                   Warning_Msg_N
                     (Warn_Imprecise_String_Literal,
                      Expr,
-                     Create_N (Warn_Imprecise_String_Literal));
+                     Create (Warn_Imprecise_String_Literal));
                end if;
 
                --  Add the value of the bounds for string literals with a
