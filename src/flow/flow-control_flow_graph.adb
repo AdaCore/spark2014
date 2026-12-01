@@ -8350,7 +8350,7 @@ package body Flow.Control_Flow_Graph is
                  "all paths in & raise exceptions "
                  & "or do not terminate normally",
                N        => FA.Spec_Entity,
-               Severity => High_Check_Kind,
+               Severity => Severity_High,
                Tag      => Missing_Return,
                F1       => Direct_Mapping_Id (FA.Spec_Entity));
             FA.Has_Only_Exceptional_Paths := True;

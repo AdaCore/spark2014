@@ -906,9 +906,9 @@ package body Flow.Analysis.Antialiasing is
          Msg      => To_String (Msg),
          Severity =>
            (case Current_Status is
-              when No_Aliasing       => Info_Kind,
-              when Possible_Aliasing => Medium_Check_Kind,
-              when Definite_Aliasing => High_Check_Kind,
+              when No_Aliasing       => Severity_Info,
+              when Possible_Aliasing => Severity_Medium,
+              when Definite_Aliasing => Severity_High,
               when Impossible        => raise Program_Error),
          N        => Error_N,
          F1       => Direct_Mapping_Id (A_Formal),
@@ -1170,7 +1170,7 @@ package body Flow.Analysis.Antialiasing is
                Error_Msg_Flow
                  (FA       => FA,
                   Msg      => "result of & and global & might be aliased",
-                  Severity => Medium_Check_Kind,
+                  Severity => Severity_Medium,
                   N        => Name (Parent (N)),
                   F1       => Direct_Mapping_Id (Called_Thing),
                   F2       => G,

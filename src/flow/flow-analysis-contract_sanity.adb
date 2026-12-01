@@ -66,7 +66,7 @@ package body Flow.Analysis.Contract_Sanity is
                     "user-defined equality shall have a Global aspect of null",
                   SRM_Ref    => "6.6(1)",
                   N          => E,
-                  Severity   => Error_Kind,
+                  Severity   => Severity_Error,
                   Suppressed => Unused);
             end if;
          end if;
@@ -131,7 +131,7 @@ package body Flow.Analysis.Contract_Sanity is
                   Msg           =>
                     "& is not an input in the "
                     & "Global contract of subprogram #",
-                  Severity      => High_Check_Kind,
+                  Severity      => Severity_High,
                   N             => Loc,
                   F1            => Var,
                   F2            => Direct_Mapping_Id (E),
@@ -146,7 +146,7 @@ package body Flow.Analysis.Contract_Sanity is
                     (if In_Old
                      then "& is not initialized at subprogram entry"
                      else "& is not initialized"),
-                  Severity   => High_Check_Kind,
+                  Severity   => Severity_High,
                   N          => Loc,
                   F1         => Var,
                   Tag        => Uninitialized,

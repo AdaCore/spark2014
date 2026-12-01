@@ -150,7 +150,7 @@ package body Flow_Classwide is
                Msg        =>
                  "& is a Proof_In of overriding subprogram, but not of "
                  & "overridden subprogram #",
-               Severity   => Error_Kind,
+               Severity   => Severity_Error,
                N          => E,
                Suppressed => Suppressed,
                F1         => F,
@@ -171,7 +171,7 @@ package body Flow_Classwide is
                  & Mode (F)
                  & " of overriding subprogram, but it "
                  & "is not an Input of overridden subprogram #",
-               Severity   => Error_Kind,
+               Severity   => Severity_Error,
                N          => E,
                Suppressed => Suppressed,
                F1         => F,
@@ -194,7 +194,7 @@ package body Flow_Classwide is
                  & Mode (F)
                  & " of overriding subprogram, but it "
                  & "is not an Output of overridden subprogram #",
-               Severity   => Error_Kind,
+               Severity   => Severity_Error,
                N          => E,
                Suppressed => Suppressed,
                F1         => F,
@@ -234,7 +234,7 @@ package body Flow_Classwide is
                   Msg        =>
                     "& is an Output of overridden subprogram # and must be "
                     & "an Output here",
-                  Severity   => Error_Kind,
+                  Severity   => Severity_Error,
                   N          => E,
                   Suppressed => Suppressed,
                   F1         => F_Out,
@@ -412,7 +412,7 @@ package body Flow_Classwide is
                   Msg        =>
                     "class-wide dependency ""% => %"" is not a "
                     & "class-wide dependency of overridden subprogram #",
-                  Severity   => Error_Kind,
+                  Severity   => Severity_Error,
                   N          =>
                     Search_Depends_Contract
                       (E,

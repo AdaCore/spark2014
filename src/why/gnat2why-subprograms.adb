@@ -3480,7 +3480,7 @@ package body Gnat2Why.Subprograms is
          Error_Msg_N
            ("recursive function cannot be inlined for proof",
             Function_Entity,
-            Kind => Info_Kind);
+            Severity => Severity_Info);
 
          W_Def := Why_Empty;
 
@@ -3496,7 +3496,7 @@ package body Gnat2Why.Subprograms is
          Error_Msg_N
            ("function cannot be inlined for proof",
             Function_Entity,
-            Kind          => Info_Kind,
+            Severity      => Severity_Info,
             Continuations =>
               ["inlining might cause circularity in the verification"
                & " process"]);

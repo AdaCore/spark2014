@@ -52,7 +52,7 @@ package body Errout_Wrapper is
       with procedure Locate_Message (Msg : String; First_Node : Node_Id);
    procedure Print
      (Msg           : Message;
-      Kind          : Msg_Severity := Error_Kind;
+      Severity      : Msg_Severity := Severity_Error;
       Continuations : Message_Lists.List := Message_Lists.Empty);
    --  Prepare the call to the Errout backend, e.g. Errout.Error_Msg_N.
    --  The actual call shall be made by the generic argument procedure.
@@ -298,7 +298,7 @@ package body Errout_Wrapper is
 
    procedure Print
      (Msg           : Message;
-      Kind          : Msg_Severity := Error_Kind;
+      Severity      : Msg_Severity := Severity_Error;
       Continuations : Message_Lists.List := Message_Lists.Empty)
    is
 
@@ -333,18 +333,18 @@ package body Errout_Wrapper is
 
       procedure Print_Msg (Msg : Message; Cont : Boolean) is
          Prefix      : constant String :=
-           (case Kind is
-              when Error_Kind        => "",
-              when Warning_Kind      => "?",
-              when Info_Kind         => "info: ",
-              when Low_Check_Kind    => "low: ",
-              when Medium_Check_Kind => "medium: ",
-              when High_Check_Kind   => "high: ");
+           (case Severity is
+              when Severity_Error   => "",
+              when Severity_Warning => "?",
+              when Severity_Info    => "info: ",
+              when Severity_Low     => "low: ",
+              when Severity_Medium  => "medium: ",
+              when Severity_High    => "high: ");
          Cont_Prefix : constant String :=
-           (case Kind is
-              when Error_Kind | Info_Kind => "\",
-              when Warning_Kind           => "\?",
-              when Check_Kind             =>
+           (case Severity is
+              when Severity_Error | Severity_Info => "\",
+              when Severity_Warning               => "\?",
+              when Check_Severity                 =>
                 (if Gnat2Why_Args.Output_Mode in GPO_Pretty
                  then "\"
                  else "\" & Prefix));
@@ -480,7 +480,7 @@ package body Errout_Wrapper is
    procedure Error_Msg
      (Msg           : Message;
       Span          : Source_Span;
-      Kind          : Msg_Severity := Error_Kind;
+      Severity      : Msg_Severity := Severity_Error;
       Continuations : Message_Lists.List := Message_Lists.Empty;
       Error_Entry   : Boolean := True)
    is
@@ -509,7 +509,7 @@ package body Errout_Wrapper is
       procedure Local_Print_Result is new Print (Span_Locate);
 
       Result : constant JSON_Result_Type :=
-        (Severity => Kind,
+        (Severity => Severity,
          Tag      => To_Unbounded_String ("unknown-error"),
          Span     => Span,
          Msg      => Msg,
@@ -521,7 +521,7 @@ package body Errout_Wrapper is
       if Error_Entry then
          Add_Json_Msg (Warnings_Errors, Result);
       end if;
-      Local_Print_Result (Msg, Kind, Continuations => Continuations);
+      Local_Print_Result (Msg, Severity, Continuations => Continuations);
    end Error_Msg;
 
    -----------------
@@ -531,7 +531,7 @@ package body Errout_Wrapper is
    procedure Error_Msg_N
      (Msg           : Message;
       N             : Node_Id;
-      Kind          : Msg_Severity := Error_Kind;
+      Severity      : Msg_Severity := Severity_Error;
       First         : Boolean := False;
       Continuations : Message_Lists.List := Message_Lists.Empty;
       Error_Entry   : Boolean := True;
@@ -561,7 +561,7 @@ package body Errout_Wrapper is
       My_Msg   : constant Message := Add_Default_Name (Msg, N);
       My_Conts : Message_Lists.List;
       Result   : JSON_Result_Type :=
-        (Severity => Kind,
+        (Severity => Severity,
          Tag      => To_Unbounded_String (Tag),
          Span     => To_Span (Sloc (N)),
          Msg      => My_Msg,
@@ -574,13 +574,13 @@ package body Errout_Wrapper is
       if Error_Entry and then not Gnat2Why_Args.Global_Gen_Mode then
          Add_Json_Msg (Warnings_Errors, Result);
       end if;
-      Local_Print_Result (My_Msg, Kind, Continuations => My_Conts);
+      Local_Print_Result (My_Msg, Severity, Continuations => My_Conts);
    end Error_Msg_N;
 
    procedure Error_Msg_N
      (Msg           : String;
       N             : Node_Id;
-      Kind          : Msg_Severity := Error_Kind;
+      Severity      : Msg_Severity := Severity_Error;
       Names         : Node_Lists.List := Node_Lists.Empty;
       Secondary_Loc : Source_Ptr := No_Location;
       Explain_Code  : Explain_Code_Kind := EC_None;
@@ -595,7 +595,7 @@ package body Errout_Wrapper is
       Error_Msg_N
         (Create (Msg, Names, Secondary_Loc, Explain_Code),
          N,
-         Kind,
+         Severity,
          First         => First,
          Continuations => Conts);
    end Error_Msg_N;
@@ -616,7 +616,7 @@ package body Errout_Wrapper is
       Error_Msg_N
         (Actual_Msg,
          N,
-         Error_Kind,
+         Severity_Error,
          Names,
          Secondary_Loc,
          Explain_Code,
@@ -737,15 +737,16 @@ package body Errout_Wrapper is
    -- To_JSON --
    -------------
 
-   function To_JSON (Kind : Msg_Severity) return GNATCOLL.JSON.JSON_Value is
+   function To_JSON (Severity : Msg_Severity) return GNATCOLL.JSON.JSON_Value
+   is
       S : constant String :=
-        (case Kind is
-           when Error_Kind        => "error",
-           when Warning_Kind      => "warning",
-           when Info_Kind         => "info",
-           when High_Check_Kind   => "high",
-           when Medium_Check_Kind => "medium",
-           when Low_Check_Kind    => "low");
+        (case Severity is
+           when Severity_Error   => "error",
+           when Severity_Warning => "warning",
+           when Severity_Info    => "info",
+           when Severity_High    => "high",
+           when Severity_Medium  => "medium",
+           when Severity_Low     => "low");
    begin
       return GNATCOLL.JSON.Create (S);
    end To_JSON;
@@ -996,8 +997,8 @@ package body Errout_Wrapper is
         Warning_Status (Kind) not in WS_Enabled | WS_Error;
       Severity   : constant Msg_Severity :=
         (if Warning_Status (Kind) = WS_Error
-         then Error_Kind
-         else Warning_Kind);
+         then Severity_Error
+         else Severity_Warning);
       My_Msg     : constant Message := Add_Default_Name (Msg, N);
       My_Conts   : Message_Lists.List;
    begin
@@ -1063,30 +1064,30 @@ package body Errout_Wrapper is
       begin
          case Obj.Kind is
             when Erroutc.Error | Erroutc.Non_Serious_Error =>
-               return Error_Kind;
+               return Severity_Error;
 
             when Warning                                   =>
-               --  Warnings promoted to errors keep Error_Kind
+               --  Warnings promoted to errors keep Severity_Error
                if Obj.Warn_Err /= None then
-                  return Error_Kind;
+                  return Severity_Error;
                else
-                  return Warning_Kind;
+                  return Severity_Warning;
                end if;
 
             when Style                                     =>
-               return Warning_Kind;
+               return Severity_Warning;
 
             when Info                                      =>
-               return Info_Kind;
+               return Severity_Info;
 
             when Low_Check                                 =>
-               return Low_Check_Kind;
+               return Severity_Low;
 
             when Medium_Check                              =>
-               return Medium_Check_Kind;
+               return Severity_Medium;
 
             when High_Check                                =>
-               return High_Check_Kind;
+               return Severity_High;
          end case;
       end Frontend_Severity;
 
