@@ -1637,7 +1637,7 @@ package body Flow is
                         Msg        =>
                           "handler & with unsychchronized global &",
                         N          => N,
-                        Severity   => Medium_Check_Kind,
+                        Severity   => Severity_Medium,
                         Tag        => Concurrent_Access,
                         Suppressed => Unused,
                         F1         => Direct_Mapping_Id (Subp),
@@ -1829,7 +1829,7 @@ package body Flow is
                   N        => FA.Spec_Entity,
                   F1       => Direct_Mapping_Id (FA.Spec_Entity),
                   Tag      => Call_To_Current_Task,
-                  Severity => High_Check_Kind);
+                  Severity => Severity_High);
             end if;
 
             if Ekind (FA.Spec_Entity) = E_Procedure
@@ -1844,7 +1844,7 @@ package body Flow is
                   N        => FA.Spec_Entity,
                   F1       => Direct_Mapping_Id (FA.Spec_Entity),
                   Tag      => Call_To_Current_Task,
-                  Severity => High_Check_Kind);
+                  Severity => Severity_High);
             end if;
 
          end if;
@@ -1863,7 +1863,7 @@ package body Flow is
                      Msg      => "data dependencies proved",
                      N        => FA.Global_N,
                      Tag      => Global_Wrong,
-                     Severity => Info_Kind);
+                     Severity => Severity_Info);
                end if;
 
                if Present (FA.Depends_N) and then not FA.Flow_Dependency_Errors
@@ -1873,7 +1873,7 @@ package body Flow is
                      Msg      => "flow dependencies proved",
                      N        => FA.Depends_N,
                      Tag      => Depends_Wrong,
-                     Severity => Info_Kind);
+                     Severity => Severity_Info);
                end if;
 
             when Kind_Package                =>
@@ -1885,7 +1885,7 @@ package body Flow is
                      Msg      => "flow dependencies proved",
                      N        => FA.Initializes_N,
                      Tag      => Depends_Wrong,
-                     Severity => Info_Kind);
+                     Severity => Severity_Info);
                end if;
          end case;
 

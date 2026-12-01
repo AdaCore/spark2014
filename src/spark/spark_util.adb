@@ -958,7 +958,7 @@ package body SPARK_Util is
                Error_Msg_N
                  ("unrolling loop" & Tag_Suffix (Warn_Info_Unrolling_Inlining),
                   Loop_Stmt,
-                  Severity => Info_Kind);
+                  Severity => Severity_Info);
             end if;
 
          elsif Output_Warnings then
@@ -970,7 +970,7 @@ package body SPARK_Util is
                & Tag_Suffix (Warn_Unrolling_Inlining_Failures),
                Loop_Stmt,
                Secondary_Loc => Secondary_Loc,
-               Severity      => Info_Kind);
+               Severity      => Severity_Info);
          end if;
       end if;
    end Candidate_For_Loop_Unrolling;

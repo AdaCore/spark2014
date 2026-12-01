@@ -75,7 +75,7 @@ package body Flow_Sanity is
                N          => Parent (Typ),
                F1         => Direct_Mapping_Id (Typ),
                Tag        => Default_Initialization_Mismatch,
-               Severity   => Medium_Check_Kind,
+               Severity   => Severity_Medium,
                Suppressed => Suppressed);
          end if;
       end loop;
@@ -132,7 +132,7 @@ package body Flow_Sanity is
                     (E          => E,
                      Msg        => Msg,
                      F1         => To_Global (Var),
-                     Severity   => Error_Kind,
+                     Severity   => Severity_Error,
                      N          => Error_Loc,
                      Suppressed => Unused);
                end if;

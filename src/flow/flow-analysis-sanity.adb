@@ -85,7 +85,7 @@ package body Flow.Analysis.Sanity is
                     & "is not allowed in SPARK",
                   N        => FA.Spec_Entity,
                   F1       => G,
-                  Severity => Error_Kind,
+                  Severity => Severity_Error,
                   Tag      => Side_Effects);
             end loop;
 
@@ -97,7 +97,7 @@ package body Flow.Analysis.Sanity is
                     "flow analysis of & abandoned due to "
                     & "function with side effects",
                   N        => FA.Spec_Entity,
-                  Severity => Error_Kind,
+                  Severity => Severity_Error,
                   F1       => Direct_Mapping_Id (FA.Spec_Entity));
             end if;
             pragma Annotate (Xcov, Exempt_Off);
@@ -583,7 +583,7 @@ package body Flow.Analysis.Sanity is
                         Msg      =>
                           "call via access-to-function "
                           & "in the predicate of & might not terminate",
-                        Severity => High_Check_Kind,
+                        Severity => Severity_High,
                         Tag      => Subprogram_Termination,
                         N        => Expr,
                         F1       => Direct_Mapping_Id (Typ),
@@ -598,7 +598,7 @@ package body Flow.Analysis.Sanity is
                           "dispatching call "
                           & "in the predicate of & might not terminate",
                         Explanation => "call could hide recursive calls",
-                        Severity    => High_Check_Kind,
+                        Severity    => Severity_High,
                         Tag         => Subprogram_Termination,
                         N           => Expr,
                         F1          => Direct_Mapping_Id (Typ),
@@ -654,7 +654,7 @@ package body Flow.Analysis.Sanity is
                            Msg      =>
                              "call via access-to-subprogram "
                              & "in the invariant of & might not terminate",
-                           Severity => High_Check_Kind,
+                           Severity => Severity_High,
                            Tag      => Subprogram_Termination,
                            N        => Expr,
                            F1       => Direct_Mapping_Id (Typ),
@@ -671,7 +671,7 @@ package body Flow.Analysis.Sanity is
                              "dispatching call "
                              & "in the invariant of & might not terminate",
                            Explanation => "call could hide recursive calls",
-                           Severity    => High_Check_Kind,
+                           Severity    => Severity_High,
                            Tag         => Subprogram_Termination,
                            N           => Expr,
                            F1          => Direct_Mapping_Id (Typ),
@@ -695,7 +695,7 @@ package body Flow.Analysis.Sanity is
                                     Msg      =>
                                       "cannot call boundary subprogram & "
                                       & "for type & in its own invariant",
-                                    Severity => High_Check_Kind,
+                                    Severity => Severity_High,
                                     Tag      => Call_In_Type_Invariant,
                                     N        => Expr,
                                     F1       => Direct_Mapping_Id (SC.E),
@@ -734,7 +734,7 @@ package body Flow.Analysis.Sanity is
                                       "cannot call boundary subprogram & "
                                       & "for type & with global & "
                                       & "in its own invariant",
-                                    Severity => High_Check_Kind,
+                                    Severity => Severity_High,
                                     Tag      => Call_In_Type_Invariant,
                                     N        => Expr,
                                     F1       => Direct_Mapping_Id (SC.E),
@@ -754,7 +754,7 @@ package body Flow.Analysis.Sanity is
                                       "cannot call boundary subprogram & "
                                       & "for type & with implicit global & "
                                       & "in its own invariant",
-                                    Severity => High_Check_Kind,
+                                    Severity => Severity_High,
                                     Tag      => Call_In_Type_Invariant,
                                     N        => Expr,
                                     F1       => Direct_Mapping_Id (SC.E),
@@ -822,7 +822,7 @@ package body Flow.Analysis.Sanity is
                  Err_Desc & " cannot depend on variable input &",
                Explain_Code  => EC_Variable_Input_In_Expression,
                N             => N,
-               Severity      => Error_Kind,
+               Severity      => Severity_Error,
                F1            => Entire_Variable (F),
                Continuations => [Create (Continuation)]);
             Sane := False;
@@ -1502,7 +1502,7 @@ package body Flow.Analysis.Sanity is
                  "flow analysis of & abandoned due to"
                  & " expressions with variable inputs",
                N        => FA.Spec_Entity,
-               Severity => Error_Kind,
+               Severity => Severity_Error,
                F1       => Direct_Mapping_Id (FA.Spec_Entity));
          end if;
          pragma Annotate (Xcov, Exempt_Off);
@@ -1660,7 +1660,7 @@ package body Flow.Analysis.Sanity is
                              "cannot write & during elaboration of &",
                            Explain_Code => EC_Write_In_Elaboration,
                            N            => Error_Location (FA.PDG, FA.Atr, V),
-                           Severity     => High_Check_Kind,
+                           Severity     => Severity_High,
                            Tag          => Illegal_Update,
                            F1           => Var,
                            F2           => Direct_Mapping_Id (FA.Spec_Entity),
@@ -1672,7 +1672,7 @@ package body Flow.Analysis.Sanity is
                            Msg      => "& must be a global output of &",
                            SRM_Ref  => "6.1.4(18)",
                            N        => Error_Location (FA.PDG, FA.Atr, V),
-                           Severity => High_Check_Kind,
+                           Severity => Severity_High,
                            F1       => Var,
                            F2       => Direct_Mapping_Id (FA.Spec_Entity),
                            Tag      => Illegal_Update,
@@ -1693,7 +1693,7 @@ package body Flow.Analysis.Sanity is
                   Msg          => "cannot write & during elaboration of &",
                   Explain_Code => EC_Write_In_Elaboration,
                   N            => Error_Location (FA.PDG, FA.Atr, V),
-                  Severity     => High_Check_Kind,
+                  Severity     => Severity_High,
                   Tag          => Illegal_Update,
                   F1           => Entire_Variable (Var),
                   F2           => Direct_Mapping_Id (FA.Spec_Entity),
@@ -1782,7 +1782,7 @@ package body Flow.Analysis.Sanity is
                           (if Gnat2Why_Args.Flow_Advanced_Debug
                            then Var
                            else Entire_Variable (Var)),
-                        Severity      => High_Check_Kind,
+                        Severity      => Severity_High,
                         Tag           => Global_Missing,
                         F2            => Subprogram,
                         Vertex        => V,
@@ -1903,7 +1903,7 @@ package body Flow.Analysis.Sanity is
       procedure Error_Msg (Msg : String; Severity : Msg_Severity; F : Flow_Id)
       is
          Tag : constant Flow_Tag_Kind :=
-           (if Severity = Error_Kind
+           (if Severity = Severity_Error
             then Critical_Global_Missing
             else Global_Missing);
       begin
@@ -2025,7 +2025,7 @@ package body Flow.Analysis.Sanity is
                           Change_Variant (Missing, Out_View)))
                  then "In_Out of &"
                  else "Input of &"),
-            Severity => Medium_Check_Kind,
+            Severity => Severity_Medium,
             F        => Missing);
       end loop;
 
@@ -2039,14 +2039,14 @@ package body Flow.Analysis.Sanity is
                           Change_Variant (Missing, In_View)))
                  then "In_Out of &"
                  else "Output of &"),
-            Severity => High_Check_Kind,
+            Severity => Severity_High,
             F        => Missing);
       end loop;
 
       for Missing of Missing_Proof_Ins loop
          Error_Msg
            (Msg      => "& must be a global Proof_In of &",
-            Severity => Medium_Check_Kind,
+            Severity => Severity_Medium,
             F        => Missing);
 
       end loop;
@@ -2057,7 +2057,7 @@ package body Flow.Analysis.Sanity is
          if not Is_Dummy_Abstract_State (Unused, FA.B_Scope) then
             Error_Msg
               (Msg      => "global Input & of & not read",
-               Severity => Low_Check_Kind,
+               Severity => Severity_Low,
                F        => Unused);
          end if;
       end loop;
@@ -2066,7 +2066,7 @@ package body Flow.Analysis.Sanity is
          if not Is_Dummy_Abstract_State (Unused, FA.B_Scope) then
             Error_Msg
               (Msg      => "global Output & of & not written",
-               Severity => Error_Kind,
+               Severity => Severity_Error,
                F        => Unused);
          end if;
       end loop;
@@ -2075,7 +2075,7 @@ package body Flow.Analysis.Sanity is
          if not Is_Dummy_Abstract_State (Unused, FA.B_Scope) then
             Error_Msg
               (Msg      => "global Proof_In & of & not read",
-               Severity => Error_Kind,
+               Severity => Severity_Error,
                F        => Unused);
          end if;
       end loop;
@@ -2113,7 +2113,7 @@ package body Flow.Analysis.Sanity is
                               then Atr.Error_Location
                               else FA.Spec_Entity),
                            F1       => Var,
-                           Severity => Error_Kind,
+                           Severity => Severity_Error,
                            Tag      => Side_Effects,
                            Vertex   => V);
                         --  ??? the Atr.Error_Location should be always present

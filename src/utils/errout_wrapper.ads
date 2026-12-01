@@ -36,14 +36,14 @@ with VC_Kinds;                  use VC_Kinds;
 package Errout_Wrapper is
 
    type Msg_Severity is
-     (Error_Kind,
-      Warning_Kind,
-      Info_Kind,
-      Low_Check_Kind,
-      Medium_Check_Kind,
-      High_Check_Kind);
+     (Severity_Error,
+      Severity_Warning,
+      Severity_Info,
+      Severity_Low,
+      Severity_Medium,
+      Severity_High);
 
-   subtype Check_Kind is Msg_Severity range Low_Check_Kind .. High_Check_Kind;
+   subtype Check_Severity is Msg_Severity range Severity_Low .. Severity_High;
 
    --  describes the kinds of messages issued by gnat2why.
    --  * Errors may be issued whenever a SPARK legality issue is encountered.
@@ -190,7 +190,7 @@ package Errout_Wrapper is
    procedure Error_Msg_N
      (Msg           : Message;
       N             : Node_Id;
-      Severity      : Msg_Severity := Error_Kind;
+      Severity      : Msg_Severity := Severity_Error;
       First         : Boolean := False;
       Continuations : Message_Lists.List := Message_Lists.Empty;
       Error_Entry   : Boolean := True;
@@ -204,7 +204,7 @@ package Errout_Wrapper is
    procedure Error_Msg_N
      (Msg           : String;
       N             : Node_Id;
-      Severity      : Msg_Severity := Error_Kind;
+      Severity      : Msg_Severity := Severity_Error;
       Names         : Node_Lists.List := Node_Lists.Empty;
       Secondary_Loc : Source_Ptr := No_Location;
       Explain_Code  : Explain_Code_Kind := EC_None;
@@ -217,7 +217,7 @@ package Errout_Wrapper is
    procedure Error_Msg
      (Msg           : Message;
       Span          : Source_Span;
-      Severity      : Msg_Severity := Error_Kind;
+      Severity      : Msg_Severity := Severity_Error;
       Continuations : Message_Lists.List := Message_Lists.Empty;
       Error_Entry   : Boolean := True);
    --  Same as Error_Msg_N but accepts a Source_Span as location
@@ -232,8 +232,7 @@ package Errout_Wrapper is
       First         : Boolean := False;
       Continuations : String_Lists.List := String_Lists.Empty)
    with Pre => Kind not in Unsupported_Kind | Violation_Kind;
-   --  Similar to Error_Msg_N, but uses the Error_Kind to generate the
-   --  message text.
+   --  Emit an error, using the default message for Kind when Msg is empty
 
    --  TODO overload with other warning kinds (VC and flow)
 
@@ -246,10 +245,9 @@ package Errout_Wrapper is
       Explain_Code  : Explain_Code_Kind := EC_None;
       First         : Boolean := False;
       Continuations : Message_Lists.List := Message_Lists.Empty);
-   --  Similar to Error_Msg_N, but uses the Warning_Kind to generate the
-   --  message text. The Extra_Message is appended to the warning message text.
-   --  This function also handles warning suppression and promotion to error
-   --  (-W, -A, -D switches, and --pedantic).
+   --  Emit the warning message for Kind with Extra_Message appended.
+   --  Honor warning suppression and promotion to error (-W, -A, -D switches,
+   --  and --pedantic).
 
    procedure Warning_Msg_N
      (Kind          : Misc_Warning_Kind;

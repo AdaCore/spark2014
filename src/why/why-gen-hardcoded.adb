@@ -765,7 +765,7 @@ package body Why.Gen.Hardcoded is
                  (Warning_Message (Warn_Function_Is_Valid),
                   Ada_Node,
                   First    => True,
-                  Severity => Warning_Kind);
+                  Severity => Severity_Warning);
 
                if Domain = EW_Prog then
                   T :=
@@ -1083,7 +1083,7 @@ package body Why.Gen.Hardcoded is
                  (Warning_Message (Warn_Function_Is_Valid),
                   Ada_Node,
                   First    => True,
-                  Severity => Warning_Kind);
+                  Severity => Severity_Warning);
 
                if Domain = EW_Prog then
                   T :=

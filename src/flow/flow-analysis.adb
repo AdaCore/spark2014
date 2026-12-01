@@ -358,7 +358,7 @@ package body Flow.Analysis is
             N        => FA.Spec_Entity,
             F1       => Direct_Mapping_Id (FA.Spec_Entity),
             Tag      => Ineffective,
-            Severity => Warning_Kind);
+            Severity => Severity_Warning);
       end if;
    end Warn_On_Subprogram_With_No_Effect;
 
@@ -923,7 +923,7 @@ package body Flow.Analysis is
                         N        => Find_Global (FA.Spec_Entity, F_Final),
                         F1       => Entire_Variable (F_Final),
                         Tag      => Inout_Only_Read,
-                        Severity => Warning_Kind,
+                        Severity => Severity_Warning,
                         Vertex   => V);
                   end if;
                else
@@ -938,7 +938,7 @@ package body Flow.Analysis is
                         N        => Find_Global (FA.Spec_Entity, F_Final),
                         F1       => Entire_Variable (F_Final),
                         Tag      => Inout_Only_Read,
-                        Severity => Warning_Kind,
+                        Severity => Severity_Warning,
                         Vertex   => V);
                   end if;
                end if;
@@ -1013,7 +1013,7 @@ package body Flow.Analysis is
                               F1       => Entire_Variable (F_Final),
                               F2       => Report_Id,
                               Tag      => Inout_Only_Read,
-                              Severity => Warning_Kind,
+                              Severity => Severity_Warning,
                               Vertex   => V);
                         end;
                      else
@@ -1023,7 +1023,7 @@ package body Flow.Analysis is
                            N        => Error_Location (FA.PDG, FA.Atr, V),
                            F1       => Entire_Variable (F_Final),
                            Tag      => Inout_Only_Read,
-                           Severity => Warning_Kind,
+                           Severity => Severity_Warning,
                            Vertex   => V);
                      end if;
                   end if;
@@ -1298,9 +1298,7 @@ package body Flow.Analysis is
                            else "& cannot appear in Globals");
 
                         Severity : constant Msg_Severity :=
-                          (if Is_Var
-                           then Low_Check_Kind
-                           else Medium_Check_Kind);
+                          (if Is_Var then Severity_Low else Severity_Medium);
 
                      begin
                         --  We prefer the report the error on the subprogram,
@@ -1356,7 +1354,7 @@ package body Flow.Analysis is
                            N        => Error_Location (FA.PDG, FA.Atr, V),
                            F1       => F,
                            Tag      => Unused_Variable,
-                           Severity => Warning_Kind,
+                           Severity => Severity_Warning,
                            Vertex   => V);
                      end if;
                   end;
@@ -1411,7 +1409,7 @@ package body Flow.Analysis is
                         F1       => F,
                         F2       => Direct_Mapping_Id (FA.Spec_Entity),
                         Tag      => Unused_Initial_Value,
-                        Severity => Warning_Kind,
+                        Severity => Severity_Warning,
                         Vertex   => V);
                   end if;
                else
@@ -1436,7 +1434,7 @@ package body Flow.Analysis is
                         F1       => F,
                         F2       => Direct_Mapping_Id (FA.Spec_Entity),
                         Tag      => Unused_Initial_Value,
-                        Severity => Warning_Kind,
+                        Severity => Severity_Warning,
                         Vertex   => V);
                   end if;
                end if;
@@ -1987,7 +1985,7 @@ package body Flow.Analysis is
                                     F1       => Target,
                                     F2       => Callee,
                                     Tag      => Ineffective,
-                                    Severity => Warning_Kind,
+                                    Severity => Severity_Warning,
                                     Vertex   => V);
                               end if;
                            end;
@@ -2000,7 +1998,7 @@ package body Flow.Analysis is
                            Msg      => "unused assignment",
                            N        => N,
                            Tag      => Ineffective,
-                           Severity => Warning_Kind,
+                           Severity => Severity_Warning,
                            Vertex   => V);
 
                      elsif Nkind (N) = N_Object_Declaration then
@@ -2045,7 +2043,7 @@ package body Flow.Analysis is
                                  F1       =>
                                    Direct_Mapping_Id (Defining_Entity (N)),
                                  Tag      => Ineffective,
-                                 Severity => Warning_Kind,
+                                 Severity => Severity_Warning,
                                  Vertex   => V);
                            end if;
 
@@ -2056,7 +2054,7 @@ package body Flow.Analysis is
                           (FA       => FA,
                            Path     => Mask,
                            Msg      => "statement has no effect",
-                           Severity => Warning_Kind,
+                           Severity => Severity_Warning,
                            N        => N,
                            Tag      => Ineffective,
                            Vertex   => V);
@@ -2094,7 +2092,7 @@ package body Flow.Analysis is
                Error_Msg_Flow
                  (FA       => FA,
                   Msg      => "this statement is never reached",
-                  Severity => Warning_Kind,
+                  Severity => Severity_Warning,
                   N        => Atr.Error_Location,
                   Tag      => VC_Kinds.Dead_Code,
                   Vertex   => V);
@@ -2392,7 +2390,7 @@ package body Flow.Analysis is
                   Msg           =>
                     "& is not an input in the "
                     & "Global contract of subprogram #",
-                  Severity      => High_Check_Kind,
+                  Severity      => Severity_High,
                   N             => N,
                   F1            => Var,
                   F2            => Direct_Mapping_Id (FA.Spec_Entity),
@@ -2594,12 +2592,12 @@ package body Flow.Analysis is
                     (case Kind is
                        when Unknown =>
                          (if Default_Init
-                          then Low_Check_Kind
-                          else Medium_Check_Kind),
+                          then Severity_Low
+                          else Severity_Medium),
                        when Err     =>
                          (if Default_Init
-                          then Medium_Check_Kind
-                          else High_Check_Kind)),
+                          then Severity_Medium
+                          else Severity_High)),
                   Vertex        => V_Use,
                   Continuations => Conts);
             end;
@@ -2753,7 +2751,7 @@ package body Flow.Analysis is
                N        => Find_Global (FA.Spec_Entity, Var),
                F1       => Var,
                Tag      => Uninitialized,
-               Severity => Info_Kind);
+               Severity => Severity_Info);
          end if;
       end Emit_Info_Message_Global;
 
@@ -2792,7 +2790,7 @@ package body Flow.Analysis is
                N        => E,
                F1       => Var,
                Tag      => Uninitialized,
-               Severity => Info_Kind);
+               Severity => Severity_Info);
          end if;
       end Emit_Info_Message_Local;
 
@@ -3453,7 +3451,7 @@ package body Flow.Analysis is
             Msg      => Msg,
             N        => N,
             Tag      => Stable,
-            Severity => Warning_Kind);
+            Severity => Severity_Warning);
       end Error_Msg;
 
    begin
@@ -3629,7 +3627,7 @@ package body Flow.Analysis is
                  Find_Global (FA.Spec_Entity, Direct_Mapping_Id (Input)),
                F1       => Direct_Mapping_Id (Input),
                Tag      => Global_Wrong,
-               Severity => Medium_Check_Kind);
+               Severity => Severity_Medium);
          end loop;
       end if;
    end Find_Input_Only_Used_In_Assertions;
@@ -3713,7 +3711,7 @@ package body Flow.Analysis is
                               F1       => Var,
                               Vertex   => Use_V,
                               Tag      => Global_Wrong,
-                              Severity => Medium_Check_Kind);
+                              Severity => Severity_Medium);
                         end if;
                      end;
                   end loop;
@@ -3830,7 +3828,7 @@ package body Flow.Analysis is
                   N        => State,
                   F1       => Direct_Mapping_Id (State),
                   Tag      => Impossible_To_Initialize_State,
-                  Severity => Warning_Kind);
+                  Severity => Severity_Warning);
             end if;
          end loop;
       end if;
@@ -4190,7 +4188,7 @@ package body Flow.Analysis is
                   F1       => Unused_Out,
                   F2       => Direct_Mapping_Id (FA.Spec_Entity),
                   Tag      => Depends_Null,
-                  Severity => Medium_Check_Kind);
+                  Severity => Severity_Medium);
             end if;
 
             for Unused_In of Unused_Ins loop
@@ -4214,7 +4212,7 @@ package body Flow.Analysis is
                           Get_Direct_Mapping_Id (Unused_In)),
                      F1       => Unused_In,
                      Tag      => Depends_Wrong,
-                     Severity => Medium_Check_Kind);
+                     Severity => Severity_Medium);
 
                elsif Unused_Out = Null_Flow_Id then
                   Error_Msg_Flow
@@ -4227,7 +4225,7 @@ package body Flow.Analysis is
                           Get_Direct_Mapping_Id (Unused_In)),
                      F1       => Unused_In,
                      Tag      => Depends_Wrong,
-                     Severity => Medium_Check_Kind);
+                     Severity => Severity_Medium);
 
                elsif Unused_Out = Direct_Mapping_Id (FA.Spec_Entity)
                  and then Ekind (FA.Spec_Entity) = E_Function
@@ -4243,7 +4241,7 @@ package body Flow.Analysis is
                      F1       => Unused_Out,
                      F2       => Unused_In,
                      Tag      => Depends_Wrong,
-                     Severity => Medium_Check_Kind);
+                     Severity => Severity_Medium);
 
                else
                   Error_Msg_Flow
@@ -4257,7 +4255,7 @@ package body Flow.Analysis is
                      F1       => Unused_Out,
                      F2       => Unused_In,
                      Tag      => Depends_Wrong,
-                     Severity => Medium_Check_Kind);
+                     Severity => Severity_Medium);
                end if;
             end loop;
          end;
@@ -4284,7 +4282,7 @@ package body Flow.Analysis is
                      N        => Contract_N,
                      F1       => Missing_Out,
                      Tag      => Depends_Missing_Clause,
-                     Severity => Medium_Check_Kind);
+                     Severity => Severity_Medium);
                end if;
             end if;
 
@@ -4300,7 +4298,7 @@ package body Flow.Analysis is
                          (FA.Spec_Entity, Output => Empty),
                      F1       => Missing_In,
                      Tag      => Depends_Null,
-                     Severity => Medium_Check_Kind);
+                     Severity => Severity_Medium);
                else
                   declare
                      use Flow_Id_Sets;
@@ -4326,7 +4324,7 @@ package body Flow.Analysis is
                            F1       => Missing_Out,
                            F2       => Missing_In,
                            Tag      => Depends_Missing,
-                           Severity => Medium_Check_Kind);
+                           Severity => Severity_Medium);
 
                      else
                         declare
@@ -4392,7 +4390,7 @@ package body Flow.Analysis is
                               F1       => Missing_Out,
                               F2       => Missing_In,
                               Tag      => Depends_Missing,
-                              Severity => Medium_Check_Kind);
+                              Severity => Severity_Medium);
                         end;
                      end if;
                   end;
@@ -4453,7 +4451,7 @@ package body Flow.Analysis is
                                    & "with checked ghost global output &",
                                  F1       => Direct_Mapping_Id (SC.E),
                                  F2       => Output,
-                                 Severity => Medium_Check_Kind,
+                                 Severity => Severity_Medium,
                                  N        => Atr.Error_Location,
                                  Tag      => Ghost_Wrong,  --  ???
                                  Vertex   => V);
@@ -4474,7 +4472,7 @@ package body Flow.Analysis is
                                  F1       => Output,
                                  F2       => Direct_Mapping_Id (SC.E),
                                  F3       => Subp,
-                                 Severity => Medium_Check_Kind,
+                                 Severity => Severity_Medium,
                                  N        => Atr.Error_Location,
                                  Tag      => Ghost_Wrong,
                                  Vertex   => V);
@@ -4523,7 +4521,7 @@ package body Flow.Analysis is
                   N        => FA.Spec_Entity,
                   F1       => Subp,
                   F2       => Output,
-                  Severity => Medium_Check_Kind,
+                  Severity => Severity_Medium,
                   Tag      => Ghost_Wrong,
                   SRM_Ref  => "6.9(24)");
 
@@ -4538,7 +4536,7 @@ package body Flow.Analysis is
                   N        => FA.Spec_Entity,
                   F1       => Subp,
                   F2       => Output,
-                  Severity => Medium_Check_Kind,
+                  Severity => Severity_Medium,
                   Tag      => Ghost_Wrong,
                   SRM_Ref  => "6.9(24)");
 
@@ -4551,7 +4549,7 @@ package body Flow.Analysis is
                   N        => FA.Spec_Entity,
                   F1       => Output,
                   F2       => Subp,
-                  Severity => Medium_Check_Kind,
+                  Severity => Severity_Medium,
                   Tag      => Ghost_Wrong,
                   SRM_Ref  => "6.9(24)");
 
@@ -4655,7 +4653,7 @@ package body Flow.Analysis is
                        & " &",
                      SRM_Ref  => SRM_Ref,
                      N        => E,
-                     Severity => Error_Kind,
+                     Severity => Severity_Error,
                      F1       => Direct_Mapping_Id (Unique_Entity (E)),
                      F2       => Direct_Mapping_Id (Owner));
                end;
@@ -4671,7 +4669,7 @@ package body Flow.Analysis is
                   N        => E,
                   F1       => Direct_Mapping_Id (E),
                   Tag      => Hidden_Unexposed_State,
-                  Severity => Medium_Check_Kind);
+                  Severity => Severity_Medium);
             end if;
          end Illegal_Constituent;
 
@@ -4735,7 +4733,7 @@ package body Flow.Analysis is
                         Error_Msg_Flow
                           (FA       => FA,
                            Msg      => "refinement of % shall mention %",
-                           Severity => Error_Kind,
+                           Severity => Severity_Error,
                            F1       => Direct_Mapping_Id (Parent_State),
                            F2       => Direct_Mapping_Id (E),
                            N        => Scope (Parent_State),
@@ -4935,7 +4933,7 @@ package body Flow.Analysis is
                                    Get_Direct_Mapping_Id (G))
                               else FA.Spec_Entity),
                            F1       => G,
-                           Severity => High_Check_Kind,
+                           Severity => Severity_High,
                            Tag      => Uninitialized);
                         Found_Uninitialized := True;
                      end if;
@@ -5022,7 +5020,7 @@ package body Flow.Analysis is
                              Search_Initializes_Contract (FA.Spec_Entity, E),
                            F1       => Contract_Out,
                            Tag      => Initializes_Wrong,
-                           Severity => Medium_Check_Kind);
+                           Severity => Severity_Medium);
                      end if;
                   end;
                end if;
@@ -5051,7 +5049,7 @@ package body Flow.Analysis is
                         F1       => The_Out,
                         F2       => Actual_In,
                         Tag      => Initializes_Wrong,
-                        Severity => Medium_Check_Kind);
+                        Severity => Severity_Medium);
                   end;
                end if;
             end loop;
@@ -5073,7 +5071,7 @@ package body Flow.Analysis is
                         F1       => The_Out,
                         F2       => Contract_In,
                         Tag      => Initializes_Wrong,
-                        Severity => Medium_Check_Kind);
+                        Severity => Severity_Medium);
 
                   else
 
@@ -5089,7 +5087,7 @@ package body Flow.Analysis is
                              Get_Direct_Mapping_Id (Contract_In)),
                         F1       => Contract_In,
                         Tag      => Initializes_Wrong,
-                        Severity => Medium_Check_Kind);
+                        Severity => Severity_Medium);
                   end if;
                end if;
             end loop;
@@ -5144,7 +5142,7 @@ package body Flow.Analysis is
                         F2       => Direct_Mapping_Id (FA.Spec_Entity),
                         SRM_Ref  => "7.1.5(9)",
                         Tag      => Initializes_Wrong,
-                        Severity => Low_Check_Kind);
+                        Severity => Severity_Low);
 
                   --  LHS does depends on some inputs and we need to list them
                   --  in the contract.
@@ -5177,7 +5175,7 @@ package body Flow.Analysis is
                               F2       => Input,
                               SRM_Ref  => "7.1.5(9)",
                               Tag      => Initializes_Wrong,
-                              Severity => Low_Check_Kind);
+                              Severity => Severity_Low);
                         end;
                      end loop;
                   end if;
@@ -5210,7 +5208,7 @@ package body Flow.Analysis is
             F1       => Direct_Mapping_Id (E),
             SRM_Ref  => "7.2.2(16)",
             Tag      => Refined_State_Wrong,
-            Severity => Medium_Check_Kind);
+            Severity => Severity_Medium);
       end Error_Msg;
 
    begin
@@ -5340,7 +5338,7 @@ package body Flow.Analysis is
                   N        => Atr.Error_Location,
                   F1       => Direct_Mapping_Id (Protected_Subp),
                   Tag      => Potentially_Blocking_In_Protected,
-                  Severity => High_Check_Kind,
+                  Severity => Severity_High,
                   Vertex   => V);
 
             --  Detect violations coming from subprogram calls
@@ -5371,7 +5369,7 @@ package body Flow.Analysis is
                         N        => Atr.Error_Location,
                         F1       => Direct_Mapping_Id (Protected_Subp),
                         Tag      => Potentially_Blocking_In_Protected,
-                        Severity => High_Check_Kind,
+                        Severity => Severity_High,
                         Vertex   => V);
 
                   elsif Nkind (SC.N) in N_Subprogram_Call
@@ -5385,7 +5383,7 @@ package body Flow.Analysis is
                         N        => Atr.Error_Location,
                         F1       => Direct_Mapping_Id (Protected_Subp),
                         Tag      => Potentially_Blocking_In_Protected,
-                        Severity => High_Check_Kind,
+                        Severity => Severity_High,
                         Vertex   => V);
 
                   --  Predefined potentially blocking routines are identified
@@ -5403,7 +5401,7 @@ package body Flow.Analysis is
                            F1       => Direct_Mapping_Id (SC.E),
                            F2       => Direct_Mapping_Id (Protected_Subp),
                            Tag      => Potentially_Blocking_In_Protected,
-                           Severity => High_Check_Kind,
+                           Severity => Severity_High,
                            Vertex   => V);
                      end if;
 
@@ -5419,7 +5417,7 @@ package body Flow.Analysis is
                         F1       => Direct_Mapping_Id (SC.E),
                         F2       => Direct_Mapping_Id (Protected_Subp),
                         Tag      => Potentially_Blocking_In_Protected,
-                        Severity => High_Check_Kind,
+                        Severity => Severity_High,
                         Vertex   => V);
 
                   --  ??? For indirect calls we would prefer to emit a detailed
@@ -5445,7 +5443,7 @@ package body Flow.Analysis is
                            F1       => Magic_String_Id (Blocking_Callee),
                            F2       => Direct_Mapping_Id (Protected_Subp),
                            Tag      => Potentially_Blocking_In_Protected,
-                           Severity => High_Check_Kind,
+                           Severity => Severity_High,
                            Vertex   => V);
 
                      --  An external call on a protected subprogram with the
@@ -5475,7 +5473,7 @@ package body Flow.Analysis is
                               F3       => Direct_Mapping_Id (Protected_Subp),
 
                               Tag      => Potentially_Blocking_In_Protected,
-                              Severity => High_Check_Kind,
+                              Severity => Severity_High,
                               Vertex   => V);
                         end if;
                      end if;
@@ -5525,7 +5523,7 @@ package body Flow.Analysis is
                           (FA       => FA,
                            Msg      =>
                              "& is not initialized at subprogram entry",
-                           Severity => High_Check_Kind,
+                           Severity => Severity_High,
                            N        =>
                              First_Variable_Use
                                (N       => N,
@@ -5645,7 +5643,7 @@ package body Flow.Analysis is
                   Msg      =>
                     "constant after elaboration & "
                     & "must not be an output of subprogram &",
-                  Severity => High_Check_Kind,
+                  Severity => Severity_High,
                   N        => Find_Global (FA.Spec_Entity, Output),
                   F1       => Output,
                   F2       => Direct_Mapping_Id (FA.Spec_Entity),
@@ -5690,7 +5688,7 @@ package body Flow.Analysis is
                        "subprogram & with global constant "
                        & "after elaboration & must not be called "
                        & "during elaboration of &",
-                     Severity => High_Check_Kind,
+                     Severity => Severity_High,
                      N        => Err_Loc,
                      F1       => Direct_Mapping_Id (E),
                      F2       => Global,
@@ -5792,7 +5790,7 @@ package body Flow.Analysis is
                            N        => Atr.Error_Location,
                            F1       => Var,
                            F2       => Direct_Mapping_Id (FA.Spec_Entity),
-                           Severity => Error_Kind,
+                           Severity => Severity_Error,
                            Tag      =>
                              Non_Volatile_Function_With_Volatile_Effects,
                            Vertex   => V);
@@ -5814,7 +5812,7 @@ package body Flow.Analysis is
                               F1       => Repr,
                               F2       => Var,
                               F3       => Direct_Mapping_Id (FA.Spec_Entity),
-                              Severity => Error_Kind,
+                              Severity => Severity_Error,
                               Tag      =>
                                 Non_Volatile_Function_With_Volatile_Effects,
                               Vertex   => V);
@@ -6259,7 +6257,7 @@ package body Flow.Analysis is
            Msg_Attach_Node
              (Task_Name => Owners.First_Element.Name, Object_Name => Object);
 
-         Severity : constant Check_Kind := High_Check_Kind;
+         Severity : constant Check_Severity := Severity_High;
          --  Severity of the error messages
 
          Conts : Message_Lists.List;
@@ -6379,7 +6377,7 @@ package body Flow.Analysis is
                      Msg      =>
                        "variable & cannot be referenced in "
                        & "precondition of protected operation &",
-                     Severity => High_Check_Kind,
+                     Severity => Severity_High,
                      N        => Precondition,
                      F1       => Var,
                      F2       => Direct_Mapping_Id (FA.Spec_Entity),
@@ -6438,7 +6436,7 @@ package body Flow.Analysis is
                        (FA       => FA,
                         Msg      => Check_Msg ("loop might be nonterminating"),
                         Fix      => "add loop variant in the loop body",
-                        Severity => Medium_Check_Kind,
+                        Severity => Severity_Medium,
                         N        => Atr.Error_Location,
                         F1       => Spec_Entity_Id,
                         Tag      => Subprogram_Termination,
@@ -6468,7 +6466,7 @@ package body Flow.Analysis is
                                 Check_Msg
                                   ("call via access-to-procedure "
                                    & "might be nonterminating"),
-                              Severity => Medium_Check_Kind,
+                              Severity => Severity_Medium,
                               N        => Atr.Error_Location,
                               F1       => Spec_Entity_Id,
                               Tag      => Subprogram_Termination,
@@ -6490,7 +6488,7 @@ package body Flow.Analysis is
                              (if Nkind (SC.N) = N_Function_Call
                               then "call could hide recursive calls"
                               else ""),
-                           Severity    => Medium_Check_Kind,
+                           Severity    => Severity_Medium,
                            N           => Atr.Error_Location,
                            F1          => Spec_Entity_Id,
                            F2          => Direct_Mapping_Id (SC.E),
@@ -6512,7 +6510,7 @@ package body Flow.Analysis is
                               Fix      =>
                                 "annotate & with a "
                                 & "Subprogram_Variant aspect",
-                              Severity => Medium_Check_Kind,
+                              Severity => Severity_Medium,
                               N        => Atr.Error_Location,
                               F1       => Spec_Entity_Id,
                               FF1      => Spec_Entity_Id,
@@ -6543,7 +6541,7 @@ package body Flow.Analysis is
                               Fix      =>
                                 "annotate & and & with "
                                 & "Subprogram_Variant aspects",
-                              Severity => Medium_Check_Kind,
+                              Severity => Severity_Medium,
                               N        => Atr.Error_Location,
                               F1       => Spec_Entity_Id,
                               F2       => Direct_Mapping_Id (FA.Spec_Entity),
@@ -6580,7 +6578,7 @@ package body Flow.Analysis is
                                  then
                                    "annotate & with aspect Always_Terminates"
                                  else ""),
-                              Severity => Medium_Check_Kind,
+                              Severity => Severity_Medium,
                               N        => Atr.Error_Location,
                               F1       => Spec_Entity_Id,
                               F2       => Direct_Mapping_Id (SC.E),
@@ -6605,7 +6603,7 @@ package body Flow.Analysis is
                                ("indirect dispatching call to record equality "
                                 & "might be nonterminating"),
                            Explanation => ("call could hide recursive calls"),
-                           Severity    => Medium_Check_Kind,
+                           Severity    => Severity_Medium,
                            N           => Atr.Error_Location,
                            F1          => Spec_Entity_Id,
                            Tag         => Subprogram_Termination,
@@ -6633,7 +6631,7 @@ package body Flow.Analysis is
                                    (FA       => FA,
                                     Msg      =>
                                       Check_Msg ("subprogram is recursive"),
-                                    Severity => Medium_Check_Kind,
+                                    Severity => Severity_Medium,
                                     N        => Atr.Error_Location,
                                     F1       => Spec_Entity_Id,
                                     Tag      => Subprogram_Termination,
@@ -6647,7 +6645,7 @@ package body Flow.Analysis is
                                       Check_Msg
                                         ("& and record equality on type & are "
                                          & "mutually recursive"),
-                                    Severity => Medium_Check_Kind,
+                                    Severity => Severity_Medium,
                                     N        => Atr.Error_Location,
                                     F1       => Spec_Entity_Id,
                                     F2       =>
@@ -6672,7 +6670,7 @@ package body Flow.Analysis is
                  Aspect
                  & " on & has been proved, "
                  & "subprogram will terminate",
-               Severity => Info_Kind,
+               Severity => Severity_Info,
                N        => FA.Spec_Entity,
                F1       => Spec_Entity_Id,
                Tag      => Subprogram_Termination);
@@ -6742,7 +6740,7 @@ package body Flow.Analysis is
                               Msg      =>
                                 "call to ghost access-to-procedure "
                                 & "might be nonterminating",
-                              Severity => Medium_Check_Kind,
+                              Severity => Severity_Medium,
                               N        => Atr.Error_Location,
                               Tag      => Subprogram_Termination,
                               Vertex   => V);
@@ -6758,7 +6756,7 @@ package body Flow.Analysis is
                           (FA       => FA,
                            Msg      =>
                              "call to ghost subprogram & is nonterminating",
-                           Severity => Medium_Check_Kind,
+                           Severity => Severity_Medium,
                            N        => Atr.Error_Location,
                            F1       => Direct_Mapping_Id (SC.E),
                            Tag      => Subprogram_Termination,
@@ -6771,7 +6769,7 @@ package body Flow.Analysis is
                              & "might be nonterminating",
                            Fix      =>
                              "annotate & with aspect Always_Terminates",
-                           Severity => Medium_Check_Kind,
+                           Severity => Severity_Medium,
                            N        => Atr.Error_Location,
                            F1       => Direct_Mapping_Id (SC.E),
                            FF1      => Direct_Mapping_Id (SC.E),
@@ -6817,7 +6815,7 @@ package body Flow.Analysis is
                   F2         => Direct_Mapping_Id (E),
                   SRM_Ref    => "6.1.4(16)",
                   Tag        => Global_Wrong,
-                  Severity   => Medium_Check_Kind);
+                  Severity   => Severity_Medium);
             end;
          end if;
       end Check_Constant_Global;
@@ -6997,7 +6995,7 @@ package body Flow.Analysis is
                   Msg        =>
                     (if Is_Empty (Refined_Globals) then "null " else "")
                     & "Refined_Global contract expected for &",
-                  Severity   => Warning_Kind,
+                  Severity   => Severity_Warning,
                   N          => Get_Body (E),
                   Suppressed => Unused,
                   F1         => Direct_Mapping_Id (E));
@@ -7024,7 +7022,7 @@ package body Flow.Analysis is
             Error_Msg_Flow
               (E,
                Msg        => "Global contract expected for &",
-               Severity   => Warning_Kind,
+               Severity   => Severity_Warning,
                N          => E,
                Suppressed => Unused,
                F1         => Direct_Mapping_Id (E));

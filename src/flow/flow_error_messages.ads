@@ -79,13 +79,14 @@ package Flow_Error_Messages is
        (if Present (F2) then Present (F1))
        and then (if Present (F3) then Present (F2))
        and then (if Present (FF2) then Present (FF1))
-       and then (if Severity in Check_Kind then Tag in Valid_Flow_Tag_Kind)
+       and then (if Severity in Check_Severity then Tag in Valid_Flow_Tag_Kind)
        and then
          (case Tag is
             when Empty_Tag         => True,
-            when Flow_Error_Kind   => Severity = Error_Kind,
-            when Flow_Check_Kind   => Severity in Check_Kind | Info_Kind,
-            when Flow_Warning_Kind => Severity = Warning_Kind)
+            when Flow_Error_Kind   => Severity = Severity_Error,
+            when Flow_Check_Kind   =>
+              Severity in Check_Severity | Severity_Info,
+            when Flow_Warning_Kind => Severity = Severity_Warning)
        and then Present (N);
    --  Output a message attached to the given node with a substitution
    --  using F1, F2 and F3. If not empty, the details, explanation and possible
@@ -132,13 +133,14 @@ package Flow_Error_Messages is
        (if Present (F2) then Present (F1))
        and then (if Present (F3) then Present (F2))
        and then (if Present (FF2) then Present (FF1))
-       and then (if Severity in Check_Kind then Tag in Valid_Flow_Tag_Kind)
+       and then (if Severity in Check_Severity then Tag in Valid_Flow_Tag_Kind)
        and then
          (case Tag is
             when Empty_Tag         => True,
-            when Flow_Error_Kind   => Severity = Error_Kind,
-            when Flow_Check_Kind   => Severity in Check_Kind | Info_Kind,
-            when Flow_Warning_Kind => Severity = Warning_Kind);
+            when Flow_Error_Kind   => Severity = Severity_Error,
+            when Flow_Check_Kind   =>
+              Severity in Check_Severity | Severity_Info,
+            when Flow_Warning_Kind => Severity = Severity_Warning);
    --  As above but it also writes the tracefile.
    --
    --  Also:
