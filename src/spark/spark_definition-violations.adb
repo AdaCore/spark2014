@@ -365,9 +365,9 @@ package body SPARK_Definition.Violations is
 
       if Emit_Messages and then SPARK_Pragma_Is (Opt.On) then
          Error_Msg_N
-           (Create (Msg & " is not yet supported", Names => Names),
+           (Kind,
             N,
-            Tag           => "unsupported-" & Unsupported_Kind_Name (Kind),
+            Create (Msg & " is not yet supported", Names => Names),
             Continuations =>
               (if Cont_Msg /= No_Message then [Cont_Msg] else []));
       end if;
@@ -382,55 +382,46 @@ package body SPARK_Definition.Violations is
       N        : Node_Id;
       Msg      : String := "";
       Names    : Node_Lists.List := Node_Lists.Empty;
-      Cont_Msg : Message := No_Message)
-   is
-      SRM_Ref  : constant String := SRM_Reference (Kind);
-      Code     : constant Explain_Code_Kind := Explain_Code (Kind);
-      Full_Msg : Unbounded_String;
+      Cont_Msg : Message := No_Message) is
    begin
       --  Flag the violation, so that the current entity is marked
       --  accordingly.
 
       Violation_Detected := True;
 
+      if not Emit_Messages then
+         return;
+      end if;
+
       --  Define the root cause. Do not use the Msg even if it is given, as it
       --  might contain references to elements in Names.
 
-      if Emit_Messages then
-         Add_Violation_Root_Cause
-           (N, Msg => Violation_Message (Kind, Root_Cause => True));
+      Add_Violation_Root_Cause
+        (N, Msg => Violation_Message (Kind, Root_Cause => True));
+
+      --  Only raise an error if SPARK_Mode is On
+
+      if not SPARK_Pragma_Is (Opt.On) then
+         return;
       end if;
 
-      --  If SPARK_Mode is On, raise an error
-
-      if Emit_Messages and then SPARK_Pragma_Is (Opt.On) then
-         Full_Msg :=
-           To_Unbounded_String
-             (if Msg /= "" then Msg else Violation_Message (Kind))
+      declare
+         Full_Msg : constant String :=
+           (if Msg /= "" then Msg else Violation_Message (Kind))
            & " is not allowed in SPARK";
-
-         if SRM_Ref /= "" then
-            Full_Msg := Full_Msg & " (" & SRM_Ref & ")";
+         Conts    : Message_Lists.List := Message_Lists.Empty;
+      begin
+         if Cont_Msg /= No_Message then
+            Conts.Append (Cont_Msg);
          end if;
-
-         declare
-            Mess  : constant Message :=
-              Errout_Wrapper.Create
-                (To_String (Full_Msg), Names => Names, Explain_Code => Code);
-            Conts : Message_Lists.List := Message_Lists.Empty;
-         begin
-            if Cont_Msg /= No_Message then
-               Conts.Append (Cont_Msg);
-            end if;
-            Conts.Append (Mark_Violation_Of_SPARK_Mode);
-            Error_Msg_N
-              (Mess,
-               N,
-               Tag           => "violation-" & Violation_Kind_Name (Kind),
-               First         => True,
-               Continuations => Conts);
-         end;
-      end if;
+         Conts.Append (Mark_Violation_Of_SPARK_Mode);
+         Error_Msg_N
+           (Kind,
+            N,
+            Create (Full_Msg, Names => Names),
+            First         => True,
+            Continuations => Conts);
+      end;
    end Mark_Violation;
 
    procedure Mark_Violation
@@ -477,10 +468,10 @@ package body SPARK_Definition.Violations is
             end if;
             Conts.Append (Mark_Violation_Of_SPARK_Mode);
             Error_Msg_N
-              (Create
-                 ("& is not allowed in SPARK" & Root_Msg, Names => [From]),
+              (Vio_Use_Of_Rejected_Entity,
                N,
-               Tag           => Violation_Tag (Vio_Use_Of_Rejected_Entity),
+               Create
+                 ("& is not allowed in SPARK" & Root_Msg, Names => [From]),
                First         => True,
                Continuations => Conts);
          end;
@@ -493,7 +484,6 @@ package body SPARK_Definition.Violations is
 
    procedure Mark_Violation_In_Tasking (N : Node_Id) is
       Msg_Prefix : constant String := "tasking in SPARK requires ";
-      Msg_Suffix : constant String := " (SPARK RM 9(2))";
    begin
       --  Flag the violation, so that the current entity is marked
       --  accordingly.
@@ -510,16 +500,16 @@ package body SPARK_Definition.Violations is
 
          if not GNATprove_Tasking_Profile then
             Error_Msg_N
-              (Create (Msg_Prefix & "Ravenscar profile" & Msg_Suffix),
+              (Vio_Tasking_Configuration,
                N,
-               Tag           => Violation_Tag (Vio_Tasking_Configuration),
+               Create (Msg_Prefix & "Ravenscar profile"),
                First         => True,
                Continuations => [Mark_Violation_Of_SPARK_Mode]);
          elsif not Sequential_Elaboration then
             Error_Msg_N
-              (Create (Msg_Prefix & "sequential elaboration" & Msg_Suffix),
+              (Vio_Tasking_Configuration,
                N,
-               Tag           => Violation_Tag (Vio_Tasking_Configuration),
+               Create (Msg_Prefix & "sequential elaboration"),
                First         => True,
                Continuations => [Mark_Violation_Of_SPARK_Mode]);
          end if;

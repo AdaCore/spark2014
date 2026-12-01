@@ -1722,12 +1722,13 @@ package VC_Kinds is
    is ("violation-"
        & Ada.Characters.Handling.To_Lower (Violation_Kind_Name (Kind)));
 
-   function Rule_Name (Kind : VC_Kind) return String;
-   function Rule_Name (Kind : Valid_Flow_Tag_Kind) return String;
+   function Message_Tag (Kind : VC_Kind) return String;
+   function Message_Tag (Kind : Valid_Flow_Tag_Kind) return String;
+   function Message_Tag (Kind : Error_Message_Kind) return String;
    --  Return a tag for each kind of message that is used to identify the
    --  string e.g. in the GPS plug-in.
 
-   function SRM_Reference (Kind : Violation_Kind) return String
+   function SRM_Reference (Kind : Error_Message_Kind) return String
    with
      Post =>
        SRM_Reference'Result = ""
@@ -1736,13 +1737,8 @@ package VC_Kinds is
           and then Head (SRM_Reference'Result, 9) = "SPARK RM ");
    --  Return a reference to the SRM for Kind if any
 
-   function Explain_Code (Kind : Violation_Kind) return Explain_Code_Kind;
-   --  Return an explain code to be displayed along with the error message for
-   --  Kind if any. If SRM_Reference
-   --  is set, the reference to the SRM is appended to the error message. If
-   --  Cont_Msg is set, a continuation message is issued. If Root_Cause_Msg
-   --  is set, the corresponding message is used as root cause message for
-   --  cascading violations (typically used if Msg has character insertions).
+   function Explain_Code (Kind : Error_Message_Kind) return Explain_Code_Kind;
+   --  Return the explain code for Kind, or EC_None if there is none
 
    function Annotation_From_Error_Kind
      (Kind : Specific_Annotation_Kind) return GNATprove_Annotation_Kind;

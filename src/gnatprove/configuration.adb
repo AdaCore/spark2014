@@ -3711,7 +3711,7 @@ package body Configuration is
       Ada.Text_IO.Put_Line ("[Flow analysis error categories]");
       for K in Flow_Error_Kind loop
          Ada.Text_IO.Put_Line
-           (Rule_Name (K)
+           (Message_Tag (K)
             & " - "
             & Kind_Name (K)
             & " - "
@@ -3722,7 +3722,7 @@ package body Configuration is
       Ada.Text_IO.Put_Line ("[Flow analysis check categories]");
       for K in Flow_Check_Kind loop
          Ada.Text_IO.Put_Line
-           (Rule_Name (K)
+           (Message_Tag (K)
             & " - "
             & Kind_Name (K)
             & " - "
@@ -3733,7 +3733,7 @@ package body Configuration is
       Ada.Text_IO.Put_Line ("[Flow analysis warnings categories]");
       for K in Flow_Warning_Kind loop
          Ada.Text_IO.Put_Line
-           (Rule_Name (K)
+           (Message_Tag (K)
             & " - "
             & Kind_Name (K)
             & " - "
@@ -3745,7 +3745,7 @@ package body Configuration is
       for K in VC_Kind loop
          if K not in VC_Warning_Kind then
             Ada.Text_IO.Put_Line
-              (Rule_Name (K)
+              (Message_Tag (K)
                & Category (K)
                & " - "
                & Kind_Name (K)
@@ -3760,7 +3760,7 @@ package body Configuration is
       for K in VC_Kind loop
          if K in VC_Warning_Kind then
             Ada.Text_IO.Put_Line
-              (Rule_Name (K)
+              (Message_Tag (K)
                & " - "
                & Kind_Name (K)
                & " - "

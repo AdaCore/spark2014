@@ -710,7 +710,7 @@ is
       for K in Flow_Error_Kind loop
          result.Append
            (reportingDescriptor'
-              (id               => To_Virtual_String (Rule_Name (K)),
+              (id               => To_Virtual_String (Message_Tag (K)),
                shortDescription => Mk_Multi_Message_String (Kind_Name (K)),
                fullDescription  => Mk_Multi_Message_String (Description (K)),
                others           => <>));
@@ -719,7 +719,7 @@ is
       for K in Flow_Check_Kind loop
          result.Append
            (reportingDescriptor'
-              (id               => To_Virtual_String (Rule_Name (K)),
+              (id               => To_Virtual_String (Message_Tag (K)),
                shortDescription => Mk_Multi_Message_String (Kind_Name (K)),
                fullDescription  => Mk_Multi_Message_String (Description (K)),
                others           => <>));
@@ -728,7 +728,7 @@ is
       for K in Flow_Warning_Kind loop
          result.Append
            (reportingDescriptor'
-              (id               => To_Virtual_String (Rule_Name (K)),
+              (id               => To_Virtual_String (Message_Tag (K)),
                shortDescription => Mk_Multi_Message_String (Kind_Name (K)),
                fullDescription  => Mk_Multi_Message_String (Description (K)),
                others           => <>));
@@ -737,7 +737,7 @@ is
       for K in VC_Kind loop
          result.Append
            (reportingDescriptor'
-              (id               => To_Virtual_String (Rule_Name (K)),
+              (id               => To_Virtual_String (Message_Tag (K)),
                shortDescription => Mk_Multi_Message_String (Kind_Name (K)),
                fullDescription  => Mk_Multi_Message_String (Description (K)),
                others           => <>));
