@@ -2184,6 +2184,21 @@ parameters are consistent, when parameter ``Drop`` is set to ``Error`` and the
           Justify => Left,
           Pad     => Space);
 
+.. index:: Unicode; UTF-8
+
+Unicode Library
+---------------
+
+The package ``SPARK.Strings.Unicode`` defines types for Unicode code points and
+scalar values. Its child package ``SPARK.Strings.Unicode.UTF_8`` provides UTF-8
+validation, encoding and decoding, as well as operations for counting,
+traversing, slicing and comparing text. These operations use ordinary Ada
+``String`` values, with each ``Character`` representing one byte, and interpret
+text as sequences of Unicode scalar values. The ghost package
+``SPARK.Strings.Unicode.Models`` provides a model of these sequences, used in
+contracts to express properties of the text independently of its UTF-8
+encoding.
+
 .. index:: c-strings
 
 C Strings Interface
