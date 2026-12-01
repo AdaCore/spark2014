@@ -862,7 +862,7 @@ package VC_Kinds is
 
    subtype Marking_Error_Kind is Error_Message_Kind
    with
-     Predicate =>
+     Static_Predicate =>
        Marking_Error_Kind
        in Incorrect_Annotation_Kind | Unsupported_Kind | Violation_Kind;
 

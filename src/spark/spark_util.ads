@@ -68,7 +68,7 @@ package SPARK_Util is
 
    subtype N_Ignored_In_Marking is Node_Kind
    with
-     Predicate =>
+     Static_Predicate =>
        N_Ignored_In_Marking
        in N_Call_Marker
         | N_Exception_Declaration
@@ -107,7 +107,7 @@ package SPARK_Util is
    --  and body stubs (used in marking to reach out to the proper bodies).
    subtype N_Ignored_In_SPARK is Node_Kind
    with
-     Predicate =>
+     Static_Predicate =>
        N_Ignored_In_SPARK in N_Ignored_In_Marking | N_Label | N_Body_Stub;
 
    subtype N_Entity_Body is Node_Kind
