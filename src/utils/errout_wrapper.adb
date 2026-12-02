@@ -1024,16 +1024,6 @@ package body Errout_Wrapper is
       end if;
    end Warning_Msg_N;
 
-   function "&" (M : Message; S : String) return Message is
-   begin
-      return
-        Message'
-          (Names         => M.Names,
-           Secondary_Loc => M.Secondary_Loc,
-           Explain_Code  => M.Explain_Code,
-           Msg           => M.Msg & S);
-   end "&";
-
    ---------------------------
    -- Add_Frontend_Messages --
    ---------------------------
