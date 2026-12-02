@@ -794,8 +794,8 @@ package body Errout_Wrapper is
      (S : Unbounded_String; Contains_Placeholder : out Boolean) return String
    is
       Result  : Unbounded_String;
-      Counter : Integer := 0;
-      Index   : Integer := 1;
+      Counter : Natural := 0;
+      Index   : Positive := 1;
       Len     : constant Integer := Length (S);
    begin
       Contains_Placeholder := False;
