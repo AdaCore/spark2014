@@ -4993,9 +4993,16 @@ package body Flow.Control_Flow_Graph is
       --  and all those routines should set it in the vertex automatically.
       FA.Atr (V).Is_Path_Copy := Ctx.Vertex_Ctx.Is_Path_Copy;
 
-      if FA.Generating_Globals and then Nkind (N) = N_Block_Statement then
-         FA.Atr (V).Subprogram_Calls.Insert
-           ((E => Get_Called_Entity (Original_Node (N)), N => N));
+      --  Pick inlined procedure calls
+
+      if Nkind (N) = N_Block_Statement then
+         declare
+            Subp : constant Entity_Id := Get_Called_Entity (Original_Node (N));
+            pragma Assert (Ekind (Subp) = E_Procedure);
+         begin
+            FA.Atr (V).Subprogram_Calls.Insert
+              (Subprogram_Call'(E => Subp, N => N));
+         end;
       end if;
 
       CM.Insert (Union_Id (N), Trivial_Connection (V));

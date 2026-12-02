@@ -15,6 +15,7 @@ prots2.adb:5:14: info: local subprogram "P_Local" only analyzed in the context o
 prots2.adb:7:09: high: call to potentially blocking subprogram "prots.p3" in protected operation "PP3", in call inlined at prots2.adb:25
 prots2.adb:15:15: high: call to potentially blocking subprogram "prots.p3" in protected operation "PP1"
 prots2.adb:20:10: high: call to potentially blocking subprogram "prots.p3" in protected operation "PP2"
+prots2.adb:25:10: high: call to potentially blocking subprogram "prots.p3" in protected operation "PP3"
 prots2.adb:25:10: info: analyzing call to "P_Local" in context
 prots2.ads:8:17: info: aspect Always_Terminates on "PP1" has been proved, subprogram will terminate
 prots2.ads:8:17: medium: ceiling priority protocol might not be respected for "Prots.Po" [reason for check: ceiling priority of the protected object "Prots.Po" must be >= the priority of the caller "Prots2.Po.Pp1" in the call chain "Prots2.Po.Pp1" -> "Proxy.Proc1" -> "Prots.P1" -> "Prots.Po.Set_Value"]
