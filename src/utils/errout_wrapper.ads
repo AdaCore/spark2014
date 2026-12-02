@@ -54,9 +54,6 @@ package Errout_Wrapper is
    --  * Check messages are for unproved VCs, and soundness-related flow
    --    analysis messages. Checks come with a priority low, medium or high.
 
-   function To_JSON (Severity : Msg_Severity) return GNATCOLL.JSON.JSON_Value;
-   --  Return a JSON object (string) for the message severity
-
    type Message is record
       Names         : Node_Lists.List;
       Secondary_Loc : Source_Ptr;

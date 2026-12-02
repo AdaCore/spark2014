@@ -67,6 +67,9 @@ package body Errout_Wrapper is
    function To_JSON (M : Message) return JSON_Value;
    --  Transform message object into JSON (SARIF) message object
 
+   function To_JSON (Severity : Msg_Severity) return GNATCOLL.JSON.JSON_Value;
+   --  Return a JSON object (string) for the message severity
+
    function To_SARIF_Msg_Text
      (S : Unbounded_String; Contains_Placeholder : out Boolean) return String;
    --  Processes the string object to remove quoting with ''' and replacing &
