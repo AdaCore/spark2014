@@ -463,11 +463,7 @@ package body Errout_Wrapper is
    begin
       return
         Create_N
-          (Warning_Message (Kind)
-           & Extra_Message
-           & (if Warning_Doc_Switch
-              then " [" & Kind_Name (Kind) & "]"
-              else ""),
+          (Warning_Message (Kind) & Extra_Message & Tag_Suffix (Kind),
            Names,
            Secondary_Loc,
            Explain_Code);
