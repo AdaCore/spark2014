@@ -1,0 +1,52 @@
+equality_calls.adb:7:16: info: implicit aspect Always_Terminates on overriding operator "=" has been proved, subprogram will terminate
+equality_calls.adb:7:21: warning: unused variable "X"
+equality_calls.adb:7:31: warning: unused variable "Y"
+equality_calls.adb:8:16: info: implicit aspect Always_Terminates on overriding operator "=" has been proved, subprogram will terminate
+equality_calls.adb:8:21: warning: unused variable "X"
+equality_calls.adb:8:24: warning: unused variable "Y"
+equality_calls.adb:9:16: info: implicit aspect Always_Terminates on "Compare" has been proved, subprogram will terminate
+equality_calls.adb:9:25: warning: unused variable "X"
+equality_calls.adb:9:28: warning: unused variable "Y"
+equality_calls.adb:12:27: info: implicit aspect Always_Terminates on overriding operator "=" has been proved, subprogram will terminate
+equality_calls.adb:12:32: warning: unused variable "X"
+equality_calls.adb:12:35: warning: unused variable "Y"
+equality_calls.adb:17:16: info: implicit aspect Always_Terminates on overriding operator "=" has been proved, subprogram will terminate
+equality_calls.adb:17:21: warning: unused variable "X"
+equality_calls.adb:17:24: warning: unused variable "Y"
+equality_calls.adb:21:16: info: implicit aspect Always_Terminates on overriding operator "=" has been proved, subprogram will terminate
+equality_calls.adb:21:21: warning: unused variable "X"
+equality_calls.adb:21:24: warning: unused variable "Y"
+equality_calls.adb:26:16: info: implicit aspect Always_Terminates on overriding operator "=" has been proved, subprogram will terminate
+equality_calls.adb:26:21: warning: unused variable "X"
+equality_calls.adb:26:24: warning: unused variable "Y"
+equality_calls.adb:27:16: info: implicit aspect Always_Terminates on "Make" has been proved, subprogram will terminate
+equality_calls.adb:29:16: info: implicit aspect Always_Terminates on "Make" has been proved, subprogram will terminate
+equality_calls.adb:45:14: warning: subprogram "Check_Compare" has no effect
+equality_calls.adb:47:32: medium: tag check might fail [possible fix: precondition of subprogram at line 45 should mention X and Y]
+equality_calls.adb:53:14: warning: subprogram "Check_Equal" has no effect
+equality_calls.adb:57:25: info: assertion proved (CVC5: 1 VC)
+equality_calls.adb:70:19: info: assertion proved (CVC5: 1 VC)
+equality_calls.adb:71:19: info: assertion proved (CVC5: 1 VC)
+equality_calls.adb:72:19: info: assertion proved (CVC5: 1 VC)
+equality_calls.adb:73:19: info: assertion proved (CVC5: 1 VC)
+equality_calls.adb:74:19: info: assertion proved (CVC5: 1 VC)
+equality_calls.adb:75:19: info: assertion proved (CVC5: 1 VC)
+equality_calls.adb:76:19: info: assertion proved (CVC5: 1 VC)
+equality_calls.adb:77:19: info: assertion proved (CVC5: 1 VC)
+equality_calls.adb:78:19: info: assertion proved (CVC5: 1 VC)
+equality_calls.adb:79:19: info: assertion proved (CVC5: 1 VC)
+equality_calls.adb:80:04: info: precondition proved (Trivial: 1 VC)
+limited_equality.adb:4:16: info: implicit aspect Always_Terminates on overriding operator "=" has been proved, subprogram will terminate
+limited_equality.adb:13:14: warning: subprogram "Check" has no effect
+limited_equality.adb:17:22: info: assertion proved (CVC5: 1 VC)
+limited_equality.adb:18:22: info: assertion proved (CVC5: 1 VC)
+limited_equality.adb:23:14: warning: subprogram "Check_Inherited" has no effect
+limited_equality.adb:27:22: info: assertion proved (CVC5: 1 VC)
+limited_equality.adb:28:22: info: assertion proved (CVC5: 1 VC)
+limited_equality.adb:35:04: info: precondition proved (CVC5: 2 VC)
+limited_equality.adb:36:04: info: precondition proved (CVC5: 2 VC)
+result_overloads.adb:4:16: info: implicit aspect Always_Terminates on overriding operator "=" has been proved, subprogram will terminate
+result_overloads.adb:5:16: info: implicit aspect Always_Terminates on overriding operator "=" has been proved, subprogram will terminate
+result_overloads.adb:11:14: warning: subprogram "Check_Integer" has no effect
+result_overloads.adb:13:32: medium: tag check might fail [possible fix: precondition of subprogram at line 11 should mention X and Y]
+result_overloads.adb:22:19: info: assertion proved (CVC5: 1 VC)
