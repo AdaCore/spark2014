@@ -170,16 +170,26 @@ package body Flow_Utility.Proof_Dependencies is
    procedure Process_Dispatching_Subprogram
      (E : Entity_Id; Proof_Dependencies : in out Node_Sets.Set)
    is
-      Dispatching_Type : constant Entity_Id :=
-        Base_Retysp (SPARK_Util.Subprograms.Find_Dispatching_Type (E));
-      Descendants      : constant Node_Sets.Set :=
-        Get_Descendant_Set (Dispatching_Type);
-      Descendant_E     : Entity_Id;
+      Dispatching_Type : constant Opt_Type_Kind_Id :=
+        SPARK_Util.Subprograms.Find_Dispatching_Type (E);
    begin
-      for Descendant of Descendants loop
-         Descendant_E := Corresponding_Primitive (E, Descendant);
-         Proof_Dependencies.Include (Descendant_E);
-      end loop;
+      --  Only collect descendant proof dependencies when the operation has a
+      --  dispatching type recognized by SPARK.
+
+      if No (Dispatching_Type) then
+         return;
+      end if;
+
+      declare
+         Descendants  : constant Node_Sets.Set :=
+           Get_Descendant_Set (Base_Retysp (Dispatching_Type));
+         Descendant_E : Entity_Id;
+      begin
+         for Descendant of Descendants loop
+            Descendant_E := Corresponding_Primitive (E, Descendant);
+            Proof_Dependencies.Include (Descendant_E);
+         end loop;
+      end;
    end Process_Dispatching_Subprogram;
 
    -------------------------------------------
