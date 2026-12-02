@@ -7093,7 +7093,9 @@ package body Flow.Control_Flow_Graph is
       --  on the package body statements.
 
       if (if Nkind (N) = N_Package_Body
-          then Body_Statements_In_SPARK (Unique_Defining_Entity (N)))
+          then
+            Body_Statements_In_SPARK (Unique_Defining_Entity (N))
+            and then Present (HSS))
       then
          Process_Statement (HSS, FA, CM, Ctx);
          L.Append (Union_Id (HSS));
