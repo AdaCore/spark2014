@@ -256,7 +256,8 @@ package body Flow_Types is
       --  Same for elaboration of nested packages.
 
       else
-         pragma Assert (Nkind (SC.N) in N_Entry_Call_Statement
+         pragma Assert (Nkind (SC.N) in N_Block_Statement
+                                      | N_Entry_Call_Statement
                                       | N_Package_Declaration
                                       | N_Subprogram_Call);
 
