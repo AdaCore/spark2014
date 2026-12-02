@@ -1042,8 +1042,6 @@ package body Errout_Wrapper is
    procedure Add_Frontend_Messages is
       use Erroutc;
 
-      E : Error_Msg_Id := First_Error_Msg;
-
       function Frontend_Severity (E : Error_Msg_Id) return Msg_Severity;
       --  Map the front-end message kind to its severity
 
@@ -1082,6 +1080,8 @@ package body Errout_Wrapper is
                return Severity_High;
          end case;
       end Frontend_Severity;
+
+      E : Error_Msg_Id := First_Error_Msg;
 
    begin
       --  Iterate primary messages via Next_Error_Msg (skips continuations and
