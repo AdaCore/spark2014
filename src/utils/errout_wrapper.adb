@@ -766,10 +766,6 @@ package body Errout_Wrapper is
       return Result;
    end To_JSON;
 
-   -------------
-   -- To_JSON --
-   -------------
-
    function To_JSON (FPA : Failed_Prover_Answer) return JSON_Value is
       Result : constant JSON_Value := Create_Object;
    begin
