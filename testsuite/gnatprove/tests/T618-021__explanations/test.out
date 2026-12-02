@@ -20,6 +20,7 @@ nonterminating.adb:14:14: info: no contextual analysis of call to recursive subp
 nonterminating.adb:18:33: medium: aspect Always_Terminates on "Nonterminating" could be incorrect, loop might be nonterminating [possible fix: add loop variant in the loop body]
 nonterminating.adb:18:33: warning: loop condition is stable
 nonterminating.adb:21:04: info: analyzing call to "Infinite_Loop" in context
+nonterminating.adb:21:04: medium: aspect Always_Terminates on "Nonterminating" could be incorrect, call to "Infinite_Loop" might be nonterminating [possible fix: annotate "Infinite_Loop" with aspect Always_Terminates]
 nonterminating.adb:25:07: medium: aspect Always_Terminates on "Nonterminating" could be incorrect, subprogram is recursive [possible fix: annotate "Nonterminating" with a Subprogram_Variant aspect]
 nonterminating.adb:25:25: info: range check proved (CVC5: 2 VC)
 p.adb:3:11: high: all paths in "P" raise exceptions or do not terminate normally
