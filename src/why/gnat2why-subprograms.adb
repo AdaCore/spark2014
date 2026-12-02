@@ -3637,7 +3637,7 @@ package body Gnat2Why.Subprograms is
                  (Warn_Imprecise_UC,
                   E,
                   Msg =>
-                    Create_N
+                    Create
                       (Warn_Imprecise_UC,
                        Names => [To_String (Precise_UC.Explanation)]));
             end if;

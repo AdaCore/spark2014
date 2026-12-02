@@ -6022,7 +6022,7 @@ package body SPARK_Definition is
                Warning_Msg_N
                  (Warn_Image_Attribute_Length,
                   N,
-                  Create_N
+                  Create
                     (Warn_Image_Attribute_Length,
                      Names => [To_String (Aname, Sloc (N))]));
             end if;
@@ -6127,7 +6127,7 @@ package body SPARK_Definition is
                Warning_Msg_N
                  (Warn_Representation_Attribute_Value,
                   N,
-                  Create_N
+                  Create
                     (Warn_Representation_Attribute_Value,
                      Names => [To_String (Aname, Sloc (N))]));
             end if;

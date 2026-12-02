@@ -57,9 +57,9 @@ package body Errout_Wrapper is
    --  Prepare the call to the Errout backend, e.g. Errout.Error_Msg_N.
    --  The actual call shall be made by the generic argument procedure.
 
-   function Create_N
+   function Create
      (Msg           : String;
-      Names         : String_Lists.List := String_Lists.Empty;
+      Names         : String_Lists.List;
       Secondary_Loc : Source_Ptr := No_Location;
       Explain_Code  : Explain_Code_Kind := EC_None) return Message;
    --  Same as Create, but the names can be provided as a list of Strings.
@@ -424,9 +424,9 @@ package body Errout_Wrapper is
           (Names, Secondary_Loc, Explain_Code, To_Unbounded_String (Msg));
    end Create;
 
-   function Create_N
+   function Create
      (Msg           : String;
-      Names         : String_Lists.List := String_Lists.Empty;
+      Names         : String_Lists.List;
       Secondary_Loc : Source_Ptr := No_Location;
       Explain_Code  : Explain_Code_Kind := EC_None) return Message
    is
@@ -452,9 +452,9 @@ package body Errout_Wrapper is
       pragma Assert (Current_Name = String_Lists.No_Element);
 
       return Message'(Node_Lists.Empty, Secondary_Loc, Explain_Code, Buf);
-   end Create_N;
+   end Create;
 
-   function Create_N
+   function Create
      (Kind          : Misc_Warning_Kind;
       Extra_Message : String := "";
       Names         : String_Lists.List := String_Lists.Empty;
@@ -462,12 +462,12 @@ package body Errout_Wrapper is
       Explain_Code  : Explain_Code_Kind := EC_None) return Message is
    begin
       return
-        Create_N
+        Create
           (Warning_Message (Kind) & Extra_Message & Tag_Suffix (Kind),
            Names,
            Secondary_Loc,
            Explain_Code);
-   end Create_N;
+   end Create;
 
    ---------------
    -- Error_Msg --

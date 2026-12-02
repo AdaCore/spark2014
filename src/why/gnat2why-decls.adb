@@ -365,7 +365,7 @@ package body Gnat2Why.Decls is
                  (Warn_Imprecise_Overlay,
                   E,
                   Msg =>
-                    Create_N
+                    Create
                       (Warn_Imprecise_Overlay,
                        Names => [To_String (Precise_Overlay.Explanation)]));
             end if;
@@ -619,7 +619,7 @@ package body Gnat2Why.Decls is
                  (Warn_Imprecise_Overlay,
                   E,
                   Msg =>
-                    Create_N
+                    Create
                       (Warn_Imprecise_Overlay,
                        Names => [To_String (Precise_Overlay.Explanation)]));
             end if;
