@@ -44,13 +44,16 @@ in the following list:
    ``True``.
 
 For abstract subprograms (on interfaces or regular tagged types), only a
-class-wide contract can be specified. For other dispatching subprograms, it is
-possible to specify both a regular contract and a class-wide contract. In such
-a case, |GNATprove| uses the regular contract to analyze static calls to the
-subprogram and the class-wide contract to analyze dispatching calls to the
-subprogram, and it checks that the specific contract is a refinement of the
-class-wide contract, as explained in :ref:`Mixing Class-Wide and Specific
-Subprogram Contracts`.
+class-wide contract can be specified. Preconditions on all dispatching
+subprograms must use ``Pre'Class`` rather than ``Pre``; the class-wide
+precondition applies to both static and dispatching calls.
+
+For nonabstract dispatching subprograms, it is possible to specify both a
+specific postcondition (``Post``) and a class-wide postcondition (``Post'Class``).
+In such a case, |GNATprove| uses the specific postcondition to analyze static
+calls and the class-wide postcondition to analyze dispatching calls. It checks
+that the specific postcondition implies the class-wide postcondition, as
+explained in :ref:`Mixing Class-Wide and Specific Subprogram Contracts`.
 
 Let's consider the various cases that may occur when overriding a subprogram:
 

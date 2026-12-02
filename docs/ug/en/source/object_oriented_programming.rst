@@ -86,15 +86,16 @@ Mixing Class-Wide and Specific Subprogram Contracts
 
 *Supported in Ada 2012*
 
-It is possible to specify both a specific contract and a class-wide contract on
-a subprogram, in order to use a more precise contract (the specific one) for
-non-dispatching calls and a contract compatible with the Liskov Substitution
-Principle (the class-wide contract) for dispatching calls. In that case,
-|GNATprove| checks that:
+Preconditions on dispatching subprograms must use ``Pre'Class``: a specific
+precondition introduced by ``Pre`` is not allowed in |SPARK|. The class-wide
+precondition applies to both dispatching and non-dispatching calls.
 
-* The specific precondition is weaker (more permissive) than the class-wide precondition.
-* The specific postcondition is stronger (more restrictive) than the class-wide
-  postcondition.
+It is possible to specify both a specific postcondition (``Post``) and a
+class-wide postcondition (``Post'Class``) on a nonabstract dispatching
+subprogram. This allows a more precise postcondition for non-dispatching calls,
+while dispatching calls use the class-wide postcondition. |GNATprove| checks
+that the specific postcondition is stronger (more restrictive) than the
+class-wide postcondition.
 
 For example, ``Logging.Append_To_Log`` could set a boolean flag
 ``Special_Value_Logged`` when some ``Special_Value`` is appended to the log,
@@ -109,18 +110,12 @@ for analyzing non-dispatching calls to the procedure:
      Post       => Log.Log_Size = Log.Log_Size'Old + 1 and
                    (if Incr = Special_Value then Special_Value_Logged = True);
 
-This additional postcondition would play no role in dispatching calls, thus it
-is not involved in checking the Liskov Substitution Principle. Note that the
-absence of specific precondition on procedure ``Append_To_Log`` does not mean
-that the default precondition of ``True`` is used: as a class-wide precondition
-is specified on procedure ``Append_To_Log``, it is also used as specific
-precondition. Similarly, if a procedure has a class-wide contract and a
-specific precondition, but no specific postcondition, then the class-wide
-postcondition is also used as specific postcondition.
-
-When both a specific contract and a class-wide contract are specified on a
-subprogram, |GNATprove| only checks that the subprogram implements its specific
-(more precise) contract.
+The additional property about ``Special_Value_Logged`` is available for
+non-dispatching calls. For dispatching calls, only the class-wide postcondition
+is available. |GNATprove| checks that the specific postcondition implies the
+class-wide postcondition, and that the subprogram body establishes the specific
+postcondition. If no specific postcondition is given, the class-wide
+postcondition is used for non-dispatching calls and for checking the body too.
 
 Dispatching Calls and Controlling Operands
 ------------------------------------------
