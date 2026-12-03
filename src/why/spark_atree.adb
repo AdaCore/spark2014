@@ -683,6 +683,26 @@ package body SPARK_Atree is
    function Is_Controlling_Actual (N : Node_Id) return Boolean
    is (Sinfo.Nodes.Is_Controlling_Actual (N));
 
+   -----------------------------
+   -- Is_Dispatching_Equality --
+   -----------------------------
+
+   function Is_Dispatching_Equality (N : Node_Id) return Boolean is
+      Subp : constant Entity_Id := Get_Called_Entity (N);
+      Ty   : constant Entity_Id :=
+        SPARK_Util.Subprograms.Find_Dispatching_Type (Subp);
+   begin
+      --  Primitive Boolean equality returns False for operands with different
+      --  tags. Other dispatching calls require a tag check, even if the
+      --  subprogram is named "=" (Ada RM 3.9.2(16)).
+
+      return
+        Present (Ty)
+        and then
+          SPARK_Util.Types.Get_User_Defined_Eq (Einfo.Utils.Base_Type (Ty))
+          = Subp;
+   end Is_Dispatching_Equality;
+
    -----------------
    -- Is_In_Range --
    -----------------
@@ -717,14 +737,6 @@ package body SPARK_Atree is
 
    function Is_OK_Static_Range (N : Node_Id) return Boolean
    renames Sem_Eval.Is_OK_Static_Range;
-
-   ------------------------
-   -- Is_Rewritten_Op_Eq --
-   ------------------------
-
-   function Is_Rewritten_Op_Eq (N : Node_Id) return Boolean
-   is (Nkind (N) = N_Function_Call
-       and then Nkind (Original_Node (N)) in N_Op_Eq | N_Op_Ne);
 
    --------------------------
    -- Is_Static_Expression --

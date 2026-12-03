@@ -24399,7 +24399,7 @@ package body Gnat2Why.Expr is
       --  constructing the expression:
       --  if x.tag = y.tag then f x y else false
 
-      if Selector = Dispatch and then Is_Rewritten_Op_Eq (Expr) then
+      if Selector = Dispatch and then Is_Dispatching_Equality (Expr) then
          declare
             Tags   : W_Expr_Array (1 .. 2);
             Tag_Id : Positive := 1;
@@ -24478,7 +24478,8 @@ package body Gnat2Why.Expr is
 
          --  Insert tag check if needed
 
-         if Selector = Dispatch and then not Is_Rewritten_Op_Eq (Expr) then
+         if Selector = Dispatch and then not Is_Dispatching_Equality (Expr)
+         then
             Prepend (Compute_Tag_Check (Expr, Params), T);
          end if;
 
