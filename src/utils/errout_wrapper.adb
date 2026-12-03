@@ -356,27 +356,54 @@ package body Errout_Wrapper is
            (if Msg.Explain_Code = EC_None
             then ""
             else " '[" & To_String (Msg.Explain_Code) & "']");
-         C           : Cursor := Msg.Names.First;
-      begin
-         Errout.Error_Msg_Sloc := Msg.Secondary_Loc;
-         if Has_Element (C) then
-            Errout.Error_Msg_Node_1 := Element (C);
-            Next (C);
-            if Has_Element (C) then
-               Errout.Error_Msg_Node_2 := Element (C);
-               Next (C);
-               if Has_Element (C) then
-                  Errout.Error_Msg_Node_3 := Element (C);
-                  Next (C);
-                  if Has_Element (C) then
-                     Errout.Error_Msg_Node_4 := Element (C);
-                     Next (C);
-                  end if;
-               --  ??? ideally would need to go up to 6
 
-               end if;
-            end if;
-         end if;
+         procedure Set (N : out Node_Id; C : in out Cursor);
+         --  Set node to the element pointed by the cursor and advance the
+         --  cursor afterwards.
+
+         ---------
+         -- Set --
+         ---------
+
+         procedure Set (N : out Node_Id; C : in out Cursor) is
+         begin
+            N := Element (C);
+            Next (C);
+         end Set;
+
+         C : Cursor := Msg.Names.First;
+      begin
+         --  Use as many error nodes as allowed by the frontend API;
+         --  a dummy loop is only here to enable conditional exits.
+
+         loop
+            exit when not Has_Element (C);
+            Set (Errout.Error_Msg_Node_1, C);
+
+            exit when not Has_Element (C);
+            Set (Errout.Error_Msg_Node_2, C);
+
+            exit when not Has_Element (C);
+            Set (Errout.Error_Msg_Node_3, C);
+
+            exit when not Has_Element (C);
+            Set (Errout.Error_Msg_Node_4, C);
+
+            exit when not Has_Element (C);
+            Set (Errout.Error_Msg_Node_5, C);
+
+            exit when not Has_Element (C);
+            Set (Errout.Error_Msg_Node_6, C);
+
+            --  Remaining nodes are silently ignored
+
+            exit;
+         end loop;
+
+         --  Likewise, pick secondary notation
+
+         Errout.Error_Msg_Sloc := Msg.Secondary_Loc;
+
          declare
             S          : constant String :=
               (if Cont then Cont_Prefix else Prefix)
