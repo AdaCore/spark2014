@@ -555,10 +555,10 @@ package Gnat2Why.Expr is
       Expr1, Expr2     : W_Term_Id;
       Constant_Address : Boolean := False) return W_Pred_Id
    with Pre => (if Constant_Address then Is_Access_Type (Ty));
-   --  Return a predicate stating that the (immutable) discriminants,
+   --  Return a predicate stating that tags, immutable discriminants, and
    --  array bounds of unconstrained types are equal in Expr1 and Expr2. If
    --  Constant_Address is True, also assume unchanged is_null fields for the
-   --  pointer, and the bounds and discriminants of the designated type.
+   --  pointer, and the tag, bounds, and discriminants of the designated type.
    --  This is used to assume that these parts are preserved by the borrow
    --  both in the borrower and in the borrowed expression.
 

@@ -13175,16 +13175,35 @@ package body Gnat2Why.Expr is
    is
       Result : W_Pred_Id;
    begin
-      if Is_Record_Type_In_Why (Ty)
-        and then Has_Discriminants (Ty)
-        and then not Is_Constrained (Ty)
-        and then not Has_Defaulted_Discriminants (Ty)
-      then
-         Result :=
-           New_Comparison
-             (Symbol => Why_Eq,
-              Left   => New_Discriminants_Access (Name => Expr1, Ty => Ty),
-              Right  => New_Discriminants_Access (Name => Expr2, Ty => Ty));
+      if Is_Record_Type_In_Why (Ty) then
+         Result := True_Pred;
+
+         if Has_Discriminants (Ty)
+           and then not Is_Constrained (Ty)
+           and then not Has_Defaulted_Discriminants (Ty)
+         then
+            Result :=
+              New_Comparison
+                (Symbol => Why_Eq,
+                 Left   => New_Discriminants_Access (Name => Expr1, Ty => Ty),
+                 Right  => New_Discriminants_Access (Name => Expr2, Ty => Ty));
+         end if;
+
+         --  Updating a tagged object cannot change its tag
+
+         if Is_Tagged_Type (Ty) then
+            Result :=
+              New_And_Pred
+                (Result,
+                 New_Comparison
+                   (Symbol => Why_Eq,
+                    Left   =>
+                      +New_Tag_Access
+                         (Domain => EW_Term, Name => +Expr1, Ty => Ty),
+                    Right  =>
+                      +New_Tag_Access
+                         (Domain => EW_Term, Name => +Expr2, Ty => Ty)));
+         end if;
       elsif Is_Array_Type (Ty) and then not Is_Constrained (Ty) then
          Result :=
            New_Bounds_Equality
@@ -13221,6 +13240,7 @@ package body Gnat2Why.Expr is
       else
          Result := True_Pred;
       end if;
+
       return Result;
    end New_Equality_Of_Preserved_Parts;
 
