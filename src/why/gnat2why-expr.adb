@@ -7430,32 +7430,45 @@ package body Gnat2Why.Expr is
                    Subp         => Inv_Subp));
       end if;
 
-      --  If Ty_Ext is tagged, assume that objects of dynamic type Ty_Ext have
-      --  an empty extension.
+      --  If Ty_Ext is tagged, its objects have a tag compatible with Ty_Ext.
+      --  Objects of dynamic type Ty_Ext also have an empty extension.
+      --  Concurrent types have no tag compatibility predicate, so skip this
+      --  property for them.
 
       if Is_Tagged_Type (Ty_Ext) then
          T :=
            New_And_Pred
-             (Left  => T,
-              Right =>
-                New_Conditional
-                  (Condition =>
-                     New_Comparison
-                       (Symbol => Why_Eq,
-                        Left   =>
-                          +New_Tag_Access
-                             (Domain => EW_Term, Name => +Expr, Ty => Ty_Ext),
-                        Right  => +E_Symb (Ty_Ext, WNE_Tag)),
-                   Then_Part =>
-                     New_Comparison
-                       (Symbol => Why_Eq,
-                        Left   =>
-                          +New_Ext_Access
-                             (Name =>
-                                New_Fields_Access
-                                  (Name => +Expr, Ty => Ty_Ext),
-                              Ty   => Ty_Ext),
-                        Right  => +E_Symb (Ty_Ext, WNE_Null_Extension))));
+             (Conjuncts =>
+                (T,
+                 (if Is_Concurrent_Type (Ty_Ext)
+                  then True_Pred
+                  else
+                    New_Call
+                      (Name => Get_Compatible_Tags_Predicate (Ty_Ext),
+                       Args =>
+                         (1 =>
+                            New_Tag_Access
+                              (Domain => EW_Term, Name => +Expr, Ty => Ty_Ext),
+                          2 => +E_Symb (Ty_Ext, WNE_Tag)),
+                       Typ  => EW_Bool_Type)),
+                 New_Conditional
+                   (Condition =>
+                      New_Comparison
+                        (Symbol => Why_Eq,
+                         Left   =>
+                           +New_Tag_Access
+                              (Domain => EW_Term, Name => +Expr, Ty => Ty_Ext),
+                         Right  => +E_Symb (Ty_Ext, WNE_Tag)),
+                    Then_Part =>
+                      New_Comparison
+                        (Symbol => Why_Eq,
+                         Left   =>
+                           +New_Ext_Access
+                              (Name =>
+                                 New_Fields_Access
+                                   (Name => +Expr, Ty => Ty_Ext),
+                               Ty   => Ty_Ext),
+                         Right  => +E_Symb (Ty_Ext, WNE_Null_Extension)))));
       end if;
 
       --  Compute dynamic invariant for its components
