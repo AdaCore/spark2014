@@ -4030,6 +4030,11 @@ package body Gnat2Why.Subprograms is
           not (Classwide_Post_List.Is_Empty
                and then Inherited_Post_List.Is_Empty)
       then
+         if Present (Get_Pragma (E, Pragma_Modifies)) then
+            Warning_Msg_N
+              (Warn_Modifies_Liskov, Get_Pragma (E, Pragma_Modifies));
+         end if;
+
          Pre_Assume :=
            New_Assume_Statement
              (Pred =>
