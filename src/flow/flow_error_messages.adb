@@ -4248,7 +4248,7 @@ package body Flow_Error_Messages is
                      & To_String (Obj.User_Message)));
             end if;
 
-            if Obj.CE /= "" then
+            if Obj.CE /= Null_Unbounded_String then
                My_Conts.Append
                  (Create
                     (Erroutc.SGR_Note
@@ -4257,7 +4257,8 @@ package body Flow_Error_Messages is
                      & To_String (Obj.CE)));
             end if;
 
-            if not Is_Suppressed and then Obj.Details /= "" then
+            if not Is_Suppressed and then Obj.Details /= Null_Unbounded_String
+            then
                My_Conts.Append
                  (Create
                     (Erroutc.SGR_Note
@@ -4266,7 +4267,7 @@ package body Flow_Error_Messages is
                      & Escape (To_String (Obj.Details))));
             end if;
 
-            if Obj.Explanation /= "" then
+            if Obj.Explanation /= Null_Unbounded_String then
                My_Conts.Append
                  (Create
                     (Erroutc.SGR_Note

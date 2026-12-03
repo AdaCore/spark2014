@@ -67,6 +67,9 @@ package body Errout_Wrapper is
    function To_JSON (M : Message) return JSON_Value;
    --  Transform message object into JSON (SARIF) message object
 
+   function To_JSON (Severity : Msg_Severity) return GNATCOLL.JSON.JSON_Value;
+   --  Return a JSON object (string) for the message severity
+
    function To_SARIF_Msg_Text
      (S : Unbounded_String; Contains_Placeholder : out Boolean) return String;
    --  Processes the string object to remove quoting with ''' and replacing &
@@ -763,10 +766,6 @@ package body Errout_Wrapper is
       return Result;
    end To_JSON;
 
-   -------------
-   -- To_JSON --
-   -------------
-
    function To_JSON (FPA : Failed_Prover_Answer) return JSON_Value is
       Result : constant JSON_Value := Create_Object;
    begin
@@ -794,8 +793,8 @@ package body Errout_Wrapper is
      (S : Unbounded_String; Contains_Placeholder : out Boolean) return String
    is
       Result  : Unbounded_String;
-      Counter : Integer := 0;
-      Index   : Integer := 1;
+      Counter : Natural := 0;
+      Index   : Positive := 1;
       Len     : constant Integer := Length (S);
    begin
       Contains_Placeholder := False;
@@ -1025,24 +1024,12 @@ package body Errout_Wrapper is
       end if;
    end Warning_Msg_N;
 
-   function "&" (M : Message; S : String) return Message is
-   begin
-      return
-        Message'
-          (Names         => M.Names,
-           Secondary_Loc => M.Secondary_Loc,
-           Explain_Code  => M.Explain_Code,
-           Msg           => M.Msg & S);
-   end "&";
-
    ---------------------------
    -- Add_Frontend_Messages --
    ---------------------------
 
    procedure Add_Frontend_Messages is
       use Erroutc;
-
-      E : Error_Msg_Id := First_Error_Msg;
 
       function Frontend_Severity (E : Error_Msg_Id) return Msg_Severity;
       --  Map the front-end message kind to its severity
@@ -1082,6 +1069,8 @@ package body Errout_Wrapper is
                return Severity_High;
          end case;
       end Frontend_Severity;
+
+      E : Error_Msg_Id := First_Error_Msg;
 
    begin
       --  Iterate primary messages via Next_Error_Msg (skips continuations and

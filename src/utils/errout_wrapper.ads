@@ -54,9 +54,6 @@ package Errout_Wrapper is
    --  * Check messages are for unproved VCs, and soundness-related flow
    --    analysis messages. Checks come with a priority low, medium or high.
 
-   function To_JSON (Severity : Msg_Severity) return GNATCOLL.JSON.JSON_Value;
-   --  Return a JSON object (string) for the message severity
-
    type Message is record
       Names         : Node_Lists.List;
       Secondary_Loc : Source_Ptr;
@@ -74,7 +71,8 @@ package Errout_Wrapper is
    package Message_Lists is new
      Ada.Containers.Indefinite_Doubly_Linked_Lists (Message, "=");
 
-   function "&" (M : Message; S : String) return Message;
+   function "&" (M : Message; S : String) return Message
+   is (M with delta Msg => M.Msg & S);
 
    type Suppression is (Warning, Check, None);
    type Suppressed_Message (Suppression_Kind : Suppression := None) is record
