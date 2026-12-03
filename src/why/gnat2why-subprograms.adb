@@ -1728,7 +1728,13 @@ package body Gnat2Why.Subprograms is
                      Effects_Append_Binder_To_Writes
                        (Eff, Ada_Ent_To_Why.Element (Symbol_Table, Entity));
 
-                     if Is_Local_Borrower (Entity) then
+                     --  Only reborrowing changes the predicted final value.
+                     --  Constant borrowers cannot be reborrowed, even though
+                     --  their designated objects can be modified.
+
+                     if Is_Local_Borrower (Entity)
+                       and then Ekind (Entity) /= E_Constant
+                     then
                         Effects_Append_To_Writes
                           (Eff, Get_Brower_At_End (Entity));
                      end if;
