@@ -1,25 +1,83 @@
+check_dispatch.adb:4:04: info: initialization of "V" proved
+check_dispatch.adb:7:19: info: assertion proved (CVC5: 1 VC)
+check_dispatch.adb:9:19: medium: assertion might fail
+check_dispatch.adb:11:19: medium: assertion might fail
+check_dispatch.adb:13:19: info: assertion proved (CVC5: 1 VC)
+check_dispatch.adb:15:19: info: assertion proved (CVC5: 1 VC)
+check_modifies.adb:8:19: info: assertion proved (CVC5: 1 VC)
+check_modifies.adb:10:19: info: assertion proved (CVC5: 1 VC)
+check_modifies.adb:11:19: medium: assertion might fail
+check_modifies.adb:13:19: info: assertion proved (CVC5: 1 VC)
+dispatch_contracts.adb:19:56: info: refined post proved (CVC5: 1 VC)
+dispatch_contracts.adb:19:60: warning: refined postcondition is not available at dispatching calls, even when it is visible and the controlling tag is known [dispatch-refined-post]
+dispatch_contracts.adb:25:22: info: refined post proved (CVC5: 1 VC)
+dispatch_contracts.adb:33:07: info: initialization of "V" proved
+dispatch_contracts.adb:36:22: info: assertion proved (CVC5: 1 VC)
+dispatch_contracts.adb:38:22: medium: assertion might fail [possible fix: postcondition of call at line 37 should mention X (for argument X)]
+dispatch_contracts.adb:40:22: info: assertion proved (CVC5: 1 VC)
+dispatch_contracts.adb:55:22: info: refined post proved (CVC5: 1 VC)
+dispatch_contracts.adb:62:22: info: refined post proved (CVC5: 1 VC)
+dispatch_contracts.ads:6:13: warning: specific contracts of side-effecting or volatile functions are not available at dispatching calls, even when the controlling tag is known [dispatch-specific-post]
+dispatch_contracts.ads:6:19: warning: unused variable "X"
+dispatch_contracts.ads:7:28: info: postcondition proved (CVC5: 1 VC)
+dispatch_contracts.ads:8:13: info: implicit aspect Always_Terminates on "Volatile_Read" has been proved, subprogram will terminate
+dispatch_contracts.ads:8:13: warning: specific contracts of side-effecting or volatile functions are not available at dispatching calls, even when the controlling tag is known [dispatch-specific-post]
+dispatch_contracts.ads:8:13: warning: volatile function "Volatile_Read" has no volatile effects
+dispatch_contracts.ads:8:28: warning: unused variable "X"
+dispatch_contracts.ads:9:33: info: postcondition proved (CVC5: 1 VC)
+dispatch_contracts.ads:10:13: info: implicit aspect Always_Terminates on "Pure_Read" has been proved, subprogram will terminate
+dispatch_contracts.ads:10:24: warning: unused variable "X"
+dispatch_contracts.ads:11:14: info: postcondition proved (CVC5: 1 VC)
+dispatch_contracts.ads:12:29: warning: unused variable "X"
+dispatch_contracts.ads:13:34: info: postcondition proved (CVC5: 1 VC)
+dispatch_contracts.ads:15:21: warning: unused initial value of "X"
+dispatch_contracts.ads:15:48: info: postcondition proved (Trivial: 1 VC)
+dispatch_contracts.ads:16:13: info: implicit aspect Always_Terminates on "Refined_Read" has been proved, subprogram will terminate
+dispatch_contracts.ads:16:27: warning: unused variable "X"
+dispatch_contracts.ads:16:62: info: postcondition proved (Trivial: 1 VC)
+dispatch_contracts.ads:18:14: warning: subprogram "Check_Refinement" has no effect
+dispatch_contracts.ads:21:13: warning: specific contracts of side-effecting or volatile functions are not available at dispatching calls, even when the controlling tag is known [dispatch-specific-post]
+dispatch_contracts.ads:21:28: warning: unused variable "X"
+dispatch_contracts.ads:22:20: info: complete contract cases proved (CVC5: 1 VC)
+dispatch_contracts.ads:22:39: info: contract case proved (CVC5: 1 VC; Trivial: 1 VC)
+dispatch_contracts.ads:27:13: warning: specific contracts of side-effecting or volatile functions are not available at dispatching calls, even when the controlling tag is known [dispatch-specific-post]
+dispatch_contracts.ads:27:28: warning: unused variable "X"
+dispatch_contracts.ads:28:20: info: data dependencies proved
+dispatch_contracts.ads:28:41: warning: unused initial value of "Count"
+dispatch_contracts.ads:29:13: warning: specific contracts of side-effecting or volatile functions are not available at dispatching calls, even when the controlling tag is known [dispatch-specific-post]
+dispatch_contracts.ads:29:27: warning: unused variable "X"
+dispatch_contracts.ads:30:13: warning: specific contracts of side-effecting or volatile functions are not available at dispatching calls, even when the controlling tag is known [dispatch-specific-post]
+dispatch_contracts.ads:30:23: warning: unused variable "X"
+dispatch_contracts.ads:31:20: info: data dependencies proved
+dispatch_contracts.ads:31:41: warning: unused initial value of "Count"
+dispatch_contracts.ads:32:14: info: postcondition proved (Trivial: 1 VC)
 operations.ads:9:06: info: for "X" at operations.ads:8
 operations.ads:9:06: info: modifies contract proved (CVC5: 2 VC)
 operations.ads:9:06: warning: aspect Modifies is ignored when checking that the specific contract implies the class-wide postcondition [modifies-liskov]
+operations.ads:9:06: warning: aspect Modifies is not available at dispatching calls, even when the controlling tag is known [dispatch-modifies]
 operations.ads:10:14: info: postcondition proved (CVC5: 1 VC)
 operations.ads:10:14: medium: postcondition might be weaker than class-wide postcondition
 operations.ads:14:06: info: for "X" at operations.ads:13
 operations.ads:14:06: info: modifies contract proved (CVC5: 2 VC)
 operations.ads:14:06: warning: aspect Modifies is ignored when checking that the specific contract implies the class-wide postcondition [modifies-liskov]
+operations.ads:14:06: warning: aspect Modifies is not available at dispatching calls, even when the controlling tag is known [dispatch-modifies]
 operations.ads:15:06: info: complete contract cases proved (CVC5: 1 VC)
 operations.ads:15:24: info: postcondition is stronger than class-wide postcondition (CVC5: 1 VC)
 operations.ads:15:25: info: contract case proved (CVC5: 1 VC; Trivial: 1 VC)
 operations.ads:16:20: info: postcondition proved (CVC5: 1 VC)
 operations.ads:21:06: info: for "X" at operations.ads:20
 operations.ads:21:06: info: modifies contract proved (CVC5: 2 VC)
+operations.ads:21:06: warning: aspect Modifies is not available at dispatching calls, even when the controlling tag is known [dispatch-modifies]
 operations.ads:22:20: info: postcondition proved (CVC5: 1 VC)
 operations.ads:25:06: info: for "X" at operations.ads:24
 operations.ads:25:06: info: modifies contract proved (CVC5: 2 VC)
+operations.ads:25:06: warning: aspect Modifies is not available at dispatching calls, even when the controlling tag is known [dispatch-modifies]
 operations.ads:26:14: info: postcondition proved (CVC5: 1 VC)
 operations.ads:31:14: info: postcondition is stronger than class-wide postcondition (CVC5: 1 VC)
 operations.ads:31:14: info: postcondition proved (CVC5: 1 VC)
 operations.ads:39:06: info: for "X" at operations.ads:38
 operations.ads:39:06: info: modifies contract proved (CVC5: 2 VC)
 operations.ads:39:06: warning: aspect Modifies is ignored when checking that the specific contract implies the class-wide postcondition [modifies-liskov]
+operations.ads:39:06: warning: aspect Modifies is not available at dispatching calls, even when the controlling tag is known [dispatch-modifies]
 operations.ads:40:14: info: postcondition proved (CVC5: 1 VC)
 operations.ads:40:14: medium: postcondition might be weaker than class-wide postcondition

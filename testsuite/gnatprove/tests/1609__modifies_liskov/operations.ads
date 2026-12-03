@@ -7,7 +7,7 @@ package Operations with SPARK_Mode, Elaborate_Body is
 
    procedure Specific_Post (X : in out Root) with
      Modifies => X.F,
-     Post => X.F = 0, -- @STRONGER_POST:FAIL
+     Post => X.F = 0, -- Modifies ignored in the Liskov check
      Post'Class => X.G = X'Old.G;
 
    procedure Cases (X : in out Root) with
@@ -37,5 +37,5 @@ package Operations with SPARK_Mode, Elaborate_Body is
 
    overriding procedure Specific_Post (X : in out Child) with
      Modifies => X.F,
-     Post => X.F = 0; -- @STRONGER_POST:FAIL
+     Post => X.F = 0; -- Modifies ignored in the Liskov check
 end Operations;

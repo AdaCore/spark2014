@@ -464,6 +464,9 @@ package VC_Kinds is
       Warn_Proof_Module_Cyclic,
       Warn_DIC_Ignored,
       Warn_Modifies_Liskov,
+      Warn_Dispatch_Specific_Post,
+      Warn_Dispatch_Refined_Post,
+      Warn_Dispatch_Modifies,
       Warn_Imprecise_Address,
       Warn_Imprecise_Align,
       Warn_Imprecise_Call,
@@ -1075,6 +1078,16 @@ package VC_Kinds is
          when Warn_Modifies_Liskov                            =>
            "aspect Modifies is ignored when checking that the specific "
            & "contract implies the class-wide postcondition",
+         when Warn_Dispatch_Specific_Post                     =>
+           "specific contracts of side-effecting or volatile functions "
+           & "are not available at dispatching calls, even when the "
+           & "controlling tag is known",
+         when Warn_Dispatch_Refined_Post                      =>
+           "refined postcondition is not available at dispatching calls, "
+           & "even when it is visible and the controlling tag is known",
+         when Warn_Dispatch_Modifies                          =>
+           "aspect Modifies is not available at dispatching calls, even "
+           & "when the controlling tag is known",
          when Warn_Imprecise_Address                          =>
            "address of object is not precisely known",
          when Warn_Imprecise_Align                            =>
