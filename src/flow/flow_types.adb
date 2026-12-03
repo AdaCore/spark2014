@@ -1033,8 +1033,6 @@ package body Flow_Types is
 
       R : Unbounded_String := Null_Unbounded_String;
 
-      --  Start of processing Flow_Id_To_String
-
    begin
       --  Return "Prefix.State" instead of just "State" for abstract states and
       --  "Prefix.Constituent" instead of "Constituent" for constituents whose

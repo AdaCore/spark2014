@@ -2210,8 +2210,6 @@ package body SPARK_Util is
          return False;
       end Aggr_Has_Relaxed_Init;
 
-      --  Start of processing Expr_Has_Relaxed_Init
-
    begin
       --  Scalar expressions are necessarily initialized as evaluating such an
       --  expression requires initialization.

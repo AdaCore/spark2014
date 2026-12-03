@@ -556,8 +556,6 @@ package body Flow_Refinement is
             else Projected (Projected.First));
       end Visible_View;
 
-      --  Start of processing of Up_Project
-
    begin
       --  First, up-project all globals to their most precise representation
       --  that is visible from Scope.

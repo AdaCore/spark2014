@@ -547,8 +547,6 @@ procedure Table_Generator is
       Close (File);
    end Produce_Violation_Errors_Table;
 
-   --  Start of processing for Table_Generator
-
 begin
    Produce_Flow_Checks_Table;
    Produce_Proof_Checks_Table;

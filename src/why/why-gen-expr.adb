@@ -1148,8 +1148,6 @@ package body Why.Gen.Expr is
       To_Split   : constant W_Type_Id :=
         EW_Split (To_Ent, Relaxed_Init => On_Wrapper);
 
-      --  Beginning of processing for Insert_Array_Conversion
-
    begin
       if To_Ent = From_Ent
         and then Is_Init_Wrapper_Type (From) = Is_Init_Wrapper_Type (To)

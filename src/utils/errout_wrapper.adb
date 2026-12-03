@@ -388,8 +388,6 @@ package body Errout_Wrapper is
          end;
       end Print_Msg;
 
-      --  Beginning of processing for Generic_Print_Result
-
    begin
       Print_Msg (Msg, Cont => False);
       for Cont of Continuations loop
@@ -510,8 +508,6 @@ package body Errout_Wrapper is
          Span     => Span,
          Msg      => Msg,
          others   => <>);
-
-      --  Beginning of processing for Error_Msg
 
    begin
       if Error_Entry then

@@ -3656,8 +3656,6 @@ package body Gnat2Why.Expr.Aggregates is
             end if;
          end Insert_Checks;
 
-         --  Start of processing of Insert_Check_For_Choices
-
       begin
          --  Compute Last_Uniq_Dim.
 
