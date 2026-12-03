@@ -9722,11 +9722,13 @@ package body Gnat2Why.Subprograms is
                            Domain => EW_Term);
                   begin
                      Result :=
-                       New_Equality_Of_Preserved_Parts
-                         (Ty               => Retysp (Etype (E)),
-                          Expr1            => +New_Old (+Expr, EW_Term),
-                          Expr2            => Expr,
-                          Constant_Address => True);
+                       New_And_Pred
+                         (Result,
+                          New_Equality_Of_Preserved_Parts
+                            (Ty               => Retysp (Etype (E)),
+                             Expr1            => +New_Old (+Expr, EW_Term),
+                             Expr2            => Expr,
+                             Constant_Address => True));
                      --  The designated value of the pointer might be modified,
                      --  but Ada forbids changing the address itself.
                   end;
