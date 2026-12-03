@@ -2715,12 +2715,26 @@ package body Flow_Error_Messages is
          Enclosing_Subp := Unique_Entity (Enclosing_Subp);
       end if;
 
+      --  Do not suggest fixes for contract implications, which are checked
+      --  independently of the subprogram body. This also avoids collecting
+      --  variables from the untyped aggregate used for Contract_Cases.
+
+      if Tag in VC_LSP_Kind then
+         return No_Message;
+
+      elsif Tag in VC_Postcondition | VC_Contract_Case
+        and then Present (Enclosing_Subp)
+        and then Is_Subprogram (Enclosing_Subp)
+        and then Has_Contracts (Enclosing_Subp, Pragma_Refined_Post)
+      then
+         return No_Message;
+
       --  Only attempt explanation when the node associated to the unproved
       --  check is an expression, an assignment or a procedure call (which are
       --  part of N_Subexpr). When it's a procedure call, only handle the case
       --  where the VC is a precondition check.
 
-      if Nkind (N) not in N_Subexpr | N_Assignment_Statement
+      elsif Nkind (N) not in N_Subexpr | N_Assignment_Statement
         and then
           (if Nkind (N) = N_Procedure_Call_Statement
            then Tag = VC_Precondition)
