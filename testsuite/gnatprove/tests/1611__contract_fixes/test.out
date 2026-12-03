@@ -1,0 +1,13 @@
+liskov.ads:6:22: warning: unused initial value of "X"
+liskov.ads:7:06: info: complete contract cases proved (CVC5: 1 VC)
+liskov.ads:7:24: medium: postcondition might be weaker than class-wide postcondition
+liskov.ads:7:25: info: contract case proved (CVC5: 1 VC; Trivial: 1 VC)
+liskov.ads:8:20: info: postcondition proved (CVC5: 1 VC)
+refined.adb:3:22: medium: refined postcondition might fail [possible fix: call at line 6 should mention X (for argument X) in a postcondition]
+refined.adb:6:07: warning: assuming "Set_Value" always terminates
+refined.adb:6:07: warning: no Always_Terminates aspect available for "Set_Value" [assumed-always-terminates]
+refined.adb:10:22: info: refined post proved (CVC5: 1 VC)
+refined.ads:8:22: info: initialization of "X" proved
+refined.ads:9:14: medium: postcondition might fail (e.g. when X = 1) [possible explanation: validity of the postcondition of "Update" should be implied by its refined postcondition]
+refined.ads:14:29: info: initialization of "X" proved
+refined.ads:15:14: medium: postcondition might fail [possible explanation: validity of the postcondition of "With_Function" should be implied by its refined postcondition]
