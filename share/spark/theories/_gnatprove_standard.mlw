@@ -182,6 +182,15 @@ module Compatible_Tags
   (* Objects of type T'Class also have type T'Class *)
   meta "remove_unused:dependency" axiom __compatible_tags_refl, predicate __compatible_tags
 
+  axiom __compatible_tags_antisymmetric :
+    forall tag1, tag2 : int
+      [__compatible_tags tag1 tag2, __compatible_tags tag2 tag1].
+      __compatible_tags tag1 tag2 /\ __compatible_tags tag2 tag1 ->
+      tag1 = tag2
+  (* Mutual compatibility implies equal tags. The multi-trigger requires
+     compatibility terms in both directions before instantiating the axiom. *)
+  meta "remove_unused:dependency" axiom __compatible_tags_antisymmetric, predicate __compatible_tags
+
   axiom __compatible_tags_transitive :
     forall tag1, tag2, tag3 : int.
       __compatible_tags tag2 tag1 ->

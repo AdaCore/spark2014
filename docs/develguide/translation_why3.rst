@@ -1705,8 +1705,8 @@ The notion of derivation class is represented through an abstract
    end
 
 This module also contains axioms which give useful properties of the
-derivation classes (``__compatible_tags`` is reflexive and transitive
-etc.). In addition to this general module, a specific
+derivation classes (``__compatible_tags`` is reflexive, transitive, and
+antisymmetric). In addition to this general module, a specific
 ``Compatible_Tags`` module is generated for the root of each
 tagged derivation tree. It contains axioms giving the value of the
 ``__compatible_tags`` predicate on each specific tag in the derivation
