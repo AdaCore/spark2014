@@ -930,6 +930,11 @@ package body VC_Kinds is
            "The Default_Initial_Condition of a type won't be assumed on "
            & "subcomponents initialized by default inside assertions and "
            & "contracts, but will still be available in regular code",
+         when Warn_Modifies_Liskov                            =>
+           "The Modifies aspect is ignored when checking that the specific "
+           & "contract implies the class-wide postcondition; preservation "
+           & "guarantees can be stated explicitly in Post when needed for "
+           & "this check",
          when Warn_Imprecise_Address                          =>
            "The address of objects is not precisely known if it is not "
            & "supplied through an address clause",
@@ -2806,6 +2811,8 @@ package body VC_Kinds is
          when Warn_Proof_Module_Cyclic                        =>
            "cyclic-dependency",
          when Warn_DIC_Ignored                                => "dic-ignored",
+         when Warn_Modifies_Liskov                            =>
+           "modifies-liskov",
          when Warn_Full_View_Visible                          =>
            "full-view-visible",
          when Warn_Imprecise_Address                          =>

@@ -1,0 +1,25 @@
+operations.ads:9:06: info: for "X" at operations.ads:8
+operations.ads:9:06: info: modifies contract proved (CVC5: 2 VC)
+operations.ads:9:06: warning: aspect Modifies is ignored when checking that the specific contract implies the class-wide postcondition [modifies-liskov]
+operations.ads:10:14: info: postcondition proved (CVC5: 1 VC)
+operations.ads:10:14: medium: postcondition might be weaker than class-wide postcondition
+operations.ads:14:06: info: for "X" at operations.ads:13
+operations.ads:14:06: info: modifies contract proved (CVC5: 2 VC)
+operations.ads:14:06: warning: aspect Modifies is ignored when checking that the specific contract implies the class-wide postcondition [modifies-liskov]
+operations.ads:15:06: info: complete contract cases proved (CVC5: 1 VC)
+operations.ads:15:24: info: postcondition is stronger than class-wide postcondition (CVC5: 1 VC)
+operations.ads:15:25: info: contract case proved (CVC5: 1 VC; Trivial: 1 VC)
+operations.ads:16:20: info: postcondition proved (CVC5: 1 VC)
+operations.ads:21:06: info: for "X" at operations.ads:20
+operations.ads:21:06: info: modifies contract proved (CVC5: 2 VC)
+operations.ads:22:20: info: postcondition proved (CVC5: 1 VC)
+operations.ads:25:06: info: for "X" at operations.ads:24
+operations.ads:25:06: info: modifies contract proved (CVC5: 2 VC)
+operations.ads:26:14: info: postcondition proved (CVC5: 1 VC)
+operations.ads:31:14: info: postcondition is stronger than class-wide postcondition (CVC5: 1 VC)
+operations.ads:31:14: info: postcondition proved (CVC5: 1 VC)
+operations.ads:39:06: info: for "X" at operations.ads:38
+operations.ads:39:06: info: modifies contract proved (CVC5: 2 VC)
+operations.ads:39:06: warning: aspect Modifies is ignored when checking that the specific contract implies the class-wide postcondition [modifies-liskov]
+operations.ads:40:14: info: postcondition proved (CVC5: 1 VC)
+operations.ads:40:14: medium: postcondition might be weaker than class-wide postcondition

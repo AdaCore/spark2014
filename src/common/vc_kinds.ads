@@ -463,6 +463,7 @@ package VC_Kinds is
       Warn_Contracts_Recursive,
       Warn_Proof_Module_Cyclic,
       Warn_DIC_Ignored,
+      Warn_Modifies_Liskov,
       Warn_Imprecise_Address,
       Warn_Imprecise_Align,
       Warn_Imprecise_Call,
@@ -1071,6 +1072,9 @@ package VC_Kinds is
          when Warn_DIC_Ignored                                =>
            "default initial condition on type & not available for proof in an "
            & "assertion context",
+         when Warn_Modifies_Liskov                            =>
+           "aspect Modifies is ignored when checking that the specific "
+           & "contract implies the class-wide postcondition",
          when Warn_Imprecise_Address                          =>
            "address of object is not precisely known",
          when Warn_Imprecise_Align                            =>
