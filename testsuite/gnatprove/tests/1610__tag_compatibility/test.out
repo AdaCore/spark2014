@@ -1,0 +1,7 @@
+tag_compatibility.adb:16:19: info: assertion proved (CVC5: 1 VC)
+tag_compatibility.adb:17:19: info: assertion proved (CVC5: 1 VC)
+tag_compatibility.adb:18:19: info: assertion proved (CVC5: 1 VC)
+tag_compatibility.adb:19:19: info: assertion proved (CVC5: 1 VC)
+tag_compatibility.adb:20:19: info: assertion proved (CVC5: 1 VC)
+tag_compatibility.adb:21:19: info: assertion proved (CVC5: 1 VC)
+tag_compatibility.adb:23:07: info: assertion proved (CVC5: 1 VC)
