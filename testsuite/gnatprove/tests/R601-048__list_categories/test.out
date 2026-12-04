@@ -208,18 +208,18 @@ incorrect-use-of-terminating - incorrect-use-of-terminating - incorrect use of p
 unsupported-abstract-state-part-of-concurrent-obj - unsupported-abstract-state-part-of-concurrent-obj - an abstract state marked as Part_Of a concurrent object - HIGH
 unsupported-access-attr-with-ownership-in-unsupported-context - unsupported-access-attr-with-ownership-in-unsupported-context - a reference to the "Access" attribute of an ownership type which does not occur directly inside an assignment statement, an object declaration, or a simple return statement - HIGH
 unsupported-access-conv - unsupported-access-conv - a conversion between access types with different designated types - HIGH
-unsupported-access-sub-protected - unsupported-access-sub-protected - an access-to-subprogram type designating a protected subprogram - HIGH
-unsupported-access-sub-traversal - unsupported-access-sub-traversal - an access-to-subprogram type designating a borrowing traversal function - HIGH
-unsupported-access-to-no-return-subp - unsupported-access-to-no-return-subp - an access-to-subprogram type designating a No_Return procedure - HIGH
-unsupported-access-to-relaxed-init-subp - unsupported-access-to-relaxed-init-subp - an access-to-subprogram type designating a subprogram annotated with Relaxed_Initialization - HIGH
 unsupported-access-to-subp-with-exc - unsupported-access-to-subp-with-exc - access attribute on a procedure which might raise exceptions - HIGH
+unsupported-access-to-no-return-subp - unsupported-access-to-no-return-subp - an access-to-subprogram type designating a No_Return procedure - HIGH
+unsupported-potentially-invalid-subp-access - unsupported-potentially-invalid-subp-access - an access to a subprogram annotated with Potentially_Invalid - HIGH
 unsupported-access-to-subp-with-prog-exit - unsupported-access-to-subp-with-prog-exit - access to procedure which might exit the program - HIGH
+unsupported-access-sub-protected - unsupported-access-sub-protected - an access-to-subprogram type designating a protected subprogram - HIGH
+unsupported-access-to-relaxed-init-subp - unsupported-access-to-relaxed-init-subp - an access-to-subprogram type designating a subprogram annotated with Relaxed_Initialization - HIGH
+unsupported-access-sub-traversal - unsupported-access-sub-traversal - an access-to-subprogram type designating a borrowing traversal function - HIGH
 unsupported-address-attr-in-unsupported-context - unsupported-address-attr-in-unsupported-context - a reference to the "Address" attribute occurring within a subtype indication, a range constraint, or a quantified expression - HIGH
 unsupported-aggregate-count-discriminant - unsupported-aggregate-count-discriminant - association for "Count_Discriminant" in "Aggregate" aspect - HIGH
 unsupported-alloc-with-type-constraints - unsupported-alloc-with-type-constraints - an uninitialized allocator whose subtype indication has a type constraint - HIGH
 unsupported-array-conv-different-size-modular-index - unsupported-array-conv-different-size-modular-index - a conversion between array types if some matching index types are modular types of different sizes - HIGH
 unsupported-array-conv-signed-modular-index - unsupported-array-conv-signed-modular-index - a conversion between array types if some matching index types are not both signed or both modular - HIGH
-unsupported-assert-and-cut-meet-inv - unsupported-assert-and-cut-meet-inv - a pragma Assert_And_Cut occurring immediately within a sequence of statements containing a Loop_Invariant - HIGH
 unsupported-at-unsupported-context - unsupported-at-unsupported-context - a reference to the "At" attribute in an unsupported context - HIGH
 unsupported-borrow-slice - unsupported-borrow-slice - a borrow of a (part of) a slice - HIGH
 unsupported-borrow-traversal-volatile - unsupported-borrow-traversal-volatile - a borrowing traversal function marked as a volatile function - HIGH
@@ -227,14 +227,13 @@ unsupported-constrained-classwide - unsupported-constrained-classwide - constrai
 unsupported-classwide-representation-value - unsupported-classwide-representation-value - a representation attribute on an object of classwide type - HIGH
 unsupported-classwide-with-predicate - unsupported-classwide-with-predicate - a subtype predicate on a classwide type - HIGH
 unsupported-complex-raise-expr-in-prec - unsupported-complex-raise-expr-in-prec - a raise expression occurring in a precondition, unless it is only used to change the reported error and can safely be interpreted as False - HIGH
-unsupported-continue-cross-inv - unsupported-continue-cross-inv - a continue statement preceding loop-invariant - HIGH
 unsupported-contract-on-derived-private-type - unsupported-contract-on-derived-private-type - a type contract (subtype predicate, default initial condition, or type invariant) on a private type whose full view is another private type - HIGH
 unsupported-conv-fixed-float - unsupported-conv-fixed-float - a conversion between a fixed-point type and a floating-point type - HIGH
 unsupported-conv-fixed-integer - unsupported-conv-fixed-integer - a conversion between a fixed-point type and an integer type when the small of the fixed-point type is neither an integer nor the reciprocal of an integer - HIGH
 unsupported-conv-float-modular-128 - unsupported-conv-float-modular-128 - a conversion between a floating point type and a modular type of size 128 - HIGH
 unsupported-conv-incompatible-fixed - unsupported-conv-incompatible-fixed - a conversion between fixed point types whose smalls are not "compatible" according to Ada RM G.2.3(21-24): the division of smalls is not an integer or the reciprocal of an integer - HIGH
 unsupported-cut-operation-context - unsupported-cut-operation-context - a call to the "By" or "So" function from the "SPARK.Cut_Operations" library in an unsupported context - HIGH
-unsupported-overlay-with-deep-object - unsupported-overlay-with-deep-object - overlay involving an object of an ownership type - HIGH
+unsupported-deep-object-declaration-outside-block - unsupported-deep-object-declaration-outside-block - a declaration of an object of an ownership type outside a block for declarations - HIGH
 unsupported-deep-value-in-delta-aggregate - unsupported-deep-value-in-delta-aggregate - delta aggregate with possible aliasing of component associations of an ownership type - HIGH
 unsupported-derived-interface - unsupported-derived-interface - interface derived from other interfaces - HIGH
 unsupported-destructor - unsupported-destructor - record type with a destructor - HIGH
@@ -243,17 +242,16 @@ unsupported-exceptional-cases-dispatch - unsupported-exceptional-cases-dispatch 
 unsupported-exceptional-cases-ownership - unsupported-exceptional-cases-ownership - procedure which might propagate exceptions with parameters of mode "in out" or "out" subjected to ownership which might not be passed by reference - HIGH
 unsupported-exit-cases-dispatch - unsupported-exit-cases-dispatch - aspect "Exit_Cases" on dispatching operations - HIGH
 unsupported-ext-aggregate-with-type-ancestor - unsupported-ext-aggregate-with-type-ancestor - an extension aggregate whose ancestor part is a subtype mark - HIGH
+unsupported-generic-in-hidden-private - unsupported-generic-in-hidden-private - instance of a generic unit declared in a package whose private part is hidden outside of this package - HIGH
+unsupported-generic-in-type-inv - unsupported-generic-in-type-inv - instance of a generic unit declared in a package containing a type with an invariant outside of this package - HIGH
 unsupported-extension-case-pattern-matching - unsupported-extension-case-pattern-matching - GNAT extension for case pattern matching - HIGH
 unsupported-gnat-ext-conditional-goto - unsupported-gnat-ext-conditional-goto - GNAT extension for conditional goto - HIGH
 unsupported-gnat-ext-conditional-raise - unsupported-gnat-ext-conditional-raise - GNAT extension for conditional raise - HIGH
 unsupported-gnat-ext-conditional-return - unsupported-gnat-ext-conditional-return - GNAT extension for conditional return - HIGH
 unsupported-gnat-ext-interpolated-string-literal - unsupported-gnat-ext-interpolated-string-literal - GNAT extension for interpolated string literals - HIGH
-unsupported-generic-in-hidden-private - unsupported-generic-in-hidden-private - instance of a generic unit declared in a package whose private part is hidden outside of this package - HIGH
-unsupported-generic-in-type-inv - unsupported-generic-in-type-inv - instance of a generic unit declared in a package containing a type with an invariant outside of this package - HIGH
-unsupported-goto-cross-inv - unsupported-goto-cross-inv - a goto statement occurring in a loop before the invariant which refers to a label occurring inside the loop but after the invariant - HIGH
 unsupported-hidden-private-relaxed-init - unsupported-hidden-private-relaxed-init - private type whose full view contains only subcomponents whose type is annotated with Relaxed_Initialization in a package whose private part is hidden for proof - HIGH
-unsupported-image-with-custom-put-image - unsupported-image-with-custom-put-image - a reference to the "Image" or "Img" attribute on a type with a user-defined Put_Image, including an inherited definition - HIGH
 unsupported-img-on-non-scalar - unsupported-img-on-non-scalar - a reference to the "Image" or "Img" attribute on a type or an object of a type which is not a scalar type - HIGH
+unsupported-image-with-custom-put-image - unsupported-image-with-custom-put-image - a reference to the "Image" or "Img" attribute on a type with a user-defined Put_Image, including an inherited definition - HIGH
 unsupported-incomplete-type-early-usage - unsupported-incomplete-type-early-usage - usage of incomplete type completed in package body outside of an access type declaration - HIGH
 unsupported-indexed-container-aggregate - unsupported-indexed-container-aggregate - an indexed container aggregate - HIGH
 unsupported-inherited-controlling-result-not-visible - unsupported-inherited-controlling-result-not-visible - tagged type with inherited primitive subprograms with controlling result and a hidden private extension or a private extension outside SPARK - HIGH
@@ -261,29 +259,32 @@ unsupported-inherited-primitive-not-visible - unsupported-inherited-primitive-no
 unsupported-iterated-element-association - unsupported-iterated-element-association - an iterated element association in a container aggregate - HIGH
 unsupported-iterator-in-component-assoc - unsupported-iterator-in-component-assoc - an iterated component association with an iterator specification ("for ... of") in an array aggregate - HIGH
 unsupported-limited-type-from-limited-with - unsupported-limited-type-from-limited-with - the use of an incomplete view of a type coming from a limited with - HIGH
-unsupported-loop-inv-and-handler - unsupported-loop-inv-and-handler - a loop invariant in a list of statements with an exception handler - HIGH
+unsupported-assert-and-cut-meet-inv - unsupported-assert-and-cut-meet-inv - a pragma Assert_And_Cut occurring immediately within a sequence of statements containing a Loop_Invariant - HIGH
+unsupported-continue-cross-inv - unsupported-continue-cross-inv - a continue statement preceding loop-invariant - HIGH
 unsupported-loop-inv-and-finally - unsupported-loop-inv-and-finally - a loop invariant in a list of statements with a finally section - HIGH
+unsupported-goto-cross-inv - unsupported-goto-cross-inv - a goto statement occurring in a loop before the invariant which refers to a label occurring inside the loop but after the invariant - HIGH
+unsupported-loop-inv-and-handler - unsupported-loop-inv-and-handler - a loop invariant in a list of statements with an exception handler - HIGH
+unsupported-loop-invariant-preceding-declaration - unsupported-loop-invariant-preceding-declaration - declaration of a non-scalar object, an object with an address clause, a package, or a subprogram before a loop invariant - HIGH
 unsupported-loop-with-iterator-filter - unsupported-loop-with-iterator-filter - a loop with an iterator filter in its parameter specification - HIGH
 unsupported-max-array-dimension - unsupported-max-array-dimension - an array type with more than 4 dimensions - HIGH
 unsupported-max-modulus - unsupported-max-modulus - a modular type with a modulus greater than 2 ** 128 - HIGH
 unsupported-mixed-array-deep-delta-aggr - unsupported-mixed-array-deep-delta-aggr - a delta aggregate mixing range and deep updates - HIGH
 unsupported-move-to-access-constant - unsupported-move-to-access-constant - a move operation occurring as part of an allocator or a conversion to an access-to-constant type which does not occur directly inside an assignment statement, an object declaration, or a simple return statement - HIGH
-unsupported-no-return-function - unsupported-no-return-function - a function annotated as No_Return - HIGH
-unsupported-non-static-attribute - unsupported-non-static-attribute - a reference to a non-static attribute - HIGH
+unsupported-multidim-iterator - unsupported-multidim-iterator - an iterator specification on a multidimensional array - HIGH
 unsupported-multiple-inheritance - unsupported-multiple-inheritance - subprogram inherited from multiple sources - HIGH
 unsupported-multiple-inheritance-mixed-spark-mode - unsupported-multiple-inheritance-mixed-spark-mode - a primitive operation which is implicitly inherited from several progenitor types in a tagged derivation, and for which two of these progenitors provide incompatible values for the SPARK mode of the inherited subprogram - HIGH
-unsupported-multidim-iterator - unsupported-multidim-iterator - an iterator specification on a multidimensional array - HIGH
 unsupported-mutably-tagged-type - unsupported-mutably-tagged-type - tagged type where "'Size'Class" has been specified - HIGH
+unsupported-no-return-function - unsupported-no-return-function - a function annotated as No_Return - HIGH
+unsupported-non-static-attribute - unsupported-non-static-attribute - a reference to a non-static attribute - HIGH
 unsupported-null-aggregate-in-branching-array-aggregate - unsupported-null-aggregate-in-branching-array-aggregate - a null aggregate which is a subaggregate of a multidimensional array aggregate with multiple associations - HIGH
-unsupported-loop-invariant-preceding-declaration - unsupported-loop-invariant-preceding-declaration - declaration of a non-scalar object, an object with an address clause, a package, or a subprogram before a loop invariant - HIGH
 unsupported-op-fixed-float - unsupported-op-fixed-float - a multiplication or division between a fixed-point and a floating-point value - HIGH
 unsupported-op-compatible-fixed - unsupported-op-compatible-fixed - a multiplication or division between different fixed-point types if the result is not in the "perfect result set" according to Ada RM G.2.3(21) - HIGH
 unsupported-overlay-uninitialized - unsupported-overlay-uninitialized - an object with an address clause which is not fully initialized at declaration - HIGH
+unsupported-overlay-with-deep-object - unsupported-overlay-with-deep-object - overlay involving an object of an ownership type - HIGH
 unsupported-overlay-with-package - unsupported-overlay-with-package - an overlay without Import in the same declarative part as a package declaration or body - HIGH
 unsupported-overlay-within-predicate - unsupported-overlay-within-predicate - a mutable overlay of a subcomponent of an object with a predicate - HIGH
 unsupported-overriding-with-precondition-discrepancy-hiding - unsupported-overriding-with-precondition-discrepancy-hiding - a dispatching primitive subprogram overriding with class-wide precondition inherited from a potentially hidden ancestor - HIGH
 unsupported-overriding-with-precondition-discrepancy-tagged-privacy - unsupported-overriding-with-precondition-discrepancy-tagged-privacy - a dispatching primitive subprogram overriding declared for a private untagged type with no specific precondition and a class-wide precondition inherited from ancestor - HIGH
-unsupported-deep-object-declaration-outside-block - unsupported-deep-object-declaration-outside-block - a declaration of an object of an ownership type outside a block for declarations - HIGH
 unsupported-potentially-invalid-eq - unsupported-potentially-invalid-eq - the primitive equality of a record type with the Potentially_Invalid aspect - HIGH
 unsupported-potentially-invalid-inherited-rep - unsupported-potentially-invalid-inherited-rep - a call to an inherited subprogram with a representation change for a potentially invalid parameter or result - HIGH
 unsupported-potentially-invalid-iterable - unsupported-potentially-invalid-iterable - a Potentially_Invalid aspect on a function associated to the aspect Iterable - HIGH
@@ -292,7 +293,6 @@ unsupported-potentially-invalid-part-of - unsupported-potentially-invalid-part-o
 unsupported-potentially-invalid-predicates - unsupported-potentially-invalid-predicates - a potentially invalid object with a part subject to predicates - HIGH
 unsupported-potentially-invalid-private - unsupported-potentially-invalid-private - a potentially invalid object with a part whose full view is not in SPARK - HIGH
 unsupported-potentially-invalid-relaxed - unsupported-potentially-invalid-relaxed - a potentially invalid object with a part annotated with relaxed initialization - HIGH
-unsupported-potentially-invalid-subp-access - unsupported-potentially-invalid-subp-access - an access to a subprogram annotated with Potentially_Invalid - HIGH
 unsupported-potentially-invalid-traversal - unsupported-potentially-invalid-traversal - a traversal function with a potentially invalid traversed parameter - HIGH
 unsupported-predicate-incompatible-views - unsupported-predicate-incompatible-views - predicates on the partial and full views of a private type with different SPARK modes or visibility for proof - HIGH
 unsupported-primitive-call-in-dic - unsupported-primitive-call-in-dic - a call to a primitive operation of a tagged type T occurring in the default initial condition of T with the type instance as a parameter - HIGH
@@ -323,13 +323,13 @@ unsupported-uu-tagged-comp - unsupported-uu-tagged-comp - a component of an unco
 [Violation categories]
 violation-access-constant - violation-access-constant - Access attribute of a named access-to-constant type whose prefix is not a constant part of an object - HIGH
 violation-access-expression - violation-access-expression - Access attribute on a complex expression - HIGH
-violation-access-function-with-side-effects - violation-access-function-with-side-effects - access to function with side effects - HIGH
 violation-access-no-root - violation-access-no-root - Access attribute of a path not rooted inside a parameter or standalone object - HIGH
-violation-access-subprogram-within-protected - violation-access-subprogram-within-protected - access to subprogram declared within a protected object - HIGH
-violation-access-subprogram-with-invariant - violation-access-subprogram-with-invariant - access-to-subprogram with a parameter or result requiring a type invariant check - HIGH
-violation-access-sub-with-globals - violation-access-sub-with-globals - access to subprogram with global effects - HIGH
 violation-access-to-dispatch-op - violation-access-to-dispatch-op - access to dispatching operation - HIGH
 violation-access-volatile-function - violation-access-volatile-function - access to volatile function - HIGH
+violation-access-sub-with-globals - violation-access-sub-with-globals - access to subprogram with global effects - HIGH
+violation-access-subprogram-with-invariant - violation-access-subprogram-with-invariant - access-to-subprogram with a parameter or result requiring a type invariant check - HIGH
+violation-access-function-with-side-effects - violation-access-function-with-side-effects - access to function with side effects - HIGH
+violation-access-subprogram-within-protected - violation-access-subprogram-within-protected - access to subprogram declared within a protected object - HIGH
 violation-address-of-non-object - violation-address-of-non-object - attribute Address of a non-object entity - HIGH
 violation-address-outside-address-clause - violation-address-outside-address-clause - attribute Address outside an attribute definition clause - HIGH
 violation-aggregate-globals - violation-aggregate-globals - subprogram associated to aspect Aggregate with dependency on globals - HIGH
@@ -342,8 +342,8 @@ violation-at-attribute-loop-invariant - violation-at-attribute-loop-invariant - 
 violation-backward-goto - violation-backward-goto - backward goto statement - HIGH
 violation-box-notation-without-init - violation-box-notation-without-init - box notation without default or relaxed initialization - HIGH
 violation-code-statement - violation-code-statement - code statement - HIGH
-violation-controlled-types - violation-controlled-types - controlled types - HIGH
 violation-container-aggregate - violation-container-aggregate - container aggregate whose type does not have the Container_Aggregates annotation - HIGH
+violation-controlled-types - violation-controlled-types - controlled types - HIGH
 violation-default-with-current-instance - violation-default-with-current-instance - default expression with current instance of enclosing type - HIGH
 violation-derived-untagged-with-tagged-full-view - violation-derived-untagged-with-tagged-full-view - deriving from type declared as untagged private - HIGH
 violation-discriminant-access - violation-discriminant-access - access discriminant - HIGH
@@ -378,25 +378,25 @@ violation-ownership-access-equality - violation-ownership-access-equality - equa
 violation-ownership-allocator-invalid-context - violation-ownership-allocator-invalid-context - allocator or call to allocating function not stored in object as part of assignment, declaration, or return statement - HIGH
 violation-ownership-allocator-uninitialized - violation-ownership-allocator-uninitialized - uninitialized allocator without default initialization - HIGH
 violation-ownership-anonymous-access-to-named - violation-ownership-anonymous-access-to-named - conversion from an anonymous access type to a named access type - HIGH
-violation-ownership-anonymous-part-of - violation-ownership-anonymous-part-of - anonymous access variable marked Part_Of a protected object - HIGH
+violation-ownership-anonymous-component - violation-ownership-anonymous-component - component of anonymous access type - HIGH
 violation-ownership-anonymous-object-context - violation-ownership-anonymous-object-context - object of anonymous access not declared immediately within a subprogram, entry, block, or extended return - HIGH
 violation-ownership-anonymous-object-init - violation-ownership-anonymous-object-init - uninitialized object of anonymous access type - HIGH
+violation-ownership-anonymous-part-of - violation-ownership-anonymous-part-of - anonymous access variable marked Part_Of a protected object - HIGH
 violation-ownership-anonymous-result - violation-ownership-anonymous-result - anonymous access type for result for non-traversal functions - HIGH
-violation-ownership-assign-to-expr - violation-ownership-assign-to-expr - assignment to a complex expression - HIGH
 violation-ownership-assign-to-constant - violation-ownership-assign-to-constant - assignment into a constant object - HIGH
+violation-ownership-assign-to-expr - violation-ownership-assign-to-expr - assignment to a complex expression - HIGH
 violation-ownership-borrow-of-constant - violation-ownership-borrow-of-constant - borrow of a constant object - HIGH
 violation-ownership-borrow-of-non-markable - violation-ownership-borrow-of-non-markable - borrow or observe of an expression which is not part of stand-alone object or parameter - HIGH
-violation-ownership-anonymous-component - violation-ownership-anonymous-component - component of anonymous access type - HIGH
 violation-ownership-deallocate-general - violation-ownership-deallocate-general - instance of Unchecked_Deallocation with a general access type - HIGH
 violation-ownership-different-branches - violation-ownership-different-branches - observe of a conditional or case expression with branches rooted in different objects - HIGH
 violation-ownership-duplicate-aggregate-value - violation-ownership-duplicate-aggregate-value - duplicate value of a type with ownership - HIGH
-violation-ownership-loop-entry-old-at-copy - violation-ownership-loop-entry-old-at-copy - prefix of Loop_Entry, Old, or At attribute introducing aliasing - HIGH
-violation-ownership-loop-entry-old-at-traversal - violation-ownership-loop-entry-old-at-traversal - traversal function call as a prefix of Loop_Entry, Old, or At attribute - HIGH
 violation-ownership-move-constant-part - violation-ownership-move-constant-part - access-to-constant part of an object as source of move - HIGH
 violation-ownership-move-in-declare - violation-ownership-move-in-declare - move in declare expression - HIGH
 violation-ownership-move-not-name - violation-ownership-move-not-name - expression as source of move - HIGH
 violation-ownership-move-traversal-call - violation-ownership-move-traversal-call - call to a traversal function as source of move - HIGH
 violation-ownership-reborrow - violation-ownership-reborrow - observed or borrowed expression which does not have the left-hand side as a root - HIGH
+violation-ownership-loop-entry-old-at-copy - violation-ownership-loop-entry-old-at-copy - prefix of Loop_Entry, Old, or At attribute introducing aliasing - HIGH
+violation-ownership-loop-entry-old-at-traversal - violation-ownership-loop-entry-old-at-traversal - traversal function call as a prefix of Loop_Entry, Old, or At attribute - HIGH
 violation-ownership-storage-pool - violation-ownership-storage-pool - access type with Storage_Pool - HIGH
 violation-ownership-tagged-extension - violation-ownership-tagged-extension - owning component of tagged extension - HIGH
 violation-ownership-volatile - violation-ownership-volatile - observe, move, or borrow of volatile object - HIGH
