@@ -14613,11 +14613,12 @@ package body Gnat2Why.Expr is
       --  Start of processing for Get_Aggregate_Elements
 
       begin
-         --  We call the dynamic invariant of Comp_Type in the logic
-         --  function to compute the guards. Add its variable to Variables.
+         --  Only initialization guards use the dynamic invariant's inputs
 
-         Variables_In_Dynamic_Invariant
-           (Comp_Type, Variables, Scop => Current_Subp);
+         if Has_Relaxed_Init (Comp_Type) or else Relaxed_Init then
+            Variables_In_Dynamic_Invariant
+              (Comp_Type, Variables, Scop => Current_Subp);
+         end if;
 
          --  In the case of a delta aggregate, add the prefix to be
          --  a parameter to the logic function.
@@ -15734,16 +15735,12 @@ package body Gnat2Why.Expr is
                         To   => Get_Type (+Read)));
                end;
 
-            --  Use the split form of the component type for the
-            --  comparison to avoid introducing unnecessary
-            --  conversions whenever possible (see Type_Of_Node). For this
-            --  to be correct, we need to guard the axiom so that
-            --  Arg_Val is always in the appropriate type.
-            --  We generate:
-            --    is_initialized (arr (indexes)) /\
-            --    let tmp = arg_val in
-            --      dyn_prop tmp ->
-            --      to_base (arr (indexes)) = tmp
+            --  Compare values in their representation to avoid conversions.
+            --  Scalar projections require a representation range guard:
+            --  dynamic subtype bounds can themselves be axiom parameters.
+            --  Initialization is guarded separately by the dynamic invariant,
+            --  which can include user predicates. Wrapped arguments preserve
+            --  their initialization flags through equality.
 
             else
                declare
@@ -15763,6 +15760,12 @@ package body Gnat2Why.Expr is
                      Is_Init := +Compute_Is_Initialized
                        (Comp_Type, +Read, Params, EW_Pred,
                         Exclude_Components => Relaxed);
+                     if not Skip_Guards then
+                        Is_Init := New_Conditional
+                          (Condition => Compute_Dynamic_Invariant
+                             (Expr => Value, Ty => Comp_Type, Params => Params),
+                           Then_Part => Is_Init);
+                     end if;
                   end if;
 
                   Read := Insert_Simple_Conversion
@@ -15773,25 +15776,28 @@ package body Gnat2Why.Expr is
                                           Left   => Read,
                                           Right  => Value);
 
-                  if not Skip_Guards then
+                  if not Skip_Guards
+                    and then Is_Scalar_Type (Comp_Type)
+                    and then not Is_Standard_Boolean_Type (Comp_Type)
+                    and then not Is_Init_Wrapper_Type (Get_Type (+Value))
+                  then
                      declare
-                        Dyn_Prop : constant W_Pred_Id :=
-                          Compute_Dynamic_Invariant
-                            (Expr   => Value,
-                             Ty     => Comp_Type,
-                             Params => Params);
+                        Base_Ty : constant Type_Kind_Id :=
+                          Get_Base_Of_Type (Comp_Type);
                      begin
                         Prop := New_Conditional
-                          (Condition => Dyn_Prop,
+                          (Condition => New_Call
+                             (Name => Range_Pred_Name (Base_Ty),
+                              Args => (1 => +Insert_Simple_Conversion
+                                (Expr => Value,
+                                 To => Base_Why_Type_No_Bool (Base_Ty)))),
                            Then_Part => Prop);
                      end;
                   end if;
 
-                  return New_And_Pred
-                    (Left  => Binding_For_Temp
-                       (Tmp     => Value,
-                        Context => Prop),
-                     Right => Is_Init);
+                  return Binding_For_Temp
+                    (Tmp => Value,
+                     Context => New_And_Pred (Left => Prop, Right => Is_Init));
                end;
             end if;
          end Constrain_Value_At_Index;

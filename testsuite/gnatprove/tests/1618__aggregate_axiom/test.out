@@ -1,0 +1,6 @@
+modular_aggr.adb:4:14: warning: subprogram "Check" has no effect
+modular_aggr.adb:7:15: info: range check proved (CVC5: 2 VC)
+modular_aggr.adb:9:16: info: implicit aspect Always_Terminates on "First" has been proved, subprogram will terminate
+modular_aggr.adb:14:22: high: assertion might fail (e.g. when Lower = 1 and Upper = 1 and Value = 1)
+modular_aggr.adb:14:39: info: range check proved (CVC5: 2 VC)
+modular_aggr.adb:17:04: info: precondition proved (CVC5: 2 VC)
