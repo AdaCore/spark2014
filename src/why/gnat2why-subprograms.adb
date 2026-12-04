@@ -11014,6 +11014,46 @@ package body Gnat2Why.Subprograms is
       if Is_Dispatching_Operation (E)
         and then not Is_Hidden_Dispatching_Operation (E)
       then
+         if Ekind (E) = E_Procedure then
+            --  Compatibility axioms for procedures expose their specific
+            --  postconditions and contract cases, but not Modifies.
+
+            if Present (Get_Pragma (E, Pragma_Modifies)) then
+               Warning_Msg_N
+                 (Warn_Dispatch_Modifies, Get_Pragma (E, Pragma_Modifies));
+            end if;
+
+            --  Dispatching procedure calls do not use refined postconditions,
+            --  even where the refinement is visible and the tag is known.
+            --  A refinement does not supply a class-wide guarantee for
+            --  arbitrary overriding operations.
+
+            if Entity_Body_In_SPARK (E)
+              and then Has_Contracts (E, Pragma_Refined_Post)
+            then
+               Warning_Msg_N
+                 (Warn_Dispatch_Refined_Post,
+                  Get_Location_For_Aspect (E, Pragma_Refined_Post));
+            end if;
+
+         --  Unlike pure functions, side-effecting and volatile functions have
+         --  no compatibility axioms to expose their specific contracts at
+         --  dispatching calls, even when the controlling tag is known.
+
+         elsif Is_Function_With_Side_Effects (E)
+           or else Has_Pragma_Volatile_Function (E)
+         then
+            if Has_Contracts (E, Pragma_Postcondition)
+              or else Has_Contracts (E, Pragma_Contract_Cases)
+              or else Present (Get_Pragma (E, Pragma_Modifies))
+              or else
+                (Entity_Body_In_SPARK (E)
+                 and then Has_Contracts (E, Pragma_Refined_Post))
+            then
+               Warning_Msg_N (Warn_Dispatch_Specific_Post, E);
+            end if;
+         end if;
+
          Dispatch_Th :=
            Open_Theory
              (WF_Context,

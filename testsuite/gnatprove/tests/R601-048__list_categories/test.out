@@ -155,6 +155,9 @@ contracts-recursive - contracts-recursive - Explicit and implicit postconditions
 cyclic-dependency - cyclic-dependency - A subprogram is part of a dependency cycle with other entities; the explicit and implicit postconditions of mutually dependent functions as well as their definition for recursive expression functions cannot be used on calls from these entities if they occur inside assertions and contracts - EASY
 dic-ignored - dic-ignored - The Default_Initial_Condition of a type won't be assumed on subcomponents initialized by default inside assertions and contracts, but will still be available in regular code - EASY
 modifies-liskov - modifies-liskov - The Modifies aspect is ignored when checking that the specific contract implies the class-wide postcondition; preservation guarantees can be stated explicitly in Post when needed for this check - EASY
+dispatch-specific-post - dispatch-specific-post - Dispatching calls to side-effecting or volatile functions use class-wide contracts but cannot use the selected operation's specific contracts, even when the controlling tag is known - EASY
+dispatch-refined-post - dispatch-refined-post - Refined_Post is not used at dispatching calls, even when it is visible and the controlling tag is known - EASY
+dispatch-modifies - dispatch-modifies - Dispatching calls do not use the selected operation's Modifies aspect, even when the controlling tag is known - EASY
 imprecise-address - imprecise-address - The address of objects is not precisely known if it is not supplied through an address clause - EASY
 imprecise-align - imprecise-align - The alignment of an object might not be known for proof if it is not supplied through an attribute definition clause - EASY
 imprecise-call - imprecise-call - The behavior of a call might not be known by SPARK and handled in an imprecise way; its precondition might be impossible to prove and nothing will be known about its result - EASY

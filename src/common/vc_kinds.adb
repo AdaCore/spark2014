@@ -935,6 +935,16 @@ package body VC_Kinds is
            & "contract implies the class-wide postcondition; preservation "
            & "guarantees can be stated explicitly in Post when needed for "
            & "this check",
+         when Warn_Dispatch_Specific_Post                     =>
+           "Dispatching calls to side-effecting or volatile functions use "
+           & "class-wide contracts but cannot use the selected operation's "
+           & "specific contracts, even when the controlling tag is known",
+         when Warn_Dispatch_Refined_Post                      =>
+           "Refined_Post is not used at dispatching calls, even when it is "
+           & "visible and the controlling tag is known",
+         when Warn_Dispatch_Modifies                          =>
+           "Dispatching calls do not use the selected operation's Modifies "
+           & "aspect, even when the controlling tag is known",
          when Warn_Imprecise_Address                          =>
            "The address of objects is not precisely known if it is not "
            & "supplied through an address clause",
@@ -2813,6 +2823,12 @@ package body VC_Kinds is
          when Warn_DIC_Ignored                                => "dic-ignored",
          when Warn_Modifies_Liskov                            =>
            "modifies-liskov",
+         when Warn_Dispatch_Specific_Post                     =>
+           "dispatch-specific-post",
+         when Warn_Dispatch_Refined_Post                      =>
+           "dispatch-refined-post",
+         when Warn_Dispatch_Modifies                          =>
+           "dispatch-modifies",
          when Warn_Full_View_Visible                          =>
            "full-view-visible",
          when Warn_Imprecise_Address                          =>
