@@ -24,7 +24,9 @@
 ------------------------------------------------------------------------------
 
 with Ada.Characters.Handling;        use Ada.Characters.Handling;
+with Ada.Containers.Indefinite_Hashed_Maps;
 with Ada.Strings;
+with Ada.Strings.Hash;
 with Ada.Strings.Unbounded;          use Ada.Strings.Unbounded;
 with Ada.Text_IO;  --  For debugging, to print info before raising an exception
 with Checks;                         use Checks;
@@ -39,6 +41,7 @@ with Flow_Refinement;                use Flow_Refinement;
 with Flow_Utility;                   use Flow_Utility;
 with Flow_Utility.Initialization;    use Flow_Utility.Initialization;
 with GNAT.Source_Info;
+with GNATCOLL.Hash.Blake3;           use GNATCOLL.Hash.Blake3;
 with GNATCOLL.Symbols;               use GNATCOLL.Symbols;
 with Gnat2Why_Args;
 with Gnat2Why.Data_Decomposition;    use Gnat2Why.Data_Decomposition;
@@ -115,6 +118,18 @@ package body Gnat2Why.Expr is
    --    * Special case for the Standard__String module: see
    --      why-gen-arrays.adb:Declare_Unconstrained_Array
    --    * handling of the attributes: Transform_Attr in this file.
+
+   package Name_Count_Maps is new
+     Ada.Containers.Indefinite_Hashed_Maps
+       (Key_Type        => String,
+        Element_Type    => Positive,
+        Hash            => Ada.Strings.Hash,
+        Equivalent_Keys => "=");
+
+   String_Literal_Counts : Name_Count_Maps.Map;
+   --  Number of string literals already named for a given content-based name.
+   --  The name of the entity being translated is part of that name, so the
+   --  map is implicitly scoped to that entity.
 
    -----------------------
    -- Local Subprograms --
@@ -952,6 +967,12 @@ package body Gnat2Why.Expr is
    --     want to prove it;
    --   * A predicate Result which is the translation of Assertion when we
    --     want to assume it.
+
+   function Name_For_String_Literal (Expr : Node_Id) return String
+   with Pre => Present (Current_Subp) and then E_Module (Expr) = Why_Empty;
+   --  Return a name for the module introduced for the string literal Expr,
+   --  based on the entity currently being translated and on the value of the
+   --  literal. A rank distinguishes occurrences with the same base name.
 
    function Transform_String_Literal
      (N : Node_Id; Domain : EW_Domain; Params : Transformation_Params)
@@ -28216,6 +28237,68 @@ package body Gnat2Why.Expr is
    end Transform_Statements_And_Declarations;
 
    ------------------------------
+   -- Name_For_String_Literal --
+   ------------------------------
+
+   function Name_For_String_Literal (Expr : Node_Id) return String is
+
+      function Content_Digest return String;
+      --  Hash the character codes so that wide characters are preserved
+
+      --------------------
+      -- Content_Digest --
+      --------------------
+
+      function Content_Digest return String is
+         Ctx : Blake3_Context;
+      begin
+         --  Aggregates of a string type also reach this routine. Use a
+         --  separate base name for them and distinguish them by rank.
+
+         if Nkind (Expr) /= N_String_Literal then
+            return "aggregate";
+         end if;
+
+         declare
+            Str : constant String_Id := Strval (Expr);
+         begin
+            Ctx.Init_Hash_Context;
+            for I in 1 .. String_Length (Str) loop
+               Ctx.Update_Hash_Context
+                 (Char_Code'Image (Get_String_Char (Str, I)));
+            end loop;
+            return Ctx.Hash_Digest (1 .. 12);
+         end;
+      end Content_Digest;
+
+      Base : constant String :=
+        Get_Module_Name (E_Module (Current_Subp))
+        & "__string_literal_"
+        & Content_Digest;
+
+      Position : Name_Count_Maps.Cursor;
+      Inserted : Boolean;
+
+   begin
+      String_Literal_Counts.Insert
+        (Key      => Base,
+         New_Item => 1,
+         Position => Position,
+         Inserted => Inserted);
+
+      if Inserted then
+         return Base;
+      else
+         String_Literal_Counts (Position) :=
+           String_Literal_Counts (Position) + 1;
+         return
+           Base
+           & "_"
+           & Trimi (Positive'Image (String_Literal_Counts (Position)), ' ');
+      end if;
+   end Name_For_String_Literal;
+
+   ------------------------------
    -- Transform_String_Literal --
    ------------------------------
 
@@ -28274,7 +28357,7 @@ package body Gnat2Why.Expr is
                        B_Ent  => Null_Entity_Name,
                        others => <>)));
             Name    : constant String :=
-              New_Temp_Identifier ("String_Literal");
+              Lower_Case_First (Name_For_String_Literal (Expr));
             Id      : constant W_Identifier_Id :=
               New_Identifier (Ada_Node => N, Name => Name, Typ => Why_Type);
             Th      : Theory_UC;
