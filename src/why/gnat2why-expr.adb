@@ -7634,8 +7634,11 @@ package body Gnat2Why.Expr is
                            Pred_Name : constant W_Identifier_Id :=
                              New_Identifier
                                (Name   =>
-                                  New_Temp_Identifier
-                                    (Base_Name => "dynamic_invariant"),
+                                  Full_Name (Des_Ty)
+                                  & (if Relaxed_Init
+                                     then To_String (WNE_Init_Wrapper_Suffix)
+                                     else "")
+                                  & "__dynamic_invariant",
                                 Module => New_Preds_Module,
                                 Typ    => EW_Bool_Type);
                         begin
