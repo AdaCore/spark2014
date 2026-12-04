@@ -814,7 +814,8 @@ package body SPARK_Definition is
            and then In_SPARK (Expected_Des_Ty)
            and then Retysp (Actual_Des_Ty) /= Retysp (Expected_Des_Ty)
          then
-            Mark_Unsupported (Lim_Access_Conv, Expression);
+            Mark_Unsupported
+              (Lim_Access_Conv_Different_Designated_Types, Expression);
          end if;
 
       --  The Handler annotation can be used to annotate access-to-subprograms
@@ -2016,18 +2017,11 @@ package body SPARK_Definition is
 
       if Inherited.Length >= 2 then
          declare
-            Names  : Node_Lists.List := [Id];
-            Msg    : Unbounded_String := To_Unbounded_String ("&");
-            First  : Boolean := True;
-            Reason : Unsupported_Kind := Lim_Multiple_Inheritance_Interfaces;
-            Ty     : Type_Kind_Id;
+            Names : Node_Lists.List := [Id];
+            Msg   : Unbounded_String := To_Unbounded_String ("&");
+            First : Boolean := True;
+            Ty    : Type_Kind_Id;
          begin
-            --  Reason for the check depends on whether the parent subprogram
-            --  came from interfaces only or not. When the primitive does not
-            --  come from the parent, Alias still points to one of the
-            --  inherited interface primitives, so we completely scan the
-            --  inherited primitives to figure it out.
-
             for Anc_Id of Inherited loop
                if First then
                   First := False;
@@ -2036,9 +2030,6 @@ package body SPARK_Definition is
                end if;
                Ty := Find_Dispatching_Type_Full_View (Anc_Id);
                Names.Append (Ty);
-               if not Is_Interface (Ty) then
-                  Reason := VC_Kinds.Lim_Multiple_Inheritance_Root;
-               end if;
             end loop;
             pragma Assert (Names.Length = Inherited.Length + 1);
 
@@ -2046,7 +2037,7 @@ package body SPARK_Definition is
             --  is implicitly inherited.
 
             Mark_Unsupported
-              (Kind     => Reason,
+              (Kind     => Lim_Multiple_Inheritance,
                N        => Current_Marked_Entity,
                Cont_Msg =>
                  Create
@@ -2773,9 +2764,9 @@ package body SPARK_Definition is
                   --  an exception handler.
 
                   if In_Handled then
-                     Mark_Unsupported (Lim_Loop_Inv_And_Handler, N);
+                     Mark_Unsupported (Lim_Loop_Invariant_Handler, N);
                   elsif Under_Finally then
-                     Mark_Unsupported (Lim_Loop_Inv_And_Finally, N);
+                     Mark_Unsupported (Lim_Loop_Invariant_Finally, N);
                   end if;
                elsif Nkind (N) = N_Label then
                   Goto_Labels.Insert (Entity (Identifier (N)));
@@ -2796,14 +2787,26 @@ package body SPARK_Definition is
 
                         Loop_Entity_Set.Include (Defining_Entity (N));
                      else
-                        Mark_Unsupported (Lim_Object_Before_Inv, N);
+                        Mark_Unsupported
+                          (Lim_Loop_Invariant_Preceding_Declaration,
+                           N,
+                           Msg =>
+                             "non-scalar object or object with address clause"
+                             & " declared before"
+                             & " loop-invariant");
                      end if;
 
                   when N_Package_Declaration                        =>
-                     Mark_Unsupported (Lim_Package_Before_Inv, N);
+                     Mark_Unsupported
+                       (Lim_Loop_Invariant_Preceding_Declaration,
+                        N,
+                        Msg => "nested packages before loop-invariant");
 
                   when N_Subprogram_Declaration | N_Subprogram_Body =>
-                     Mark_Unsupported (Lim_Subprogram_Before_Inv, N);
+                     Mark_Unsupported
+                       (Lim_Loop_Invariant_Preceding_Declaration,
+                        N,
+                        Msg => "nested subprogram before loop-invariant");
 
                   --  Go inside if, case, extended return statements and
                   --  nested loops to check for absence of non-scalar
@@ -2889,7 +2892,7 @@ package body SPARK_Definition is
                      --  Reject goto statements crossing loop invariants
 
                      if Goto_Labels.Contains (Entity (Name (N))) then
-                        Mark_Unsupported (Lim_Goto_Cross_Inv, N);
+                        Mark_Unsupported (Lim_Loop_Invariant_Goto, N);
                      end if;
 
                   when N_Continue_Statement                         =>
@@ -2907,7 +2910,7 @@ package body SPARK_Definition is
 
                      if Loop_Entity_Of_Continue_Statement (N) = Loop_Entity
                      then
-                        Mark_Unsupported (Lim_Continue_Cross_Inv, N);
+                        Mark_Unsupported (Lim_Loop_Invariant_Continue, N);
                      end if;
 
                   when others                                       =>
@@ -2934,7 +2937,7 @@ package body SPARK_Definition is
               and then not Is_Pragma (N, Pragma_Loop_Variant)
             loop
                if Is_Pragma_Assert_And_Cut (N) then
-                  Mark_Unsupported (Lim_Assert_And_Cut_Meet_Inv, N);
+                  Mark_Unsupported (Lim_Loop_Invariant_Assert_And_Cut, N);
                end if;
                Next (N);
             end loop;
@@ -3116,7 +3119,8 @@ package body SPARK_Definition is
                --  respect to overridden Empty and Add_* primitives.
 
                if not Has_Aggregate_Annotation (Etype (N)) then
-                  Mark_Violation (Vio_Container_Aggregate, N);
+                  Mark_Violation
+                    (Vio_Container_Aggregate_Missing_Annotation, N);
                else
                   declare
                      Annot : constant Aggregate_Annotation :=
@@ -3375,7 +3379,7 @@ package body SPARK_Definition is
             if not Is_Discrete_Type
                      (Unchecked_Full_Type (Etype (Expression (N))))
             then
-               Mark_Unsupported (Lim_Extension_Case_Pattern_Matching, N);
+               Mark_Unsupported (Lim_GNAT_Ext_Case_Pattern_Matching, N);
             else
                Mark (Expression (N));
                Mark_List (Alternatives (N));
@@ -4642,7 +4646,8 @@ package body SPARK_Definition is
                  and then
                    Is_Function_With_Side_Effects (Get_Called_Entity (Expr))
                then
-                  Mark_Violation (Vio_Target_Name_In_Call_With_Side_Effets, N);
+                  Mark_Violation
+                    (Vio_Target_Name_In_Call_With_Side_Effects, N);
                end if;
             end;
 
@@ -5072,9 +5077,15 @@ package body SPARK_Definition is
             --  a deep type.
 
             if Is_Deep (Etype (E)) then
-               Mark_Unsupported (Lim_Deep_Object_With_Addr, Address);
+               Mark_Unsupported
+                 (Lim_Overlay_With_Ownership,
+                  Address,
+                  Msg => "address clause on an object of an ownership type");
             elsif Is_Deep (Etype (Aliased_Object)) then
-               Mark_Unsupported (Lim_Overlay_With_Deep_Object, Address);
+               Mark_Unsupported
+                 (Lim_Overlay_With_Ownership,
+                  Address,
+                  Msg => "overlay with an object of an ownership type");
             end if;
 
             --  A write through an overlay must preserve predicates on
@@ -6013,7 +6024,7 @@ package body SPARK_Definition is
               or else not Has_Scalar_Type (Etype (P))
             then
                Mark_Unsupported
-                 (Lim_Img_On_Non_Scalar, N, Name => Get_Name_String (Aname));
+                 (Lim_Image_On_Non_Scalar, N, Name => Get_Name_String (Aname));
 
             elsif Has_Custom_Image (Etype (P)) then
                Mark_Unsupported
@@ -6247,12 +6258,11 @@ package body SPARK_Definition is
                      null;
                   elsif Nkind (P) /= N_Function_Call then
                      Mark_Violation
-                       (Vio_Ownership_Loop_Entry_Old_Copy,
+                       (Vio_Ownership_Snapshot_Aliasing,
                         P,
                         Msg      =>
                           Violation_Message
-                            (Vio_Ownership_Loop_Entry_Old_Copy,
-                             Name => Astring),
+                            (Vio_Ownership_Snapshot_Aliasing, Name => Astring),
                         Cont_Msg =>
                           "call a deep copy function for "
                           & Pretty_Source_Name (Etype (P))
@@ -6262,11 +6272,11 @@ package body SPARK_Definition is
 
                   elsif Is_Traversal_Function_Call (P) then
                      Mark_Violation
-                       (Vio_Ownership_Loop_Entry_Old_Traversal,
+                       (Vio_Ownership_Snapshot_Traversal,
                         P,
                         Msg =>
                           Violation_Message
-                            (Vio_Ownership_Loop_Entry_Old_Traversal,
+                            (Vio_Ownership_Snapshot_Traversal,
                              Name => Astring));
                   end if;
                end;
@@ -6344,7 +6354,7 @@ package body SPARK_Definition is
                   --  currently.
 
                   elsif Is_Dispatching_Operation (Subp) then
-                     Mark_Violation (Vio_Access_To_Dispatch_Op, N);
+                     Mark_Violation (Vio_Access_Subprogram_Dispatching, N);
 
                   --  Functions with side effects, volatile functions and
                   --  subprograms declared within a protected object have
@@ -6355,13 +6365,15 @@ package body SPARK_Definition is
                     and then Is_Function_With_Side_Effects (Subp)
                     and then not Has_Handler_Annotation (Etype (N))
                   then
-                     Mark_Violation (Vio_Access_Function_With_Side_Effects, N);
+                     Mark_Violation
+                       (Vio_Access_Subprogram_With_Side_Effects, N);
 
                   elsif Ekind (Subp) = E_Function
                     and then Is_Volatile_Function (Subp)
                     and then not Has_Handler_Annotation (Etype (N))
                   then
-                     Mark_Violation (Vio_Access_Volatile_Function, N);
+                     Mark_Violation
+                       (Vio_Access_Subprogram_Volatile_Function, N);
 
                   elsif Within_Protected_Type (Subp) then
                      Mark_Violation
@@ -6371,31 +6383,32 @@ package body SPARK_Definition is
                   --  a special handling at call.
 
                   elsif Has_Aspect (Subp, Aspect_Relaxed_Initialization) then
-                     Mark_Unsupported (Lim_Access_To_Relaxed_Init_Subp, N);
+                     Mark_Unsupported (Lim_Access_Subprogram_Relaxed_Init, N);
 
                   --  Subprograms annotated with potentially invalid need
                   --  a special handling at call.
 
                   elsif Has_Aspect (Subp, Aspect_Potentially_Invalid) then
-                     Mark_Unsupported (Lim_Potentially_Invalid_Subp_Access, N);
+                     Mark_Unsupported
+                       (Lim_Access_Subprogram_Potentially_Invalid, N);
 
                   --  No_Return procedures can not be stored inside access
                   --  types.
 
                   elsif No_Return (Subp) then
-                     Mark_Unsupported (Lim_Access_To_No_Return_Subp, N);
+                     Mark_Unsupported (Lim_Access_Subprogram_No_Return, N);
 
                   --  Subprograms which might raise exceptions can not be
                   --  stored inside access types.
 
                   elsif Has_Exceptional_Contract (Subp) then
-                     Mark_Unsupported (Lim_Access_To_Subp_With_Exc, N);
+                     Mark_Unsupported (Lim_Access_Subprogram_Exceptions, N);
 
                   --  Subprograms which might exit the program can not be
                   --  stored inside access types.
 
                   elsif Has_Program_Exit (Subp) then
-                     Mark_Unsupported (Lim_Access_To_Subp_With_Prog_Exit, N);
+                     Mark_Unsupported (Lim_Access_Subprogram_Program_Exit, N);
 
                   --  Subprograms with an exit cases contract necessarily
                   --  allow abnormal return.
@@ -6436,7 +6449,8 @@ package body SPARK_Definition is
                              or else not Globals.Inputs.Is_Empty
                              or else not Globals.Outputs.Is_Empty
                            then
-                              Mark_Violation (Vio_Access_Sub_With_Globals, N);
+                              Mark_Violation
+                                (Vio_Access_Subprogram_With_Globals, N);
                            end if;
                         end;
                      end if;
@@ -7048,7 +7062,11 @@ package body SPARK_Definition is
             if Present (Obj) then
                case Ekind (Obj) is
                   when Formal_Kind =>
-                     Mark_Unsupported (Lim_Protected_Operation_Of_Formal, N);
+                     Mark_Unsupported
+                       (Lim_Protected_Operation_Object,
+                        N,
+                        Msg =>
+                          "call to operation of a formal protected parameter");
                      return;
 
                   --  Accept external calls prefixed with library-level objects
@@ -7058,14 +7076,21 @@ package body SPARK_Definition is
 
                   when E_Component =>
                      Mark_Unsupported
-                       (Lim_Protected_Operation_Of_Component, N);
+                       (Lim_Protected_Operation_Object,
+                        N,
+                        Msg =>
+                          "call to operation of a component of a protected"
+                          & " type");
                      return;
 
                   when others      =>
                      raise Program_Error;
                end case;
             else
-               Mark_Unsupported (Lim_Protected_Operation_Of_Expression, N);
+               Mark_Unsupported
+                 (Lim_Protected_Operation_Object,
+                  N,
+                  Msg => "call to operation of a dereference");
                return;
             end if;
          end;
@@ -7080,7 +7105,10 @@ package body SPARK_Definition is
             if Present (Obj) then
                case Ekind (Obj) is
                   when Formal_Kind =>
-                     Mark_Unsupported (Lim_Suspension_On_Formal, N);
+                     Mark_Unsupported
+                       (Lim_Suspension_Object,
+                        N,
+                        Msg => "suspension on a formal parameter");
                      return;
 
                   --  Suspension on library-level objects is fine
@@ -7092,7 +7120,10 @@ package body SPARK_Definition is
                      raise Program_Error;
                end case;
             else
-               Mark_Unsupported (Lim_Suspension_On_Expression, N);
+               Mark_Unsupported
+                 (Lim_Suspension_Object,
+                  N,
+                  Msg => "suspension on a dereference");
                return;
             end if;
          end;
@@ -8701,7 +8732,11 @@ package body SPARK_Definition is
             elsif Ekind (Id) in E_Subprogram_Type
               and then Invariant_Check_Needed (Etype (Id))
             then
-               Mark_Violation (Vio_Access_Sub_Return_Type_With_Inv, Id);
+               Mark_Violation
+                 (Vio_Access_Subprogram_With_Invariant,
+                  Id,
+                  Msg =>
+                    "access-to-subprogram returning a type with invariants");
             end if;
 
             --  Go over the global objects accessed by Id to make sure that
@@ -9491,7 +9526,11 @@ package body SPARK_Definition is
                elsif Ekind (Id) in E_Subprogram_Type
                  and then Invariant_Check_Needed (Etype (Formal))
                then
-                  Mark_Violation (Vio_Access_Sub_Formal_With_Inv, Formal);
+                  Mark_Violation
+                    (Vio_Access_Subprogram_With_Invariant,
+                     Formal,
+                     Msg =>
+                       "formal with type invariants in access-to-subprogram");
 
                --  Parameters of mode IN OUT or OUT subjected to ownership are
                --  not supported on procedures with exceptional contracts
@@ -10344,7 +10383,7 @@ package body SPARK_Definition is
                    (not Is_Integer_Type (From)
                     and then not Is_System_Address_Type (Base_Retysp (From)))
                then
-                  Mark_Violation (Vio_UC_To_Access_From, E);
+                  Mark_Violation (Vio_UC_To_Access_Invalid_Source, E);
                elsif Is_Access_Type (To)
                  and then not Is_Access_Constant (To)
                  and then not Is_General_Access_Type (To)
@@ -10871,13 +10910,8 @@ package body SPARK_Definition is
 
                Kind :=
                  (if Bad_Intermediate
-                  then
-                    (if Is_In_Potentially_Hidden_Private (Full)
-                     then Lim_Inherited_Prim_From_Hidden_Part
-                     else Lim_Inherited_Prim_From_SPARK_Off)
-                  elsif Is_In_Potentially_Hidden_Private (Full)
-                  then Lim_Inherited_Controlling_Result_From_Hidden_Part
-                  else Lim_Inherited_Controlling_Result_From_SPARK_Off);
+                  then Lim_Inherited_Primitive_Not_Visible
+                  else Lim_Inherited_Controlling_Result_Not_Visible);
 
                if not Bad_Subprograms.Is_Empty then
                   declare
@@ -10895,6 +10929,20 @@ package body SPARK_Definition is
                      Mark_Unsupported
                        (Kind,
                         E,
+                        Msg      =>
+                          (if Bad_Intermediate
+                           then
+                             "tagged type with primitive subprograms inherited"
+                             & " from a type declared in a "
+                             & (if Is_In_Potentially_Hidden_Private (Full)
+                                then "hidden private part"
+                                else "private part with SPARK_Mode Off")
+                           else
+                             "tagged type with inherited primitive subprograms"
+                             & " with controlling result and "
+                             & (if Is_In_Potentially_Hidden_Private (Full)
+                                then "hidden private extension"
+                                else "private extension outside SPARK")),
                         Cont_Msg =>
                           Errout_Wrapper.Create
                             (Msg   =>
@@ -11288,7 +11336,7 @@ package body SPARK_Definition is
                         --  as it is unclear wether we should do discriminant
                         --  checks for them or not.
 
-                        Mark_Unsupported (Lim_Constrained_Classwide, E);
+                        Mark_Unsupported (Lim_Classwide_Constrained, E);
 
                      when others                         =>
                         raise Program_Error;
@@ -11798,7 +11846,10 @@ package body SPARK_Definition is
                if Has_Discriminants (Retysp (Specific_Type))
                  and then Is_Constrained (Retysp (Specific_Type))
                then
-                  Mark_Unsupported (Lim_Class_Attr_Of_Constrained_Type, E);
+                  Mark_Unsupported
+                    (Lim_Classwide_Constrained,
+                     E,
+                     Msg => "attribute ""Class"" of a constrained type");
 
                --  Predicates are not supported on classwide subtypes as
                --  classwide types are often identified to the associated
@@ -11916,12 +11967,18 @@ package body SPARK_Definition is
                            if Found and then Full /= N_Full then
                               if Has_Hidden_Private_Part (Scop) then
                                  Mark_Unsupported
-                                   (Lim_Predicate_With_Different_Visibility,
-                                    E);
+                                   (Lim_Predicate_Incompatible_Views,
+                                    E,
+                                    Msg =>
+                                      "type with predicates with different"
+                                      & " visibility");
                               else
                                  Mark_Unsupported
-                                   (Lim_Predicate_With_Different_SPARK_Mode,
-                                    E);
+                                   (Lim_Predicate_Incompatible_Views,
+                                    E,
+                                    Msg =>
+                                      "type with predicates with different"
+                                      & " SPARK_Mode values");
                               end if;
                               exit;
                            end if;
@@ -12248,7 +12305,7 @@ package body SPARK_Definition is
 
                      if Is_Access_Protected_Subprogram_Type (Base_Type (E))
                      then
-                        Mark_Unsupported (Lim_Access_Sub_Protected, E);
+                        Mark_Unsupported (Lim_Access_Subprogram_Protected, E);
 
                      --  Borrowing traversal functions need a pledge, we do not
                      --  support storing them into an access for now.
@@ -12258,7 +12315,7 @@ package body SPARK_Definition is
                          Is_Anonymous_Access_Object_Type (Etype (Profile))
                        and then not Is_Access_Constant (Etype (Profile))
                      then
-                        Mark_Unsupported (Lim_Access_Sub_Traversal, E);
+                        Mark_Unsupported (Lim_Access_Subprogram_Traversal, E);
 
                      --  Mark the profile type
 
@@ -12604,7 +12661,9 @@ package body SPARK_Definition is
             if Has_Element (Cu) then
                if not Violation_Detected then
                   Check_No_Relaxed_Init_Part
-                    (E, N => E, Kind => Vio_Relaxed_Init_Part_Generic);
+                    (E,
+                     N    => E,
+                     Kind => Vio_Relaxed_Init_Part_Of_Restricted_Type);
                end if;
                Requires_No_Relaxed_Init_Check.Delete (Cu);
             end if;
@@ -13962,13 +14021,28 @@ package body SPARK_Definition is
       --  Raise violations on cases disallowed by the RM
 
       if Is_Tagged_Type (Rep_Ty) then
-         Mark_Violation (Vio_Potentially_Invalid_Part_Tagged, N);
+         Mark_Violation
+           (Vio_Potentially_Invalid_Part_Type,
+            N,
+            Msg => "potentially invalid object with a part of a tagged type");
       elsif Is_Access_Type (Rep_Ty) then
-         Mark_Violation (Vio_Potentially_Invalid_Part_Access, N);
+         Mark_Violation
+           (Vio_Potentially_Invalid_Part_Type,
+            N,
+            Msg => "potentially invalid object with a part of an access type");
       elsif Is_Concurrent_Type (Rep_Ty) then
-         Mark_Violation (Vio_Potentially_Invalid_Part_Concurrent, N);
+         Mark_Violation
+           (Vio_Potentially_Invalid_Part_Type,
+            N,
+            Msg =>
+              "potentially invalid object with a part of a concurrent type");
       elsif Is_Unchecked_Union (Rep_Ty) then
-         Mark_Violation (Vio_Potentially_Invalid_Part_Unchecked_Union, N);
+         Mark_Violation
+           (Vio_Potentially_Invalid_Part_Type,
+            N,
+            Msg =>
+              "potentially invalid object with a part of an Unchecked_Union "
+              & "type");
 
       --  Also disallow types with an ownership annotation
 

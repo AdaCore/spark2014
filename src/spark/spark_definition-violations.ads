@@ -107,14 +107,17 @@ private package SPARK_Definition.Violations is
    procedure Mark_Unsupported
      (Kind     : Unsupported_Kind;
       N        : Node_Id;
+      Msg      : String := "";
       Names    : Node_Lists.List := Node_Lists.Empty;
       Name     : String := "";
       Cont_Msg : Message := No_Message)
    with
      Global => (Output => Violation_Detected, Input => Current_SPARK_Pragma);
    --  Mark node N as an unsupported SPARK construct. An error message is
-   --  issued if current SPARK_Mode is On. Cont_Msg is a continuous message
-   --  when specified.
+   --  issued if current SPARK_Mode is On. If Msg is supplied, use it instead
+   --  of the general message for Kind. Cont_Msg is a continuation message
+   --  when specified. The root cause uses the general message for Kind, as
+   --  Msg may contain references to elements in Names.
 
    procedure Mark_Incorrect_Use_Of_Annotation
      (Kind        : Incorrect_Annotation_Kind;

@@ -588,14 +588,13 @@ package VC_Kinds is
 
       Vio_Access_Constant,
       Vio_Access_Expression,
-      Vio_Access_Function_With_Side_Effects,
+      Vio_Access_Subprogram_With_Side_Effects,
       Vio_Access_No_Root,
       Vio_Access_Subprogram_Within_Protected,
-      Vio_Access_Sub_Formal_With_Inv,
-      Vio_Access_Sub_Return_Type_With_Inv,
-      Vio_Access_Sub_With_Globals,
-      Vio_Access_To_Dispatch_Op,
-      Vio_Access_Volatile_Function,
+      Vio_Access_Subprogram_With_Invariant,
+      Vio_Access_Subprogram_With_Globals,
+      Vio_Access_Subprogram_Dispatching,
+      Vio_Access_Subprogram_Volatile_Function,
       Vio_Address_Of_Non_Object,
       Vio_Address_Outside_Address_Clause,
       Vio_Aggregate_Globals,
@@ -609,7 +608,7 @@ package VC_Kinds is
       Vio_Box_Notation_Without_Init,
       Vio_Code_Statement,
       Vio_Controlled_Types,
-      Vio_Container_Aggregate,
+      Vio_Container_Aggregate_Missing_Annotation,
       Vio_Default_With_Current_Instance,
       Vio_Derived_Untagged_With_Tagged_Full_View,
       Vio_Discriminant_Access,
@@ -656,8 +655,8 @@ package VC_Kinds is
       Vio_Ownership_Deallocate_General,
       Vio_Ownership_Different_Branches,
       Vio_Ownership_Duplicate_Aggregate_Value,
-      Vio_Ownership_Loop_Entry_Old_Copy,
-      Vio_Ownership_Loop_Entry_Old_Traversal,
+      Vio_Ownership_Snapshot_Aliasing,
+      Vio_Ownership_Snapshot_Traversal,
       Vio_Ownership_Move_Constant_Part,
       Vio_Ownership_Move_In_Declare,
       Vio_Ownership_Move_Not_Name,
@@ -665,22 +664,19 @@ package VC_Kinds is
       Vio_Ownership_Reborrow,
       Vio_Ownership_Storage_Pool,
       Vio_Ownership_Tagged_Extension,
-      Vio_Ownership_Traversal_Extended_Return,
       Vio_Ownership_Volatile,
       Vio_Potentially_Invalid_Dispatch,
       Vio_Potentially_Invalid_Invariant,
       Vio_Potentially_Invalid_Overlay,
-      Vio_Potentially_Invalid_Part_Access,
-      Vio_Potentially_Invalid_Part_Concurrent,
-      Vio_Potentially_Invalid_Part_Tagged,
-      Vio_Potentially_Invalid_Part_Unchecked_Union,
+      Vio_Potentially_Invalid_Part_Type,
       Vio_Potentially_Invalid_Scalar,
       Vio_Predicate_Volatile,
       Vio_Program_Exit_Outputs,
       Vio_Real_Root,
       Vio_Relaxed_Init_Dispatch,
       Vio_Relaxed_Init_Initialized_Prefix,
-      Vio_Relaxed_Init_Part_Generic, --  Any of the three following kinds
+      Vio_Relaxed_Init_Part_Of_Restricted_Type,
+      --  Deferred check without its original context
       Vio_Relaxed_Init_Part_Of_Tagged,
       Vio_Relaxed_Init_Part_Of_Unchecked_Union,
       Vio_Relaxed_Init_Part_Of_Volatile,
@@ -691,7 +687,7 @@ package VC_Kinds is
       Vio_Structural_Instantiation,
       Vio_Subp_Variant_Structural,
       Vio_Tagged_Extension_Local,
-      Vio_Target_Name_In_Call_With_Side_Effets,
+      Vio_Target_Name_In_Call_With_Side_Effects,
       Vio_Tasking_Configuration,
       Vio_Tasking_Synchronized_Comp,
       Vio_Tasking_Uninitialized_Concurrent,
@@ -699,7 +695,7 @@ package VC_Kinds is
       Vio_UC_From_Access,
       Vio_UC_To_Access,
       Vio_UC_To_Access_Components,
-      Vio_UC_To_Access_From,
+      Vio_UC_To_Access_Invalid_Source,
       Vio_Unsupported_Attribute,
       Vio_Unsupported_Pragma,
       Vio_Use_Of_Rejected_Entity,
@@ -719,36 +715,34 @@ package VC_Kinds is
 
       Lim_Abstract_State_Part_Of_Concurrent_Obj,
       Lim_Access_Attr_With_Ownership_In_Unsupported_Context,
-      Lim_Access_Conv,
-      Lim_Access_Sub_Protected,
-      Lim_Access_Sub_Traversal,
-      Lim_Access_To_No_Return_Subp,
-      Lim_Access_To_Relaxed_Init_Subp,
-      Lim_Access_To_Subp_With_Exc,
-      Lim_Access_To_Subp_With_Prog_Exit,
+      Lim_Access_Conv_Different_Designated_Types,
+      Lim_Access_Subprogram_Protected,
+      Lim_Access_Subprogram_Traversal,
+      Lim_Access_Subprogram_No_Return,
+      Lim_Access_Subprogram_Relaxed_Init,
+      Lim_Access_Subprogram_Exceptions,
+      Lim_Access_Subprogram_Program_Exit,
       Lim_Address_Attr_In_Unsupported_Context,
       Lim_Aggregate_Count_Discriminant,
       Lim_Alloc_With_Type_Constraints,
       Lim_Array_Conv_Different_Size_Modular_Index,
       Lim_Array_Conv_Signed_Modular_Index,
-      Lim_Assert_And_Cut_Meet_Inv,
+      Lim_Loop_Invariant_Assert_And_Cut,
       Lim_At_Unsupported_Context,
       Lim_Borrow_Slice,
-      Lim_Borrow_Traversal_First_Param,
       Lim_Borrow_Traversal_Volatile,
-      Lim_Class_Attr_Of_Constrained_Type,
+      Lim_Classwide_Constrained,
       Lim_Classwide_Representation_Value,
       Lim_Classwide_With_Predicate,
       Lim_Complex_Raise_Expr_In_Prec,
-      Lim_Constrained_Classwide,
-      Lim_Continue_Cross_Inv,
+      Lim_Loop_Invariant_Continue,
       Lim_Contract_On_Derived_Private_Type,
       Lim_Conv_Fixed_Float,
       Lim_Conv_Fixed_Integer,
       Lim_Conv_Float_Modular_128,
       Lim_Conv_Incompatible_Fixed,
       Lim_Cut_Operation_Context,
-      Lim_Deep_Object_With_Addr,
+      Lim_Overlay_With_Ownership,
       Lim_Deep_Value_In_Delta_Aggregate,
       Lim_Derived_Interface,
       Lim_Destructor,
@@ -757,28 +751,26 @@ package VC_Kinds is
       Lim_Exceptional_Cases_Ownership,
       Lim_Exit_Cases_Dispatch,
       Lim_Ext_Aggregate_With_Type_Ancestor,
-      Lim_Extension_Case_Pattern_Matching,
+      Lim_GNAT_Ext_Case_Pattern_Matching,
       Lim_GNAT_Ext_Conditional_Goto,
       Lim_GNAT_Ext_Conditional_Raise,
       Lim_GNAT_Ext_Conditional_Return,
       Lim_GNAT_Ext_Interpolated_String_Literal,
       Lim_Generic_In_Hidden_Private,
       Lim_Generic_In_Type_Inv,
-      Lim_Goto_Cross_Inv,
+      Lim_Loop_Invariant_Goto,
       Lim_Hidden_Private_Relaxed_Init,
       Lim_Image_With_Custom_Put_Image,
-      Lim_Img_On_Non_Scalar,
+      Lim_Image_On_Non_Scalar,
       Lim_Incomplete_Type_Early_Usage,
       Lim_Indexed_Container_Aggregate,
-      Lim_Inherited_Controlling_Result_From_Hidden_Part,
-      Lim_Inherited_Controlling_Result_From_SPARK_Off,
-      Lim_Inherited_Prim_From_Hidden_Part,
-      Lim_Inherited_Prim_From_SPARK_Off,
+      Lim_Inherited_Controlling_Result_Not_Visible,
+      Lim_Inherited_Primitive_Not_Visible,
       Lim_Iterated_Element_Association,
       Lim_Iterator_In_Component_Assoc,
       Lim_Limited_Type_From_Limited_With,
-      Lim_Loop_Inv_And_Handler,
-      Lim_Loop_Inv_And_Finally,
+      Lim_Loop_Invariant_Handler,
+      Lim_Loop_Invariant_Finally,
       Lim_Loop_With_Iterator_Filter,
       Lim_Max_Array_Dimension,
       Lim_Max_Modulus,
@@ -786,23 +778,20 @@ package VC_Kinds is
       Lim_Move_To_Access_Constant,
       Lim_No_Return_Function,
       Lim_Non_Static_Attribute,
-      Lim_Multiple_Inheritance_Interfaces,
+      Lim_Multiple_Inheritance,
       Lim_Multiple_Inheritance_Mixed_SPARK_Mode,
-      Lim_Multiple_Inheritance_Root,
       Lim_Multidim_Iterator,
       Lim_Mutably_Tagged_Type,
       Lim_Null_Aggregate_In_Branching_Array_Aggregate,
-      Lim_Object_Before_Inv,
+      Lim_Loop_Invariant_Preceding_Declaration,
       Lim_Op_Fixed_Float,
       Lim_Op_Incompatible_Fixed,
       Lim_Overlay_Uninitialized,
-      Lim_Overlay_With_Deep_Object,
       Lim_Overlay_With_Package,
       Lim_Overlay_Within_Predicate,
       Lim_Overriding_With_Precondition_Discrepancy_Hiding,
       Lim_Overriding_With_Precondition_Discrepancy_Tagged_Privacy,
       Lim_Deep_Object_Declaration_Outside_Block,
-      Lim_Package_Before_Inv,
       Lim_Potentially_Invalid_Eq,
       Lim_Potentially_Invalid_Inherited_Rep,
       Lim_Potentially_Invalid_Iterable,
@@ -811,27 +800,22 @@ package VC_Kinds is
       Lim_Potentially_Invalid_Predicates,
       Lim_Potentially_Invalid_Private,
       Lim_Potentially_Invalid_Relaxed,
-      Lim_Potentially_Invalid_Subp_Access,
+      Lim_Access_Subprogram_Potentially_Invalid,
       Lim_Potentially_Invalid_Traversal,
-      Lim_Predicate_With_Different_SPARK_Mode,
-      Lim_Predicate_With_Different_Visibility,
+      Lim_Predicate_Incompatible_Views,
       Lim_Primitive_Call_In_DIC,
       Lim_Program_Exit_Dispatch,
       Lim_Program_Exit_Global_Modified_In_Callee,
-      Lim_Protected_Operation_Of_Expression,
-      Lim_Protected_Operation_Of_Component,
-      Lim_Protected_Operation_Of_Formal,
+      Lim_Protected_Operation_Object,
       Lim_Refined_Post_On_Entry,
       Lim_Relaxed_Init_Access_Type,
       Lim_Relaxed_Init_Aliasing,
       Lim_Relaxed_Init_Invariant,
       Lim_Relaxed_Init_Variant_Part,
       Lim_Side_Effect_Call_Subexpression,
-      Lim_Subprogram_Before_Inv,
       Lim_Subp_Variant_Duplicate,
       Lim_Subp_Variant_Eq,
-      Lim_Suspension_On_Expression,
-      Lim_Suspension_On_Formal,
+      Lim_Suspension_Object,
       Lim_Target_Name_In_Borrow,
       Lim_Target_Name_In_Move,
       Lim_Type_Inv_Access_Type,
@@ -1159,44 +1143,41 @@ package VC_Kinds is
            """Access"" attribute of a type with ownership not directly inside"
            & " an assignment statement, an object declaration, or a simple"
            & " return statement",
-         when Lim_Access_Conv                                             =>
+         when Lim_Access_Conv_Different_Designated_Types                  =>
            "conversion between access types with"
            & " different designated types",
-         when Lim_Access_Sub_Protected                                    =>
+         when Lim_Access_Subprogram_Protected                             =>
            "access to protected subprogram",
-         when Lim_Access_Sub_Traversal                                    =>
+         when Lim_Access_Subprogram_Traversal                             =>
            "access to borrowing traversal function",
-         when Lim_Access_To_No_Return_Subp                                =>
+         when Lim_Access_Subprogram_No_Return                             =>
            "access to No_Return procedure",
-         when Lim_Access_To_Relaxed_Init_Subp                             =>
+         when Lim_Access_Subprogram_Relaxed_Init                          =>
            "access to subprogram annotated with Relaxed_Initialization",
-         when Lim_Access_To_Subp_With_Exc                                 =>
+         when Lim_Access_Subprogram_Exceptions                            =>
            "access to procedure which might propagate exceptions",
-         when Lim_Access_To_Subp_With_Prog_Exit                           =>
+         when Lim_Access_Subprogram_Program_Exit                          =>
            "access to procedure which might exit the program",
          when Lim_Address_Attr_In_Unsupported_Context                     =>
-           "attribute ""Address"" in unsupported context",
+           "attribute ""Address"" within a subtype indication, range, or"
+           & " quantified expression",
          when Lim_Aggregate_Count_Discriminant                            =>
            "association for ""Count_Discriminant"" in ""Aggregate"" aspect",
          when Lim_Alloc_With_Type_Constraints                             =>
            "uninitialized allocator with type constraints",
-         when Lim_Continue_Cross_Inv                                      =>
+         when Lim_Loop_Invariant_Continue                                 =>
            "continue statement preceding loop-invariant",
-         when Lim_Object_Before_Inv                                       =>
-           "non-scalar object or object with address clause declared before"
-           & " loop-invariant",
-         when Lim_Package_Before_Inv                                      =>
-           "nested packages before loop-invariant",
-         when Lim_Subprogram_Before_Inv                                   =>
-           "nested subprogram before loop-invariant",
+         when Lim_Loop_Invariant_Preceding_Declaration                    =>
+           "declaration of a non-scalar object, an object with an address "
+           & "clause, a package, or a subprogram before a loop invariant",
          when Lim_Subp_Variant_Eq                                         =>
            "subprogram variant on a user-defined equality on record type",
          when Lim_Subp_Variant_Duplicate                                  =>
            "multiple subprogram variants on a subprogram",
-         when Lim_Goto_Cross_Inv                                          =>
+         when Lim_Loop_Invariant_Goto                                     =>
            "goto statement to label located inside the loop crossing the loop"
            & " invariant",
-         when Lim_Assert_And_Cut_Meet_Inv                                 =>
+         when Lim_Loop_Invariant_Assert_And_Cut                           =>
            "pragma Assert_And_Cut immediately within a sequence of statements"
            & " containing a loop invariant",
          when Lim_At_Unsupported_Context                                  =>
@@ -1235,7 +1216,7 @@ package VC_Kinds is
               & "state"),
          when Lim_Ext_Aggregate_With_Type_Ancestor                        =>
            "extension aggregate with subtype ancestor part",
-         when Lim_Extension_Case_Pattern_Matching                         =>
+         when Lim_GNAT_Ext_Case_Pattern_Matching                          =>
            "GNAT extension for case pattern matching",
          when Lim_GNAT_Ext_Conditional_Goto                               =>
            "GNAT extension for conditional goto",
@@ -1249,9 +1230,9 @@ package VC_Kinds is
            "iterated element association",
          when Lim_Multidim_Iterator                                       =>
            "iterator specification over multi-dimensional array",
-         when Lim_Loop_Inv_And_Handler                                    =>
+         when Lim_Loop_Invariant_Handler                                  =>
            "loop invariant in a list of statements with an exception handler",
-         when Lim_Loop_Inv_And_Finally                                    =>
+         when Lim_Loop_Invariant_Finally                                  =>
            "loop invariant in a list of statements with a finally section",
          when Lim_Loop_With_Iterator_Filter                               =>
            "loop on an iterator specification with an iterator filter",
@@ -1282,8 +1263,8 @@ package VC_Kinds is
            "@ inside a reborrow",
          when Lim_Target_Name_In_Move                                     =>
            "@ inside a move assignment",
-         when Lim_Deep_Object_With_Addr                                   =>
-           "address clause on an object of an ownership type",
+         when Lim_Overlay_With_Ownership                                  =>
+           "overlay involving an object of an ownership type",
          when Lim_Deep_Value_In_Delta_Aggregate                           =>
            "delta aggregate with possible aliasing of components of an "
            & "ownership type",
@@ -1294,8 +1275,6 @@ package VC_Kinds is
          when Lim_Overlay_Uninitialized                                   =>
            "object with an address clause which is not fully initialized at "
            & "declaration",
-         when Lim_Overlay_With_Deep_Object                                =>
-           "overlay with an object of an ownership type",
          when Lim_Overlay_With_Package                                    =>
            "overlay without Import in a declarative part containing a package",
          when Lim_Overlay_Within_Predicate                                =>
@@ -1312,7 +1291,7 @@ package VC_Kinds is
            "attribute """
            & (if Name = "" then "Image" else Standard_Ada_Case (Name))
            & """ with user-defined Put_Image",
-         when Lim_Img_On_Non_Scalar                                       =>
+         when Lim_Image_On_Non_Scalar                                     =>
            (if Name = ""
             then "attribute ""Image"" on non-scalar type"
             else
@@ -1322,18 +1301,14 @@ package VC_Kinds is
          when Lim_Incomplete_Type_Early_Usage                             =>
            "usage of incomplete type completed in package body outside of an "
            & "access type declaration",
-         when Lim_Inherited_Controlling_Result_From_Hidden_Part           =>
-           "tagged type with inherited primitive subprograms with controlling"
-           & " result and hidden private extension",
-         when Lim_Inherited_Controlling_Result_From_SPARK_Off             =>
-           "tagged type with inherited primitive subprograms with controlling"
-           & " result and private extension outside SPARK",
-         when Lim_Inherited_Prim_From_Hidden_Part                         =>
-           "tagged type with primitive subprograms inherited from a type"
-           & " declared in a hidden private part",
-         when Lim_Inherited_Prim_From_SPARK_Off                           =>
-           "tagged type with primitive subprograms inherited from a type"
-           & " declared in a private part with SPARK_Mode Off",
+         when Lim_Inherited_Controlling_Result_Not_Visible                =>
+           "tagged type with inherited primitive subprograms with "
+           & "controlling result and a hidden private extension or a private "
+           & "extension outside SPARK",
+         when Lim_Inherited_Primitive_Not_Visible                         =>
+           "tagged type with primitive subprograms inherited from a type "
+           & "declared in a hidden private part or a private part with "
+           & "SPARK_Mode Off",
          when Lim_Unknown_Alignment                                       =>
            "unknown value of object alignment",
          when Lim_Unknown_Size                                            =>
@@ -1342,29 +1317,19 @@ package VC_Kinds is
            "operation between fixed-point and floating-point types",
          when Lim_Op_Incompatible_Fixed                                   =>
            "operation between incompatible fixed-point types",
-         when Lim_Protected_Operation_Of_Expression                       =>
-           "call to operation of a dereference",
-         when Lim_Protected_Operation_Of_Formal                           =>
-           "call to operation of a formal protected parameter",
-         when Lim_Protected_Operation_Of_Component                        =>
-           "call to operation of a component of a protected type",
-         when Lim_Suspension_On_Expression                                =>
-           "suspension on a dereference",
-         when Lim_Suspension_On_Formal                                    =>
-           "suspension on a formal parameter",
+         when Lim_Protected_Operation_Object                              =>
+           "external call to a protected operation on a dereference, a "
+           & "protected component, or a formal parameter",
+         when Lim_Suspension_Object                                       =>
+           "suspension on a dereference or a formal parameter",
          when Lim_Borrow_Slice                                            =>
            "borrow through a slice",
-         when Lim_Borrow_Traversal_First_Param                            =>
-           "borrowing traversal functions whose first parameter does not have"
-           & " an anonymous access-to-variable type",
          when Lim_Borrow_Traversal_Volatile                               =>
            "volatile borrowing traversal function",
          when Lim_No_Return_Function                                      =>
            "function annotated with No_Return",
-         when Lim_Multiple_Inheritance_Root                               =>
-           "subprogram inherited from root and interface",
-         when Lim_Multiple_Inheritance_Interfaces                         =>
-           "subprogram inherited from multiple interfaces",
+         when Lim_Multiple_Inheritance                                    =>
+           "subprogram inherited from multiple sources",
          when Lim_Multiple_Inheritance_Mixed_SPARK_Mode                   =>
            "subprogram implicitly inherited from multiple progenitor types"
            & " with conflicting SPARK mode",
@@ -1396,14 +1361,14 @@ package VC_Kinds is
          when Lim_Potentially_Invalid_Relaxed                             =>
            "potentially invalid object with a part with relaxed "
            & "initialization",
-         when Lim_Potentially_Invalid_Subp_Access                         =>
+         when Lim_Access_Subprogram_Potentially_Invalid                   =>
            "access to a subprogram annotated with Potentially_Invalid",
          when Lim_Potentially_Invalid_Traversal                           =>
            "traversal function with a potentially invalid traversed "
            & "parameter",
          when Lim_Primitive_Call_In_DIC                                   =>
            "primitive calls in default initial condition",
-         when Lim_Constrained_Classwide                                   =>
+         when Lim_Classwide_Constrained                                   =>
            "constrained class-wide subtype",
          when Lim_Side_Effect_Call_Subexpression                          =>
            "call to function with side effects as a subexpression",
@@ -1425,18 +1390,15 @@ package VC_Kinds is
            "modulus greater than 2 '*'* 128",
          when Lim_Mixed_Array_Deep_Delta_Aggregate                        =>
            "delta aggregate mixing range and deep updates",
-         when Lim_Class_Attr_Of_Constrained_Type                          =>
-           "attribute ""Class"" of a constrained type",
          when Lim_Classwide_Representation_Value                          =>
            "representation attribute on class-wide value",
          when Lim_Classwide_With_Predicate                                =>
            "subtype predicate on a classwide type",
          when Lim_Contract_On_Derived_Private_Type                        =>
            "type aspect on type derived from a private type",
-         when Lim_Predicate_With_Different_SPARK_Mode                     =>
-           "type with predicates with different SPARK_Mode values",
-         when Lim_Predicate_With_Different_Visibility                     =>
-           "type with predicates with different visibility",
+         when Lim_Predicate_Incompatible_Views                            =>
+           "predicates on the partial and full views of a private type with "
+           & "different SPARK modes or visibility for proof",
          when Lim_UU_Constrained_Attr                                     =>
            "attribute ""Constrained"" on unchecked union prefix",
          when Lim_UU_Tagged_Comp                                          =>

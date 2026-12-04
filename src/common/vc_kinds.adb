@@ -1031,22 +1031,22 @@ package body VC_Kinds is
            & " does not occur directly inside"
            & " an assignment statement, an object declaration, or a simple"
            & " return statement",
-         when Lim_Access_Conv                                             =>
+         when Lim_Access_Conv_Different_Designated_Types                  =>
            "a conversion between access types with different "
            & "designated types",
-         when Lim_Access_Sub_Protected                                    =>
+         when Lim_Access_Subprogram_Protected                             =>
            "an access-to-subprogram type designating a protected subprogram",
-         when Lim_Access_Sub_Traversal                                    =>
+         when Lim_Access_Subprogram_Traversal                             =>
            "an access-to-subprogram type designating a borrowing traversal"
            & " function",
-         when Lim_Access_To_No_Return_Subp                                =>
+         when Lim_Access_Subprogram_No_Return                             =>
            "an access-to-subprogram type designating a No_Return procedure",
-         when Lim_Access_To_Relaxed_Init_Subp                             =>
+         when Lim_Access_Subprogram_Relaxed_Init                          =>
            "an access-to-subprogram type designating a subprogram annotated"
            & " with Relaxed_Initialization",
-         when Lim_Access_To_Subp_With_Exc                                 =>
+         when Lim_Access_Subprogram_Exceptions                            =>
            "access attribute on a procedure which might raise exceptions",
-         when Lim_Access_To_Subp_With_Prog_Exit                           =>
+         when Lim_Access_Subprogram_Program_Exit                          =>
            "access to procedure which might exit the program",
          when Lim_Address_Attr_In_Unsupported_Context                     =>
            "a reference to the ""Address"" attribute occurring within a "
@@ -1063,20 +1063,17 @@ package body VC_Kinds is
          when Lim_Array_Conv_Signed_Modular_Index                         =>
            "a conversion between array types if some matching index types"
            & " are not both signed or both modular",
-         when Lim_Assert_And_Cut_Meet_Inv                                 =>
+         when Lim_Loop_Invariant_Assert_And_Cut                           =>
            "a pragma Assert_And_Cut occurring immediately within a sequence"
            & " of statements containing a Loop_Invariant",
          when Lim_At_Unsupported_Context                                  =>
            "a reference to the ""At"" attribute in an unsupported context",
          when Lim_Borrow_Slice                                            =>
            "a borrow of a (part of) a slice",
-         when Lim_Borrow_Traversal_First_Param                            =>
-           "a borrowing traversal function whose first formal parameter does"
-           & " not have an anonymous access-to-variable type",
          when Lim_Borrow_Traversal_Volatile                               =>
            "a borrowing traversal function marked as a volatile function",
-         when Lim_Class_Attr_Of_Constrained_Type                          =>
-           "a reference to the ""Class"" attribute on a constrained type",
+         when Lim_Classwide_Constrained                                   =>
+           "constrained class-wide subtype",
          when Lim_Classwide_Representation_Value                          =>
            "a representation attribute on an object of classwide type",
          when Lim_Classwide_With_Predicate                                =>
@@ -1085,10 +1082,8 @@ package body VC_Kinds is
            "a raise expression occurring in a precondition, unless it is only"
            & " used to change the reported error and can safely be "
            & "interpreted as False",
-         when Lim_Continue_Cross_Inv                                      =>
+         when Lim_Loop_Invariant_Continue                                 =>
            "a continue statement preceding loop-invariant",
-         when Lim_Constrained_Classwide                                   =>
-           "a type constraint on a classwide subtype declaration",
          when Lim_Contract_On_Derived_Private_Type                        =>
            "a type contract (subtype predicate, default initial condition, or"
            & " type invariant) on a private type whose full view is another"
@@ -1109,10 +1104,8 @@ package body VC_Kinds is
          when Lim_Cut_Operation_Context                                   =>
            "a call to the ""By"" or ""So"" function from the "
            & """SPARK.Cut_Operations"" library in an unsupported context",
-         when Lim_Deep_Object_With_Addr                                   =>
-           "an object with subcomponents of an access-to-variable type "
-           & "annotated with an address clause whose value is the address of "
-           & "another object",
+         when Lim_Overlay_With_Ownership                                  =>
+           "overlay involving an object of an ownership type",
          when Lim_Deep_Value_In_Delta_Aggregate                           =>
            "delta aggregate with possible aliasing of component associations "
            & "of an ownership type",
@@ -1138,7 +1131,7 @@ package body VC_Kinds is
            & " in an inconsistent state",
          when Lim_Ext_Aggregate_With_Type_Ancestor                        =>
            "an extension aggregate whose ancestor part is a subtype mark",
-         when Lim_Extension_Case_Pattern_Matching                         =>
+         when Lim_GNAT_Ext_Case_Pattern_Matching                          =>
            "GNAT extension for case pattern matching",
          when Lim_GNAT_Ext_Conditional_Goto                               =>
            "GNAT extension for conditional goto",
@@ -1154,7 +1147,7 @@ package body VC_Kinds is
          when Lim_Generic_In_Type_Inv                                     =>
            "instance of a generic unit declared in a package containing a "
            & "type with an invariant outside of this package",
-         when Lim_Goto_Cross_Inv                                          =>
+         when Lim_Loop_Invariant_Goto                                     =>
            "a goto statement occurring in a loop before the invariant which"
            & " refers to a label occurring inside the loop but after the "
            & "invariant",
@@ -1165,26 +1158,20 @@ package body VC_Kinds is
          when Lim_Image_With_Custom_Put_Image                             =>
            "a reference to the ""Image"" or ""Img"" attribute on a type with"
            & " a user-defined Put_Image, including an inherited definition",
-         when Lim_Img_On_Non_Scalar                                       =>
+         when Lim_Image_On_Non_Scalar                                     =>
            "a reference to the ""Image"" or ""Img"" attribute on a type or "
            & "an object of a type which is not a scalar type",
          when Lim_Incomplete_Type_Early_Usage                             =>
            "usage of incomplete type completed in package body outside of an "
            & "access type declaration",
-         when Lim_Inherited_Controlling_Result_From_Hidden_Part           =>
-           "a subprogram with dispatching result which is inherited,"
-           & " not overridden, by a private extension completed in a hidden"
-           & " private part",
-         when Lim_Inherited_Controlling_Result_From_SPARK_Off             =>
-           "a subprogram with dispatching result which is inherited,"
-           & " not overridden, by a private extension completed in a private"
-           & " part with SPARK_Mode Off",
-         when Lim_Inherited_Prim_From_Hidden_Part                         =>
-           "a subprogram which is inherited, not overridden, from an ancestor"
-           & " declared in a hidden private part",
-         when Lim_Inherited_Prim_From_SPARK_Off                           =>
-           "a subprogram which is inherited, not overridden, from an ancestor"
-           & " declared in the private part of a package with SPARK_Mode Off",
+         when Lim_Inherited_Controlling_Result_Not_Visible                =>
+           "tagged type with inherited primitive subprograms with "
+           & "controlling result and a hidden private extension or a private "
+           & "extension outside SPARK",
+         when Lim_Inherited_Primitive_Not_Visible                         =>
+           "tagged type with primitive subprograms inherited from a type "
+           & "declared in a hidden private part or a private part with "
+           & "SPARK_Mode Off",
          when Lim_Iterated_Element_Association                            =>
            "an iterated element association in a container aggregate",
          when Lim_Iterator_In_Component_Assoc                             =>
@@ -1193,10 +1180,10 @@ package body VC_Kinds is
          when Lim_Limited_Type_From_Limited_With                          =>
            "the use of an incomplete view of a type coming from a limited"
            & " with",
-         when Lim_Loop_Inv_And_Handler                                    =>
+         when Lim_Loop_Invariant_Handler                                  =>
            "a loop invariant in a list of statements with an exception "
            & "handler",
-         when Lim_Loop_Inv_And_Finally                                    =>
+         when Lim_Loop_Invariant_Finally                                  =>
            "a loop invariant in a list of statements with a finally section",
          when Lim_Loop_With_Iterator_Filter                               =>
            "a loop with an iterator filter in its parameter specification",
@@ -1219,25 +1206,21 @@ package body VC_Kinds is
            "a function annotated as No_Return",
          when Lim_Non_Static_Attribute                                    =>
            "a reference to a non-static attribute",
-         when Lim_Multiple_Inheritance_Interfaces                         =>
-           "a primitive operation which is inherited from several interfaces"
-           & " in a tagged derivation",
+         when Lim_Multiple_Inheritance                                    =>
+           "subprogram inherited from multiple sources",
          when Lim_Multiple_Inheritance_Mixed_SPARK_Mode                   =>
            "a primitive operation which is implicitly inherited from several"
            & " progenitor types in a tagged derivation, and for which two of"
            & " these progenitors provide incompatible values for the SPARK "
            & "mode of the inherited subprogram",
-         when Lim_Multiple_Inheritance_Root                               =>
-           "a primitive operation which is inherited both from the parent type"
-           & " and from an interface in a tagged derivation",
          when Lim_Multidim_Iterator                                       =>
            "an iterator specification on a multidimensional array",
          when Lim_Null_Aggregate_In_Branching_Array_Aggregate             =>
            "a null aggregate which is a subaggregate of a multidimensional "
            & "array aggregate with multiple associations",
-         when Lim_Object_Before_Inv                                       =>
-           "a non-scalar object or an object with an address clause declared"
-           & " before the loop-invariant",
+         when Lim_Loop_Invariant_Preceding_Declaration                    =>
+           "declaration of a non-scalar object, an object with an address "
+           & "clause, a package, or a subprogram before a loop invariant",
          when Lim_Op_Fixed_Float                                          =>
            "a multiplication or division between a fixed-point and a floating-"
            & "point value",
@@ -1248,9 +1231,6 @@ package body VC_Kinds is
          when Lim_Overlay_Uninitialized                                   =>
            "an object with an address clause which is not fully initialized "
            & "at declaration",
-         when Lim_Overlay_With_Deep_Object                                =>
-           "a reference to the ""Address"" attribute in an address clause"
-           & " whose prefix has subcomponents of an access-to-variable type",
          when Lim_Overlay_With_Package                                    =>
            "an overlay without Import in the same declarative part as a "
            & "package declaration or body",
@@ -1287,34 +1267,21 @@ package body VC_Kinds is
          when Lim_Potentially_Invalid_Relaxed                             =>
            "a potentially invalid object with a part annotated with relaxed "
            & "initialization",
-         when Lim_Potentially_Invalid_Subp_Access                         =>
+         when Lim_Access_Subprogram_Potentially_Invalid                   =>
            "an access to a subprogram annotated with Potentially_Invalid",
          when Lim_Potentially_Invalid_Traversal                           =>
            "a traversal function with a potentially invalid traversed "
            & "parameter",
-         when Lim_Package_Before_Inv                                      =>
-           "a package declaration occurring in a loop before the loop "
-           & "invariant",
-         when Lim_Predicate_With_Different_SPARK_Mode                     =>
-           "a private type whose full view is not in SPARK annotated with two "
-           & "subtype predicates, one on the full view and one on the partial "
-           & "view",
-         when Lim_Predicate_With_Different_Visibility                     =>
-           "a private type declared in a package whose private part is hidden "
-           & "for proof annotated with two subtype predicates, one on the "
-           & "full view and one on the partial view",
+         when Lim_Predicate_Incompatible_Views                            =>
+           "predicates on the partial and full views of a private type with "
+           & "different SPARK modes or visibility for proof",
          when Lim_Primitive_Call_In_DIC                                   =>
            "a call to a primitive operation of a tagged type T occurring in "
            & "the default initial condition of T with the type instance as a "
            & "parameter",
-         when Lim_Protected_Operation_Of_Expression                       =>
-           "a call to operation of a dereference",
-         when Lim_Protected_Operation_Of_Component                        =>
-           "a call to a protected operation of a protected component inside"
-           & " a protected object",
-         when Lim_Protected_Operation_Of_Formal                           =>
-           "a call to a protected operation of the formal parameter of a"
-           & " subprogram",
+         when Lim_Protected_Operation_Object                              =>
+           "external call to a protected operation on a dereference, a "
+           & "protected component, or a formal parameter",
          when Lim_Refined_Post_On_Entry                                   =>
            "a protected entry annotated with a Refined_Post",
          when Lim_Relaxed_Init_Access_Type                                =>
@@ -1330,17 +1297,12 @@ package body VC_Kinds is
            "a subtype with a discriminant constraint containing only"
            & " subcomponents whose type is annotated with"
            & " Relaxed_Initialization",
-         when Lim_Subprogram_Before_Inv                                   =>
-           "a subprogram declaration occurring in a loop before the loop "
-           & "invariant",
          when Lim_Subp_Variant_Eq                                         =>
            "a subprogram variant on the primitive equality of a record type",
          when Lim_Subp_Variant_Duplicate                                  =>
            "a subprogram with several Subprogram_Variant contracts",
-         when Lim_Suspension_On_Expression                                =>
-           "a call to a suspend operation on a dereference",
-         when Lim_Suspension_On_Formal                                    =>
-           "a call to a suspend operation on a suspension formal parameter",
+         when Lim_Suspension_Object                                       =>
+           "suspension on a dereference or a formal parameter",
          when Lim_Side_Effect_Call_Subexpression                          =>
            "a call to function with side effect as a subexpression",
          when Lim_Target_Name_In_Borrow                                   =>
@@ -1402,293 +1364,284 @@ package body VC_Kinds is
 
    function Violation_Description (Kind : Violation_Kind) return String
    is (case Kind is
-         when Vio_Access_Constant                          =>
+         when Vio_Access_Constant                        =>
            "Access attribute of a named access-to-constant type whose prefix "
            & "is not a constant part of an object",
-         when Vio_Access_Expression                        =>
+         when Vio_Access_Expression                      =>
            "Access attribute on a complex expression",
-         when Vio_Access_Function_With_Side_Effects        =>
+         when Vio_Access_Subprogram_With_Side_Effects    =>
            "access to function with side effects",
-         when Vio_Access_No_Root                           =>
+         when Vio_Access_No_Root                         =>
            "Access attribute of a path not rooted inside a parameter or "
            & "standalone object",
-         when Vio_Access_Subprogram_Within_Protected       =>
+         when Vio_Access_Subprogram_Within_Protected     =>
            "access to subprogram declared within a protected object",
-         when Vio_Access_Sub_Formal_With_Inv               =>
-           "formal with type invariants in access-to-subprogram",
-         when Vio_Access_Sub_Return_Type_With_Inv          =>
-           "access-to-subprogram returning a type with invariants",
-         when Vio_Access_Sub_With_Globals                  =>
+         when Vio_Access_Subprogram_With_Invariant       =>
+           "access-to-subprogram with a parameter or result requiring a type"
+           & " invariant check",
+         when Vio_Access_Subprogram_With_Globals         =>
            "access to subprogram with global effects",
-         when Vio_Access_To_Dispatch_Op                    =>
+         when Vio_Access_Subprogram_Dispatching          =>
            "access to dispatching operation",
-         when Vio_Access_Volatile_Function                 =>
+         when Vio_Access_Subprogram_Volatile_Function    =>
            "access to volatile function",
-         when Vio_Address_Of_Non_Object                    =>
+         when Vio_Address_Of_Non_Object                  =>
            "attribute Address of a non-object entity",
-         when Vio_Address_Outside_Address_Clause           =>
+         when Vio_Address_Outside_Address_Clause         =>
            "attribute Address outside an attribute definition clause",
-         when Vio_Aggregate_Globals                        =>
+         when Vio_Aggregate_Globals                      =>
            "subprogram associated to aspect Aggregate with dependency on "
            & "globals",
-         when Vio_Aggregate_Side_Effects                   =>
+         when Vio_Aggregate_Side_Effects                 =>
            "subprogram with side effects associated with aspect Aggregate",
-         when Vio_Aggregate_Volatile                       =>
+         when Vio_Aggregate_Volatile                     =>
            "volatile function associated with aspect Aggregate",
-         when Vio_Assert_And_Cut_Context                   =>
+         when Vio_Assert_And_Cut_Context                 =>
            "pragma Assert_And_Cut outside a sequence of statements",
-         when Vio_At_Attribute_Allocation                  =>
+         when Vio_At_Attribute_Allocation                =>
            "reference to the At attribute on a prefix subject to ownership "
            & "occurring outside of a pragma or a constant part of an object",
-         when Vio_At_Attribute_Assert_And_Cut              =>
+         when Vio_At_Attribute_Assert_And_Cut            =>
            "reference to the At attribute referencing a label located before "
            & "an Assert_And_Cut pragma",
-         when Vio_At_Attribute_Loop_Invariant              =>
+         when Vio_At_Attribute_Loop_Invariant            =>
            "reference to the At attribute referencing a label located before "
            & "a loop invariant or variant",
-         when Vio_Backward_Goto                            =>
+         when Vio_Backward_Goto                          =>
            "backward goto statement",
-         when Vio_Box_Notation_Without_Init                =>
+         when Vio_Box_Notation_Without_Init              =>
            "box notation without default or relaxed initialization",
-         when Vio_Code_Statement                           => "code statement",
-         when Vio_Controlled_Types                         =>
-           "controlled types",
-         when Vio_Container_Aggregate                      =>
+         when Vio_Code_Statement                         => "code statement",
+         when Vio_Controlled_Types                       => "controlled types",
+         when Vio_Container_Aggregate_Missing_Annotation =>
            "container aggregate whose type does not have the "
            & "Container_Aggregates annotation",
-         when Vio_Default_With_Current_Instance            =>
+         when Vio_Default_With_Current_Instance          =>
            "default expression with current instance of enclosing type",
-         when Vio_Derived_Untagged_With_Tagged_Full_View   =>
+         when Vio_Derived_Untagged_With_Tagged_Full_View =>
            "deriving from type declared as untagged private",
-         when Vio_Discriminant_Access                      =>
+         when Vio_Discriminant_Access                    =>
            "access discriminant",
-         when Vio_Discriminant_Derived                     =>
+         when Vio_Discriminant_Derived                   =>
            "discriminant on derived type",
-         when Vio_Dispatch_Plain_Pre                       =>
+         when Vio_Dispatch_Plain_Pre                     =>
            "plain precondition on dispatching subprogram",
-         when Vio_Dispatching_Untagged_Type                =>
+         when Vio_Dispatching_Untagged_Type              =>
            "dispatching call on primitive of type with untagged partial view",
-         when Vio_Exit_Cases_Exception                     =>
+         when Vio_Exit_Cases_Exception                   =>
            "exit case mentioning exceptions when no exceptions can be "
            & "propagated",
-         when Vio_Exit_Cases_Normal_Only                   =>
+         when Vio_Exit_Cases_Normal_Only                 =>
            "Exit_Case on subprogram which can only return normally",
-         when Vio_Function_Global_Output                   =>
+         when Vio_Function_Global_Output                 =>
            "function with global outputs",
-         when Vio_Function_Out_Param                       =>
+         when Vio_Function_Out_Param                     =>
            "function with out or in out parameters",
-         when Vio_Ghost_Concurrent_Comp                    =>
+         when Vio_Ghost_Concurrent_Comp                  =>
            "concurrent component of ghost type",
-         when Vio_Ghost_Volatile                           =>
+         when Vio_Ghost_Volatile                         =>
            "volatile ghost object",
-         when Vio_Handler_Choice_Parameter                 =>
+         when Vio_Handler_Choice_Parameter               =>
            "choice parameter in handler",
-         when Vio_Intrinsic_Operator                       =>
+         when Vio_Intrinsic_Operator                     =>
            "Intrinsic convention on arithmetic operator with unexpected "
            & "profile",
-         when Vio_Invariant_Class                          =>
+         when Vio_Invariant_Class                        =>
            "classwide invariant",
-         when Vio_Invariant_Ext                            =>
+         when Vio_Invariant_Ext                          =>
            "type invariant on completion of private_type_extension",
-         when Vio_Invariant_Partial                        =>
+         when Vio_Invariant_Partial                      =>
            "type invariant on private_type_declaration or "
            & "private_type_extension",
-         when Vio_Invariant_Volatile                       =>
+         when Vio_Invariant_Volatile                     =>
            "type invariant on effectively volatile type",
-         when Vio_Iterable_Controlling_Result              =>
+         when Vio_Iterable_Controlling_Result            =>
            "function associated to aspect Iterable with controlling result",
-         when Vio_Iterable_Full_View                       =>
+         when Vio_Iterable_Full_View                     =>
            "Iterable aspect declared on the full view of a private type",
-         when Vio_Iterable_Globals                         =>
+         when Vio_Iterable_Globals                       =>
            "function associated to aspect Iterable with dependency on globals",
-         when Vio_Iterable_Side_Effects                    =>
+         when Vio_Iterable_Side_Effects                  =>
            "function with side effects associated with aspect Iterable",
-         when Vio_Iterable_Volatile                        =>
+         when Vio_Iterable_Volatile                      =>
            "volatile function associated with aspect Iterable",
-         when Vio_Iterator_Specification                   =>
+         when Vio_Iterator_Specification                 =>
            "iterator specification",
-         when Vio_Loop_Variant_Structural                  =>
+         when Vio_Loop_Variant_Structural                =>
            "structural loop variant which is not a variable of an anonymous "
            & "access-to-object type",
-         when Vio_Modifies_Not_Output                      =>
+         when Vio_Modifies_Not_Output                    =>
            "clause of Modifies contract mentioning an object that is not an "
            & "output of the subprogram",
-         when Vio_Modifies_Volatile                        =>
+         when Vio_Modifies_Volatile                      =>
            "effectively volatile output of the subprogram not mentioned "
            & "entirely in Modifies contract",
-         when Vio_Overlay_Constant_Not_Imported            =>
+         when Vio_Overlay_Constant_Not_Imported          =>
            "constant object with an address clause which is not imported",
-         when Vio_Overlay_Mutable_Constant                 =>
+         when Vio_Overlay_Mutable_Constant               =>
            "mutable object and constant object overlaying each other",
-         when Vio_Overlay_Part_Of_Protected                =>
+         when Vio_Overlay_Part_Of_Protected              =>
            "overlaid object which is a part of a protected object",
-         when Vio_Ownership_Access_Equality                =>
+         when Vio_Ownership_Access_Equality              =>
            "equality on access types",
-         when Vio_Ownership_Allocator_Invalid_Context      =>
+         when Vio_Ownership_Allocator_Invalid_Context    =>
            "allocator or call to allocating function not stored in object as "
            & "part of assignment, declaration, or return statement",
-         when Vio_Ownership_Allocator_Uninitialized        =>
+         when Vio_Ownership_Allocator_Uninitialized      =>
            "uninitialized allocator without default initialization",
-         when Vio_Ownership_Anonymous_Access_To_Named      =>
+         when Vio_Ownership_Anonymous_Access_To_Named    =>
            "conversion from an anonymous access type to a named access type",
-         when Vio_Ownership_Anonymous_Part_Of              =>
+         when Vio_Ownership_Anonymous_Part_Of            =>
            "anonymous access variable marked Part_Of a protected object",
-         when Vio_Ownership_Anonymous_Object_Context       =>
+         when Vio_Ownership_Anonymous_Object_Context     =>
            "object of anonymous access not declared immediately within a "
            & "subprogram, entry, block, or extended return",
-         when Vio_Ownership_Anonymous_Object_Init          =>
+         when Vio_Ownership_Anonymous_Object_Init        =>
            "uninitialized object of anonymous access type",
-         when Vio_Ownership_Anonymous_Result               =>
+         when Vio_Ownership_Anonymous_Result             =>
            "anonymous access type for result for non-traversal functions",
-         when Vio_Ownership_Assign_To_Expr                 =>
+         when Vio_Ownership_Assign_To_Expr               =>
            "assignment to a complex expression",
-         when Vio_Ownership_Assign_To_Constant             =>
+         when Vio_Ownership_Assign_To_Constant           =>
            "assignment into a constant object",
-         when Vio_Ownership_Borrow_Of_Constant             =>
+         when Vio_Ownership_Borrow_Of_Constant           =>
            "borrow of a constant object",
-         when Vio_Ownership_Borrow_Of_Non_Markable         =>
+         when Vio_Ownership_Borrow_Of_Non_Markable       =>
            "borrow or observe of an expression which is not part of "
            & "stand-alone object or parameter",
-         when Vio_Ownership_Anonymous_Component            =>
+         when Vio_Ownership_Anonymous_Component          =>
            "component of anonymous access type",
-         when Vio_Ownership_Deallocate_General             =>
+         when Vio_Ownership_Deallocate_General           =>
            "instance of Unchecked_Deallocation with a general access type",
-         when Vio_Ownership_Different_Branches             =>
+         when Vio_Ownership_Different_Branches           =>
            "observe of a conditional or case expression with branches rooted "
            & "in different objects",
-         when Vio_Ownership_Duplicate_Aggregate_Value      =>
+         when Vio_Ownership_Duplicate_Aggregate_Value    =>
            "duplicate value of a type with ownership",
-         when Vio_Ownership_Loop_Entry_Old_Copy            =>
+         when Vio_Ownership_Snapshot_Aliasing            =>
            "prefix of Loop_Entry, Old, or At attribute introducing aliasing",
-         when Vio_Ownership_Loop_Entry_Old_Traversal       =>
+         when Vio_Ownership_Snapshot_Traversal           =>
            "traversal function call as a prefix of Loop_Entry, Old, or At "
            & "attribute",
-         when Vio_Ownership_Move_Constant_Part             =>
+         when Vio_Ownership_Move_Constant_Part           =>
            "access-to-constant part of an object as source of move",
-         when Vio_Ownership_Move_In_Declare                =>
+         when Vio_Ownership_Move_In_Declare              =>
            "move in declare expression",
-         when Vio_Ownership_Move_Not_Name                  =>
+         when Vio_Ownership_Move_Not_Name                =>
            "expression as source of move",
-         when Vio_Ownership_Move_Traversal_Call            =>
+         when Vio_Ownership_Move_Traversal_Call          =>
            "call to a traversal function as source of move",
-         when Vio_Ownership_Reborrow                       =>
+         when Vio_Ownership_Reborrow                     =>
            "observed or borrowed expression which does not have the left-hand "
            & "side as a root",
-         when Vio_Ownership_Storage_Pool                   =>
+         when Vio_Ownership_Storage_Pool                 =>
            "access type with Storage_Pool",
-         when Vio_Ownership_Tagged_Extension               =>
+         when Vio_Ownership_Tagged_Extension             =>
            "owning component of tagged extension",
-         when Vio_Ownership_Traversal_Extended_Return      =>
-           "extended return applying to a traversal function",
-         when Vio_Ownership_Volatile                       =>
+         when Vio_Ownership_Volatile                     =>
            "observe, move, or borrow of volatile object",
-         when Vio_Potentially_Invalid_Dispatch             =>
+         when Vio_Potentially_Invalid_Dispatch           =>
            "dispatching operation with Potentially_Invalid aspect",
-         when Vio_Potentially_Invalid_Invariant            =>
+         when Vio_Potentially_Invalid_Invariant          =>
            "potentially invalid object with a part subject to a type "
            & "invariant",
-         when Vio_Potentially_Invalid_Overlay              =>
+         when Vio_Potentially_Invalid_Overlay            =>
            "potentially invalid overlaid object",
-         when Vio_Potentially_Invalid_Part_Access          =>
-           "potentially invalid object with a part of an access type",
-         when Vio_Potentially_Invalid_Part_Concurrent      =>
-           "potentially invalid object with a part of a concurrent type",
-         when Vio_Potentially_Invalid_Part_Tagged          =>
-           "potentially invalid object with a part of a tagged type",
-         when Vio_Potentially_Invalid_Part_Unchecked_Union =>
-           "potentially invalid object with a part of an Unchecked_Union type",
-         when Vio_Potentially_Invalid_Scalar               =>
+         when Vio_Potentially_Invalid_Part_Type          =>
+           "potentially invalid object with a part of an access, concurrent,"
+           & " tagged, or Unchecked_Union type",
+         when Vio_Potentially_Invalid_Scalar             =>
            "function returning a scalar that is not imported with "
            & "Potentially_Invalid aspect",
-         when Vio_Predicate_Volatile                       =>
+         when Vio_Predicate_Volatile                     =>
            "subtype predicate on effectively volatile type for reading",
-         when Vio_Program_Exit_Outputs                     =>
+         when Vio_Program_Exit_Outputs                   =>
            "output mentioned in the expression of an aspect Program_Exit "
            & "which is not a stand-alone object",
-         when Vio_Real_Root                                =>
+         when Vio_Real_Root                              =>
            "expression of type root_real",
-         when Vio_Relaxed_Init_Dispatch                    =>
+         when Vio_Relaxed_Init_Dispatch                  =>
            "dispatching operation with Relaxed_Initialization aspect",
-         when Vio_Relaxed_Init_Initialized_Prefix          =>
+         when Vio_Relaxed_Init_Initialized_Prefix        =>
            "attribute Initialized on a prefix which does not have relaxed "
            & "initialization",
-         when Vio_Relaxed_Init_Part_Generic                =>
+         when Vio_Relaxed_Init_Part_Of_Restricted_Type   =>
            "part of tagged, Unchecked_Union, or effectively volatile object "
            & "or type annotated with relaxed initialization",
-         when Vio_Relaxed_Init_Part_Of_Tagged              =>
+         when Vio_Relaxed_Init_Part_Of_Tagged            =>
            "part of tagged type with relaxed initialization",
-         when Vio_Relaxed_Init_Part_Of_Unchecked_Union     =>
+         when Vio_Relaxed_Init_Part_Of_Unchecked_Union   =>
            "part of Unchecked_Union type with relaxed initialization",
-         when Vio_Relaxed_Init_Part_Of_Volatile            =>
+         when Vio_Relaxed_Init_Part_Of_Volatile          =>
            "part of effectively volatile object or type annotated with "
            & "relaxed initialization",
-         when Vio_Side_Effects_Call_Context                =>
+         when Vio_Side_Effects_Call_Context              =>
            "call to a function with side effects not at toplevel or not "
            & "toplevel dependent sub-expression of a statement or object "
            & "declaration without a block",
-         when Vio_Side_Effects_Eq                          =>
+         when Vio_Side_Effects_Eq                        =>
            "function with side effects as user-defined equality on record "
            & "type",
-         when Vio_Side_Effects_Traversal                   =>
+         when Vio_Side_Effects_Traversal                 =>
            "traversal function with side effects",
-         when Vio_Storage_Size                             =>
+         when Vio_Storage_Size                           =>
            "access type with Storage_Size",
-         when Vio_Structural_Instantiation                 =>
+         when Vio_Structural_Instantiation               =>
            "structural instantiation",
-         when Vio_Subp_Variant_Structural                  =>
+         when Vio_Subp_Variant_Structural                =>
            "structural subprogram variant which is not a parameter of the "
            & "subprogram",
-         when Vio_Tagged_Extension_Local                   =>
+         when Vio_Tagged_Extension_Local                 =>
            "local derived type from non-local parent or interface",
-         when Vio_Target_Name_In_Call_With_Side_Effets     =>
+         when Vio_Target_Name_In_Call_With_Side_Effects  =>
            "use of @ inside a call to a function with side effects",
-         when Vio_Tasking_Configuration                    =>
+         when Vio_Tasking_Configuration                  =>
            "SPARK violation related to tasking configuration",
-         when Vio_Tasking_Synchronized_Comp                =>
+         when Vio_Tasking_Synchronized_Comp              =>
            "synchronized component of non-synchronized type",
-         when Vio_Tasking_Uninitialized_Concurrent         =>
+         when Vio_Tasking_Uninitialized_Concurrent       =>
            "not fully initialized part of concurrent type",
-         when Vio_Tasking_Unsupported_Construct            => "tasking",
-         when Vio_UC_From_Access                           =>
+         when Vio_Tasking_Unsupported_Construct          => "tasking",
+         when Vio_UC_From_Access                         =>
            "unchecked conversion instance from a type with access "
            & "subcomponents",
-         when Vio_UC_To_Access                             =>
+         when Vio_UC_To_Access                           =>
            "unchecked conversion instance to an access type which is not a "
            & "general access-to-object type",
-         when Vio_UC_To_Access_Components                  =>
+         when Vio_UC_To_Access_Components                =>
            "unchecked conversion instance to a composite type with access "
            & "subcomponents",
-         when Vio_UC_To_Access_From                        =>
+         when Vio_UC_To_Access_Invalid_Source            =>
            "unchecked conversion instance to an access-to-object type from a "
            & "type which is neither System.Address nor an integer type",
-         when Vio_Unsupported_Attribute                    =>
+         when Vio_Unsupported_Attribute                  =>
            "unsupported attribute",
-         when Vio_Unsupported_Pragma                       => "unknown pragma",
-         when Vio_Use_Of_Rejected_Entity                   =>
+         when Vio_Unsupported_Pragma                     => "unknown pragma",
+         when Vio_Use_Of_Rejected_Entity                 =>
            "use of entity rejected by SPARK",
-         when Vio_Volatile_At_Library_Level                =>
+         when Vio_Volatile_At_Library_Level              =>
            "effectively volatile type or object not at library level",
-         when Vio_Volatile_Discriminant                    =>
+         when Vio_Volatile_Discriminant                  =>
            "volatile discriminant",
-         when Vio_Volatile_Discriminated_Type              =>
+         when Vio_Volatile_Discriminated_Type            =>
            "discriminated volatile type",
-         when Vio_Volatile_Eq                              =>
+         when Vio_Volatile_Eq                            =>
            "volatile function as user-defined equality on record type",
-         when Vio_Volatile_Global                          =>
+         when Vio_Volatile_Global                        =>
            "nonvolatile function with volatile global inputs",
-         when Vio_Volatile_In_Interfering_Context          =>
+         when Vio_Volatile_In_Interfering_Context        =>
            "volatile object or volatile function call in interfering context",
-         when Vio_Volatile_Incompatible_Comp               =>
+         when Vio_Volatile_Incompatible_Comp             =>
            "component of composite type or designated type of an access with "
            & "an incompatible volatility",
-         when Vio_Volatile_Incompatible_Type               =>
+         when Vio_Volatile_Incompatible_Type             =>
            "standalone object with an incompatible volatility with respect to "
            & "its type",
-         when Vio_Volatile_Loop_Param                      =>
+         when Vio_Volatile_Loop_Param                    =>
            "effectively volatile loop parameter",
-         when Vio_Volatile_Parameter                       =>
+         when Vio_Volatile_Parameter                     =>
            "nonvolatile function with effectively volatile parameter",
-         when Vio_Volatile_Result                          =>
+         when Vio_Volatile_Result                        =>
            "nonvolatile function with effectively volatile result");
 
    -------------------
@@ -1750,15 +1703,15 @@ package body VC_Kinds is
          when Vio_Iterable_Side_Effects                =>
            EC_Iterable_Side_Effects,
          when Vio_Iterable_Volatile                    => EC_Iterable_Volatile,
-         when Vio_Access_Sub_With_Globals              =>
+         when Vio_Access_Subprogram_With_Globals       =>
            EC_Access_Sub_With_Globals,
          when Vio_Access_Subprogram_Within_Protected   =>
            EC_Access_Subprogram_Within_Protected,
-         when Vio_Access_To_Dispatch_Op                =>
+         when Vio_Access_Subprogram_Dispatching        =>
            EC_Access_To_Dispatch_Op,
-         when Vio_Access_Function_With_Side_Effects    =>
+         when Vio_Access_Subprogram_With_Side_Effects  =>
            EC_Access_Function_With_Side_Effects,
-         when Vio_Access_Volatile_Function             =>
+         when Vio_Access_Subprogram_Volatile_Function  =>
            EC_Access_Volatile_Function,
          when Vio_Modifies_Not_Output                  =>
            EC_Modifies_Not_Output,
@@ -1767,7 +1720,7 @@ package body VC_Kinds is
            EC_Relaxed_Init_Dispatch,
          when Vio_Relaxed_Init_Initialized_Prefix      =>
            EC_Relaxed_Init_Initialized_Prefix,
-         when Vio_Relaxed_Init_Part_Generic            =>
+         when Vio_Relaxed_Init_Part_Of_Restricted_Type =>
            EC_Relaxed_Init_Part_Generic,
          when Vio_Relaxed_Init_Part_Of_Tagged          =>
            EC_Relaxed_Init_Part_Of_Tagged,
@@ -2957,18 +2910,17 @@ package body VC_Kinds is
          => "SPARK RM 4.1.4(6)",
          when Vio_Access_Expression | Vio_Access_No_Root
          => "SPARK RM 4.1.4(1)",
-         when Vio_Access_Function_With_Side_Effects
+         when Vio_Access_Subprogram_With_Side_Effects
          => "SPARK RM 4.1.4(4)",
          when Vio_Access_Subprogram_Within_Protected
          => "SPARK RM 4.1.4(2)",
-         when Vio_Access_Sub_Formal_With_Inv
-            | Vio_Access_Sub_Return_Type_With_Inv
+         when Vio_Access_Subprogram_With_Invariant
          => "SPARK RM 4.1.4(2)",
-         when Vio_Access_Sub_With_Globals
+         when Vio_Access_Subprogram_With_Globals
          => "SPARK RM 4.1.4(7)",
-         when Vio_Access_To_Dispatch_Op
+         when Vio_Access_Subprogram_Dispatching
          => "SPARK RM 4.1.4(2)",
-         when Vio_Access_Volatile_Function
+         when Vio_Access_Subprogram_Volatile_Function
          => "SPARK RM 4.1.4(3)",
          when Vio_Address_Outside_Address_Clause
          => "SPARK RM 13.7(2)",
@@ -2986,6 +2938,14 @@ package body VC_Kinds is
          => "SPARK RM 4.3(1)",
          when Vio_Controlled_Types
          => "SPARK RM 7.6(1)",
+         when Vio_Code_Statement
+         => "SPARK RM 13.8(1)",
+         when Vio_Modifies_Not_Output
+         => "SPARK RM 6.1.14(1)",
+         when Vio_Modifies_Volatile
+         => "SPARK RM 6.1.14(2)",
+         when Vio_Storage_Size
+         => "SPARK RM 13.11(1)",
          when Vio_Default_With_Current_Instance
          => "SPARK RM 3.8(1)",
          when Vio_Derived_Untagged_With_Tagged_Full_View
@@ -3052,8 +3012,8 @@ package body VC_Kinds is
          => "SPARK RM 3.10(4)",
          when Vio_Ownership_Deallocate_General
          => "SPARK RM 3.10(20)",
-         when Vio_Ownership_Loop_Entry_Old_Copy
-            | Vio_Ownership_Loop_Entry_Old_Traversal
+         when Vio_Ownership_Snapshot_Aliasing
+            | Vio_Ownership_Snapshot_Traversal
          => "SPARK RM 3.10(13)",
          when Vio_Ownership_Move_Not_Name
             | Vio_Ownership_Move_Constant_Part
@@ -3063,8 +3023,6 @@ package body VC_Kinds is
          => "SPARK RM 3.10(8)",
          when Vio_Ownership_Tagged_Extension
          => "SPARK RM 3.10(14)",
-         when Vio_Ownership_Traversal_Extended_Return
-         => "SPARK RM 3.10(6)",
          when Vio_Ownership_Volatile
          => "SPARK RM 3.10(16)",
          when Vio_Ownership_Anonymous_Result
@@ -3081,10 +3039,7 @@ package body VC_Kinds is
          => "SPARK RM 13.9.1(7)",
          when Vio_Potentially_Invalid_Overlay
          => "SPARK RM 13.9.1(8)",
-         when Vio_Potentially_Invalid_Part_Access
-            | Vio_Potentially_Invalid_Part_Concurrent
-            | Vio_Potentially_Invalid_Part_Tagged
-            | Vio_Potentially_Invalid_Part_Unchecked_Union
+         when Vio_Potentially_Invalid_Part_Type
          => "SPARK RM 13.9.1(5)",
          when Vio_Potentially_Invalid_Scalar
          => "SPARK RM 13.9.1(4)",
@@ -3112,7 +3067,7 @@ package body VC_Kinds is
          => "SPARK RM 6.1.8(5)",
          when Vio_Tagged_Extension_Local
          => "SPARK RM 3.9.1(1)",
-         when Vio_Target_Name_In_Call_With_Side_Effets
+         when Vio_Target_Name_In_Call_With_Side_Effects
          => "SPARK RM 6.4.2(7)",
          when Vio_Tasking_Configuration
          => "SPARK RM 9(2)",
@@ -3124,7 +3079,7 @@ package body VC_Kinds is
          => "SPARK RM 13.9(1)",
          when Vio_UC_To_Access
             | Vio_UC_To_Access_Components
-            | Vio_UC_To_Access_From
+            | Vio_UC_To_Access_Invalid_Source
          => "SPARK RM 13.9(2)",
          when Vio_Volatile_At_Library_Level
          => "SPARK RM 7.1.3(3)",
@@ -3529,19 +3484,19 @@ package body VC_Kinds is
            "abstract-state-part-of-concurrent-obj",
          when Lim_Access_Attr_With_Ownership_In_Unsupported_Context       =>
            "access-attr-with-ownership-in-unsupported-context",
-         when Lim_Access_Conv                                             =>
+         when Lim_Access_Conv_Different_Designated_Types                  =>
            "access-conv",
-         when Lim_Access_Sub_Protected                                    =>
+         when Lim_Access_Subprogram_Protected                             =>
            "access-sub-protected",
-         when Lim_Access_Sub_Traversal                                    =>
+         when Lim_Access_Subprogram_Traversal                             =>
            "access-sub-traversal",
-         when Lim_Access_To_No_Return_Subp                                =>
+         when Lim_Access_Subprogram_No_Return                             =>
            "access-to-no-return-subp",
-         when Lim_Access_To_Relaxed_Init_Subp                             =>
+         when Lim_Access_Subprogram_Relaxed_Init                          =>
            "access-to-relaxed-init-subp",
-         when Lim_Access_To_Subp_With_Exc                                 =>
+         when Lim_Access_Subprogram_Exceptions                            =>
            "access-to-subp-with-exc",
-         when Lim_Access_To_Subp_With_Prog_Exit                           =>
+         when Lim_Access_Subprogram_Program_Exit                          =>
            "access-to-subp-with-prog-exit",
          when Lim_Address_Attr_In_Unsupported_Context                     =>
            "address-attr-in-unsupported-context",
@@ -3553,27 +3508,23 @@ package body VC_Kinds is
            "array-conv-different-size-modular-index",
          when Lim_Array_Conv_Signed_Modular_Index                         =>
            "array-conv-signed-modular-index",
-         when Lim_Assert_And_Cut_Meet_Inv                                 =>
+         when Lim_Loop_Invariant_Assert_And_Cut                           =>
            "assert-and-cut-meet-inv",
          when Lim_At_Unsupported_Context                                  =>
            "at-unsupported-context",
          when Lim_Borrow_Slice                                            =>
            "borrow-slice",
-         when Lim_Borrow_Traversal_First_Param                            =>
-           "borrow-traversal-first-param",
          when Lim_Borrow_Traversal_Volatile                               =>
            "borrow-traversal-volatile",
-         when Lim_Class_Attr_Of_Constrained_Type                          =>
-           "class-attr-of-constrained-type",
+         when Lim_Classwide_Constrained                                   =>
+           "constrained-classwide",
          when Lim_Classwide_Representation_Value                          =>
            "classwide-representation-value",
          when Lim_Classwide_With_Predicate                                =>
            "classwide-with-predicate",
          when Lim_Complex_Raise_Expr_In_Prec                              =>
            "complex-raise-expr-in-prec",
-         when Lim_Constrained_Classwide                                   =>
-           "constrained-classwide",
-         when Lim_Continue_Cross_Inv                                      =>
+         when Lim_Loop_Invariant_Continue                                 =>
            "continue-cross-inv",
          when Lim_Contract_On_Derived_Private_Type                        =>
            "contract-on-derived-private-type",
@@ -3587,8 +3538,8 @@ package body VC_Kinds is
            "conv-incompatible-fixed",
          when Lim_Cut_Operation_Context                                   =>
            "cut-operation-context",
-         when Lim_Deep_Object_With_Addr                                   =>
-           "deep-object-with-addr",
+         when Lim_Overlay_With_Ownership                                  =>
+           "overlay-with-deep-object",
          when Lim_Deep_Value_In_Delta_Aggregate                           =>
            "deep-value-in-delta-aggregate",
          when Lim_Derived_Interface                                       =>
@@ -3605,7 +3556,7 @@ package body VC_Kinds is
            "exit-cases-dispatch",
          when Lim_Ext_Aggregate_With_Type_Ancestor                        =>
            "ext-aggregate-with-type-ancestor",
-         when Lim_Extension_Case_Pattern_Matching                         =>
+         when Lim_GNAT_Ext_Case_Pattern_Matching                          =>
            "extension-case-pattern-matching",
          when Lim_GNAT_Ext_Conditional_Goto                               =>
            "gnat-ext-conditional-goto",
@@ -3619,35 +3570,31 @@ package body VC_Kinds is
            "generic-in-hidden-private",
          when Lim_Generic_In_Type_Inv                                     =>
            "generic-in-type-inv",
-         when Lim_Goto_Cross_Inv                                          =>
+         when Lim_Loop_Invariant_Goto                                     =>
            "goto-cross-inv",
          when Lim_Hidden_Private_Relaxed_Init                             =>
            "hidden-private-relaxed-init",
          when Lim_Image_With_Custom_Put_Image                             =>
            "image-with-custom-put-image",
-         when Lim_Img_On_Non_Scalar                                       =>
+         when Lim_Image_On_Non_Scalar                                     =>
            "img-on-non-scalar",
          when Lim_Incomplete_Type_Early_Usage                             =>
            "incomplete-type-early-usage",
          when Lim_Indexed_Container_Aggregate                             =>
            "indexed-container-aggregate",
-         when Lim_Inherited_Controlling_Result_From_Hidden_Part           =>
-           "inherited-controlling-result-from-hidden-part",
-         when Lim_Inherited_Controlling_Result_From_SPARK_Off             =>
-           "inherited-controlling-result-from-spark-off",
-         when Lim_Inherited_Prim_From_Hidden_Part                         =>
-           "inherited-prim-from-hidden-part",
-         when Lim_Inherited_Prim_From_SPARK_Off                           =>
-           "inherited-prim-from-spark-off",
+         when Lim_Inherited_Controlling_Result_Not_Visible                =>
+           "inherited-controlling-result-not-visible",
+         when Lim_Inherited_Primitive_Not_Visible                         =>
+           "inherited-primitive-not-visible",
          when Lim_Iterated_Element_Association                            =>
            "iterated-element-association",
          when Lim_Iterator_In_Component_Assoc                             =>
            "iterator-in-component-assoc",
          when Lim_Limited_Type_From_Limited_With                          =>
            "limited-type-from-limited-with",
-         when Lim_Loop_Inv_And_Handler                                    =>
+         when Lim_Loop_Invariant_Handler                                  =>
            "loop-inv-and-handler",
-         when Lim_Loop_Inv_And_Finally                                    =>
+         when Lim_Loop_Invariant_Finally                                  =>
            "loop-inv-and-finally",
          when Lim_Loop_With_Iterator_Filter                               =>
            "loop-with-iterator-filter",
@@ -3663,28 +3610,24 @@ package body VC_Kinds is
            "no-return-function",
          when Lim_Non_Static_Attribute                                    =>
            "non-static-attribute",
-         when Lim_Multiple_Inheritance_Interfaces                         =>
-           "multiple-inheritance-interfaces",
+         when Lim_Multiple_Inheritance                                    =>
+           "multiple-inheritance",
          when Lim_Multiple_Inheritance_Mixed_SPARK_Mode                   =>
            "multiple-inheritance-mixed-spark-mode",
-         when Lim_Multiple_Inheritance_Root                               =>
-           "multiple-inheritance-root",
          when Lim_Multidim_Iterator                                       =>
            "multidim-iterator",
          when Lim_Mutably_Tagged_Type                                     =>
            "mutably-tagged-type",
          when Lim_Null_Aggregate_In_Branching_Array_Aggregate             =>
            "null-aggregate-in-branching-array-aggregate",
-         when Lim_Object_Before_Inv                                       =>
-           "object-before-inv",
+         when Lim_Loop_Invariant_Preceding_Declaration                    =>
+           "loop-invariant-preceding-declaration",
          when Lim_Op_Fixed_Float                                          =>
            "op-fixed-float",
          when Lim_Op_Incompatible_Fixed                                   =>
            "op-compatible-fixed",
          when Lim_Overlay_Uninitialized                                   =>
            "overlay-uninitialized",
-         when Lim_Overlay_With_Deep_Object                                =>
-           "overlay-with-deep-object",
          when Lim_Overlay_With_Package                                    =>
            "overlay-with-package",
          when Lim_Overlay_Within_Predicate                                =>
@@ -3695,8 +3638,6 @@ package body VC_Kinds is
            "overriding-with-precondition-discrepancy-tagged-privacy",
          when Lim_Deep_Object_Declaration_Outside_Block                   =>
            "deep-object-declaration-outside-block",
-         when Lim_Package_Before_Inv                                      =>
-           "package-before-inv",
          when Lim_Potentially_Invalid_Eq                                  =>
            "potentially-invalid-eq",
          when Lim_Potentially_Invalid_Inherited_Rep                       =>
@@ -3713,26 +3654,20 @@ package body VC_Kinds is
            "potentially-invalid-private",
          when Lim_Potentially_Invalid_Relaxed                             =>
            "potentially-invalid-relaxed",
-         when Lim_Potentially_Invalid_Subp_Access                         =>
+         when Lim_Access_Subprogram_Potentially_Invalid                   =>
            "potentially-invalid-subp-access",
          when Lim_Potentially_Invalid_Traversal                           =>
            "potentially-invalid-traversal",
-         when Lim_Predicate_With_Different_SPARK_Mode                     =>
-           "predicate-with-different-spark-mode",
-         when Lim_Predicate_With_Different_Visibility                     =>
-           "predicate-with-different-visibility",
+         when Lim_Predicate_Incompatible_Views                            =>
+           "predicate-incompatible-views",
          when Lim_Primitive_Call_In_DIC                                   =>
            "primitive-call-in-dic",
          when Lim_Program_Exit_Dispatch                                   =>
            "program-exit-dispatch",
          when Lim_Program_Exit_Global_Modified_In_Callee                  =>
            "program-exit-global-modified-in-callee",
-         when Lim_Protected_Operation_Of_Expression                       =>
-           "protected-operation-of-expression",
-         when Lim_Protected_Operation_Of_Component                        =>
-           "protected-operation-of-component",
-         when Lim_Protected_Operation_Of_Formal                           =>
-           "protected-operation-of-formal",
+         when Lim_Protected_Operation_Object                              =>
+           "protected-operation-object",
          when Lim_Refined_Post_On_Entry                                   =>
            "refined-post-on-entry",
          when Lim_Relaxed_Init_Access_Type                                =>
@@ -3745,16 +3680,12 @@ package body VC_Kinds is
            "relaxed-init-variant-part",
          when Lim_Side_Effect_Call_Subexpression                          =>
            "side-effect-call-subexpression",
-         when Lim_Subprogram_Before_Inv                                   =>
-           "subprogram-before-inv",
          when Lim_Subp_Variant_Duplicate                                  =>
            "subp-variant-duplicate",
          when Lim_Subp_Variant_Eq                                         =>
            "subp-variant-eq",
-         when Lim_Suspension_On_Expression                                =>
-           "suspension-on-expression",
-         when Lim_Suspension_On_Formal                                    =>
-           "suspension-on-formal",
+         when Lim_Suspension_Object                                       =>
+           "suspension-object",
          when Lim_Target_Name_In_Borrow                                   =>
            "target-name-in-borrow",
          when Lim_Target_Name_In_Move                                     =>
@@ -3786,252 +3717,235 @@ package body VC_Kinds is
 
    function Violation_Kind_Name (Kind : Violation_Kind) return String
    is (case Kind is
-         when Vio_Access_Constant                          =>
-           "access-constant",
-         when Vio_Access_Expression                        =>
+         when Vio_Access_Constant                        => "access-constant",
+         when Vio_Access_Expression                      =>
            "access-expression",
-         when Vio_Access_Function_With_Side_Effects        =>
+         when Vio_Access_Subprogram_With_Side_Effects    =>
            "access-function-with-side-effects",
-         when Vio_Access_No_Root                           => "access-no-root",
-         when Vio_Access_Subprogram_Within_Protected       =>
+         when Vio_Access_No_Root                         => "access-no-root",
+         when Vio_Access_Subprogram_Within_Protected     =>
            "access-subprogram-within-protected",
-         when Vio_Access_Sub_Formal_With_Inv               =>
-           "access-sub-formal-with-inv",
-         when Vio_Access_Sub_Return_Type_With_Inv          =>
-           "access-sub-return-type-with-inv",
-         when Vio_Access_Sub_With_Globals                  =>
+         when Vio_Access_Subprogram_With_Invariant       =>
+           "access-subprogram-with-invariant",
+         when Vio_Access_Subprogram_With_Globals         =>
            "access-sub-with-globals",
-         when Vio_Access_To_Dispatch_Op                    =>
+         when Vio_Access_Subprogram_Dispatching          =>
            "access-to-dispatch-op",
-         when Vio_Access_Volatile_Function                 =>
+         when Vio_Access_Subprogram_Volatile_Function    =>
            "access-volatile-function",
-         when Vio_Address_Of_Non_Object                    =>
+         when Vio_Address_Of_Non_Object                  =>
            "address-of-non-object",
-         when Vio_Address_Outside_Address_Clause           =>
+         when Vio_Address_Outside_Address_Clause         =>
            "address-outside-address-clause",
-         when Vio_Aggregate_Globals                        =>
+         when Vio_Aggregate_Globals                      =>
            "aggregate-globals",
-         when Vio_Aggregate_Side_Effects                   =>
+         when Vio_Aggregate_Side_Effects                 =>
            "aggregate-side-effects",
-         when Vio_Aggregate_Volatile                       =>
+         when Vio_Aggregate_Volatile                     =>
            "aggregate-volatile",
-         when Vio_Assert_And_Cut_Context                   =>
+         when Vio_Assert_And_Cut_Context                 =>
            "assert-and-cut-context",
-         when Vio_At_Attribute_Allocation                  =>
+         when Vio_At_Attribute_Allocation                =>
            "at-attribute-allocation",
-         when Vio_At_Attribute_Assert_And_Cut              =>
+         when Vio_At_Attribute_Assert_And_Cut            =>
            "at-attribute-assert-and-cut",
-         when Vio_At_Attribute_Loop_Invariant              =>
+         when Vio_At_Attribute_Loop_Invariant            =>
            "at-attribute-loop-invariant",
-         when Vio_Backward_Goto                            => "backward-goto",
-         when Vio_Box_Notation_Without_Init                =>
+         when Vio_Backward_Goto                          => "backward-goto",
+         when Vio_Box_Notation_Without_Init              =>
            "box-notation-without-init",
-         when Vio_Code_Statement                           => "code-statement",
-         when Vio_Controlled_Types                         =>
-           "controlled-types",
-         when Vio_Container_Aggregate                      =>
+         when Vio_Code_Statement                         => "code-statement",
+         when Vio_Controlled_Types                       => "controlled-types",
+         when Vio_Container_Aggregate_Missing_Annotation =>
            "container-aggregate",
-         when Vio_Default_With_Current_Instance            =>
+         when Vio_Default_With_Current_Instance          =>
            "default-with-current-instance",
-         when Vio_Derived_Untagged_With_Tagged_Full_View   =>
+         when Vio_Derived_Untagged_With_Tagged_Full_View =>
            "derived-untagged-with-tagged-full-view",
-         when Vio_Discriminant_Access                      =>
+         when Vio_Discriminant_Access                    =>
            "discriminant-access",
-         when Vio_Discriminant_Derived                     =>
+         when Vio_Discriminant_Derived                   =>
            "discriminant-derived",
-         when Vio_Dispatch_Plain_Pre                       =>
+         when Vio_Dispatch_Plain_Pre                     =>
            "dispatch-plain-pre",
-         when Vio_Dispatching_Untagged_Type                =>
+         when Vio_Dispatching_Untagged_Type              =>
            "dispatching-untagged-type",
-         when Vio_Exit_Cases_Exception                     =>
+         when Vio_Exit_Cases_Exception                   =>
            "exit-cases-exception",
-         when Vio_Exit_Cases_Normal_Only                   =>
+         when Vio_Exit_Cases_Normal_Only                 =>
            "exit-cases-normal-only",
-         when Vio_Function_Global_Output                   =>
+         when Vio_Function_Global_Output                 =>
            "function-global-output",
-         when Vio_Function_Out_Param                       =>
+         when Vio_Function_Out_Param                     =>
            "function-out-param",
-         when Vio_Ghost_Concurrent_Comp                    =>
+         when Vio_Ghost_Concurrent_Comp                  =>
            "ghost-concurrent-comp",
-         when Vio_Ghost_Volatile                           => "ghost-volatile",
-         when Vio_Handler_Choice_Parameter                 =>
+         when Vio_Ghost_Volatile                         => "ghost-volatile",
+         when Vio_Handler_Choice_Parameter               =>
            "handler-choice-parameter",
-         when Vio_Intrinsic_Operator                       =>
+         when Vio_Intrinsic_Operator                     =>
            "intrinsic-operator",
-         when Vio_Invariant_Class                          =>
-           "invariant-class",
-         when Vio_Invariant_Ext                            => "invariant-ext",
-         when Vio_Invariant_Partial                        =>
+         when Vio_Invariant_Class                        => "invariant-class",
+         when Vio_Invariant_Ext                          => "invariant-ext",
+         when Vio_Invariant_Partial                      =>
            "invariant-partial",
-         when Vio_Invariant_Volatile                       =>
+         when Vio_Invariant_Volatile                     =>
            "invariant-volatile",
-         when Vio_Iterable_Controlling_Result              =>
+         when Vio_Iterable_Controlling_Result            =>
            "iterable-controlling-result",
-         when Vio_Iterable_Full_View                       =>
+         when Vio_Iterable_Full_View                     =>
            "iterable-full-view",
-         when Vio_Iterable_Globals                         =>
-           "iterable-globals",
-         when Vio_Iterable_Side_Effects                    =>
+         when Vio_Iterable_Globals                       => "iterable-globals",
+         when Vio_Iterable_Side_Effects                  =>
            "iterable-side-effects",
-         when Vio_Iterable_Volatile                        =>
+         when Vio_Iterable_Volatile                      =>
            "iterable-volatile",
-         when Vio_Iterator_Specification                   =>
+         when Vio_Iterator_Specification                 =>
            "iterator-specification",
-         when Vio_Loop_Variant_Structural                  =>
+         when Vio_Loop_Variant_Structural                =>
            "loop-variant-structural",
-         when Vio_Modifies_Not_Output                      =>
+         when Vio_Modifies_Not_Output                    =>
            "modifies-not-output",
-         when Vio_Modifies_Volatile                        =>
+         when Vio_Modifies_Volatile                      =>
            "modifies-volatile",
-         when Vio_Overlay_Constant_Not_Imported            =>
+         when Vio_Overlay_Constant_Not_Imported          =>
            "overlay-constant-not-imported",
-         when Vio_Overlay_Mutable_Constant                 =>
+         when Vio_Overlay_Mutable_Constant               =>
            "overlay-mutable-constant",
-         when Vio_Overlay_Part_Of_Protected                =>
+         when Vio_Overlay_Part_Of_Protected              =>
            "overlay-part-of-protected",
-         when Vio_Ownership_Access_Equality                =>
+         when Vio_Ownership_Access_Equality              =>
            "ownership-access-equality",
-         when Vio_Ownership_Allocator_Invalid_Context      =>
+         when Vio_Ownership_Allocator_Invalid_Context    =>
            "ownership-allocator-invalid-context",
-         when Vio_Ownership_Allocator_Uninitialized        =>
+         when Vio_Ownership_Allocator_Uninitialized      =>
            "ownership-allocator-uninitialized",
-         when Vio_Ownership_Anonymous_Access_To_Named      =>
+         when Vio_Ownership_Anonymous_Access_To_Named    =>
            "ownership-anonymous-access-to-named",
-         when Vio_Ownership_Anonymous_Part_Of              =>
+         when Vio_Ownership_Anonymous_Part_Of            =>
            "ownership-anonymous-part-of",
-         when Vio_Ownership_Anonymous_Object_Context       =>
+         when Vio_Ownership_Anonymous_Object_Context     =>
            "ownership-anonymous-object-context",
-         when Vio_Ownership_Anonymous_Object_Init          =>
+         when Vio_Ownership_Anonymous_Object_Init        =>
            "ownership-anonymous-object-init",
-         when Vio_Ownership_Anonymous_Result               =>
+         when Vio_Ownership_Anonymous_Result             =>
            "ownership-anonymous-result",
-         when Vio_Ownership_Assign_To_Expr                 =>
+         when Vio_Ownership_Assign_To_Expr               =>
            "ownership-assign-to-expr",
-         when Vio_Ownership_Assign_To_Constant             =>
+         when Vio_Ownership_Assign_To_Constant           =>
            "ownership-assign-to-constant",
-         when Vio_Ownership_Borrow_Of_Constant             =>
+         when Vio_Ownership_Borrow_Of_Constant           =>
            "ownership-borrow-of-constant",
-         when Vio_Ownership_Borrow_Of_Non_Markable         =>
+         when Vio_Ownership_Borrow_Of_Non_Markable       =>
            "ownership-borrow-of-non-markable",
-         when Vio_Ownership_Anonymous_Component            =>
+         when Vio_Ownership_Anonymous_Component          =>
            "ownership-anonymous-component",
-         when Vio_Ownership_Deallocate_General             =>
+         when Vio_Ownership_Deallocate_General           =>
            "ownership-deallocate-general",
-         when Vio_Ownership_Different_Branches             =>
+         when Vio_Ownership_Different_Branches           =>
            "ownership-different-branches",
-         when Vio_Ownership_Duplicate_Aggregate_Value      =>
+         when Vio_Ownership_Duplicate_Aggregate_Value    =>
            "ownership-duplicate-aggregate-value",
-         when Vio_Ownership_Loop_Entry_Old_Copy            =>
+         when Vio_Ownership_Snapshot_Aliasing            =>
            "ownership-loop-entry-old-at-copy",
-         when Vio_Ownership_Loop_Entry_Old_Traversal       =>
+         when Vio_Ownership_Snapshot_Traversal           =>
            "ownership-loop-entry-old-at-traversal",
-         when Vio_Ownership_Move_Constant_Part             =>
+         when Vio_Ownership_Move_Constant_Part           =>
            "ownership-move-constant-part",
-         when Vio_Ownership_Move_In_Declare                =>
+         when Vio_Ownership_Move_In_Declare              =>
            "ownership-move-in-declare",
-         when Vio_Ownership_Move_Not_Name                  =>
+         when Vio_Ownership_Move_Not_Name                =>
            "ownership-move-not-name",
-         when Vio_Ownership_Move_Traversal_Call            =>
+         when Vio_Ownership_Move_Traversal_Call          =>
            "ownership-move-traversal-call",
-         when Vio_Ownership_Reborrow                       =>
+         when Vio_Ownership_Reborrow                     =>
            "ownership-reborrow",
-         when Vio_Ownership_Storage_Pool                   =>
+         when Vio_Ownership_Storage_Pool                 =>
            "ownership-storage-pool",
-         when Vio_Ownership_Tagged_Extension               =>
+         when Vio_Ownership_Tagged_Extension             =>
            "ownership-tagged-extension",
-         when Vio_Ownership_Traversal_Extended_Return      =>
-           "ownership-traversal-extended-return",
-         when Vio_Ownership_Volatile                       =>
+         when Vio_Ownership_Volatile                     =>
            "ownership-volatile",
-         when Vio_Potentially_Invalid_Dispatch             =>
+         when Vio_Potentially_Invalid_Dispatch           =>
            "potentially-invalid-dispatch",
-         when Vio_Potentially_Invalid_Invariant            =>
+         when Vio_Potentially_Invalid_Invariant          =>
            "potentially-invalid-invariant",
-         when Vio_Potentially_Invalid_Overlay              =>
+         when Vio_Potentially_Invalid_Overlay            =>
            "potentially-invalid-overlay",
-         when Vio_Potentially_Invalid_Part_Access          =>
-           "potentially-invalid-part-access",
-         when Vio_Potentially_Invalid_Part_Concurrent      =>
-           "potentially-invalid-part-concurrent",
-         when Vio_Potentially_Invalid_Part_Tagged          =>
-           "potentially-invalid-part-tagged",
-         when Vio_Potentially_Invalid_Part_Unchecked_Union =>
-           "potentially-invalid-part-unchecked-union",
-         when Vio_Potentially_Invalid_Scalar               =>
+         when Vio_Potentially_Invalid_Part_Type          =>
+           "potentially-invalid-part-type",
+         when Vio_Potentially_Invalid_Scalar             =>
            "potentially-invalid-scalar",
-         when Vio_Predicate_Volatile                       =>
+         when Vio_Predicate_Volatile                     =>
            "predicate-volatile",
-         when Vio_Program_Exit_Outputs                     =>
+         when Vio_Program_Exit_Outputs                   =>
            "program-exit-outputs",
-         when Vio_Real_Root                                => "real-root",
-         when Vio_Relaxed_Init_Dispatch                    =>
+         when Vio_Real_Root                              => "real-root",
+         when Vio_Relaxed_Init_Dispatch                  =>
            "relaxed-init-dispatch",
-         when Vio_Relaxed_Init_Initialized_Prefix          =>
+         when Vio_Relaxed_Init_Initialized_Prefix        =>
            "relaxed-init-initialized-prefix",
-         when Vio_Relaxed_Init_Part_Generic                =>
+         when Vio_Relaxed_Init_Part_Of_Restricted_Type   =>
            "relaxed-init-part-generic",
-         when Vio_Relaxed_Init_Part_Of_Tagged              =>
+         when Vio_Relaxed_Init_Part_Of_Tagged            =>
            "relaxed-init-part-of-tagged",
-         when Vio_Relaxed_Init_Part_Of_Unchecked_Union     =>
+         when Vio_Relaxed_Init_Part_Of_Unchecked_Union   =>
            "relaxed-init-part-of-unchecked-union",
-         when Vio_Relaxed_Init_Part_Of_Volatile            =>
+         when Vio_Relaxed_Init_Part_Of_Volatile          =>
            "relaxed-init-part-of-volatile",
-         when Vio_Side_Effects_Call_Context                =>
+         when Vio_Side_Effects_Call_Context              =>
            "side-effects-call-context",
-         when Vio_Side_Effects_Eq                          =>
-           "side-effects-eq",
-         when Vio_Side_Effects_Traversal                   =>
+         when Vio_Side_Effects_Eq                        => "side-effects-eq",
+         when Vio_Side_Effects_Traversal                 =>
            "side-effects-traversal",
-         when Vio_Storage_Size                             => "storage-size",
-         when Vio_Structural_Instantiation                 =>
+         when Vio_Storage_Size                           => "storage-size",
+         when Vio_Structural_Instantiation               =>
            "structural-instantiation",
-         when Vio_Subp_Variant_Structural                  =>
+         when Vio_Subp_Variant_Structural                =>
            "subp-variant-structural",
-         when Vio_Tagged_Extension_Local                   =>
+         when Vio_Tagged_Extension_Local                 =>
            "tagged-extension-local",
-         when Vio_Target_Name_In_Call_With_Side_Effets     =>
+         when Vio_Target_Name_In_Call_With_Side_Effects  =>
            "target-name-in-call-with-side-effects",
-         when Vio_Tasking_Configuration                    =>
+         when Vio_Tasking_Configuration                  =>
            "tasking-configuration",
-         when Vio_Tasking_Synchronized_Comp                =>
+         when Vio_Tasking_Synchronized_Comp              =>
            "tasking-synchronized-comp",
-         when Vio_Tasking_Uninitialized_Concurrent         =>
+         when Vio_Tasking_Uninitialized_Concurrent       =>
            "tasking-uninitialized-concurrent",
-         when Vio_Tasking_Unsupported_Construct            =>
+         when Vio_Tasking_Unsupported_Construct          =>
            "tasking-unsupported-construct",
-         when Vio_UC_From_Access                           => "uc-from-access",
-         when Vio_UC_To_Access                             => "uc-to-access",
-         when Vio_UC_To_Access_Components                  =>
+         when Vio_UC_From_Access                         => "uc-from-access",
+         when Vio_UC_To_Access                           => "uc-to-access",
+         when Vio_UC_To_Access_Components                =>
            "uc-to-access-components",
-         when Vio_UC_To_Access_From                        =>
+         when Vio_UC_To_Access_Invalid_Source            =>
            "uc-to-access-from",
-         when Vio_Unsupported_Attribute                    =>
+         when Vio_Unsupported_Attribute                  =>
            "unsupported-attribute",
-         when Vio_Unsupported_Pragma                       =>
+         when Vio_Unsupported_Pragma                     =>
            "unsupported-pragma",
-         when Vio_Use_Of_Rejected_Entity                   =>
+         when Vio_Use_Of_Rejected_Entity                 =>
            "use-of-rejected-entity",
-         when Vio_Volatile_At_Library_Level                =>
+         when Vio_Volatile_At_Library_Level              =>
            "volatile-at-library-level",
-         when Vio_Volatile_Discriminant                    =>
+         when Vio_Volatile_Discriminant                  =>
            "volatile-discriminant",
-         when Vio_Volatile_Discriminated_Type              =>
+         when Vio_Volatile_Discriminated_Type            =>
            "volatile-discriminated-type",
-         when Vio_Volatile_Eq                              => "volatile-eq",
-         when Vio_Volatile_Global                          =>
-           "volatile-global",
-         when Vio_Volatile_In_Interfering_Context          =>
+         when Vio_Volatile_Eq                            => "volatile-eq",
+         when Vio_Volatile_Global                        => "volatile-global",
+         when Vio_Volatile_In_Interfering_Context        =>
            "volatile-in-interfering-context",
-         when Vio_Volatile_Incompatible_Comp               =>
+         when Vio_Volatile_Incompatible_Comp             =>
            "volatile-incompatible-comp",
-         when Vio_Volatile_Incompatible_Type               =>
+         when Vio_Volatile_Incompatible_Type             =>
            "volatile-incompatible-type",
-         when Vio_Volatile_Loop_Param                      =>
+         when Vio_Volatile_Loop_Param                    =>
            "volatile-loop-param",
-         when Vio_Volatile_Parameter                       =>
+         when Vio_Volatile_Parameter                     =>
            "volatile-parameter",
-         when Vio_Volatile_Result                          =>
-           "volatile-result");
+         when Vio_Volatile_Result                        => "volatile-result");
 
    -----------------------
    -- Violation_Message --
@@ -4047,22 +3961,21 @@ package body VC_Kinds is
            & "is not a constant part of an object",
          when Vio_Access_Expression                                  =>
            "Access attribute on a complex expression",
-         when Vio_Access_Function_With_Side_Effects                  =>
+         when Vio_Access_Subprogram_With_Side_Effects                =>
            "access to function with side effects",
          when Vio_Access_No_Root                                     =>
            "Access attribute of a path not rooted inside a parameter or "
            & "standalone object",
          when Vio_Access_Subprogram_Within_Protected                 =>
            "access to subprogram declared within a protected object",
-         when Vio_Access_Sub_Formal_With_Inv                         =>
-           "formal with type invariants in access-to-subprogram",
-         when Vio_Access_Sub_Return_Type_With_Inv                    =>
-           "access-to-subprogram returning a type with invariants",
-         when Vio_Access_Sub_With_Globals                            =>
+         when Vio_Access_Subprogram_With_Invariant                   =>
+           "access-to-subprogram with a parameter or result requiring a type"
+           & " invariant check",
+         when Vio_Access_Subprogram_With_Globals                     =>
            "access to subprogram with global effects",
-         when Vio_Access_To_Dispatch_Op                              =>
+         when Vio_Access_Subprogram_Dispatching                      =>
            "access to dispatching operation",
-         when Vio_Access_Volatile_Function                           =>
+         when Vio_Access_Subprogram_Volatile_Function                =>
            "access to volatile function",
          when Vio_Address_Of_Non_Object                              =>
            "attribute ""Address"" of a non-object entity",
@@ -4091,7 +4004,7 @@ package body VC_Kinds is
            "backward goto statement",
          when Vio_Box_Notation_Without_Init                          =>
            "box notation without default or relaxed initialization",
-         when Vio_Container_Aggregate                                =>
+         when Vio_Container_Aggregate_Missing_Annotation             =>
            "container aggregate whose type does not have the "
            & Annot_To_String (Name => Container_Aggregates),
          when Vio_Code_Statement                                     =>
@@ -4205,13 +4118,13 @@ package body VC_Kinds is
            & "branches rooted in different objects",
          when Vio_Ownership_Duplicate_Aggregate_Value                =>
            "duplicate value of a type with ownership",
-         when Vio_Ownership_Loop_Entry_Old_Copy                      =>
+         when Vio_Ownership_Snapshot_Aliasing                        =>
            "prefix of """
            & (if Root_Cause or else Name = ""
               then "Loop_Entry"", ""Old"", or ""At"
               else Name)
            & """ attribute introducing aliasing",
-         when Vio_Ownership_Loop_Entry_Old_Traversal                 =>
+         when Vio_Ownership_Snapshot_Traversal                       =>
            "traversal function call as a prefix of """
            & (if Root_Cause or else Name = ""
               then "Loop_Entry"", ""Old"", or ""At"
@@ -4234,8 +4147,6 @@ package body VC_Kinds is
            (if Root_Cause
             then "owning component of tagged extension"
             else "owning component & of tagged extension &"),
-         when Vio_Ownership_Traversal_Extended_Return                =>
-           "extended return applying to a traversal function",
          when Vio_Ownership_Volatile                                 =>
            "observe, move, or borrow of volatile object",
          when Vio_Potentially_Invalid_Invariant                      =>
@@ -4245,15 +4156,9 @@ package body VC_Kinds is
            "dispatching operation with Potentially_Invalid aspect",
          when Vio_Potentially_Invalid_Overlay                        =>
            "potentially invalid overlaid object",
-         when Vio_Potentially_Invalid_Part_Access                    =>
-           "potentially invalid object with a part of an access type",
-         when Vio_Potentially_Invalid_Part_Concurrent                =>
-           "potentially invalid object with a part of a concurrent type",
-         when Vio_Potentially_Invalid_Part_Tagged                    =>
-           "potentially invalid object with a part of a tagged type",
-         when Vio_Potentially_Invalid_Part_Unchecked_Union           =>
-           "potentially invalid object with a part of an Unchecked_Union "
-           & "type",
+         when Vio_Potentially_Invalid_Part_Type                      =>
+           "potentially invalid object with a part of an access, concurrent,"
+           & " tagged, or Unchecked_Union type",
          when Vio_Potentially_Invalid_Scalar                         =>
            "function returning a scalar that is not imported with "
            & "Potentially_Invalid aspect",
@@ -4269,7 +4174,7 @@ package body VC_Kinds is
          when Vio_Relaxed_Init_Initialized_Prefix                    =>
            "attribute ""Initialized"" on a prefix which doesn't have "
            & "relaxed initialization",
-         when Vio_Relaxed_Init_Part_Generic                          =>
+         when Vio_Relaxed_Init_Part_Of_Restricted_Type               =>
            "part of tagged, Unchecked_Union, or effectively volatile "
            & "object or type annotated with relaxed initialization",
          when Vio_Relaxed_Init_Part_Of_Tagged                        =>
@@ -4297,7 +4202,7 @@ package body VC_Kinds is
            & "subprogram",
          when Vio_Tagged_Extension_Local                             =>
            "local derived type from non-local parent or interface",
-         when Vio_Target_Name_In_Call_With_Side_Effets               =>
+         when Vio_Target_Name_In_Call_With_Side_Effects              =>
            "use of ""@"" inside a call to a function with side effects",
          when Vio_Tasking_Synchronized_Comp                          =>
            (if Root_Cause
@@ -4316,7 +4221,7 @@ package body VC_Kinds is
          when Vio_UC_To_Access_Components                            =>
            "unchecked conversion instance to a composite type with "
            & "access subcomponents",
-         when Vio_UC_To_Access_From                                  =>
+         when Vio_UC_To_Access_Invalid_Source                        =>
            "unchecked conversion instance to an access-to-object type from "
            & "a type which is neither System.Address nor an integer type",
          when Vio_Unsupported_Attribute                              =>

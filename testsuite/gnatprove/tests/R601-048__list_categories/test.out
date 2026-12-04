@@ -222,13 +222,11 @@ unsupported-array-conv-signed-modular-index - unsupported-array-conv-signed-modu
 unsupported-assert-and-cut-meet-inv - unsupported-assert-and-cut-meet-inv - a pragma Assert_And_Cut occurring immediately within a sequence of statements containing a Loop_Invariant - HIGH
 unsupported-at-unsupported-context - unsupported-at-unsupported-context - a reference to the "At" attribute in an unsupported context - HIGH
 unsupported-borrow-slice - unsupported-borrow-slice - a borrow of a (part of) a slice - HIGH
-unsupported-borrow-traversal-first-param - unsupported-borrow-traversal-first-param - a borrowing traversal function whose first formal parameter does not have an anonymous access-to-variable type - HIGH
 unsupported-borrow-traversal-volatile - unsupported-borrow-traversal-volatile - a borrowing traversal function marked as a volatile function - HIGH
-unsupported-class-attr-of-constrained-type - unsupported-class-attr-of-constrained-type - a reference to the "Class" attribute on a constrained type - HIGH
+unsupported-constrained-classwide - unsupported-constrained-classwide - constrained class-wide subtype - HIGH
 unsupported-classwide-representation-value - unsupported-classwide-representation-value - a representation attribute on an object of classwide type - HIGH
 unsupported-classwide-with-predicate - unsupported-classwide-with-predicate - a subtype predicate on a classwide type - HIGH
 unsupported-complex-raise-expr-in-prec - unsupported-complex-raise-expr-in-prec - a raise expression occurring in a precondition, unless it is only used to change the reported error and can safely be interpreted as False - HIGH
-unsupported-constrained-classwide - unsupported-constrained-classwide - a type constraint on a classwide subtype declaration - HIGH
 unsupported-continue-cross-inv - unsupported-continue-cross-inv - a continue statement preceding loop-invariant - HIGH
 unsupported-contract-on-derived-private-type - unsupported-contract-on-derived-private-type - a type contract (subtype predicate, default initial condition, or type invariant) on a private type whose full view is another private type - HIGH
 unsupported-conv-fixed-float - unsupported-conv-fixed-float - a conversion between a fixed-point type and a floating-point type - HIGH
@@ -236,7 +234,7 @@ unsupported-conv-fixed-integer - unsupported-conv-fixed-integer - a conversion b
 unsupported-conv-float-modular-128 - unsupported-conv-float-modular-128 - a conversion between a floating point type and a modular type of size 128 - HIGH
 unsupported-conv-incompatible-fixed - unsupported-conv-incompatible-fixed - a conversion between fixed point types whose smalls are not "compatible" according to Ada RM G.2.3(21-24): the division of smalls is not an integer or the reciprocal of an integer - HIGH
 unsupported-cut-operation-context - unsupported-cut-operation-context - a call to the "By" or "So" function from the "SPARK.Cut_Operations" library in an unsupported context - HIGH
-unsupported-deep-object-with-addr - unsupported-deep-object-with-addr - an object with subcomponents of an access-to-variable type annotated with an address clause whose value is the address of another object - HIGH
+unsupported-overlay-with-deep-object - unsupported-overlay-with-deep-object - overlay involving an object of an ownership type - HIGH
 unsupported-deep-value-in-delta-aggregate - unsupported-deep-value-in-delta-aggregate - delta aggregate with possible aliasing of component associations of an ownership type - HIGH
 unsupported-derived-interface - unsupported-derived-interface - interface derived from other interfaces - HIGH
 unsupported-destructor - unsupported-destructor - record type with a destructor - HIGH
@@ -258,10 +256,8 @@ unsupported-image-with-custom-put-image - unsupported-image-with-custom-put-imag
 unsupported-img-on-non-scalar - unsupported-img-on-non-scalar - a reference to the "Image" or "Img" attribute on a type or an object of a type which is not a scalar type - HIGH
 unsupported-incomplete-type-early-usage - unsupported-incomplete-type-early-usage - usage of incomplete type completed in package body outside of an access type declaration - HIGH
 unsupported-indexed-container-aggregate - unsupported-indexed-container-aggregate - an indexed container aggregate - HIGH
-unsupported-inherited-controlling-result-from-hidden-part - unsupported-inherited-controlling-result-from-hidden-part - a subprogram with dispatching result which is inherited, not overridden, by a private extension completed in a hidden private part - HIGH
-unsupported-inherited-controlling-result-from-spark-off - unsupported-inherited-controlling-result-from-spark-off - a subprogram with dispatching result which is inherited, not overridden, by a private extension completed in a private part with SPARK_Mode Off - HIGH
-unsupported-inherited-prim-from-hidden-part - unsupported-inherited-prim-from-hidden-part - a subprogram which is inherited, not overridden, from an ancestor declared in a hidden private part - HIGH
-unsupported-inherited-prim-from-spark-off - unsupported-inherited-prim-from-spark-off - a subprogram which is inherited, not overridden, from an ancestor declared in the private part of a package with SPARK_Mode Off - HIGH
+unsupported-inherited-controlling-result-not-visible - unsupported-inherited-controlling-result-not-visible - tagged type with inherited primitive subprograms with controlling result and a hidden private extension or a private extension outside SPARK - HIGH
+unsupported-inherited-primitive-not-visible - unsupported-inherited-primitive-not-visible - tagged type with primitive subprograms inherited from a type declared in a hidden private part or a private part with SPARK_Mode Off - HIGH
 unsupported-iterated-element-association - unsupported-iterated-element-association - an iterated element association in a container aggregate - HIGH
 unsupported-iterator-in-component-assoc - unsupported-iterator-in-component-assoc - an iterated component association with an iterator specification ("for ... of") in an array aggregate - HIGH
 unsupported-limited-type-from-limited-with - unsupported-limited-type-from-limited-with - the use of an incomplete view of a type coming from a limited with - HIGH
@@ -274,23 +270,20 @@ unsupported-mixed-array-deep-delta-aggr - unsupported-mixed-array-deep-delta-agg
 unsupported-move-to-access-constant - unsupported-move-to-access-constant - a move operation occurring as part of an allocator or a conversion to an access-to-constant type which does not occur directly inside an assignment statement, an object declaration, or a simple return statement - HIGH
 unsupported-no-return-function - unsupported-no-return-function - a function annotated as No_Return - HIGH
 unsupported-non-static-attribute - unsupported-non-static-attribute - a reference to a non-static attribute - HIGH
-unsupported-multiple-inheritance-interfaces - unsupported-multiple-inheritance-interfaces - a primitive operation which is inherited from several interfaces in a tagged derivation - HIGH
+unsupported-multiple-inheritance - unsupported-multiple-inheritance - subprogram inherited from multiple sources - HIGH
 unsupported-multiple-inheritance-mixed-spark-mode - unsupported-multiple-inheritance-mixed-spark-mode - a primitive operation which is implicitly inherited from several progenitor types in a tagged derivation, and for which two of these progenitors provide incompatible values for the SPARK mode of the inherited subprogram - HIGH
-unsupported-multiple-inheritance-root - unsupported-multiple-inheritance-root - a primitive operation which is inherited both from the parent type and from an interface in a tagged derivation - HIGH
 unsupported-multidim-iterator - unsupported-multidim-iterator - an iterator specification on a multidimensional array - HIGH
 unsupported-mutably-tagged-type - unsupported-mutably-tagged-type - tagged type where "'Size'Class" has been specified - HIGH
 unsupported-null-aggregate-in-branching-array-aggregate - unsupported-null-aggregate-in-branching-array-aggregate - a null aggregate which is a subaggregate of a multidimensional array aggregate with multiple associations - HIGH
-unsupported-object-before-inv - unsupported-object-before-inv - a non-scalar object or an object with an address clause declared before the loop-invariant - HIGH
+unsupported-loop-invariant-preceding-declaration - unsupported-loop-invariant-preceding-declaration - declaration of a non-scalar object, an object with an address clause, a package, or a subprogram before a loop invariant - HIGH
 unsupported-op-fixed-float - unsupported-op-fixed-float - a multiplication or division between a fixed-point and a floating-point value - HIGH
 unsupported-op-compatible-fixed - unsupported-op-compatible-fixed - a multiplication or division between different fixed-point types if the result is not in the "perfect result set" according to Ada RM G.2.3(21) - HIGH
 unsupported-overlay-uninitialized - unsupported-overlay-uninitialized - an object with an address clause which is not fully initialized at declaration - HIGH
-unsupported-overlay-with-deep-object - unsupported-overlay-with-deep-object - a reference to the "Address" attribute in an address clause whose prefix has subcomponents of an access-to-variable type - HIGH
 unsupported-overlay-with-package - unsupported-overlay-with-package - an overlay without Import in the same declarative part as a package declaration or body - HIGH
 unsupported-overlay-within-predicate - unsupported-overlay-within-predicate - a mutable overlay of a subcomponent of an object with a predicate - HIGH
 unsupported-overriding-with-precondition-discrepancy-hiding - unsupported-overriding-with-precondition-discrepancy-hiding - a dispatching primitive subprogram overriding with class-wide precondition inherited from a potentially hidden ancestor - HIGH
 unsupported-overriding-with-precondition-discrepancy-tagged-privacy - unsupported-overriding-with-precondition-discrepancy-tagged-privacy - a dispatching primitive subprogram overriding declared for a private untagged type with no specific precondition and a class-wide precondition inherited from ancestor - HIGH
 unsupported-deep-object-declaration-outside-block - unsupported-deep-object-declaration-outside-block - a declaration of an object of an ownership type outside a block for declarations - HIGH
-unsupported-package-before-inv - unsupported-package-before-inv - a package declaration occurring in a loop before the loop invariant - HIGH
 unsupported-potentially-invalid-eq - unsupported-potentially-invalid-eq - the primitive equality of a record type with the Potentially_Invalid aspect - HIGH
 unsupported-potentially-invalid-inherited-rep - unsupported-potentially-invalid-inherited-rep - a call to an inherited subprogram with a representation change for a potentially invalid parameter or result - HIGH
 unsupported-potentially-invalid-iterable - unsupported-potentially-invalid-iterable - a Potentially_Invalid aspect on a function associated to the aspect Iterable - HIGH
@@ -301,25 +294,20 @@ unsupported-potentially-invalid-private - unsupported-potentially-invalid-privat
 unsupported-potentially-invalid-relaxed - unsupported-potentially-invalid-relaxed - a potentially invalid object with a part annotated with relaxed initialization - HIGH
 unsupported-potentially-invalid-subp-access - unsupported-potentially-invalid-subp-access - an access to a subprogram annotated with Potentially_Invalid - HIGH
 unsupported-potentially-invalid-traversal - unsupported-potentially-invalid-traversal - a traversal function with a potentially invalid traversed parameter - HIGH
-unsupported-predicate-with-different-spark-mode - unsupported-predicate-with-different-spark-mode - a private type whose full view is not in SPARK annotated with two subtype predicates, one on the full view and one on the partial view - HIGH
-unsupported-predicate-with-different-visibility - unsupported-predicate-with-different-visibility - a private type declared in a package whose private part is hidden for proof annotated with two subtype predicates, one on the full view and one on the partial view - HIGH
+unsupported-predicate-incompatible-views - unsupported-predicate-incompatible-views - predicates on the partial and full views of a private type with different SPARK modes or visibility for proof - HIGH
 unsupported-primitive-call-in-dic - unsupported-primitive-call-in-dic - a call to a primitive operation of a tagged type T occurring in the default initial condition of T with the type instance as a parameter - HIGH
 unsupported-program-exit-dispatch - unsupported-program-exit-dispatch - aspect "Program_Exit" on dispatching operations - HIGH
 unsupported-program-exit-global-modified-in-callee - unsupported-program-exit-global-modified-in-callee - call which might exit the program and leave outputs mentioned in the exit postcondition of its enclosing subprogram in an inconsistent state - HIGH
-unsupported-protected-operation-of-expression - unsupported-protected-operation-of-expression - a call to operation of a dereference - HIGH
-unsupported-protected-operation-of-component - unsupported-protected-operation-of-component - a call to a protected operation of a protected component inside a protected object - HIGH
-unsupported-protected-operation-of-formal - unsupported-protected-operation-of-formal - a call to a protected operation of the formal parameter of a subprogram - HIGH
+unsupported-protected-operation-object - unsupported-protected-operation-object - external call to a protected operation on a dereference, a protected component, or a formal parameter - HIGH
 unsupported-refined-post-on-entry - unsupported-refined-post-on-entry - a protected entry annotated with a Refined_Post - HIGH
 unsupported-relaxed-init-access-type - unsupported-relaxed-init-access-type - an access-to-subprogram type used as a subcomponent of a type or an object annotated with Relaxed_Initialization - HIGH
 unsupported-relaxed-init-aliasing - unsupported-relaxed-init-aliasing - an object annotated with Relaxed_Initialization is part of an overlay - HIGH
 unsupported-relaxed-init-invariant - unsupported-relaxed-init-invariant - a type annotated with an invariant used as a subcomponent of a type or an object annotated with Relaxed_Initialization - HIGH
 unsupported-relaxed-init-variant-part - unsupported-relaxed-init-variant-part - a subtype with a discriminant constraint containing only subcomponents whose type is annotated with Relaxed_Initialization - HIGH
 unsupported-side-effect-call-subexpression - unsupported-side-effect-call-subexpression - a call to function with side effect as a subexpression - HIGH
-unsupported-subprogram-before-inv - unsupported-subprogram-before-inv - a subprogram declaration occurring in a loop before the loop invariant - HIGH
 unsupported-subp-variant-duplicate - unsupported-subp-variant-duplicate - a subprogram with several Subprogram_Variant contracts - HIGH
 unsupported-subp-variant-eq - unsupported-subp-variant-eq - a subprogram variant on the primitive equality of a record type - HIGH
-unsupported-suspension-on-expression - unsupported-suspension-on-expression - a call to a suspend operation on a dereference - HIGH
-unsupported-suspension-on-formal - unsupported-suspension-on-formal - a call to a suspend operation on a suspension formal parameter - HIGH
+unsupported-suspension-object - unsupported-suspension-object - suspension on a dereference or a formal parameter - HIGH
 unsupported-target-name-in-borrow - unsupported-target-name-in-borrow - an occurrence of the target name @ in an assignment to an object of an anonymous access-to-variable type - HIGH
 unsupported-target-name-in-move - unsupported-target-name-in-move - an occurrence of the target name @ in an assignment to an object containing subcomponents of a named access-to-variable type - HIGH
 unsupported-type-inv-access-type - unsupported-type-inv-access-type - an access type designating an incomplete or private type with a subcomponent annotated with a type invariant - HIGH
@@ -338,8 +326,7 @@ violation-access-expression - violation-access-expression - Access attribute on 
 violation-access-function-with-side-effects - violation-access-function-with-side-effects - access to function with side effects - HIGH
 violation-access-no-root - violation-access-no-root - Access attribute of a path not rooted inside a parameter or standalone object - HIGH
 violation-access-subprogram-within-protected - violation-access-subprogram-within-protected - access to subprogram declared within a protected object - HIGH
-violation-access-sub-formal-with-inv - violation-access-sub-formal-with-inv - formal with type invariants in access-to-subprogram - HIGH
-violation-access-sub-return-type-with-inv - violation-access-sub-return-type-with-inv - access-to-subprogram returning a type with invariants - HIGH
+violation-access-subprogram-with-invariant - violation-access-subprogram-with-invariant - access-to-subprogram with a parameter or result requiring a type invariant check - HIGH
 violation-access-sub-with-globals - violation-access-sub-with-globals - access to subprogram with global effects - HIGH
 violation-access-to-dispatch-op - violation-access-to-dispatch-op - access to dispatching operation - HIGH
 violation-access-volatile-function - violation-access-volatile-function - access to volatile function - HIGH
@@ -412,15 +399,11 @@ violation-ownership-move-traversal-call - violation-ownership-move-traversal-cal
 violation-ownership-reborrow - violation-ownership-reborrow - observed or borrowed expression which does not have the left-hand side as a root - HIGH
 violation-ownership-storage-pool - violation-ownership-storage-pool - access type with Storage_Pool - HIGH
 violation-ownership-tagged-extension - violation-ownership-tagged-extension - owning component of tagged extension - HIGH
-violation-ownership-traversal-extended-return - violation-ownership-traversal-extended-return - extended return applying to a traversal function - HIGH
 violation-ownership-volatile - violation-ownership-volatile - observe, move, or borrow of volatile object - HIGH
 violation-potentially-invalid-dispatch - violation-potentially-invalid-dispatch - dispatching operation with Potentially_Invalid aspect - HIGH
 violation-potentially-invalid-invariant - violation-potentially-invalid-invariant - potentially invalid object with a part subject to a type invariant - HIGH
 violation-potentially-invalid-overlay - violation-potentially-invalid-overlay - potentially invalid overlaid object - HIGH
-violation-potentially-invalid-part-access - violation-potentially-invalid-part-access - potentially invalid object with a part of an access type - HIGH
-violation-potentially-invalid-part-concurrent - violation-potentially-invalid-part-concurrent - potentially invalid object with a part of a concurrent type - HIGH
-violation-potentially-invalid-part-tagged - violation-potentially-invalid-part-tagged - potentially invalid object with a part of a tagged type - HIGH
-violation-potentially-invalid-part-unchecked-union - violation-potentially-invalid-part-unchecked-union - potentially invalid object with a part of an Unchecked_Union type - HIGH
+violation-potentially-invalid-part-type - violation-potentially-invalid-part-type - potentially invalid object with a part of an access, concurrent, tagged, or Unchecked_Union type - HIGH
 violation-potentially-invalid-scalar - violation-potentially-invalid-scalar - function returning a scalar that is not imported with Potentially_Invalid aspect - HIGH
 violation-predicate-volatile - violation-predicate-volatile - subtype predicate on effectively volatile type for reading - HIGH
 violation-program-exit-outputs - violation-program-exit-outputs - output mentioned in the expression of an aspect Program_Exit which is not a stand-alone object - HIGH

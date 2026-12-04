@@ -6,19 +6,19 @@ arrays.ads:25:26: warning: Program_Error will be raised at run time [enabled by 
 arrays.ads:25:26: warning: assuming "F" has no effect on global items
 arrays.ads:25:26: warning: cannot call "F" before body seen [enabled by default]
 arrays.ads:25:26: warning: no Global contract available for "F" [assumed-global-null]
-arrays.ads:27:04: error: "Arr_4" is not allowed in SPARK (due to attribute "Address" in unsupported context)
+arrays.ads:27:04: error: "Arr_4" is not allowed in SPARK (due to attribute "Address" within a subtype indication, range, or quantified expression)
 arrays.ads:27:04: error: violation of aspect SPARK_Mode at line 2
-arrays.ads:28:79: error: attribute "Address" in unsupported context is not yet supported
-arrays.ads:31:04: error: "Arr_5" is not allowed in SPARK (due to attribute "Address" in unsupported context)
+arrays.ads:28:79: error: attribute "Address" within a subtype indication, range, or quantified expression is not yet supported
+arrays.ads:31:04: error: "Arr_5" is not allowed in SPARK (due to attribute "Address" within a subtype indication, range, or quantified expression)
 arrays.ads:31:04: error: violation of aspect SPARK_Mode at line 2
-arrays.ads:32:27: error: subtype of "First" is not allowed in SPARK (due to attribute "Address" in unsupported context)
+arrays.ads:32:27: error: subtype of "First" is not allowed in SPARK (due to attribute "Address" within a subtype indication, range, or quantified expression)
 arrays.ads:32:27: error: violation of aspect SPARK_Mode at line 2
 arrays.ads:32:37: warning: Program_Error will be raised at run time [enabled by default]
 arrays.ads:32:37: warning: cannot call "G" before body seen [enabled by default]
-arrays.ads:32:45: error: attribute "Address" in unsupported context is not yet supported
-arrays.ads:34:04: error: "Arr_6" is not allowed in SPARK (due to attribute "Address" in unsupported context)
+arrays.ads:32:45: error: attribute "Address" within a subtype indication, range, or quantified expression is not yet supported
+arrays.ads:34:04: error: "Arr_6" is not allowed in SPARK (due to attribute "Address" within a subtype indication, range, or quantified expression)
 arrays.ads:34:04: error: violation of aspect SPARK_Mode at line 2
-arrays.ads:35:27: error: subtype of "First" is not allowed in SPARK (due to attribute "Address" in unsupported context)
+arrays.ads:35:27: error: subtype of "First" is not allowed in SPARK (due to attribute "Address" within a subtype indication, range, or quantified expression)
 arrays.ads:35:27: error: violation of aspect SPARK_Mode at line 2
 arrays.ads:35:44: warning: Program_Error will be raised at run time [enabled by default]
 arrays.ads:35:44: warning: cannot call "G" before body seen [enabled by default]
