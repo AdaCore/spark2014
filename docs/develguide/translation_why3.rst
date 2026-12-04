@@ -5354,7 +5354,9 @@ embedded directly when their evaluation cannot fail, their value lies within
 the static component bounds, and the component subtype has no predicates.
 Such components need neither parameters nor evaluation checks. Other component
 values remain arguments so that their evaluation and subtype checks are
-preserved. For example, let us consider the two aggregates below:
+preserved. The logic symbol is named after the entity the aggregate belongs to,
+so that its name is not affected by changes made elsewhere in the analyzed code.
+For example, let us consider the two aggregates below:
 
 .. code-block:: ada
 
@@ -5593,21 +5595,21 @@ parameters to the logic function generated for the aggregate.
 
 .. code-block:: whyml
 
-    module Temp_____aggregate_def_264
+    module Test_aggregates__u__aggregate_def
       use  Array__Int__Standard__integer
 
-      val function temp_____aggregate_def_264
+      val function test_aggregates__u__aggregate_def
           (v : map) (v__first: integer) (v__last: integer) (c: int) : map
     end
 
-    module Temp_____aggregate_def_264___axiom
-      use  Temp_____aggregate_def_264
+    module Test_aggregates__u__aggregate_def___axiom
+      use  Test_aggregates__u__aggregate_def
 
       axiom def_axiom:
         forall v : map.
         forall v__first v__last : integer.
         forall c : int.
-          let result = temp_____aggregate_def_264 v v__first v__last c in
+          let result = test_aggregates__u__aggregate_def v v__first v__last c in
             forall i : int.
                if 2 <= i <= 4 then
                  let value = i + c in
@@ -5661,7 +5663,7 @@ parameter which fits its constraints.
                        not (result = 1 \/ result = 5) /\
                        not (2 <= result <= 4) } in
              ());
-           temp_____aggregate_def_264 v.map__content v__first v__last c;
+           test_aggregates__u__aggregate_def v.map__content v__first v__last c;
 
 Access Attribute on Subprograms
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
