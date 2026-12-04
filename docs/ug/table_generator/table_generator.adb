@@ -74,6 +74,9 @@ procedure Table_Generator is
          when Flow_Check_Kind   => 'C',
          when Flow_Warning_Kind => 'W');
 
+   function Quote (S : String) return String
+   is ('"' & S & '"');
+
    -------------
    -- CWE_Ref --
    -------------
@@ -98,9 +101,6 @@ procedure Table_Generator is
 
    procedure Produce_Flow_Checks_Table is
       File : File_Type;
-
-      function Quote (S : String) return String
-      is ('"' & S & '"');
    begin
       Create (File, Name => Flow_Target);
       Put_Line (File, "Messages reported by Flow Analysis");
@@ -116,8 +116,14 @@ procedure Table_Generator is
       Put_Line (File, ".. csv-table::");
       Put_Line
         (File,
-         "   :header: ""Message Tag"", ""Class"", ""CWE"", "
-         & """Explanation""");
+         "   :header: "
+         & Quote ("Message Tag")
+         & ", "
+         & Quote ("Class")
+         & ", "
+         & Quote ("CWE")
+         & ", "
+         & Quote ("Explanation"));
       Put_Line (File, "   :widths: 1, 1, 1, 6");
       New_Line (File);
       for Kind in Flow_Error_Kind loop
@@ -129,10 +135,10 @@ procedure Table_Generator is
       end loop;
       for Kind in Valid_Flow_Tag_Kind loop
          Put (File, "    ");
-         Put (File, """" & Kind_Name (Kind) & """, ");
-         Put (File, """" & Flow_Msg_Type (Kind) & """, ");
-         Put (File, """" & CWE_Ref (CWE_ID (Kind)) & """, ");
-         Put (File, """" & Description (Kind) & """");
+         Put (File, Quote (Kind_Name (Kind)) & ", ");
+         Put (File, Quote ([Flow_Msg_Type (Kind)]) & ", ");
+         Put (File, Quote (CWE_Ref (CWE_ID (Kind))) & ", ");
+         Put (File, Quote (Description (Kind)));
          New_Line (File);
       end loop;
       New_Line (File);
@@ -190,13 +196,18 @@ procedure Table_Generator is
       Put_Line (File, ".. tabularcolumns:: |p{2in}|p{3in}|");
       New_Line (File);
       Put_Line (File, ".. csv-table::");
-      Put_Line (File, "   :header: ""Warning Tag"", ""Explanation""");
+      Put_Line
+        (File,
+         "   :header: "
+         & Quote ("Warning Tag")
+         & ", "
+         & Quote ("Explanation"));
       Put_Line (File, "   :widths: 2, 4");
       New_Line (File);
       for Kind in Default_Warning_Kind loop
          Put (File, "    ");
-         Put (File, """" & Kind_Name (Kind) & """, ");
-         Put (File, """" & Description (Kind) & """");
+         Put (File, Quote (Kind_Name (Kind)) & ", ");
+         Put (File, Quote (Description (Kind)));
          New_Line (File);
       end loop;
       New_Line (File);
@@ -208,13 +219,18 @@ procedure Table_Generator is
       Put_Line (File, ".. tabularcolumns:: |p{2in}|p{3in}|");
       New_Line (File);
       Put_Line (File, ".. csv-table::");
-      Put_Line (File, "   :header: ""Warning Tag"", ""Explanation""");
+      Put_Line
+        (File,
+         "   :header: "
+         & Quote ("Warning Tag")
+         & ", "
+         & Quote ("Explanation"));
       Put_Line (File, "   :widths: 2, 4");
       New_Line (File);
       for Kind in Guaranteed_Warning_Kind loop
          Put (File, "    ");
-         Put (File, """" & Kind_Name (Kind) & """, ");
-         Put (File, """" & Description (Kind) & """");
+         Put (File, Quote (Kind_Name (Kind)) & ", ");
+         Put (File, Quote (Description (Kind)));
          New_Line (File);
       end loop;
       New_Line (File);
@@ -227,13 +243,18 @@ procedure Table_Generator is
       Put_Line (File, ".. tabularcolumns:: |p{2in}|p{3in}|");
       New_Line (File);
       Put_Line (File, ".. csv-table::");
-      Put_Line (File, "   :header: ""Warning Tag"", ""Explanation""");
+      Put_Line
+        (File,
+         "   :header: "
+         & Quote ("Warning Tag")
+         & ", "
+         & Quote ("Explanation"));
       Put_Line (File, "   :widths: 2, 4");
       New_Line (File);
       for Kind in Pedantic_Warning_Kind loop
          Put (File, "    ");
-         Put (File, """" & Kind_Name (Kind) & """, ");
-         Put (File, """" & Description (Kind) & """");
+         Put (File, Quote (Kind_Name (Kind)) & ", ");
+         Put (File, Quote (Description (Kind)));
          New_Line (File);
       end loop;
       New_Line (File);
@@ -246,13 +267,18 @@ procedure Table_Generator is
       Put_Line (File, ".. tabularcolumns:: |p{2in}|p{3in}|");
       New_Line (File);
       Put_Line (File, ".. csv-table::");
-      Put_Line (File, "   :header: ""Warning Tag"", ""Explanation""");
+      Put_Line
+        (File,
+         "   :header: "
+         & Quote ("Warning Tag")
+         & ", "
+         & Quote ("Explanation"));
       Put_Line (File, "   :widths: 2, 4");
       New_Line (File);
       for Kind in Info_Warning_Kind loop
          Put (File, "    ");
-         Put (File, """" & Kind_Name (Kind) & """, ");
-         Put (File, """" & Description (Kind) & """");
+         Put (File, Quote (Kind_Name (Kind)) & ", ");
+         Put (File, Quote (Description (Kind)));
          New_Line (File);
       end loop;
       New_Line (File);
@@ -264,13 +290,15 @@ procedure Table_Generator is
       Put_Line (File, ".. tabularcolumns:: |p{2in}|p{3in}|");
       New_Line (File);
       Put_Line (File, ".. csv-table::");
-      Put_Line (File, "   :header: ""Info Tag"", ""Explanation""");
+      Put_Line
+        (File,
+         "   :header: " & Quote ("Info Tag") & ", " & Quote ("Explanation"));
       Put_Line (File, "   :widths: 2, 4");
       New_Line (File);
       for Kind in Info_Msg_Kind loop
          Put (File, "    ");
-         Put (File, """" & Kind_Name (Kind) & """, ");
-         Put (File, """" & Description (Kind) & """");
+         Put (File, Quote (Kind_Name (Kind)) & ", ");
+         Put (File, Quote (Description (Kind)));
          New_Line (File);
       end loop;
    end Produce_Misc_Warnings_Table;
@@ -321,17 +349,17 @@ procedure Table_Generator is
       procedure Put_Check_Line (Kind : VC_Kind) is
       begin
          Put (File, "   ");
-         Put (File, """" & Kind_Name (Kind) & """, ");
+         Put (File, Quote (Kind_Name (Kind)) & ", ");
          declare
             Ref : String renames CWE_Ref (CWE_ID (Kind));
          begin
             if Ref /= "" then
-               Put (File, """" & Ref & """, ");
+               Put (File, Quote (Ref) & ", ");
             else
                Put (File, ",");
             end if;
          end;
-         Put (File, """" & Description (Kind) & """");
+         Put (File, Quote (Description (Kind)));
          New_Line (File);
       end Put_Check_Line;
 
@@ -349,7 +377,13 @@ procedure Table_Generator is
       New_Line (File);
       Put_Line (File, ".. csv-table::");
       Put_Line
-        (File, "   :header: ""Message Kind"", ""CWE"", " & """Explanation""");
+        (File,
+         "   :header: "
+         & Quote ("Message Kind")
+         & ", "
+         & Quote ("CWE")
+         & ", "
+         & Quote ("Explanation"));
       Put_Line (File, "   :widths: 1, 1, 4");
       New_Line (File);
       Put_Line (File, "   **run-time checks**");
@@ -384,7 +418,13 @@ procedure Table_Generator is
       New_Line (File);
       Put_Line (File, ".. csv-table::");
       Put_Line
-        (File, "   :header: ""Warning Tag"", ""CWE"", " & """Explanation""");
+        (File,
+         "   :header: "
+         & Quote ("Warning Tag")
+         & ", "
+         & Quote ("CWE")
+         & ", "
+         & Quote ("Explanation"));
       Put_Line (File, "   :widths: 1, 1, 4");
       New_Line (File);
       for Kind in VC_Warning_Kind loop
@@ -469,21 +509,28 @@ procedure Table_Generator is
       New_Line (File);
       Put_Line (File, ".. csv-table::");
       Put_Line
-        (File, "   :header: ""Error Tag"", ""Annotation"", ""Description""");
+        (File,
+         "   :header: "
+         & Quote ("Error Tag")
+         & ", "
+         & Quote ("Annotation")
+         & ", "
+         & Quote ("Description"));
       Put_Line (File, "   :widths: 2, 2, 4");
       New_Line (File);
 
       for Kind in GNATprove_Annotation_Kind loop
-         Put (File, "    """);
-         Put (File, Annotation_Tag (Kind));
-         Put (File, """, """);
-         Put (File, Pretty_Annotation_Name (Kind));
-         if Kind in Deprecated_Annotations then
-            Put (File, " (deprecated)");
-         end if;
-         Put (File, """, """);
-         Put (File, Annotation_Description (Kind));
-         Put (File, """");
+         Put (File, "    ");
+         Put (File, Quote (Annotation_Tag (Kind)) & ", ");
+         Put
+           (File,
+            Quote
+              (Pretty_Annotation_Name (Kind)
+               & (if Kind in Deprecated_Annotations
+                  then " (deprecated)"
+                  else ""))
+            & ", ");
+         Put (File, Quote (Annotation_Description (Kind)));
          New_Line (File);
       end loop;
 
@@ -529,27 +576,20 @@ procedure Table_Generator is
       Put_Line (File, ".. csv-table::");
       Put_Line
         (File,
-         "   :header: ""Violation Tag"", ""SRM Reference"", "
-         & """Explanation""");
+         "   :header: "
+         & Quote ("Violation Tag")
+         & ", "
+         & Quote ("SRM Reference")
+         & ", "
+         & Quote ("Explanation"));
       Put_Line (File, "   :widths: 2, 1, 4");
       New_Line (File);
 
       for Kind in Violation_Kind loop
-         Put (File, "    """);
-         Put (File, Violation_Tag (Kind));
-         Put (File, """, """);
-
-         declare
-            Ref : constant String := SRM_Reference (Kind);
-         begin
-            if Ref /= "" then
-               Put (File, Ref);
-            end if;
-         end;
-
-         Put (File, """, """);
-         Put (File, Violation_Description (Kind));
-         Put (File, """");
+         Put (File, "    ");
+         Put (File, Quote (Violation_Tag (Kind)) & ", ");
+         Put (File, Quote (SRM_Reference (Kind)) & ", ");
+         Put (File, Quote (Violation_Description (Kind)));
          New_Line (File);
       end loop;
 
