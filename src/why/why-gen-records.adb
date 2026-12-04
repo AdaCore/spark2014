@@ -507,10 +507,10 @@ package body Why.Gen.Records is
    -- Create_Compatible_Tags_Theory --
    -----------------------------------
 
-   procedure Create_Compatible_Tags_Theory (E : Entity_Id) is
+   procedure Create_Compatible_Tags_Theory (R : Entity_Id) is
       Compat_Tag_Symb : constant W_Identifier_Id :=
-        To_Local (Get_Compatible_Tags_Predicate (E));
-      Descendants     : constant Node_Sets.Set := Get_Descendant_Set (E);
+        To_Local (Get_Compatible_Tags_Predicate (R));
+      R_Descendants   : Node_Sets.Set := Get_Descendant_Set (R);
       Tag1_Ident      : constant W_Identifier_Id :=
         New_Identifier (Name => "tag1", Typ => EW_Int_Type);
       Tag2_Ident      : constant W_Identifier_Id :=
@@ -524,14 +524,14 @@ package body Why.Gen.Records is
       Th :=
         Open_Theory
           (WF_Context,
-           Get_Compatible_Tags_Module (E),
+           Get_Compatible_Tags_Module (R),
            Comment =>
              "Module for compatibility between tags associated to type "
              & """"
-             & Get_Name_String (Chars (E))
+             & Get_Name_String (Chars (R))
              & """"
-             & (if Sloc (E) > 0
-                then " defined at " & Build_Location_String (Sloc (E))
+             & (if Sloc (R) > 0
+                then " defined at " & Build_Location_String (Sloc (R))
                 else "")
              & ", created in "
              & GNAT.Source_Info.Enclosing_Entity);
@@ -552,14 +552,16 @@ package body Why.Gen.Records is
                  Name    => M_Compat_Tags.Compat_Tags_Id,
                  Binders => Tag_Binders)));
 
-      --  Emit axioms for the compatibility of the tags of all the descendants
-      --  of E.
+      --  Emit axioms for all pairs of known tags, including the root and
+      --  reflexive pairs.
+
+      R_Descendants.Insert (R);
 
       declare
          procedure Generate_Axioms_For_Type (E : Type_Kind_Id);
-         --  For all D in Descendants, generate an axiom giving the value of
+         --  For all D in R_Descendants, generate an axiom giving the value of
          --  __compatible_tags <D>.tag <E>.tag, depending on whether or not
-         --  D is a descendant of E.
+         --  D is E or a descendant of E.
 
          ------------------------------
          -- Generate_Axioms_For_Type --
@@ -568,46 +570,43 @@ package body Why.Gen.Records is
          procedure Generate_Axioms_For_Type (E : Type_Kind_Id) is
             E_Descendants : constant Node_Sets.Set := Get_Descendant_Set (E);
          begin
-            for Descendant of Descendants loop
-               if Descendant /= E then
-                  declare
-                     Axiom_Name : constant String :=
-                       Full_Name (E)
-                       & "__"
-                       & Full_Name (Descendant)
-                       & "__"
-                       & Compat_Axiom;
-                     Def        : W_Pred_Id :=
-                       New_Call
-                         (Name => Compat_Tag_Symb,
-                          Args =>
-                            (1 =>
-                               New_Integer_Constant
-                                 (Value =>
-                                    UI_From_Int
-                                      (Tag_Representation.Get_Tag
-                                         (Descendant))),
-                             2 =>
-                               New_Integer_Constant
-                                 (Value =>
-                                    UI_From_Int
-                                      (Tag_Representation.Get_Tag (E)))));
+            for Descendant of R_Descendants loop
+               declare
+                  Axiom_Name : constant String :=
+                    Full_Name (E)
+                    & "__"
+                    & Full_Name (Descendant)
+                    & "__"
+                    & Compat_Axiom;
+                  Def        : W_Pred_Id :=
+                    New_Call
+                      (Name => Compat_Tag_Symb,
+                       Args =>
+                         (1 =>
+                            New_Integer_Constant
+                              (Value =>
+                                 UI_From_Int
+                                   (Tag_Representation.Get_Tag (Descendant))),
+                          2 =>
+                            New_Integer_Constant
+                              (Value =>
+                                 UI_From_Int
+                                   (Tag_Representation.Get_Tag (E)))));
 
-                  begin
-                     if not E_Descendants.Contains (Descendant) then
-                        Def := New_Not (Right => Def);
-                     end if;
+               begin
+                  if Descendant /= E
+                    and then not E_Descendants.Contains (Descendant)
+                  then
+                     Def := New_Not (Right => Def);
+                  end if;
 
-                     Emit
-                       (Th, New_Axiom (Name => NID (Axiom_Name), Def => Def));
-                  end;
-               end if;
+                  Emit (Th, New_Axiom (Name => NID (Axiom_Name), Def => Def));
+               end;
             end loop;
          end Generate_Axioms_For_Type;
 
       begin
-         Generate_Axioms_For_Type (E);
-         for Descendant of Descendants loop
+         for Descendant of R_Descendants loop
             Generate_Axioms_For_Type (Descendant);
          end loop;
       end;

@@ -171,11 +171,20 @@ module Builtin_from_image
 end
 
 module Compatible_Tags
+  use map.Map
+
   (* A predicate to check compatibility between tags:
      __compatible_tags tag1 tag2 means objects of type T1'Class also have type
      T2'Class. *)
 
-  val predicate __compatible_tags (from_tag : int) (to_tag : int)
+  (* A concrete pair type avoids polymorphic tuple encoding. Keeping the
+     relation in a map lets counterexample checking import and evaluate it. *)
+  type tag_pair = { from_tag : int; to_tag : int }
+
+  val function compatibility [@model_trace:compatibility] : map tag_pair bool
+
+  let predicate __compatible_tags (from_tag : int) (to_tag : int) =
+    compatibility[{ from_tag = from_tag; to_tag = to_tag }]
 
   axiom __compatible_tags_refl :
     forall tag : int. __compatible_tags tag tag
@@ -194,7 +203,7 @@ module Compatible_Tags
   axiom __compatible_tags_transitive :
     forall tag1, tag2, tag3 : int.
       __compatible_tags tag2 tag1 ->
-      __compatible_tags tag3 tag2 ->  __compatible_tags tag3 tag1
+      __compatible_tags tag3 tag2 -> __compatible_tags tag3 tag1
   (* If objects of type T2'Class also have type T1'Class and objects of type
      T3'Class also have type T2'Class then objects of type T3'Class also have
      type T1'Class. *)
