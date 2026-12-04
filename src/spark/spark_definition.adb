@@ -3908,9 +3908,12 @@ package body SPARK_Definition is
                      Error_Msg_N
                        (Err_Comp_Not_Present,
                         N,
-                        Names         => [Prefix_Type],
+                        Create
+                          (Error_Message (Err_Comp_Not_Present),
+                           Names => [Prefix_Type]),
                         Continuations =>
-                          ["static expression fails Constraint_Check"]);
+                          [Create
+                             ("static expression fails Constraint_Check")]);
                   end if;
 
                   return;
@@ -4496,10 +4499,13 @@ package body SPARK_Definition is
                               Error_Msg_N
                                 (Err_Comp_Not_Present,
                                  Choice,
-                                 Names         => [Pref_Ty],
+                                 Create
+                                   (Error_Message (Err_Comp_Not_Present),
+                                    Names => [Pref_Ty]),
                                  Continuations =>
-                                   ["static expression fails"
-                                    & " Constraint_Check"]);
+                                   [Create
+                                      ("static expression fails"
+                                       & " Constraint_Check")]);
                            end if;
 
                            return;

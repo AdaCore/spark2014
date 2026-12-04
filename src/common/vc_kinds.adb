@@ -1700,7 +1700,7 @@ package body VC_Kinds is
    -- Explain_Code --
    ------------------
 
-   function Explain_Code (Kind : Violation_Kind) return Explain_Code_Kind
+   function Explain_Code (Kind : Error_Message_Kind) return Explain_Code_Kind
    is (case Kind is
          when Vio_Address_Outside_Address_Clause       =>
            EC_Address_In_Expression,
@@ -2911,25 +2911,31 @@ package body VC_Kinds is
          when Might_Not_Return        => "Might_Not_Return",
          when Terminating             => "Terminating");
 
-   ---------------
-   -- Rule_Name --
-   ---------------
+   -----------------
+   -- Message_Tag --
+   -----------------
 
-   function Rule_Name (Kind : VC_Kind) return String is
+   function Message_Tag (Kind : VC_Kind) return String is
    begin
       return VC_Kind'Image (Kind);
-   end Rule_Name;
+   end Message_Tag;
 
-   function Rule_Name (Kind : Valid_Flow_Tag_Kind) return String is
+   function Message_Tag (Kind : Valid_Flow_Tag_Kind) return String is
    begin
       return Valid_Flow_Tag_Kind'Image (Kind);
-   end Rule_Name;
+   end Message_Tag;
+
+   function Message_Tag (Kind : Error_Message_Kind) return String
+   is (case Kind is
+         when Violation_Kind   => Violation_Tag (Kind),
+         when Unsupported_Kind => Unsupported_Tag (Kind),
+         when others           => Misc_Error_Tag);
 
    -------------------
    -- SRM_Reference --
    -------------------
 
-   function SRM_Reference (Kind : Violation_Kind) return String
+   function SRM_Reference (Kind : Error_Message_Kind) return String
    is (case Kind is
          when Vio_Access_Constant
          => "SPARK RM 4.1.4(6)",
@@ -3092,6 +3098,8 @@ package body VC_Kinds is
          => "SPARK RM 3.9.1(1)",
          when Vio_Target_Name_In_Call_With_Side_Effets
          => "SPARK RM 6.4.2(7)",
+         when Vio_Tasking_Configuration
+         => "SPARK RM 9(2)",
          when Vio_Tasking_Synchronized_Comp
          => "SPARK RM 9(5)",
          when Vio_Tasking_Uninitialized_Concurrent

@@ -625,25 +625,23 @@ package body Errout_Wrapper is
    procedure Error_Msg_N
      (Kind          : Error_Message_Kind;
       N             : Node_Id;
-      Msg           : String := "";
-      Names         : Node_Lists.List := Node_Lists.Empty;
-      Secondary_Loc : Source_Ptr := No_Location;
-      Explain_Code  : Explain_Code_Kind := EC_None;
+      Msg           : Message;
       First         : Boolean := False;
-      Continuations : String_Lists.List := String_Lists.Empty)
+      Continuations : Message_Lists.List := Message_Lists.Empty)
    is
-      Actual_Msg : constant String :=
-        (if Msg /= "" then Msg else Error_Message (Kind));
+      Ref        : constant String := SRM_Reference (Kind);
+      Actual_Msg : Message := Msg;
    begin
+      if Ref /= "" then
+         Append (Actual_Msg.Msg, " (" & Ref & ")");
+      end if;
+      Actual_Msg.Explain_Code := Explain_Code (Kind);
       Error_Msg_N
         (Actual_Msg,
          N,
-         Severity_Error,
-         Names,
-         Secondary_Loc,
-         Explain_Code,
          First         => First,
-         Continuations => Continuations);
+         Continuations => Continuations,
+         Tag           => Message_Tag (Kind));
    end Error_Msg_N;
 
    ------------

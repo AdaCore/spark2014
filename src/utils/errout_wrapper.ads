@@ -225,14 +225,13 @@ package Errout_Wrapper is
    procedure Error_Msg_N
      (Kind          : Error_Message_Kind;
       N             : Node_Id;
-      Msg           : String := "";
-      Names         : Node_Lists.List := Node_Lists.Empty;
-      Secondary_Loc : Source_Ptr := No_Location;
-      Explain_Code  : Explain_Code_Kind := EC_None;
+      Msg           : Message;
       First         : Boolean := False;
-      Continuations : String_Lists.List := String_Lists.Empty)
-   with Pre => Kind not in Unsupported_Kind | Violation_Kind;
-   --  Emit an error, using the default message for Kind when Msg is empty
+      Continuations : Message_Lists.List := Message_Lists.Empty)
+   with Pre => Msg.Explain_Code = EC_None;
+   --  Derive the SRM reference, explain code, and reporting rule from Kind.
+   --  Msg contains the complete text, without an SRM reference or
+   --  explain code. Continuations retain their own metadata.
 
    --  TODO overload with other warning kinds (VC and flow)
 
