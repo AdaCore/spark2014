@@ -3090,6 +3090,11 @@ connects that value to the designated type's wrapper when the full view is
 translated. This is the same mechanism used for ordinary pointer
 representations; see :ref:`Recursive Access Types`.
 
+Converting to an initialization wrapper and back preserves every value of the
+ordinary Why type. For pointers this includes the stored designated value of
+null pointers; their ordinary and wrapped dummy values correspond through the
+same conversion.
+
 When translating an expression or an object of a type which has a wrapper type,
 we choose between the wrapper type and the standard type depending on whether or
 not the expression (the object) has relaxed initialization, see

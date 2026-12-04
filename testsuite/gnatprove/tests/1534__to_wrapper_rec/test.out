@@ -33,4 +33,4 @@ test.adb:27:10: warning: assuming "Wibble" has no effect on global items
 test.adb:27:10: warning: no Always_Terminates aspect available for "Wibble" [assumed-always-terminates]
 test.adb:27:10: warning: no Global contract available for "Wibble" [assumed-global-null]
 test.adb:29:12: info: absence of resource or memory leak proved (CVC5: 1 VC)
-test.adb:29:15: info: initialization check proved (Z3: 1 VC)
+test.adb:29:15: info: initialization check proved (CVC5: 1 VC)
