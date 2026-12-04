@@ -2993,6 +2993,11 @@ In gnat2why, the wrapper type for an Ada type can be created by calling
 set to true. Whether a Why3 type is a wrapper or not can be decided using the
 ``Relaxed_Init`` flag of ``W_Type_Id``, see ``Is_Init_Wrapper_Type``.
 
+Converting to an initialization wrapper and back preserves every value of the
+ordinary Why type. For pointers this includes the stored designated value of
+null pointers; their ordinary and wrapped dummy values correspond through the
+same conversion.
+
 When translating an expression or an object of a type which has a wrapper type,
 we choose between the wrapper type and the standard type depending on whether or
 not the expression (the object) has relaxed initialization, see
