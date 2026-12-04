@@ -107,11 +107,11 @@ package Why.Gen.Records is
    --  view of the abstract extension field and supplies any defining axioms
    --  for the extract__ and hide_ext__ functions.
 
-   procedure Create_Compatible_Tags_Theory (E : Entity_Id)
-   with Pre => Is_Tagged_Type (E) and then E = Root_Retysp (E);
+   procedure Create_Compatible_Tags_Theory (R : Entity_Id)
+   with Pre => Is_Tagged_Type (R) and then R = Root_Retysp (R);
    --  Create a module with axioms giving values to the __compatible_tag
    --  predicate for all types visible from the current unit which are
-   --  descendants of E.
+   --  descendants of R.
 
    procedure Create_Rep_Record_Theory_If_Needed (E : Entity_Id)
    with
