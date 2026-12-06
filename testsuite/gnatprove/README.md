@@ -17,6 +17,12 @@ Simply run
 
 You can add the `--help` switch to see other options.
 
+`--shared-config` generates one native Ada configuration project at startup
+and passes it to GNATprove for the default proof and flow drivers when they
+generate a standalone `test.gpr`. Tests that supply their own project or
+project configuration options, use SPARKlib, or have a dedicated driver keep
+their usual configuration.
+
 # Test structure
 
 Each subdirectory of `tests` is a separate testcase, the directory name is
