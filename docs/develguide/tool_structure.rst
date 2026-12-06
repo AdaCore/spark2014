@@ -155,9 +155,8 @@ select assertion levels of the SPARK library.
 
 The ``-gnateT`` switch, which describes the target of the analysis, is
 singled out among the compilation switches: when the user specifies it, the
-data-representation action is skipped altogether. That action runs the
-compiler to generate code, which is impossible for a target that the compiler
-at hand does not support.
+data-representation action is skipped altogether. That action relies on the
+compiler to compute layouts for the target of the analysis.
 
 Dependency graph and actions
 ============================

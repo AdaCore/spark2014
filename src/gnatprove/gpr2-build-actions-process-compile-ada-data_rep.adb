@@ -54,10 +54,10 @@ package body GPR2.Build.Actions.Process.Compile.Ada.Data_Rep is
       Cmd_Line.Add_Argument ("-gnatis");   --  Suppress info messages
       Cmd_Line.Add_Argument ("-gnatd_A");  --  Suppress ALI file generation
 
-      --  ??? -S disables the generation of object files, but instead generates
-      --  an assembly file, which is cheaper. Ideally we would like none of
-      --  those.
+      --  Skip the assembler and stop after computing the layout needed for
+      --  the representation JSON.
       Cmd_Line.Add_Argument ("-S");
+      Cmd_Line.Add_Argument ("-fsyntax-only");
 
       --  Compilation switches of the Builder package
 
