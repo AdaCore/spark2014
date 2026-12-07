@@ -1,0 +1,7 @@
+reclaim.adb:8:12: info: pointer dereference check proved (CVC5: 1 VC)
+reclaim.adb:17:12: info: pointer dereference check proved (CVC5: 1 VC)
+reclaim.ads:12:09: info: data dependencies proved
+reclaim.ads:12:25: info: flow dependencies proved
+reclaim.ads:15:09: info: data dependencies proved
+reclaim.ads:15:37: medium: missing dependency "X => Y"
+reclaim.ads:15:53: medium: incorrect dependency "null => Y"

@@ -7912,25 +7912,74 @@ package body Flow.Control_Flow_Graph is
       FA   : in out Flow_Analysis_Graphs;
       Last : in out Flow_Graphs.Vertex_Id)
    is
+      function Is_Partial_Path (Path : Node_Id) return Boolean;
+      --  Return True if Path_To_Flow_Id maps Path to an object that is larger
+      --  than what Path denotes, i.e. if Path goes through an array
+      --  component, a slice, or a dereference.
+
+      ---------------------
+      -- Is_Partial_Path --
+      ---------------------
+
+      function Is_Partial_Path (Path : Node_Id) return Boolean is
+         N : Node_Id := Path;
+      begin
+         loop
+            case Nkind (N) is
+               when N_Explicit_Dereference | N_Indexed_Component | N_Slice =>
+                  return True;
+
+               when N_Selected_Component | N_Attribute_Reference           =>
+                  N := Prefix (N);
+
+               when N_Qualified_Expression
+                  | N_Type_Conversion
+                  | N_Unchecked_Type_Conversion                            =>
+                  N := Expression (N);
+
+               when others                                                 =>
+                  return False;
+            end case;
+         end loop;
+      end Is_Partial_Path;
+
       Borrower : constant Flow_Id :=
         Direct_Mapping_Id (Defining_Identifier (Decl));
 
+      Borrowed_Expr : constant Node_Id :=
+        Get_Observed_Or_Borrowed_Expr (Expression (Decl));
+
       Borrowed : constant Flow_Id :=
-        Path_To_Flow_Id
-          (Get_Observed_Or_Borrowed_Expr (Expression (Decl)), FA.B_Scope);
+        Path_To_Flow_Id (Borrowed_Expr, FA.B_Scope);
       --  The borrower and borrowed objects, respectively
+
+      Borrowed_Parts : constant Flow_Id_Sets.Set :=
+        Flatten_Variable (Borrowed, FA.B_Scope);
+
+      Uses : Flow_Id_Sets.Set := Flow_Id_Sets.To_Set (Borrower);
 
       V : Flow_Graphs.Vertex_Id;
 
    begin
+      --  When the borrowed path is only partially represented by Borrowed,
+      --  the borrower is assigned back into a part of Borrowed, while other
+      --  parts keep their current values. These other parts might have been
+      --  updated during the borrow, e.g. a record component of the
+      --  designated object when a different component is borrowed, so the
+      --  assignment back must also use Borrowed.
+
+      if Is_Partial_Path (Borrowed_Expr) then
+         Uses.Union (Borrowed_Parts);
+      end if;
+
       --  Add vertex for assigning the borrower back to the borrowed object and
       --  connect it with the graph.
 
       Add_Vertex
         (FA,
          Make_Basic_Attributes
-           (Var_Def    => Flatten_Variable (Borrowed, FA.B_Scope),
-            Var_Ex_Use => Flow_Id_Sets.To_Set (Borrower),
+           (Var_Def    => Borrowed_Parts,
+            Var_Ex_Use => Uses,
             Vertex_Ctx => No_Vertex_Context, --  ??? not sure about this
             Print_Hint => Pretty_Print_Reclaim,
             E_Loc      => Decl),
