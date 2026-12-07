@@ -88,6 +88,21 @@ package body String_Utils is
       return T;
    end Lower_Case_First;
 
+   ------------------------
+   -- Normalize_URI_Path --
+   ------------------------
+
+   function Normalize_URI_Path (Path : String) return String is
+      S : String := Path;
+   begin
+      for C of S loop
+         if C = '\' then
+            C := '/';
+         end if;
+      end loop;
+      return S;
+   end Normalize_URI_Path;
+
    -----------------------
    -- Standard_Ada_Case --
    -----------------------

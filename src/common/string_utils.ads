@@ -63,6 +63,10 @@ package String_Utils is
    function Hash_Image (N : Ada.Containers.Hash_Type) return String;
    --  Generate a string from a hash, without the leading space
 
+   function Normalize_URI_Path (Path : String) return String;
+   --  Replace every backslash in Path with a forward slash and return the
+   --  result. Used to make URI path components portable across platforms.
+
    function Null_Or_Empty_String
      (S : GNAT.Strings.String_Access) return Boolean
    is (S = null or else S.all = "");
