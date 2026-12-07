@@ -48,7 +48,7 @@ project GNATprove is
          when "Production" =>
             null;
          when "Coverage" =>
-            --  We don't do coverage of gnatprove yet, only gnat2why
+            --  Nightly source coverage instruments the Production build.
             null;
       end case;
 
@@ -87,7 +87,7 @@ project GNATprove is
             for Default_Switches ("C") use ("-O2");
             for Switches ("semaphores_c.c") use Semaphore_C_File_Switches;
          when "Coverage" =>
-            --  We don't do coverage of gnatprove yet, only gnat2why
+            --  Nightly source coverage instruments the Production build.
             null;
       end case;
    end Compiler;
