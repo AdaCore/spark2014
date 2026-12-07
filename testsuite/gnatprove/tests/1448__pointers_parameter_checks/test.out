@@ -487,24 +487,32 @@ spark-pointers-parameter_checks.ads:78:17: info: aspect Always_Terminates on "Ch
 spark-pointers-parameter_checks.ads:78:17: info: aspect Always_Terminates on "Check_Assignment" has been proved, subprogram will terminate, in instantiation at spark-pointers-poisoned-views.ads:36, in instantiation at bad_params.ads:82
 spark-pointers-parameter_checks.ads:79:12: info: data dependencies proved, in instantiation at spark-pointers-poisoned-views.ads:36, in instantiation at bad_params.ads:100
 spark-pointers-parameter_checks.ads:79:12: info: data dependencies proved, in instantiation at spark-pointers-poisoned-views.ads:36, in instantiation at bad_params.ads:82
-spark-pointers-poisoned-pointers-array_operations.ads:57:62: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
-spark-pointers-poisoned-pointers-array_operations.ads:57:62: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
-spark-pointers-poisoned-pointers-array_operations.ads:60:48: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
-spark-pointers-poisoned-pointers-array_operations.ads:60:48: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
-spark-pointers-poisoned-pointers-array_operations.ads:64:29: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
-spark-pointers-poisoned-pointers-array_operations.ads:64:29: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
-spark-pointers-poisoned-pointers-array_operations.ads:93:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
-spark-pointers-poisoned-pointers-array_operations.ads:93:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
-spark-pointers-poisoned-pointers-array_operations.ads:93:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
-spark-pointers-poisoned-pointers-array_operations.ads:93:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
-spark-pointers-poisoned-pointers-array_operations.ads:97:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
-spark-pointers-poisoned-pointers-array_operations.ads:97:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
-spark-pointers-poisoned-pointers-array_operations.ads:174:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
-spark-pointers-poisoned-pointers-array_operations.ads:174:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
-spark-pointers-poisoned-pointers-array_operations.ads:174:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
-spark-pointers-poisoned-pointers-array_operations.ads:174:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
-spark-pointers-poisoned-pointers-array_operations.ads:177:41: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
-spark-pointers-poisoned-pointers-array_operations.ads:177:41: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:53:22: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:53:22: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:53:22: info: on entry of subprogram at spark-pointers-poisoned-pointers-array_operations.ads:45, in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:53:22: info: on entry of subprogram at spark-pointers-poisoned-pointers-array_operations.ads:45, in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:53:34: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:53:34: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:53:34: info: on entry of subprogram at spark-pointers-poisoned-pointers-array_operations.ads:45, in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:53:34: info: on entry of subprogram at spark-pointers-poisoned-pointers-array_operations.ads:45, in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:58:62: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:58:62: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:61:48: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:61:48: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:65:29: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:65:29: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:90:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:90:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:90:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:90:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:94:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:94:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:171:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:171:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:171:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:171:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
+spark-pointers-poisoned-pointers-array_operations.ads:174:41: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:92
+spark-pointers-poisoned-pointers-array_operations.ads:174:41: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:98
 spark-pointers-poisoned-pointers.ads:19:15: info: implicit aspect Always_Terminates on "Is_Reclaimed" has been proved, subprogram will terminate, in instantiation at bad_params.ads:89
 spark-pointers-poisoned-pointers.ads:168:60: info: precondition proved (CVC5: 1 VC), in instantiation at bad_params.ads:89
 spark-pointers-poisoned-pointers.ads:168:66: info: predicate check proved (CVC5: 1 VC), in instantiation at bad_params.ads:89
@@ -512,22 +520,30 @@ spark-pointers-poisoned-pointers.ads:189:56: info: precondition proved (CVC5: 1 
 spark-pointers-poisoned-pointers.ads:189:62: info: predicate check proved (CVC5: 1 VC), in instantiation at bad_params.ads:89
 spark-pointers-poisoned-pointers.ads:209:58: info: precondition proved (CVC5: 1 VC), in instantiation at bad_params.ads:89
 spark-pointers-poisoned-pointers.ads:209:64: info: predicate check proved (CVC5: 1 VC), in instantiation at bad_params.ads:89
-spark-pointers-poisoned-views-array_operations.ads:125:62: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
-spark-pointers-poisoned-views-array_operations.ads:125:62: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
-spark-pointers-poisoned-views-array_operations.ads:128:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
-spark-pointers-poisoned-views-array_operations.ads:128:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
-spark-pointers-poisoned-views-array_operations.ads:156:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
-spark-pointers-poisoned-views-array_operations.ads:156:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
-spark-pointers-poisoned-views-array_operations.ads:156:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
-spark-pointers-poisoned-views-array_operations.ads:156:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
-spark-pointers-poisoned-views-array_operations.ads:160:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
-spark-pointers-poisoned-views-array_operations.ads:160:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
-spark-pointers-poisoned-views-array_operations.ads:230:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
-spark-pointers-poisoned-views-array_operations.ads:230:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
-spark-pointers-poisoned-views-array_operations.ads:230:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
-spark-pointers-poisoned-views-array_operations.ads:230:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
-spark-pointers-poisoned-views-array_operations.ads:233:41: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
-spark-pointers-poisoned-views-array_operations.ads:233:41: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:121:22: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:121:22: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:121:22: info: on entry of subprogram at spark-pointers-poisoned-views-array_operations.ads:113, in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:121:22: info: on entry of subprogram at spark-pointers-poisoned-views-array_operations.ads:113, in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:121:34: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:121:34: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:121:34: info: on entry of subprogram at spark-pointers-poisoned-views-array_operations.ads:113, in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:121:34: info: on entry of subprogram at spark-pointers-poisoned-views-array_operations.ads:113, in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:126:62: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:126:62: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:129:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:129:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:153:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:153:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:153:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:153:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:157:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:157:44: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:227:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:227:36: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:227:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:227:65: info: overflow check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
+spark-pointers-poisoned-views-array_operations.ads:230:41: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:103
+spark-pointers-poisoned-views-array_operations.ads:230:41: info: index check proved (CVC5: 2 VC), in instantiation at bad_params.ads:107
 spark-pointers-poisoned-views.ads:18:15: info: implicit aspect Always_Terminates on "Is_Reclaimed" has been proved, subprogram will terminate, in instantiation at bad_params.ads:100
 spark-pointers-poisoned-views.ads:194:66: info: predicate check proved (CVC5: 1 VC), in instantiation at bad_params.ads:100
 spark-pointers-poisoned-views.ads:194:66: info: predicate check proved (CVC5: 1 VC), in instantiation at bad_params.ads:82
