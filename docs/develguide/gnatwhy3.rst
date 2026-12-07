@@ -996,7 +996,7 @@ In GNATWhy3, the ``callback`` given would typically be a function called
         let answer = r.Call_provers.pr_answer in
         if answer = Call_provers.HighFailure && Gnat_config.debug &&
           not (Gnat_config.is_ce_prover session pa) then
-           Gnat_report.add_warning r.Call_provers.pr_output;
+           Gnat_report.add_warning ~cacheable:false r.Call_provers.pr_output;
         handle_vc_result c goal (answer = Call_provers.Valid)
       | _ ->
          ()

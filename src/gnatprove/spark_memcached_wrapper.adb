@@ -37,7 +37,6 @@ with GNAT.OS_Lib;      use GNAT.OS_Lib;
 with GNAT.Regpat;      use GNAT.Regpat;
 with GNAT.Sockets;     use GNAT.Sockets;
 with GNATCOLL.Hash.Blake3;
-with GNATCOLL.JSON;    use GNATCOLL.JSON;
 with GNATCOLL.Mmap;
 with Memcache_Client;
 
@@ -47,17 +46,15 @@ is
 
    subtype Hash_Context is GNATCOLL.Hash.Blake3.Blake3_Context;
    subtype Message_Digest is GNATCOLL.Hash.Blake3.Blake3_Digest;
-   --  The above subtypes make the subsequent code independent of the choosen
+   --  The above subtypes make the subsequent code independent of the chosen
    --  hash function. In the future we can easily switch to other functions,
    --  as long as their APIs follow the current GNATCOLL.Hash conventions.
 
-   --  This is a wrapper program, which caches identical invocations of
-   --  gnatwhy3 and provers by hashing the input to the tool (commandline and
-   --  input files), and compares this hash with previous runs of the same
-   --  tool. If a match is found, the output of the previous run is output.
+   --  Cache prover invocations by hashing the prover command and its input
+   --  file. On a hit, replay the previous prover output with a cache marker.
 
    --  Invocation:
-   --  spark_memcached_wrapper salt hostname:port commandname <args> filename
+   --  spark_memcached_wrapper salt cache-spec prover <args> filename
 
    --  The salt is an arbitrary string that is hashed as well, but is not part
    --  of the command name or command line of the tool.
@@ -95,12 +92,8 @@ is
 
    procedure Hash_Commandline (C : in out Hash_Context);
    --  @param C the hash context to be updated
-   --  Compute a hash of the commandline provided to the wrapper. The procedure
-   --  starts hashing at the second argument (the command name) and stops
-   --  before the last (the file name). This procedure only has special
-   --  handling for arguments of gnatwhy3 currently. This means that some
-   --  arguments which can be ignored are skipped, for others, instead of
-   --  the argument some other content is hashed.
+   --  Hash the prover command and arguments. The final argument is the input
+   --  file name, whose contents are hashed separately.
 
    procedure Hash_Binary (C : in out Hash_Context; Execname : String);
    --  If the binary Fn is on the PATH and there is a file Fn.hash next to it,
@@ -110,14 +103,6 @@ is
    --  @param C the hash context to be updated
    --  @param Fn the file to be hashed
    --  Compute a hash of the file in argument.
-
-   procedure Hash_Session_File
-     (C : in out Hash_Context; Proof_Dir : String; Why3_File : String);
-   --  @param C the hash context to be updated
-   --  @param Proof_Dir name of directory with proof session files
-   --  @param Why3_File name of Why3 file to prove
-   --  Compute a hash of the session file from Proof_Dir that corresponds to
-   --  given Why3_File.
 
    function Filter_Prover_Output (Cmd : String; Output : String) return String;
    --  Return Output with noisy prover statistics removed, to keep cached
@@ -151,8 +136,7 @@ is
    procedure Report_Error (Msg : String)
    with No_Return;
    --  @param Msg error message to be reported
-   --  Quit the program and transmit a message in gnatwhy3 style.
-   --  Quit the program and transmit a message in gnatwhy3 style.
+   --  Write a wrapper error to standard error and exit with failure
 
    ------------------
    -- Cache_Source --
@@ -235,8 +219,7 @@ is
       --  under which it prints the resource::resourceUnitsUsed statistic that
       --  gnatwhy3 consumes. That switch also dumps many other statistics,
       --  which needlessly bloat and obscure the proof cache. We keep every
-      --  line except those extra statistics lines. Other tools, including
-      --  gnatwhy3 and the remaining provers, are passed through unchanged.
+      --  line except those extra statistics lines.
 
       if Cmd /= "cvc5" then
          return Output;
@@ -384,33 +367,9 @@ is
    ----------------------
 
    procedure Hash_Commandline (C : in out Hash_Context) is
-      I : Positive := 3;
    begin
-      while I < Ada.Command_Line.Argument_Count loop
-         declare
-            Arg : constant String := Ada.Command_Line.Argument (I);
-         begin
-            if Arg = "-j" then
-               I := I + 2;
-            elsif Arg = "--debug" or else Arg = "--force" or else Arg = "-f"
-            then
-               I := I + 1;
-            elsif Arg = "--why3-conf" then
-               Hash_File (C, Ada.Command_Line.Argument (I + 1));
-               I := I + 2;
-            elsif Arg = "--proof-dir" then
-               Hash_Session_File
-                 (C,
-                  Proof_Dir => Ada.Command_Line.Argument (I + 1),
-                  Why3_File =>
-                    Ada.Command_Line.Argument
-                      (Ada.Command_Line.Argument_Count));
-               I := I + 2;
-            else
-               C.Update_Hash_Context (Arg);
-               I := I + 1;
-            end if;
-         end;
+      for I in 3 .. Argument_Count - 1 loop
+         C.Update_Hash_Context (Argument (I));
       end loop;
    end Hash_Commandline;
 
@@ -441,31 +400,6 @@ is
 
       Close (File);
    end Hash_File;
-
-   -----------------------
-   -- Hash_Session_File --
-   -----------------------
-
-   procedure Hash_Session_File
-     (C : in out Hash_Context; Proof_Dir : String; Why3_File : String)
-   is
-      use Ada.Directories;
-
-      Sessions_Dir     : constant String := Compose (Proof_Dir, "sessions");
-      Unit_Session_Dir : constant String :=
-        Compose (Sessions_Dir, Base_Name (Why3_File));
-      Session_File     : constant String :=
-        Compose (Unit_Session_Dir, "why3session.xml");
-
-   begin
-      --  Session file for a given program unit might not exists yet, e.g.
-      --  because the unit has been just created or because it is the first
-      --  run of the tool after enabling session files.
-
-      if Exists (Session_File) then
-         Hash_File (C, Session_File);
-      end if;
-   end Hash_Session_File;
 
    -----------------
    -- Init_Client --
@@ -580,17 +514,8 @@ is
    ------------------
 
    procedure Report_Error (Msg : String) is
-      Res : constant JSON_Value := Create_Object;
    begin
-      --  Currently, gnatwhy3 is the only program to be wrapped by this
-      --  wrapper. Therefore we can emulate it's output in case of error. This
-      --  is done here by creating a JSON record with the error message. See
-      --  why3/src/gnat/gnat_report.mli for the format of this output.
-
-      Set_Field (Res, "error", Msg);
-      Set_Field (Res, "internal", Create (False));
-      Set_Field (Res, "results", Create (Empty_Array));
-      Ada.Text_IO.Put_Line (Write (Res));
+      Ada.Text_IO.Put_Line (Ada.Text_IO.Standard_Error, Msg);
       GNAT.OS_Lib.OS_Exit (1);
    end Report_Error;
 
@@ -608,35 +533,16 @@ begin
       Status : aliased Integer := 0;
    begin
       if Msg'Length /= 0 then
+         Put_Raw (Msg);
 
-         --  On a cache hit for gnatwhy3, inject a "from_cache" field into the
-         --  top-level JSON record so that the caller can attribute proved VCs
-         --  to the appropriate cache tier.
+         --  Start the cache marker on a fresh line even when the prover output
+         --  has no trailing line terminator.
 
-         if Argument (3) = "gnatwhy3" then
-            declare
-               JSON_Msg : constant JSON_Value := Read (Msg);
-            begin
-               Set_Field (JSON_Msg, "from_cache", Cache_Source (Spec));
-               Put_Raw_Line (Write (JSON_Msg));
-            end;
-
-         --  For prover cache hits, append a marker line so that gnatwhy3 can
-         --  detect the cache source and attribute the VC accordingly.
-
-         else
-            Put_Raw (Msg);
-
-            --  The marker line is ours, so it is up to us to make sure that it
-            --  starts on a fresh line, whether or not the prover terminated
-            --  its last line.
-
-            if Msg (Msg'Last) /= ASCII.LF then
-               Put_Raw ("" & ASCII.LF);
-            end if;
-
-            Put_Raw_Line ("spark_memcached_wrapper: " & Cache_Source (Spec));
+         if Msg (Msg'Last) /= ASCII.LF then
+            Put_Raw ("" & ASCII.LF);
          end if;
+
+         Put_Raw_Line ("spark_memcached_wrapper: " & Cache_Source (Spec));
       else
          declare
             Arguments : Argument_List (1 .. Argument_Count - 3);
@@ -662,24 +568,10 @@ begin
 
                Put_Raw (Msg);
 
-               --  We don't want to cache crashes of gnatwhy3; also we know
-               --  that gnatwhy3 returns 0 in normal execution. The exit code
-               --  of a prover can't play that role, because some provers
-               --  encode their answer in it; we look at the output instead
-               --  and cache only a run that concluded something.
+               --  Some provers encode their answer in the exit status.
+               --  Cache runs whose output contains a recognized answer.
 
-               --  Empty output is never cached, whatever the tool: a cached
-               --  empty value can't be told apart from an absent key when
-               --  reading it back, and empty output is the signature of a
-               --  tool that was killed, for instance on reaching the time
-               --  limit or by the system running out of memory.
-
-               if Msg'Length /= 0
-                 and then
-                   (if Cmd = "gnatwhy3"
-                    then Status = 0
-                    else Has_Prover_Answer (Msg))
-               then
+               if Has_Prover_Answer (Msg) then
                   begin
                      Cache.Set (Key, Msg);
                   exception

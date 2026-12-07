@@ -25,16 +25,16 @@ gnatprove(
     no_output=True,
 )
 
-# cvc5 result files in the cache start with a sat/unsat/unknown verdict, as
-# opposed to the gnatwhy3 result files, which hold JSON. For each such file,
-# check that the only "::"-namespaced statistic kept is resourceUnitsUsed.
+# Prover entries start with a sat/unsat/unknown verdict. Read them as bytes
+# since the whole-run cache shares this directory and uses a binary checksum.
+# Check that the only "::"-namespaced statistic kept is resourceUnitsUsed.
 
-VERDICTS = {"sat", "unsat", "unknown"}
-RESOURCE = "resource::resourceUnitsUsed = "
+VERDICTS = {b"sat", b"unsat", b"unknown"}
+RESOURCE = b"resource::resourceUnitsUsed = "
 checked = 0
 
 for name in sorted(os.listdir(CACHE)):
-    with open(os.path.join(CACHE, name), encoding="utf-8") as cache_file:
+    with open(os.path.join(CACHE, name), "rb") as cache_file:
         lines = cache_file.read().splitlines()
 
     if not lines or lines[0] not in VERDICTS:
@@ -42,7 +42,7 @@ for name in sorted(os.listdir(CACHE)):
 
     checked += 1
 
-    leaked = [line for line in lines if "::" in line and not line.startswith(RESOURCE)]
+    leaked = [line for line in lines if b"::" in line and not line.startswith(RESOURCE)]
     if leaked:
         print(f"leaked statistics in cvc5 cache file: {leaked}")
 
