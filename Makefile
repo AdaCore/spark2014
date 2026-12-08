@@ -21,7 +21,7 @@
 #
 #    This puts the directory install/bin in your path.
 
-.PHONY: clean doc gnat2why gnat2why-nightly gnatprove install \
+.PHONY: clean doc gnat2why gnat2why-nightly gnatprove prove install \
 	install-all why3 all setup all-nightly doc-nightly run-benchmark \
         create-benchmark session_archive install-skills \
         install-claude-skills install-codex-skills
@@ -37,6 +37,7 @@ PYTHON?=python3
 endif
 
 INSTALLDIR=$(CURDIR)/install
+GNATPROVE ?= $(INSTALLDIR)/bin/gnatprove
 SHAREDIR=$(INSTALLDIR)/share
 SIDDIR=$(SHAREDIR)/gnat2why-sids
 EXAMPLESDIR=$(SHAREDIR)/examples/spark
@@ -211,6 +212,11 @@ session_archive:
 
 gnatprove:
 	$(MAKE) -f Makefile.gnatprove build
+
+# Run after installing the toolchain so the driver can use its own backend.
+prove:
+	"$(GNATPROVE)" -P gnatprove.gpr -u string_utils.adb \
+	  --subdirs=self-proof --level=0 --checks-as-errors=on
 
 gnatprove-nightly:
 	$(MAKE) -f Makefile.gnatprove build PROD=$(PROD)

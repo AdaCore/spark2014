@@ -27,7 +27,9 @@ with Ada.Characters.Handling;
 with GNATCOLL.Utils; use GNATCOLL.Utils;
 with GNAT.Case_Util;
 
-package body String_Utils is
+package body String_Utils
+  with SPARK_Mode
+is
 
    ----------------------
    -- Capitalize_First --
@@ -51,6 +53,7 @@ package body String_Utils is
 
    function Case_Insensitive_Find
      (SL : String_Lists.List; Item : String) return String_Lists.Cursor
+   with SPARK_Mode => Off
    is
       use String_Lists;
    begin
@@ -92,16 +95,8 @@ package body String_Utils is
    -- Normalize_URI_Path --
    ------------------------
 
-   function Normalize_URI_Path (Path : String) return String is
-      S : String := Path;
-   begin
-      for C of S loop
-         if C = '\' then
-            C := '/';
-         end if;
-      end loop;
-      return S;
-   end Normalize_URI_Path;
+   function Normalize_URI_Path (Path : String) return String
+   is [for I in Path'Range => (if Path (I) = '\' then '/' else Path (I))];
 
    -----------------------
    -- Standard_Ada_Case --
@@ -110,7 +105,18 @@ package body String_Utils is
    function Standard_Ada_Case (S : String) return String is
       T : String := S;
    begin
+      pragma
+        Warnings
+          (GNATprove,
+           Off,
+           "no Always_Terminates aspect available for ""To_Mixed""",
+           Reason => "To_Mixed iterates over the input string's range");
       GNAT.Case_Util.To_Mixed (T);
+      pragma
+        Warnings
+          (GNATprove,
+           On,
+           "no Always_Terminates aspect available for ""To_Mixed""");
       return T;
    end Standard_Ada_Case;
 
@@ -119,14 +125,17 @@ package body String_Utils is
    -----------
 
    function Trimi (S : String; C : Character) return String is
-      R : String (1 .. S'Last);
+      R : String (1 .. S'Length)
+      with Relaxed_Initialization;
       J : Natural := 0;
    begin
-      for I of S loop
-         if I /= C then
+      for Ch of S loop
+         if Ch /= C then
             J := J + 1;
-            R (J) := I;
+            R (J) := Ch;
          end if;
+         pragma Loop_Invariant (J <= Ch'Loop_Index - S'First + 1);
+         pragma Loop_Invariant (R (1 .. J)'Initialized);
       end loop;
       return R (1 .. J);
    end Trimi;

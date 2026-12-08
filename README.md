@@ -110,6 +110,10 @@ This requires the following sources and libraries:
 See the build instructions in the Makefile for details on how to build gnat2why
 and gnatprove.
 
+After `make install-all`, run `make prove` to analyze the SPARK units in
+GNATprove itself with the locally built toolchain. An unproved check fails
+the target.
+
 For FSF compiler and sources, we recommend using the `fsf` branch, or the
 versioned `fsf-xx` branches for specific versions.
 
