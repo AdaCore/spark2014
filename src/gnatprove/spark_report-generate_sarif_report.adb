@@ -84,10 +84,6 @@ is
    --  tree.
    --  Returns an empty string when the source is not found.
 
-   function Normalize_URI_Path (Path : String) return String;
-   --  Replace every backslash in Path with a forward slash and return the
-   --  result. Used to make URI path components portable across platforms.
-
    function Path_To_File_URI (Path : String) return String;
    --  Convert an absolute path to a file:// URI with forward slashes.
 
@@ -384,21 +380,6 @@ is
          return S & Sep;
       end if;
    end Ensure_Trailing_Sep;
-
-   ------------------------
-   -- Normalize_URI_Path --
-   ------------------------
-
-   function Normalize_URI_Path (Path : String) return String is
-      S : String := Path;
-   begin
-      for C of S loop
-         if C = '\' then
-            C := '/';
-         end if;
-      end loop;
-      return S;
-   end Normalize_URI_Path;
 
    ----------------------
    -- Path_To_File_URI --
