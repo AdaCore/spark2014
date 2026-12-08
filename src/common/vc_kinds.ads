@@ -588,14 +588,13 @@ package VC_Kinds is
 
       Vio_Access_Constant,
       Vio_Access_Expression,
-      Vio_Access_Function_With_Side_Effects,
       Vio_Access_No_Root,
+      Vio_Access_Subprogram_Dispatching,
+      Vio_Access_Subprogram_Volatile_Function,
+      Vio_Access_Subprogram_With_Globals,
+      Vio_Access_Subprogram_With_Invariant,
+      Vio_Access_Subprogram_With_Side_Effects,
       Vio_Access_Subprogram_Within_Protected,
-      Vio_Access_Sub_Formal_With_Inv,
-      Vio_Access_Sub_Return_Type_With_Inv,
-      Vio_Access_Sub_With_Globals,
-      Vio_Access_To_Dispatch_Op,
-      Vio_Access_Volatile_Function,
       Vio_Address_Of_Non_Object,
       Vio_Address_Outside_Address_Clause,
       Vio_Aggregate_Globals,
@@ -608,8 +607,8 @@ package VC_Kinds is
       Vio_Backward_Goto,
       Vio_Box_Notation_Without_Init,
       Vio_Code_Statement,
+      Vio_Container_Aggregate_Missing_Annotation,
       Vio_Controlled_Types,
-      Vio_Container_Aggregate,
       Vio_Default_With_Current_Instance,
       Vio_Derived_Untagged_With_Tagged_Full_View,
       Vio_Discriminant_Access,
@@ -644,43 +643,40 @@ package VC_Kinds is
       Vio_Ownership_Allocator_Invalid_Context,
       Vio_Ownership_Allocator_Uninitialized,
       Vio_Ownership_Anonymous_Access_To_Named,
-      Vio_Ownership_Anonymous_Part_Of,
+      Vio_Ownership_Anonymous_Component,
       Vio_Ownership_Anonymous_Object_Context,
       Vio_Ownership_Anonymous_Object_Init,
+      Vio_Ownership_Anonymous_Part_Of,
       Vio_Ownership_Anonymous_Result,
-      Vio_Ownership_Assign_To_Expr,
       Vio_Ownership_Assign_To_Constant,
+      Vio_Ownership_Assign_To_Expr,
       Vio_Ownership_Borrow_Of_Constant,
       Vio_Ownership_Borrow_Of_Non_Markable,
-      Vio_Ownership_Anonymous_Component,
       Vio_Ownership_Deallocate_General,
       Vio_Ownership_Different_Branches,
       Vio_Ownership_Duplicate_Aggregate_Value,
-      Vio_Ownership_Loop_Entry_Old_Copy,
-      Vio_Ownership_Loop_Entry_Old_Traversal,
       Vio_Ownership_Move_Constant_Part,
       Vio_Ownership_Move_In_Declare,
       Vio_Ownership_Move_Not_Name,
       Vio_Ownership_Move_Traversal_Call,
       Vio_Ownership_Reborrow,
+      Vio_Ownership_Snapshot_Aliasing,
+      Vio_Ownership_Snapshot_Traversal,
       Vio_Ownership_Storage_Pool,
       Vio_Ownership_Tagged_Extension,
-      Vio_Ownership_Traversal_Extended_Return,
       Vio_Ownership_Volatile,
       Vio_Potentially_Invalid_Dispatch,
       Vio_Potentially_Invalid_Invariant,
       Vio_Potentially_Invalid_Overlay,
-      Vio_Potentially_Invalid_Part_Access,
-      Vio_Potentially_Invalid_Part_Concurrent,
-      Vio_Potentially_Invalid_Part_Tagged,
-      Vio_Potentially_Invalid_Part_Unchecked_Union,
+      Vio_Potentially_Invalid_Part_Type,
       Vio_Potentially_Invalid_Scalar,
       Vio_Predicate_Volatile,
       Vio_Program_Exit_Outputs,
       Vio_Real_Root,
       Vio_Relaxed_Init_Dispatch,
       Vio_Relaxed_Init_Initialized_Prefix,
-      Vio_Relaxed_Init_Part_Generic, --  Any of the three following kinds
+      Vio_Relaxed_Init_Part_Of_Restricted_Type,
+      --  Deferred check without its original context
       Vio_Relaxed_Init_Part_Of_Tagged,
       Vio_Relaxed_Init_Part_Of_Unchecked_Union,
       Vio_Relaxed_Init_Part_Of_Volatile,
@@ -691,7 +687,7 @@ package VC_Kinds is
       Vio_Structural_Instantiation,
       Vio_Subp_Variant_Structural,
       Vio_Tagged_Extension_Local,
-      Vio_Target_Name_In_Call_With_Side_Effets,
+      Vio_Target_Name_In_Call_With_Side_Effects,
       Vio_Tasking_Configuration,
       Vio_Tasking_Synchronized_Comp,
       Vio_Tasking_Uninitialized_Concurrent,
@@ -699,7 +695,7 @@ package VC_Kinds is
       Vio_UC_From_Access,
       Vio_UC_To_Access,
       Vio_UC_To_Access_Components,
-      Vio_UC_To_Access_From,
+      Vio_UC_To_Access_Invalid_Source,
       Vio_Unsupported_Attribute,
       Vio_Unsupported_Pragma,
       Vio_Use_Of_Rejected_Entity,
@@ -719,36 +715,33 @@ package VC_Kinds is
 
       Lim_Abstract_State_Part_Of_Concurrent_Obj,
       Lim_Access_Attr_With_Ownership_In_Unsupported_Context,
-      Lim_Access_Conv,
-      Lim_Access_Sub_Protected,
-      Lim_Access_Sub_Traversal,
-      Lim_Access_To_No_Return_Subp,
-      Lim_Access_To_Relaxed_Init_Subp,
-      Lim_Access_To_Subp_With_Exc,
-      Lim_Access_To_Subp_With_Prog_Exit,
+      Lim_Access_Conv_Different_Designated_Types,
+      Lim_Access_Subprogram_Exceptions,
+      Lim_Access_Subprogram_No_Return,
+      Lim_Access_Subprogram_Potentially_Invalid,
+      Lim_Access_Subprogram_Program_Exit,
+      Lim_Access_Subprogram_Protected,
+      Lim_Access_Subprogram_Relaxed_Init,
+      Lim_Access_Subprogram_Traversal,
       Lim_Address_Attr_In_Unsupported_Context,
       Lim_Aggregate_Count_Discriminant,
       Lim_Alloc_With_Type_Constraints,
       Lim_Array_Conv_Different_Size_Modular_Index,
       Lim_Array_Conv_Signed_Modular_Index,
-      Lim_Assert_And_Cut_Meet_Inv,
       Lim_At_Unsupported_Context,
       Lim_Borrow_Slice,
-      Lim_Borrow_Traversal_First_Param,
       Lim_Borrow_Traversal_Volatile,
-      Lim_Class_Attr_Of_Constrained_Type,
+      Lim_Classwide_Constrained,
       Lim_Classwide_Representation_Value,
       Lim_Classwide_With_Predicate,
       Lim_Complex_Raise_Expr_In_Prec,
-      Lim_Constrained_Classwide,
-      Lim_Continue_Cross_Inv,
       Lim_Contract_On_Derived_Private_Type,
       Lim_Conv_Fixed_Float,
       Lim_Conv_Fixed_Integer,
       Lim_Conv_Float_Modular_128,
       Lim_Conv_Incompatible_Fixed,
       Lim_Cut_Operation_Context,
-      Lim_Deep_Object_With_Addr,
+      Lim_Deep_Object_Declaration_Outside_Block,
       Lim_Deep_Value_In_Delta_Aggregate,
       Lim_Derived_Interface,
       Lim_Destructor,
@@ -757,52 +750,49 @@ package VC_Kinds is
       Lim_Exceptional_Cases_Ownership,
       Lim_Exit_Cases_Dispatch,
       Lim_Ext_Aggregate_With_Type_Ancestor,
-      Lim_Extension_Case_Pattern_Matching,
+      Lim_Generic_In_Hidden_Private,
+      Lim_Generic_In_Type_Inv,
+      Lim_GNAT_Ext_Case_Pattern_Matching,
       Lim_GNAT_Ext_Conditional_Goto,
       Lim_GNAT_Ext_Conditional_Raise,
       Lim_GNAT_Ext_Conditional_Return,
       Lim_GNAT_Ext_Interpolated_String_Literal,
-      Lim_Generic_In_Hidden_Private,
-      Lim_Generic_In_Type_Inv,
-      Lim_Goto_Cross_Inv,
       Lim_Hidden_Private_Relaxed_Init,
+      Lim_Image_On_Non_Scalar,
       Lim_Image_With_Custom_Put_Image,
-      Lim_Img_On_Non_Scalar,
       Lim_Incomplete_Type_Early_Usage,
       Lim_Indexed_Container_Aggregate,
-      Lim_Inherited_Controlling_Result_From_Hidden_Part,
-      Lim_Inherited_Controlling_Result_From_SPARK_Off,
-      Lim_Inherited_Prim_From_Hidden_Part,
-      Lim_Inherited_Prim_From_SPARK_Off,
+      Lim_Inherited_Controlling_Result_Not_Visible,
+      Lim_Inherited_Primitive_Not_Visible,
       Lim_Iterated_Element_Association,
       Lim_Iterator_In_Component_Assoc,
       Lim_Limited_Type_From_Limited_With,
-      Lim_Loop_Inv_And_Handler,
-      Lim_Loop_Inv_And_Finally,
+      Lim_Loop_Invariant_Assert_And_Cut,
+      Lim_Loop_Invariant_Continue,
+      Lim_Loop_Invariant_Finally,
+      Lim_Loop_Invariant_Goto,
+      Lim_Loop_Invariant_Handler,
+      Lim_Loop_Invariant_Preceding_Declaration,
       Lim_Loop_With_Iterator_Filter,
       Lim_Max_Array_Dimension,
       Lim_Max_Modulus,
       Lim_Mixed_Array_Deep_Delta_Aggregate,
       Lim_Move_To_Access_Constant,
+      Lim_Multidim_Iterator,
+      Lim_Multiple_Inheritance,
+      Lim_Multiple_Inheritance_Mixed_SPARK_Mode,
+      Lim_Mutably_Tagged_Type,
       Lim_No_Return_Function,
       Lim_Non_Static_Attribute,
-      Lim_Multiple_Inheritance_Interfaces,
-      Lim_Multiple_Inheritance_Mixed_SPARK_Mode,
-      Lim_Multiple_Inheritance_Root,
-      Lim_Multidim_Iterator,
-      Lim_Mutably_Tagged_Type,
       Lim_Null_Aggregate_In_Branching_Array_Aggregate,
-      Lim_Object_Before_Inv,
       Lim_Op_Fixed_Float,
       Lim_Op_Incompatible_Fixed,
       Lim_Overlay_Uninitialized,
-      Lim_Overlay_With_Deep_Object,
+      Lim_Overlay_With_Ownership,
       Lim_Overlay_With_Package,
       Lim_Overlay_Within_Predicate,
       Lim_Overriding_With_Precondition_Discrepancy_Hiding,
       Lim_Overriding_With_Precondition_Discrepancy_Tagged_Privacy,
-      Lim_Deep_Object_Declaration_Outside_Block,
-      Lim_Package_Before_Inv,
       Lim_Potentially_Invalid_Eq,
       Lim_Potentially_Invalid_Inherited_Rep,
       Lim_Potentially_Invalid_Iterable,
@@ -811,27 +801,21 @@ package VC_Kinds is
       Lim_Potentially_Invalid_Predicates,
       Lim_Potentially_Invalid_Private,
       Lim_Potentially_Invalid_Relaxed,
-      Lim_Potentially_Invalid_Subp_Access,
       Lim_Potentially_Invalid_Traversal,
-      Lim_Predicate_With_Different_SPARK_Mode,
-      Lim_Predicate_With_Different_Visibility,
+      Lim_Predicate_Incompatible_Views,
       Lim_Primitive_Call_In_DIC,
       Lim_Program_Exit_Dispatch,
       Lim_Program_Exit_Global_Modified_In_Callee,
-      Lim_Protected_Operation_Of_Expression,
-      Lim_Protected_Operation_Of_Component,
-      Lim_Protected_Operation_Of_Formal,
+      Lim_Protected_Operation_Object,
       Lim_Refined_Post_On_Entry,
       Lim_Relaxed_Init_Access_Type,
       Lim_Relaxed_Init_Aliasing,
       Lim_Relaxed_Init_Invariant,
       Lim_Relaxed_Init_Variant_Part,
       Lim_Side_Effect_Call_Subexpression,
-      Lim_Subprogram_Before_Inv,
       Lim_Subp_Variant_Duplicate,
       Lim_Subp_Variant_Eq,
-      Lim_Suspension_On_Expression,
-      Lim_Suspension_On_Formal,
+      Lim_Suspension_Object,
       Lim_Target_Name_In_Borrow,
       Lim_Target_Name_In_Move,
       Lim_Type_Inv_Access_Type,
@@ -955,34 +939,122 @@ package VC_Kinds is
          when Warn_Address_To_Access                          =>
            "call to & is assumed to return a valid access"
            & " designating a valid value",
+
+         when Warn_Alias_Array                                =>
+           "aliasing check on components of an array is handled imprecisely",
          when Warn_Alias_Atomic_Vol                           =>
            "aliased objects must have the same volatility and atomic status",
          when Warn_Alias_Different_Volatility                 =>
            "aliased objects have different volatile properties",
+
+         when Warn_Assumed_Always_Terminates                  =>
+           "no Always_Terminates aspect available for &",
+         when Warn_Assumed_Global_Null                        =>
+           "no Global contract available for &",
          when Warn_Attribute_Valid                            =>
            "attribute & is assumed to return True",
-         when Warn_Auto_Lemma_Higher_Order                    =>
-           "automatically instantiated lemma is not annotated with"
-           & " Higher_Order_Specialization",
          when Warn_Auto_Lemma_Calls                           =>
            "automatically instantiated lemma contains calls to "
            & "& which cannot be arbitrarily specialized",
          when Warn_Auto_Lemma_Different                       =>
            "automatically instantiated lemma contains several "
            & "calls to & with different specializations",
+         when Warn_Auto_Lemma_Higher_Order                    =>
+           "automatically instantiated lemma is not annotated with"
+           & " Higher_Order_Specialization",
          when Warn_Auto_Lemma_Specializable                   =>
            "automatically instantiated lemma does not contain any "
            & "specializable calls to &",
-         when Warn_Initialization_To_Alias                    =>
-           "initialization of & is assumed to have no effects on"
-           & " other non-volatile objects",
+
+         when Warn_Comp_Relaxed_Init                          =>
+           "& is handled as if it was annotated with Relaxed_Initialization "
+           & "as all its components are annotated that way",
+         when Warn_Component_Size                             =>
+           "the value of attribute Component_Size is handled in an imprecise "
+           & "way",
+
+         when Warn_Contracts_Recursive                        =>
+           "& is recursive; (implicit) contract of mutally recursive "
+           & "functions might not be available on calls from contracts and "
+           & "assertions",
+         when Warn_DIC_Ignored                                =>
+           "default initial condition on type & not available for proof in an "
+           & "assertion context",
+         when Warn_Dispatch_Modifies                          =>
+           "aspect Modifies is not available at dispatching calls, even "
+           & "when the controlling tag is known",
+         when Warn_Dispatch_Refined_Post                      =>
+           "refined postcondition is not available at dispatching calls, "
+           & "even when it is visible and the controlling tag is known",
+         when Warn_Dispatch_Specific_Post                     =>
+           "specific contracts of side-effecting or volatile functions "
+           & "are not available at dispatching calls, even when the "
+           & "controlling tag is known",
+         when Warn_Full_View_Visible                          =>
+           "full view of & declared # is visible when analyzing &",
          when Warn_Function_Is_Valid                          =>
            "function Is_Valid is assumed to return True",
          when Warn_Generic_Not_Analyzed                       =>
            "generic compilation unit is not analyzed",
+
+         when Warn_Image_Attribute_Length                     =>
+           "attribute & has an implementation-defined length",
+         when Warn_Imprecise_Address                          =>
+           "address of object is not precisely known",
+         when Warn_Imprecise_Align                            =>
+           "alignment of object is not precisely known",
+         when Warn_Imprecise_Call                             =>
+           "call to & is not handled precisely",
+         when Warn_Imprecise_GG                               =>
+           "global generation of & might be imprecise",
+         when Warn_Imprecise_Image                            =>
+           "references to the & attribute are handled in an"
+           & " imprecise way, so nothing will be known about the evaluation"
+           & " of the attribute reference apart from a bound on its length",
+         when Warn_Imprecise_Overlay                          =>
+           "imprecise handling of overlay (&)",
+         when Warn_Imprecise_Size                             =>
+           "the value of attribute & is handled in an imprecise way",
+         when Warn_Imprecise_String_Literal                   =>
+           "value of string literal is not handled precisely",
+         when Warn_Imprecise_UC                               =>
+           "imprecise handling of Unchecked_Conversion (&)",
+         when Warn_Imprecise_Value                            =>
+           "references to the ""Value"" attribute are handled in an imprecise "
+           & "way, so the precondition is impossible to prove and nothing "
+           & "will be known about the evaluation of the attribute reference",
+         --  The warning message is customized depending on the assumptions
+         --  that need to be checked.
+         when Warn_Imprecisely_Supported_Address              =>
+           "address specification on & is imprecisely supported",
+         when Warn_Init_Array                                 =>
+           "initialization of an array in FOR loop is handled imprecisely",
+         when Warn_Init_Cond_Ignored                          =>
+           "Initial_Condition of package & is ignored",
+         when Warn_Init_Multidim_Array                        =>
+           "initialization of a multi-dimensional array in nested FOR loops "
+           & "is handled imprecisely",
+         when Warn_Initialization_To_Alias                    =>
+           "initialization of & is assumed to have no effects on"
+           & " other non-volatile objects",
+         when Warn_Loop_Entity                                =>
+           "The initial value of & declared before the loop invariant "
+           & "is not visible after the invariant; it shall be restated in the "
+           & "invariant if necessary",
+         when Warn_Map_Length_Aggregates                      =>
+           "no ""Length"" function found for type with predefined map "
+           & "aggregates &",
+         when Warn_Modifies_Liskov                            =>
+           "aspect Modifies is ignored when checking that the specific "
+           & "contract implies the class-wide postcondition",
          when Warn_No_Possible_Termination                    =>
            "procedure which does not return normally nor raises an exception"
            & " cannot always terminate",
+         when Warn_No_Reclam_Func                             =>
+           "no reclamation function nor reclaimed value found for type with "
+           & "ownership &",
+         when Warn_Operator_Reassociation                     =>
+           "possible reassociation due to missing parentheses",
          when Warn_Potentially_Invalid_Read                   =>
            "invalid data might be read; read data is assumed to be valid in "
            & "SPARK",
@@ -1001,16 +1073,40 @@ package VC_Kinds is
            "pragma Overflow_Mode in code is ignored",
          when Warn_Precondition_Statically_False              =>
            "precondition is statically False",
+         when Warn_Predef_Eq_Null                             =>
+           "no null value found for type with predefined equality &",
+         when Warn_Proof_Module_Cyclic                        =>
+           "references between entities introduce a cycle in proof "
+           & "dependencies; (implicit) contract of mutally dependent "
+           & "functions might not be available on calls from contracts and "
+           & "assertions",
+         when Warn_Record_Component_Attr                      =>
+           "the value of attribute & is handled in an imprecise way",
+         when Warn_Relaxed_Init_Mutable_Discr                 =>
+           "mutable discriminants of a standalone object or parameter with "
+           & "relaxed initialization are enforced to always be initialized",
+         when Warn_Representation_Attribute_Value             =>
+           "attribute & has an implementation-defined value",
          when Warn_Restriction_Ignored                        =>
            "restriction & ignored (not yet supported)",
+         when Warn_Set_Length_Aggregates                      =>
+           "no ""Length"" function found for type with predefined set "
+           & "aggregates &",
+         when Warn_Tagged_Untangling                          =>
+           "flow of dependencies on & is handled imprecisely",
+
+         when Warn_Unit_Not_SPARK                             =>
+           "SPARK_Mode not applied to this compilation unit",
          when Warn_Unreferenced_Function                      =>
            "analyzing unreferenced function &",
          when Warn_Unreferenced_Procedure                     =>
            "analyzing unreferenced procedure &",
-         when Warn_Useless_Potentially_Invalid_Obj            =>
-           "& cannot have invalid values",
+         when Warn_Unrolling_Inlining_Failures                =>
+           "the tool could not unroll a loop or perform contextual analysis",
          when Warn_Useless_Potentially_Invalid_Fun            =>
            "the result of & cannot have invalid values",
+         when Warn_Useless_Potentially_Invalid_Obj            =>
+           "& cannot have invalid values",
          when Warn_Useless_Relaxed_Init_Fun                   =>
            "the result of & cannot be partially initialized",
          when Warn_Useless_Relaxed_Init_Obj                   =>
@@ -1020,125 +1116,6 @@ package VC_Kinds is
          when Warn_Volatile_Function_Without_Volatile_Effects =>
            "non-volatile function wrongly declared as volatile",
 
-         --  Warnings guaranteed to be issued
-         when Warn_Assumed_Always_Terminates                  =>
-           "no Always_Terminates aspect available for &",
-         when Warn_Assumed_Global_Null                        =>
-           "no Global contract available for &",
-         --  The warning message is customized depending on the assumptions
-         --  that need to be checked.
-         when Warn_Imprecisely_Supported_Address              =>
-           "address specification on & is imprecisely supported",
-
-         --  Warnings enabled with --pedantic switch
-         when Warn_Image_Attribute_Length                     =>
-           "attribute & has an implementation-defined length",
-         when Warn_Operator_Reassociation                     =>
-           "possible reassociation due to missing parentheses",
-         when Warn_Representation_Attribute_Value             =>
-           "attribute & has an implementation-defined value",
-
-         --  Warnings enabled with --info switch
-         when Warn_Unit_Not_SPARK                             =>
-           "SPARK_Mode not applied to this compilation unit",
-
-         --  Tool limitations
-         when Warn_Comp_Relaxed_Init                          =>
-           "& is handled as if it was annotated with Relaxed_Initialization "
-           & "as all its components are annotated that way",
-         when Warn_Full_View_Visible                          =>
-           "full view of & declared # is visible when analyzing &",
-
-         --  Flow limitations
-         when Warn_Alias_Array                                =>
-           "aliasing check on components of an array is handled imprecisely",
-         when Warn_Imprecise_GG                               =>
-           "global generation of & might be imprecise",
-         when Warn_Init_Array                                 =>
-           "initialization of an array in FOR loop is handled imprecisely",
-         when Warn_Init_Multidim_Array                        =>
-           "initialization of a multi-dimensional array in nested FOR loops "
-           & "is handled imprecisely",
-         when Warn_Tagged_Untangling                          =>
-           "flow of dependencies on & is handled imprecisely",
-
-         --  Proof limitations
-         when Warn_Contracts_Recursive                        =>
-           "& is recursive; (implicit) contract of mutally recursive "
-           & "functions might not be available on calls from contracts and "
-           & "assertions",
-         when Warn_Proof_Module_Cyclic                        =>
-           "references between entities introduce a cycle in proof "
-           & "dependencies; (implicit) contract of mutally dependent "
-           & "functions might not be available on calls from contracts and "
-           & "assertions",
-         when Warn_DIC_Ignored                                =>
-           "default initial condition on type & not available for proof in an "
-           & "assertion context",
-         when Warn_Modifies_Liskov                            =>
-           "aspect Modifies is ignored when checking that the specific "
-           & "contract implies the class-wide postcondition",
-         when Warn_Dispatch_Specific_Post                     =>
-           "specific contracts of side-effecting or volatile functions "
-           & "are not available at dispatching calls, even when the "
-           & "controlling tag is known",
-         when Warn_Dispatch_Refined_Post                      =>
-           "refined postcondition is not available at dispatching calls, "
-           & "even when it is visible and the controlling tag is known",
-         when Warn_Dispatch_Modifies                          =>
-           "aspect Modifies is not available at dispatching calls, even "
-           & "when the controlling tag is known",
-         when Warn_Imprecise_Address                          =>
-           "address of object is not precisely known",
-         when Warn_Imprecise_Align                            =>
-           "alignment of object is not precisely known",
-         when Warn_Imprecise_Call                             =>
-           "call to & is not handled precisely",
-         when Warn_Imprecise_String_Literal                   =>
-           "value of string literal is not handled precisely",
-         when Warn_Component_Size                             =>
-           "the value of attribute Component_Size is handled in an imprecise "
-           & "way",
-         when Warn_Record_Component_Attr                      =>
-           "the value of attribute & is handled in an imprecise way",
-         when Warn_Imprecise_Size                             =>
-           "the value of attribute & is handled in an imprecise way",
-         when Warn_Imprecise_Overlay                          =>
-           "imprecise handling of overlay (&)",
-         when Warn_Imprecise_UC                               =>
-           "imprecise handling of Unchecked_Conversion (&)",
-         when Warn_Imprecise_Value                            =>
-           "references to the ""Value"" attribute are handled in an imprecise "
-           & "way, so the precondition is impossible to prove and nothing "
-           & "will be known about the evaluation of the attribute reference",
-         when Warn_Imprecise_Image                            =>
-           "references to the & attribute are handled in an"
-           & " imprecise way, so nothing will be known about the evaluation"
-           & " of the attribute reference apart from a bound on its length",
-         when Warn_Loop_Entity                                =>
-           "The initial value of & declared before the loop invariant "
-           & "is not visible after the invariant; it shall be restated in the "
-           & "invariant if necessary",
-         when Warn_Init_Cond_Ignored                          =>
-           "Initial_Condition of package & is ignored",
-         when Warn_No_Reclam_Func                             =>
-           "no reclamation function nor reclaimed value found for type with "
-           & "ownership &",
-         when Warn_Map_Length_Aggregates                      =>
-           "no ""Length"" function found for type with predefined map "
-           & "aggregates &",
-         when Warn_Set_Length_Aggregates                      =>
-           "no ""Length"" function found for type with predefined set "
-           & "aggregates &",
-         when Warn_Relaxed_Init_Mutable_Discr                 =>
-           "mutable discriminants of a standalone object or parameter with "
-           & "relaxed initialization are enforced to always be initialized",
-         when Warn_Predef_Eq_Null                             =>
-           "no null value found for type with predefined equality &",
-         when Warn_Unrolling_Inlining_Failures                =>
-           "the tool could not unroll a loop or perform contextual analysis",
-
-         --  info messages enabled by default
          when Warn_Info_Unrolling_Inlining                    =>
            --  these messages are issued by the front-end
            raise Program_Error);
@@ -1159,57 +1136,74 @@ package VC_Kinds is
            """Access"" attribute of a type with ownership not directly inside"
            & " an assignment statement, an object declaration, or a simple"
            & " return statement",
-         when Lim_Access_Conv                                             =>
+         when Lim_Access_Conv_Different_Designated_Types                  =>
            "conversion between access types with"
            & " different designated types",
-         when Lim_Access_Sub_Protected                                    =>
-           "access to protected subprogram",
-         when Lim_Access_Sub_Traversal                                    =>
-           "access to borrowing traversal function",
-         when Lim_Access_To_No_Return_Subp                                =>
-           "access to No_Return procedure",
-         when Lim_Access_To_Relaxed_Init_Subp                             =>
-           "access to subprogram annotated with Relaxed_Initialization",
-         when Lim_Access_To_Subp_With_Exc                                 =>
+         when Lim_Access_Subprogram_Exceptions                            =>
            "access to procedure which might propagate exceptions",
-         when Lim_Access_To_Subp_With_Prog_Exit                           =>
+         when Lim_Access_Subprogram_No_Return                             =>
+           "access to No_Return procedure",
+         when Lim_Access_Subprogram_Potentially_Invalid                   =>
+           "access to a subprogram annotated with Potentially_Invalid",
+         when Lim_Access_Subprogram_Program_Exit                          =>
            "access to procedure which might exit the program",
+         when Lim_Access_Subprogram_Protected                             =>
+           "access to protected subprogram",
+         when Lim_Access_Subprogram_Relaxed_Init                          =>
+           "access to subprogram annotated with Relaxed_Initialization",
+         when Lim_Access_Subprogram_Traversal                             =>
+           "access to borrowing traversal function",
          when Lim_Address_Attr_In_Unsupported_Context                     =>
-           "attribute ""Address"" in unsupported context",
+           "attribute ""Address"" within a subtype indication, range, or"
+           & " quantified expression",
          when Lim_Aggregate_Count_Discriminant                            =>
            "association for ""Count_Discriminant"" in ""Aggregate"" aspect",
          when Lim_Alloc_With_Type_Constraints                             =>
            "uninitialized allocator with type constraints",
-         when Lim_Continue_Cross_Inv                                      =>
-           "continue statement preceding loop-invariant",
-         when Lim_Object_Before_Inv                                       =>
-           "non-scalar object or object with address clause declared before"
-           & " loop-invariant",
-         when Lim_Package_Before_Inv                                      =>
-           "nested packages before loop-invariant",
-         when Lim_Subprogram_Before_Inv                                   =>
-           "nested subprogram before loop-invariant",
-         when Lim_Subp_Variant_Eq                                         =>
-           "subprogram variant on a user-defined equality on record type",
-         when Lim_Subp_Variant_Duplicate                                  =>
-           "multiple subprogram variants on a subprogram",
-         when Lim_Goto_Cross_Inv                                          =>
-           "goto statement to label located inside the loop crossing the loop"
-           & " invariant",
-         when Lim_Assert_And_Cut_Meet_Inv                                 =>
-           "pragma Assert_And_Cut immediately within a sequence of statements"
-           & " containing a loop invariant",
+         when Lim_Array_Conv_Different_Size_Modular_Index                 =>
+           "conversion between array types with modular index types of"
+           & " different sizes",
+         when Lim_Array_Conv_Signed_Modular_Index                         =>
+           "conversion between array types with modular and non-modular index"
+           & " types",
          when Lim_At_Unsupported_Context                                  =>
            "this use of attribute ""At""",
-         when Lim_Mutably_Tagged_Type                                     =>
-           "tagged type where ""'Size'Class"" has been specified",
-         when Lim_Null_Aggregate_In_Branching_Array_Aggregate             =>
-           "null aggregate as subaggregate of a multidimensional array"
-           & " aggregate with multiple associations",
-         when Lim_Uninit_Alloc_In_Expr_Fun                                =>
-           "uninitialized allocator inside expression function",
-         when Lim_Iterator_In_Component_Assoc                             =>
-           "iterated component association with iterator specification",
+         when Lim_Borrow_Slice                                            =>
+           "borrow through a slice",
+         when Lim_Borrow_Traversal_Volatile                               =>
+           "volatile borrowing traversal function",
+         when Lim_Classwide_Constrained                                   =>
+           "constrained class-wide subtype",
+         when Lim_Classwide_Representation_Value                          =>
+           "representation attribute on class-wide value",
+         when Lim_Classwide_With_Predicate                                =>
+           "subtype predicate on a classwide type",
+         when Lim_Complex_Raise_Expr_In_Prec                              =>
+           "raise expression in a complex expression in a precondition",
+         when Lim_Contract_On_Derived_Private_Type                        =>
+           "type aspect on type derived from a private type",
+         when Lim_Conv_Fixed_Float                                        =>
+           "conversion between fixed-point and floating-point types",
+         when Lim_Conv_Fixed_Integer                                      =>
+           "conversion between fixed-point and integer types",
+         when Lim_Conv_Float_Modular_128                                  =>
+           "conversion between floating-point and 128-bits modular types",
+         when Lim_Conv_Incompatible_Fixed                                 =>
+           "conversion between incompatible fixed-point types",
+         when Lim_Cut_Operation_Context                                   =>
+           "call to a cut operation in an unsupported context",
+         when Lim_Deep_Object_Declaration_Outside_Block                   =>
+           "declaration of an object of an ownership type outside a block "
+           & "for declarations",
+         when Lim_Deep_Value_In_Delta_Aggregate                           =>
+           "delta aggregate with possible aliasing of components of an "
+           & "ownership type",
+         when Lim_Derived_Interface                                       =>
+           "interface derived from other interfaces",
+         when Lim_Destructor                                              =>
+           "record type with a destructor",
+         when Lim_Entry_Family                                            =>
+           "entry family",
          when Lim_Exceptional_Cases_Dispatch                              =>
            "aspect ""Exceptional_Cases"" on dispatching operation",
          when Lim_Exceptional_Cases_Ownership                             =>
@@ -1221,21 +1215,15 @@ package VC_Kinds is
               & "might not be passed by reference"),
          when Lim_Exit_Cases_Dispatch                                     =>
            "aspect ""Exit_Cases"" on dispatching operation",
-         when Lim_Program_Exit_Dispatch                                   =>
-           "aspect ""Program_Exit"" on dispatching operation",
-         when Lim_Program_Exit_Global_Modified_In_Callee                  =>
-           (if Root_Cause or Name = ""
-            then
-              "call which might exit the program and leave outputs"
-              & " in an inconsistent state"
-            else
-              "call which might exit the program and leave "
-              & Name
-              & " mentioned in the postcondition of & in an inconsistent "
-              & "state"),
          when Lim_Ext_Aggregate_With_Type_Ancestor                        =>
            "extension aggregate with subtype ancestor part",
-         when Lim_Extension_Case_Pattern_Matching                         =>
+         when Lim_Generic_In_Hidden_Private                               =>
+           "instance of a generic unit declared in a package whose private "
+           & "part is hidden outside of this package",
+         when Lim_Generic_In_Type_Inv                                     =>
+           "instance of a generic unit declared in a package containing a "
+           & "type with an invariant outside of this package",
+         when Lim_GNAT_Ext_Case_Pattern_Matching                          =>
            "GNAT extension for case pattern matching",
          when Lim_GNAT_Ext_Conditional_Goto                               =>
            "GNAT extension for conditional goto",
@@ -1245,129 +1233,101 @@ package VC_Kinds is
            "GNAT extension for conditional return",
          when Lim_GNAT_Ext_Interpolated_String_Literal                    =>
            "GNAT extension for interpolated string literal",
-         when Lim_Iterated_Element_Association                            =>
-           "iterated element association",
-         when Lim_Multidim_Iterator                                       =>
-           "iterator specification over multi-dimensional array",
-         when Lim_Loop_Inv_And_Handler                                    =>
-           "loop invariant in a list of statements with an exception handler",
-         when Lim_Loop_Inv_And_Finally                                    =>
-           "loop invariant in a list of statements with a finally section",
-         when Lim_Loop_With_Iterator_Filter                               =>
-           "loop on an iterator specification with an iterator filter",
-         when Lim_Complex_Raise_Expr_In_Prec                              =>
-           "raise expression in a complex expression in a precondition",
-         when Lim_Array_Conv_Different_Size_Modular_Index                 =>
-           "conversion between array types with modular index types of"
-           & " different sizes",
-         when Lim_Array_Conv_Signed_Modular_Index                         =>
-           "conversion between array types with modular and non-modular index"
-           & " types",
-         when Lim_Move_To_Access_Constant                                 =>
-           "move as part of an allocator or a conversion to an "
-           & "access-to-constant type which does not occur directly inside"
-           & " an assignment statement, an object declaration, or a simple"
-           & " return statement",
-         when Lim_Conv_Fixed_Float                                        =>
-           "conversion between fixed-point and floating-point types",
-         when Lim_Conv_Incompatible_Fixed                                 =>
-           "conversion between incompatible fixed-point types",
-         when Lim_Conv_Fixed_Integer                                      =>
-           "conversion between fixed-point and integer types",
-         when Lim_Conv_Float_Modular_128                                  =>
-           "conversion between floating-point and 128-bits modular types",
-         when Lim_Cut_Operation_Context                                   =>
-           "call to a cut operation in an unsupported context",
-         when Lim_Target_Name_In_Borrow                                   =>
-           "@ inside a reborrow",
-         when Lim_Target_Name_In_Move                                     =>
-           "@ inside a move assignment",
-         when Lim_Deep_Object_With_Addr                                   =>
-           "address clause on an object of an ownership type",
-         when Lim_Deep_Value_In_Delta_Aggregate                           =>
-           "delta aggregate with possible aliasing of components of an "
-           & "ownership type",
-         when Lim_Derived_Interface                                       =>
-           "interface derived from other interfaces",
-         when Lim_Destructor                                              =>
-           "record type with a destructor",
-         when Lim_Overlay_Uninitialized                                   =>
-           "object with an address clause which is not fully initialized at "
-           & "declaration",
-         when Lim_Overlay_With_Deep_Object                                =>
-           "overlay with an object of an ownership type",
-         when Lim_Overlay_With_Package                                    =>
-           "overlay without Import in a declarative part containing a package",
-         when Lim_Overlay_Within_Predicate                                =>
-           "mutable overlay of a subcomponent of an object with a predicate",
-         when Lim_Deep_Object_Declaration_Outside_Block                   =>
-           "declaration of an object of an ownership type outside a block "
-           & "for declarations",
-         when Lim_Non_Static_Attribute                                    =>
-           "non-static attribute"
-           & (if Name = ""
-              then ""
-              else " """ & Standard_Ada_Case (Name) & """"),
-         when Lim_Image_With_Custom_Put_Image                             =>
-           "attribute """
-           & (if Name = "" then "Image" else Standard_Ada_Case (Name))
-           & """ with user-defined Put_Image",
-         when Lim_Img_On_Non_Scalar                                       =>
+         when Lim_Hidden_Private_Relaxed_Init                             =>
+           "hidden private type containing only subcomponents whose type is"
+           & " annotated with Relaxed_Initialization",
+         when Lim_Image_On_Non_Scalar                                     =>
            (if Name = ""
             then "attribute ""Image"" on non-scalar type"
             else
               "attribute """
               & Standard_Ada_Case (Name)
               & """ on non-scalar type"),
+         when Lim_Image_With_Custom_Put_Image                             =>
+           "attribute """
+           & (if Name = "" then "Image" else Standard_Ada_Case (Name))
+           & """ with user-defined Put_Image",
          when Lim_Incomplete_Type_Early_Usage                             =>
            "usage of incomplete type completed in package body outside of an "
            & "access type declaration",
-         when Lim_Inherited_Controlling_Result_From_Hidden_Part           =>
-           "tagged type with inherited primitive subprograms with controlling"
-           & " result and hidden private extension",
-         when Lim_Inherited_Controlling_Result_From_SPARK_Off             =>
-           "tagged type with inherited primitive subprograms with controlling"
-           & " result and private extension outside SPARK",
-         when Lim_Inherited_Prim_From_Hidden_Part                         =>
-           "tagged type with primitive subprograms inherited from a type"
-           & " declared in a hidden private part",
-         when Lim_Inherited_Prim_From_SPARK_Off                           =>
-           "tagged type with primitive subprograms inherited from a type"
-           & " declared in a private part with SPARK_Mode Off",
-         when Lim_Unknown_Alignment                                       =>
-           "unknown value of object alignment",
-         when Lim_Unknown_Size                                            =>
-           "unknown value of object size",
+         when Lim_Indexed_Container_Aggregate                             =>
+           "indexed container aggregate",
+         when Lim_Inherited_Controlling_Result_Not_Visible                =>
+           "tagged type with inherited primitive subprograms with "
+           & "controlling result and a hidden private extension or a private "
+           & "extension outside SPARK",
+         when Lim_Inherited_Primitive_Not_Visible                         =>
+           "tagged type with primitive subprograms inherited from a type "
+           & "declared in a hidden private part or a private part with "
+           & "SPARK_Mode Off",
+         when Lim_Iterated_Element_Association                            =>
+           "iterated element association",
+         when Lim_Iterator_In_Component_Assoc                             =>
+           "iterated component association with iterator specification",
+         when Lim_Limited_Type_From_Limited_With                          =>
+           (if Root_Cause
+            then "limited view coming from limited with"
+            else "limited view of type & coming from limited with"),
+         when Lim_Loop_Invariant_Assert_And_Cut                           =>
+           "pragma Assert_And_Cut immediately within a sequence of statements"
+           & " containing a loop invariant",
+         when Lim_Loop_Invariant_Continue                                 =>
+           "continue statement preceding loop-invariant",
+         when Lim_Loop_Invariant_Finally                                  =>
+           "loop invariant in a list of statements with a finally section",
+         when Lim_Loop_Invariant_Goto                                     =>
+           "goto statement to label located inside the loop crossing the loop"
+           & " invariant",
+         when Lim_Loop_Invariant_Handler                                  =>
+           "loop invariant in a list of statements with an exception handler",
+         when Lim_Loop_Invariant_Preceding_Declaration                    =>
+           "declaration of a non-scalar object, an object with an address "
+           & "clause, a package, or a subprogram before a loop invariant",
+         when Lim_Loop_With_Iterator_Filter                               =>
+           "loop on an iterator specification with an iterator filter",
+         when Lim_Max_Array_Dimension                                     =>
+           "array of dimension greater than" & Max_Array_Dimensions'Img,
+         when Lim_Max_Modulus                                             =>
+           "modulus greater than 2 '*'* 128",
+         when Lim_Mixed_Array_Deep_Delta_Aggregate                        =>
+           "delta aggregate mixing range and deep updates",
+         when Lim_Move_To_Access_Constant                                 =>
+           "move as part of an allocator or a conversion to an "
+           & "access-to-constant type which does not occur directly inside"
+           & " an assignment statement, an object declaration, or a simple"
+           & " return statement",
+         when Lim_Multidim_Iterator                                       =>
+           "iterator specification over multi-dimensional array",
+         when Lim_Multiple_Inheritance                                    =>
+           "subprogram inherited from multiple sources",
+         when Lim_Multiple_Inheritance_Mixed_SPARK_Mode                   =>
+           "subprogram implicitly inherited from multiple progenitor types"
+           & " with conflicting SPARK mode",
+         when Lim_Mutably_Tagged_Type                                     =>
+           "tagged type where ""'Size'Class"" has been specified",
+         when Lim_No_Return_Function                                      =>
+           "function annotated with No_Return",
+         when Lim_Non_Static_Attribute                                    =>
+           "non-static attribute"
+           & (if Name = ""
+              then ""
+              else " """ & Standard_Ada_Case (Name) & """"),
+         when Lim_Null_Aggregate_In_Branching_Array_Aggregate             =>
+           "null aggregate as subaggregate of a multidimensional array"
+           & " aggregate with multiple associations",
          when Lim_Op_Fixed_Float                                          =>
            "operation between fixed-point and floating-point types",
          when Lim_Op_Incompatible_Fixed                                   =>
            "operation between incompatible fixed-point types",
-         when Lim_Protected_Operation_Of_Expression                       =>
-           "call to operation of a dereference",
-         when Lim_Protected_Operation_Of_Formal                           =>
-           "call to operation of a formal protected parameter",
-         when Lim_Protected_Operation_Of_Component                        =>
-           "call to operation of a component of a protected type",
-         when Lim_Suspension_On_Expression                                =>
-           "suspension on a dereference",
-         when Lim_Suspension_On_Formal                                    =>
-           "suspension on a formal parameter",
-         when Lim_Borrow_Slice                                            =>
-           "borrow through a slice",
-         when Lim_Borrow_Traversal_First_Param                            =>
-           "borrowing traversal functions whose first parameter does not have"
-           & " an anonymous access-to-variable type",
-         when Lim_Borrow_Traversal_Volatile                               =>
-           "volatile borrowing traversal function",
-         when Lim_No_Return_Function                                      =>
-           "function annotated with No_Return",
-         when Lim_Multiple_Inheritance_Root                               =>
-           "subprogram inherited from root and interface",
-         when Lim_Multiple_Inheritance_Interfaces                         =>
-           "subprogram inherited from multiple interfaces",
-         when Lim_Multiple_Inheritance_Mixed_SPARK_Mode                   =>
-           "subprogram implicitly inherited from multiple progenitor types"
-           & " with conflicting SPARK mode",
+         when Lim_Overlay_Uninitialized                                   =>
+           "object with an address clause which is not fully initialized at "
+           & "declaration",
+         when Lim_Overlay_With_Ownership                                  =>
+           "overlay involving an object of an ownership type",
+         when Lim_Overlay_With_Package                                    =>
+           "overlay without Import in a declarative part containing a package",
+         when Lim_Overlay_Within_Predicate                                =>
+           "mutable overlay of a subcomponent of an object with a predicate",
          when Lim_Overriding_With_Precondition_Discrepancy_Hiding         =>
            "dispatching primitive subprogram overriding with class-wide"
            & " precondition inherited from a potentially hidden ancestor",
@@ -1396,83 +1356,78 @@ package VC_Kinds is
          when Lim_Potentially_Invalid_Relaxed                             =>
            "potentially invalid object with a part with relaxed "
            & "initialization",
-         when Lim_Potentially_Invalid_Subp_Access                         =>
-           "access to a subprogram annotated with Potentially_Invalid",
          when Lim_Potentially_Invalid_Traversal                           =>
            "traversal function with a potentially invalid traversed "
            & "parameter",
+         when Lim_Predicate_Incompatible_Views                            =>
+           "predicates on the partial and full views of a private type with "
+           & "different SPARK modes or visibility for proof",
          when Lim_Primitive_Call_In_DIC                                   =>
            "primitive calls in default initial condition",
-         when Lim_Constrained_Classwide                                   =>
-           "constrained class-wide subtype",
-         when Lim_Side_Effect_Call_Subexpression                          =>
-           "call to function with side effects as a subexpression",
-         when Lim_Type_Inv_Access_Type                                    =>
-           "access to incomplete or private type which needs an invariant"
-           & " check",
-         when Lim_Type_Inv_Protected_Type                                 =>
-           "type invariant on protected types",
-         when Lim_Type_Inv_Tagged_Type                                    =>
-           "type invariant on tagged types",
-         when Lim_Type_Inv_Volatile                                       =>
-           "volatile object with asynchronous writers or readers and a type"
-           & " invariant",
-         when Lim_Type_Inv_Tagged_Comp                                    =>
-           "type invariant on components of tagged types",
-         when Lim_Max_Array_Dimension                                     =>
-           "array of dimension greater than" & Max_Array_Dimensions'Img,
-         when Lim_Max_Modulus                                             =>
-           "modulus greater than 2 '*'* 128",
-         when Lim_Mixed_Array_Deep_Delta_Aggregate                        =>
-           "delta aggregate mixing range and deep updates",
-         when Lim_Class_Attr_Of_Constrained_Type                          =>
-           "attribute ""Class"" of a constrained type",
-         when Lim_Classwide_Representation_Value                          =>
-           "representation attribute on class-wide value",
-         when Lim_Classwide_With_Predicate                                =>
-           "subtype predicate on a classwide type",
-         when Lim_Contract_On_Derived_Private_Type                        =>
-           "type aspect on type derived from a private type",
-         when Lim_Predicate_With_Different_SPARK_Mode                     =>
-           "type with predicates with different SPARK_Mode values",
-         when Lim_Predicate_With_Different_Visibility                     =>
-           "type with predicates with different visibility",
-         when Lim_UU_Constrained_Attr                                     =>
-           "attribute ""Constrained"" on unchecked union prefix",
-         when Lim_UU_Tagged_Comp                                          =>
-           "component of an unconstrained unchecked union type in a tagged"
-           & " extension",
-         when Lim_Relaxed_Init_Invariant                                  =>
-           "invariant on a type used as a subcomponent of a type or"
-           & " an object annotated with relaxed initialization",
+         when Lim_Program_Exit_Dispatch                                   =>
+           "aspect ""Program_Exit"" on dispatching operation",
+         when Lim_Program_Exit_Global_Modified_In_Callee                  =>
+           (if Root_Cause or Name = ""
+            then
+              "call which might exit the program and leave outputs"
+              & " in an inconsistent state"
+            else
+              "call which might exit the program and leave "
+              & Name
+              & " mentioned in the postcondition of & in an inconsistent "
+              & "state"),
+         when Lim_Protected_Operation_Object                              =>
+           "external call to a protected operation on a dereference, a "
+           & "protected component, or a formal parameter",
+         when Lim_Refined_Post_On_Entry                                   =>
+           "Refined_Post aspect on a protected entry",
          when Lim_Relaxed_Init_Access_Type                                =>
            "access-to-subprogram type used as a subcomponent of a type or"
            & " an object annotated with relaxed initialization",
          when Lim_Relaxed_Init_Aliasing                                   =>
            "relaxed initialization on overlaid objects",
+         when Lim_Relaxed_Init_Invariant                                  =>
+           "invariant on a type used as a subcomponent of a type or"
+           & " an object annotated with relaxed initialization",
          when Lim_Relaxed_Init_Variant_Part                               =>
            "subtype with a discriminant constraint containing only"
            & " subcomponents whose type is annotated with"
            & " Relaxed_Initialization",
-         when Lim_Limited_Type_From_Limited_With                          =>
-           (if Root_Cause
-            then "limited view coming from limited with"
-            else "limited view of type & coming from limited with"),
-         when Lim_Refined_Post_On_Entry                                   =>
-           "Refined_Post aspect on a protected entry",
-         when Lim_Entry_Family                                            =>
-           "entry family",
-         when Lim_Generic_In_Hidden_Private                               =>
-           "instance of a generic unit declared in a package whose private "
-           & "part is hidden outside of this package",
-         when Lim_Generic_In_Type_Inv                                     =>
-           "instance of a generic unit declared in a package containing a "
-           & "type with an invariant outside of this package",
-         when Lim_Hidden_Private_Relaxed_Init                             =>
-           "hidden private type containing only subcomponents whose type is"
-           & " annotated with Relaxed_Initialization",
-         when Lim_Indexed_Container_Aggregate                             =>
-           "indexed container aggregate");
+         when Lim_Side_Effect_Call_Subexpression                          =>
+           "call to function with side effects as a subexpression",
+         when Lim_Subp_Variant_Duplicate                                  =>
+           "multiple subprogram variants on a subprogram",
+         when Lim_Subp_Variant_Eq                                         =>
+           "subprogram variant on a user-defined equality on record type",
+         when Lim_Suspension_Object                                       =>
+           "suspension on a dereference or a formal parameter",
+         when Lim_Target_Name_In_Borrow                                   =>
+           "@ inside a reborrow",
+         when Lim_Target_Name_In_Move                                     =>
+           "@ inside a move assignment",
+         when Lim_Type_Inv_Access_Type                                    =>
+           "access to incomplete or private type which needs an invariant"
+           & " check",
+         when Lim_Type_Inv_Protected_Type                                 =>
+           "type invariant on protected types",
+         when Lim_Type_Inv_Tagged_Comp                                    =>
+           "type invariant on components of tagged types",
+         when Lim_Type_Inv_Tagged_Type                                    =>
+           "type invariant on tagged types",
+         when Lim_Type_Inv_Volatile                                       =>
+           "volatile object with asynchronous writers or readers and a type"
+           & " invariant",
+         when Lim_Uninit_Alloc_In_Expr_Fun                                =>
+           "uninitialized allocator inside expression function",
+         when Lim_Unknown_Alignment                                       =>
+           "unknown value of object alignment",
+         when Lim_Unknown_Size                                            =>
+           "unknown value of object size",
+         when Lim_UU_Constrained_Attr                                     =>
+           "attribute ""Constrained"" on unchecked union prefix",
+         when Lim_UU_Tagged_Comp                                          =>
+           "component of an unconstrained unchecked union type in a tagged"
+           & " extension");
 
    --  Names for GNATprove annotations
 
@@ -1760,9 +1715,9 @@ package VC_Kinds is
 
    function Locate_On_First_Token (V : VC_Kind) return Boolean
    is (case V is
-         when VC_RTE_Kind     => False,
          when VC_Assert_Kind  => V not in VC_Precondition | VC_Raise,
          when VC_LSP_Kind     => True,
+         when VC_RTE_Kind     => False,
          when VC_Warning_Kind => True);
    --  Returns True if this kind of VC should be considered like an assertion
    --  when positioning the message to the left-most subexpression of the
@@ -2125,7 +2080,7 @@ package VC_Kinds is
 
    function Reason (Verdict : Cntexmp_Verdict) return String
    is (case Verdict.Verdict_Category is
-         when Bad_Counterexample | Not_Checked | Incomplete =>
+         when Bad_Counterexample | Incomplete | Not_Checked =>
            To_String (Verdict.Verdict_Reason),
          when others                                        => "");
    --  Return the reason for a verdict (empty for confirmed verdicts)

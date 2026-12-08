@@ -343,11 +343,13 @@ package body SPARK_Definition.Violations is
    procedure Mark_Unsupported
      (Kind     : Unsupported_Kind;
       N        : Node_Id;
+      Msg      : String := "";
       Names    : Node_Lists.List := Node_Lists.Empty;
       Name     : String := "";
       Cont_Msg : Message := No_Message)
    is
-      Msg : constant String := Unsupported_Message (Kind, Name);
+      Error_Msg : constant String :=
+        (if Msg /= "" then Msg else Unsupported_Message (Kind, Name));
    begin
       --  Flag the violation, so that the current entity is marked
       --  accordingly.
@@ -367,7 +369,7 @@ package body SPARK_Definition.Violations is
          Error_Msg_N
            (Kind,
             N,
-            Create (Msg & " is not yet supported", Names => Names),
+            Create (Error_Msg & " is not yet supported", Names => Names),
             Continuations =>
               (if Cont_Msg /= No_Message then [Cont_Msg] else []));
       end if;

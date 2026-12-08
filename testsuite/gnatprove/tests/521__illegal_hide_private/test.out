@@ -6,9 +6,9 @@ illegal_hide_private-p_child.ads:9:04: error: expected a visible package
 illegal_hide_private-p_child.ads:9:04: error: wrong entity argument for "pragma Annotate (GNATprove, Hide_Info, "Private_Part"[, ...])"
 illegal_hide_private.ads:18:09: error: type with predicates with different visibility is not yet supported
 illegal_hide_private.ads:18:09: error: type with predicates with different visibility is not yet supported
-illegal_hide_private.ads:19:19: error: "T_Preds" is not allowed in SPARK (due to type with predicates with different visibility)
+illegal_hide_private.ads:19:19: error: "T_Preds" is not allowed in SPARK (due to predicates on the partial and full views of a private type with different SPARK modes or visibility for proof)
 illegal_hide_private.ads:19:19: error: violation of aspect SPARK_Mode at line 2
-illegal_hide_private.ads:19:24: error: "T_Preds" is not allowed in SPARK (due to type with predicates with different visibility)
+illegal_hide_private.ads:19:24: error: "T_Preds" is not allowed in SPARK (due to predicates on the partial and full views of a private type with different SPARK modes or visibility for proof)
 illegal_hide_private.ads:19:24: error: violation of aspect SPARK_Mode at line 2
 illegal_hide_private.ads:23:09: error: consider annotating it with Relaxed_Initialization
 illegal_hide_private.ads:23:09: error: hidden private type containing only subcomponents whose type is annotated with Relaxed_Initialization is not yet supported
@@ -24,13 +24,13 @@ illegal_hide_private.ads:49:07: error: "pragma Annotate (GNATprove, Hide_Info, "
 illegal_hide_private.ads:49:07: error: incorrect placement for "pragma Annotate (GNATprove, Hide_Info[, ...])"
 illegal_hide_private.ads:57:07: error: "Unhide_Info" annotation cannot be applied to private part
 illegal_hide_private.ads:57:07: error: unexpected third argument for "pragma Annotate (GNATprove, Unhide_Info[, ...])"
-illegal_hide_private.ads:67:27: error: "T_Preds" is not allowed in SPARK (due to type with predicates with different visibility)
+illegal_hide_private.ads:67:27: error: "T_Preds" is not allowed in SPARK (due to predicates on the partial and full views of a private type with different SPARK modes or visibility for proof)
 illegal_hide_private.ads:67:27: error: violation of aspect SPARK_Mode at line 2
-illegal_hide_private.ads:67:32: error: "T_Preds" is not allowed in SPARK (due to type with predicates with different visibility)
+illegal_hide_private.ads:67:32: error: "T_Preds" is not allowed in SPARK (due to predicates on the partial and full views of a private type with different SPARK modes or visibility for proof)
 illegal_hide_private.ads:67:32: error: violation of aspect SPARK_Mode at line 2
-illegal_hide_private.ads:67:38: error: "T_Preds" is not allowed in SPARK (due to type with predicates with different visibility)
+illegal_hide_private.ads:67:38: error: "T_Preds" is not allowed in SPARK (due to predicates on the partial and full views of a private type with different SPARK modes or visibility for proof)
 illegal_hide_private.ads:67:38: error: violation of aspect SPARK_Mode at line 2
-illegal_hide_private.ads:67:43: error: "T_Preds" is not allowed in SPARK (due to type with predicates with different visibility)
+illegal_hide_private.ads:67:43: error: "T_Preds" is not allowed in SPARK (due to predicates on the partial and full views of a private type with different SPARK modes or visibility for proof)
 illegal_hide_private.ads:67:43: error: violation of aspect SPARK_Mode at line 2
 illegal_hide_private.ads:101:07: error: expected a visible package
 illegal_hide_private.ads:101:07: error: wrong entity argument for "pragma Annotate (GNATprove, Hide_Info, "Private_Part"[, ...])"
