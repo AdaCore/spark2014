@@ -3090,6 +3090,11 @@ connects that value to the designated type's wrapper when the full view is
 translated. This is the same mechanism used for ordinary pointer
 representations; see :ref:`Recursive Access Types`.
 
+Converting to an initialization wrapper and back preserves every value of the
+ordinary Why type. For pointers this includes the stored designated value of
+null pointers; their ordinary and wrapped dummy values correspond through the
+same conversion.
+
 When translating an expression or an object of a type which has a wrapper type,
 we choose between the wrapper type and the standard type depending on whether or
 not the expression (the object) has relaxed initialization, see
@@ -5397,11 +5402,11 @@ the value of the aggregate for each valid index in the array:
          let result = test_aggregates__x__aggregate_def v_1 v_2 in
            forall i : int.
                 if 2 <= i <= 4 then
-		  (if dynamic_invariant v_1 then
+		  (if in_range v_1 then
                      to_rep (get result i) = v_1
 		   else true)
                 else if i = 1 \/ i = (5 : int))) then
-		  (if dynamic_invariant v_2 then
+		  (if in_range v_2 then
                      to_rep (get result i) = v_2
 		   else true)
                 else true
@@ -5626,24 +5631,29 @@ parameters to the logic function generated for the aggregate.
             forall i : int.
                if 2 <= i <= 4 then
                  let value = i + c in
-                    (if dynamic_invariant value then
+                    (if in_range value then
                        to_rep (get result i) = value
                      else true)
                else if i = 1 \/ i = 5 then
                  let value = to_rep (get v i) in
-                    (if dynamic_invariant value then
+                    (if in_range value then
                        to_rep (get result i) = value
                      else true)
               else
                  let value = i in
-                    (if dynamic_invariant value then
+                    (if in_range value then
                        to_rep (get result i) = value
                      else true)
     end
 
-We see that, just like for normal aggregates, we need to use the dynamic
-invariant of the component values as guards to avoid generating unsound
-axioms.
+As for normal aggregates, scalar projection equalities are guarded by the
+range of the component's Why representation, written ``in_range`` here.
+Composite values already use their abstract type. When an ordinary value is
+stored in an initialization wrapper, its dynamic invariant guards the
+initialization assertion, which can include user predicates. Dependencies of
+that invariant are passed to the aggregate function only for wrapped
+components.
+
 At the point of use, we generate checks for absence of run-time errors
 in expressions occuring inside iterated component associations as they are
 not given as parameters to the call. This is done in
