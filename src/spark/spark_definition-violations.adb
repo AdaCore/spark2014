@@ -341,12 +341,12 @@ package body SPARK_Definition.Violations is
    ----------------------
 
    procedure Mark_Unsupported
-     (Kind     : Unsupported_Kind;
-      N        : Node_Id;
-      Msg      : String := "";
-      Names    : Node_Lists.List := Node_Lists.Empty;
-      Name     : String := "";
-      Cont_Msg : Message := No_Message)
+     (Kind      : Unsupported_Kind;
+      N         : Node_Id;
+      Msg       : String := "";
+      Names     : Node_Lists.List := Node_Lists.Empty;
+      Name      : String := "";
+      Cont_Msgs : Message_Lists.List := [])
    is
       Error_Msg : constant String :=
         (if Msg /= "" then Msg else Unsupported_Message (Kind, Name));
@@ -370,8 +370,7 @@ package body SPARK_Definition.Violations is
            (Kind,
             N,
             Create (Error_Msg & " is not yet supported", Names => Names),
-            Continuations =>
-              (if Cont_Msg /= No_Message then [Cont_Msg] else []));
+            Continuations => Cont_Msgs);
       end if;
    end Mark_Unsupported;
 
@@ -380,11 +379,11 @@ package body SPARK_Definition.Violations is
    --------------------
 
    procedure Mark_Violation
-     (Kind     : Violation_Kind;
-      N        : Node_Id;
-      Msg      : String := "";
-      Names    : Node_Lists.List := Node_Lists.Empty;
-      Cont_Msg : Message := No_Message) is
+     (Kind      : Violation_Kind;
+      N         : Node_Id;
+      Msg       : String := "";
+      Names     : Node_Lists.List := Node_Lists.Empty;
+      Cont_Msgs : Message_Lists.List := []) is
    begin
       --  Flag the violation, so that the current entity is marked
       --  accordingly.
@@ -411,11 +410,8 @@ package body SPARK_Definition.Violations is
          Full_Msg : constant String :=
            (if Msg /= "" then Msg else Violation_Message (Kind))
            & " is not allowed in SPARK";
-         Conts    : Message_Lists.List := Message_Lists.Empty;
+         Conts    : Message_Lists.List := Cont_Msgs;
       begin
-         if Cont_Msg /= No_Message then
-            Conts.Append (Cont_Msg);
-         end if;
          Conts.Append (Mark_Violation_Of_SPARK_Mode);
          Error_Msg_N
            (Kind,
@@ -427,23 +423,7 @@ package body SPARK_Definition.Violations is
    end Mark_Violation;
 
    procedure Mark_Violation
-     (Kind     : Violation_Kind;
-      N        : Node_Id;
-      Msg      : String := "";
-      Names    : Node_Lists.List := Node_Lists.Empty;
-      Cont_Msg : String) is
-   begin
-      Mark_Violation
-        (Kind     => Kind,
-         N        => N,
-         Msg      => Msg,
-         Names    => Names,
-         Cont_Msg =>
-           (if Cont_Msg = "" then No_Message else Create (Cont_Msg)));
-   end Mark_Violation;
-
-   procedure Mark_Violation
-     (N : Node_Id; From : Entity_Id; Cont_Msg : String := "") is
+     (N : Node_Id; From : Entity_Id; Cont_Msgs : Message_Lists.List := []) is
    begin
       --  Flag the violation, so that the current entity is marked
       --  accordingly.
@@ -463,11 +443,8 @@ package body SPARK_Definition.Violations is
             Root_Cause : constant String := Get_Violation_Root_Cause (From);
             Root_Msg   : constant String :=
               (if Root_Cause = "" then "" else " (due to " & Root_Cause & ")");
-            Conts      : Message_Lists.List := Message_Lists.Empty;
+            Conts      : Message_Lists.List := Cont_Msgs;
          begin
-            if Cont_Msg /= "" then
-               Conts.Append (Create (Cont_Msg));
-            end if;
             Conts.Append (Mark_Violation_Of_SPARK_Mode);
             Error_Msg_N
               (Vio_Use_Of_Rejected_Entity,
