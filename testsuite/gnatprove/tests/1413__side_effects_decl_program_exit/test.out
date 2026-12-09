@@ -1,0 +1,39 @@
+inferred_exit.adb:1:42: info: initialization of "R" proved
+inferred_exit.adb:4:26: info: exit case proved (CVC5: 1 VC)
+inferred_exit.adb:4:26: info: on normal return from "Inferred_Exit" at inferred_exit.adb:1
+inferred_exit.adb:4:50: info: exit case proved (CVC5: 1 VC)
+inferred_exit.adb:4:50: info: on program exit from "Inferred_Exit" at inferred_exit.adb:1
+inferred_exit.adb:5:17: info: postcondition proved (CVC5: 1 VC)
+initializer_exit.adb:12:13: info: aspect Always_Terminates on "May_Exit" has been proved, subprogram will terminate
+initializer_exit.adb:16:06: info: data dependencies proved
+initializer_exit.adb:16:33: info: initialization of "Status" proved
+initializer_exit.adb:17:22: info: postcondition proved (CVC5: 2 VC)
+initializer_exit.adb:18:22: info: program exit postcondition proved (CVC5: 2 VC)
+initializer_exit.adb:19:31: info: exit case proved (CVC5: 1 VC)
+initializer_exit.adb:19:31: info: on normal return from "May_Exit" at initializer_exit.adb:12
+initializer_exit.adb:19:55: info: exit case proved (CVC5: 1 VC)
+initializer_exit.adb:19:55: info: on program exit from "May_Exit" at initializer_exit.adb:12
+initializer_exit.adb:33:06: info: data dependencies proved
+initializer_exit.adb:35:16: info: postcondition proved (CVC5: 2 VC)
+initializer_exit.adb:38:24: info: overflow check proved (CVC5: 2 VC)
+initializer_exit.adb:39:20: info: overflow check proved (CVC5: 2 VC)
+initializer_exit.adb:44:31: info: precondition proved (CVC5: 2 VC)
+initializer_exit.adb:54:10: info: absence of resource or memory leak at end of scope proved (CVC5: 1 VC)
+initializer_exit.adb:63:26: info: call cannot exit the program proved (CVC5: 1 VC)
+initializer_exit.adb:69:26: medium: call might exit the program [reason for check: "Unexpected_Exit" does not allow exiting the program]
+initializer_exit.ads:6:45: info: initialization of "R" proved
+initializer_exit.ads:8:22: info: postcondition proved (CVC5: 2 VC)
+initializer_exit.ads:9:22: info: program exit postcondition proved (CVC5: 2 VC)
+initializer_exit.ads:10:31: info: exit case proved (CVC5: 1 VC)
+initializer_exit.ads:10:31: info: on normal return from "In_Subprogram" at initializer_exit.ads:6
+initializer_exit.ads:10:55: info: exit case proved (CVC5: 1 VC)
+initializer_exit.ads:10:55: info: on program exit from "In_Subprogram" at initializer_exit.ads:6
+initializer_exit.ads:12:40: info: initialization of "R" proved
+initializer_exit.ads:13:17: info: postcondition proved (CVC5: 2 VC)
+initializer_exit.ads:13:55: info: program exit postcondition proved (CVC5: 2 VC)
+initializer_exit.ads:15:27: info: initialization of "R" proved
+initializer_exit.ads:16:17: info: postcondition proved (CVC5: 2 VC)
+initializer_exit.ads:18:31: info: initialization of "R" proved
+initializer_exit.ads:20:48: info: initialization of "R" proved
+initializer_exit.ads:22:22: info: postcondition proved (CVC5: 2 VC)
+initializer_exit.ads:23:22: medium: program exit postcondition might fail

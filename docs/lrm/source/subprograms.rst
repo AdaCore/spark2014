@@ -1827,7 +1827,9 @@ Note that a function with side effects is also a volatile function (see section
    * the [right-hand side] expression of an assignment statement
 
    * the initialization expression of a local object declaration
-     without a block, or of an ``extended_return_object_declaration``
+     without a block, or of an ``extended_return_object_declaration``,
+     or of an ``object_declaration`` in the declarative part of a
+     ``block_statement``, ``subprogram_body``, or ``entry_body``.
 
    * the expression of a ``return_statement``
 

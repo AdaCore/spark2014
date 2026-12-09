@@ -799,7 +799,6 @@ package VC_Kinds is
       Lim_Op_Incompatible_Fixed,
       Lim_Overlay_Uninitialized,
       Lim_Overlay_With_Ownership,
-      Lim_Overlay_With_Package,
       Lim_Overlay_Within_Predicate,
       Lim_Overriding_With_Precondition_Discrepancy_Hiding,
       Lim_Overriding_With_Precondition_Discrepancy_Tagged_Privacy,
@@ -817,11 +816,13 @@ package VC_Kinds is
       Lim_Program_Exit_Dispatch,
       Lim_Program_Exit_Global_Modified_In_Callee,
       Lim_Protected_Operation_Object,
+      Lim_Raise_In_Declarative,
       Lim_Refined_Post_On_Entry,
       Lim_Relaxed_Init_Access_Type,
       Lim_Relaxed_Init_Aliasing,
       Lim_Relaxed_Init_Invariant,
       Lim_Relaxed_Init_Variant_Part,
+      Lim_Side_Effect_Along_Package,
       Lim_Side_Effect_Call_Subexpression,
       Lim_Subp_Variant_Duplicate,
       Lim_Subp_Variant_Eq,
@@ -1338,8 +1339,6 @@ package VC_Kinds is
            & "declaration",
          when Lim_Overlay_With_Ownership                                  =>
            "overlay involving an object of an ownership type",
-         when Lim_Overlay_With_Package                                    =>
-           "overlay without Import in a declarative part containing a package",
          when Lim_Overlay_Within_Predicate                                =>
            "mutable overlay of a subcomponent of an object with a predicate",
          when Lim_Overriding_With_Precondition_Discrepancy_Hiding         =>
@@ -1393,6 +1392,8 @@ package VC_Kinds is
          when Lim_Protected_Operation_Object                              =>
            "external call to a protected operation on a dereference, a "
            & "protected component, or a formal parameter",
+         when Lim_Raise_In_Declarative                                    =>
+           "exception raised in declarative part",
          when Lim_Refined_Post_On_Entry                                   =>
            "Refined_Post aspect on a protected entry",
          when Lim_Relaxed_Init_Access_Type                                =>
@@ -1407,6 +1408,10 @@ package VC_Kinds is
            "subtype with a discriminant constraint containing only"
            & " subcomponents whose type is annotated with"
            & " Relaxed_Initialization",
+         when Lim_Side_Effect_Along_Package                               =>
+           "side effect (side-effecting call or initialized overlay) in a"
+           & " declarative part containing a package or generic subprogram"
+           & " instance",
          when Lim_Side_Effect_Call_Subexpression                          =>
            "call to function with side effects as a subexpression",
          when Lim_Subp_Variant_Duplicate                                  =>

@@ -1258,9 +1258,6 @@ package body VC_Kinds is
            & "at declaration",
          when Lim_Overlay_With_Ownership                                  =>
            "overlay involving an object of an ownership type",
-         when Lim_Overlay_With_Package                                    =>
-           "an overlay without Import in the same declarative part as a "
-           & "package declaration or body",
          when Lim_Overlay_Within_Predicate                                =>
            "a mutable overlay of a subcomponent of an object with a predicate",
          when Lim_Overriding_With_Precondition_Discrepancy_Hiding         =>
@@ -1310,6 +1307,8 @@ package body VC_Kinds is
          when Lim_Protected_Operation_Object                              =>
            "external call to a protected operation on a dereference, a "
            & "protected component, or a formal parameter",
+         when Lim_Raise_In_Declarative                                    =>
+           "an exception raised in a declarative part",
          when Lim_Refined_Post_On_Entry                                   =>
            "a protected entry annotated with a Refined_Post",
          when Lim_Relaxed_Init_Access_Type                                =>
@@ -1325,6 +1324,10 @@ package body VC_Kinds is
            "a subtype with a discriminant constraint containing only"
            & " subcomponents whose type is annotated with"
            & " Relaxed_Initialization",
+         when Lim_Side_Effect_Along_Package                               =>
+           "side effect (side-effecting call or initialized overlay) in the"
+           & " same declarative part as a package declaration or body, or as"
+           & " an instance of a generic subprogram",
          when Lim_Side_Effect_Call_Subexpression                          =>
            "a call to function with side effect as a subexpression",
          when Lim_Subp_Variant_Duplicate                                  =>
@@ -1606,7 +1609,7 @@ package body VC_Kinds is
          when Vio_Side_Effects_Call_Context              =>
            "call to a function with side effects not at toplevel or not "
            & "toplevel dependent sub-expression of a statement or object "
-           & "declaration without a block",
+           & "declaration",
          when Vio_Side_Effects_Eq                        =>
            "function with side effects as user-defined equality on record "
            & "type",
@@ -3713,8 +3716,6 @@ package body VC_Kinds is
            "overlay-uninitialized",
          when Lim_Overlay_With_Ownership                                  =>
            "overlay-with-deep-object",
-         when Lim_Overlay_With_Package                                    =>
-           "overlay-with-package",
          when Lim_Overlay_Within_Predicate                                =>
            "overlay-within-predicate",
          when Lim_Overriding_With_Precondition_Discrepancy_Hiding         =>
@@ -3749,6 +3750,8 @@ package body VC_Kinds is
            "program-exit-global-modified-in-callee",
          when Lim_Protected_Operation_Object                              =>
            "protected-operation-object",
+         when Lim_Raise_In_Declarative                                    =>
+           "raise-in-declarative",
          when Lim_Refined_Post_On_Entry                                   =>
            "refined-post-on-entry",
          when Lim_Relaxed_Init_Access_Type                                =>
@@ -3761,6 +3764,8 @@ package body VC_Kinds is
            "relaxed-init-variant-part",
          when Lim_Side_Effect_Call_Subexpression                          =>
            "side-effect-call-subexpression",
+         when Lim_Side_Effect_Along_Package                               =>
+           "side-effect-along-package",
          when Lim_Subp_Variant_Duplicate                                  =>
            "subp-variant-duplicate",
          when Lim_Subp_Variant_Eq                                         =>
@@ -4268,7 +4273,7 @@ package body VC_Kinds is
          when Vio_Side_Effects_Call_Context                          =>
            "call to a function with side effects not at toplevel or not "
            & "toplevel dependent subexpression of a statement or object "
-           & "declaration without a block",
+           & "declaration immediately within a statement/executable body",
          when Vio_Side_Effects_Eq                                    =>
            "function with side effects as user-defined equality on record "
            & "type",

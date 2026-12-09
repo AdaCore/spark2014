@@ -1,0 +1,24 @@
+entry_case.adb:7:22: info: initialization of "Y" proved
+entry_case.adb:8:31: info: postcondition proved (CVC5: 2 VC)
+entry_case.adb:18:25: info: assertion proved (CVC5: 2 VC)
+entry_case.ads:8:18: info: initialization of "X" proved
+global_variable_initializer.adb:1:40: info: initialization of "X" proved
+global_variable_initializer.adb:5:06: info: data dependencies proved
+global_variable_initializer.adb:5:27: info: initialization of "X" proved
+global_variable_initializer.adb:6:16: info: postcondition proved (CVC5: 2 VC)
+global_variable_initializer.adb:14:19: info: assertion proved (CVC5: 2 VC)
+loop_initializer.adb:2:40: info: postcondition proved (CVC5: 1 VC)
+loop_initializer.adb:8:14: info: postcondition proved (CVC5: 2 VC)
+loop_initializer.adb:8:24: info: overflow check proved (CVC5: 2 VC)
+loop_initializer.adb:11:14: info: overflow check proved (CVC5: 2 VC)
+loop_initializer.adb:17:34: info: precondition proved (CVC5: 2 VC)
+loop_initializer.adb:19:25: info: assertion proved (CVC5: 2 VC)
+loop_initializer.adb:21:30: info: loop invariant initialization proved (CVC5: 1 VC)
+loop_initializer.adb:21:30: info: loop invariant preservation proved (CVC5: 1 VC)
+subprogram_initializer.adb:2:40: info: postcondition proved (CVC5: 1 VC)
+subprogram_initializer.adb:13:27: info: postcondition proved (CVC5: 2 VC)
+subprogram_initializer.adb:13:37: info: overflow check proved (CVC5: 2 VC)
+subprogram_initializer.adb:16:14: info: overflow check proved (CVC5: 2 VC)
+subprogram_initializer.adb:20:33: info: precondition proved (CVC5: 1 VC)
+subprogram_initializer.adb:21:24: info: precondition proved (CVC5: 1 VC)
+subprogram_initializer.adb:23:19: info: assertion proved (CVC5: 2 VC)

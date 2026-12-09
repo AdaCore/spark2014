@@ -1,0 +1,18 @@
+exit_cases_named.adb:17:22: error: exception raised in declarative part is not yet supported
+exit_cases_named.adb:19:12: error: "Y" is not allowed in SPARK (due to exception raised in declarative part)
+exit_cases_named.adb:19:12: error: violation of aspect SPARK_Mode at line 1
+first_package.adb:13:26: error: package at line 11
+first_package.adb:13:26: error: side effect (side-effecting call or initialized overlay) in a declarative part containing a package or generic subprogram instance is not yet supported
+generic_actual_depends_on_pre.adb:23:23: error: generic subprogram instance at line 24
+generic_actual_depends_on_pre.adb:23:23: error: side effect (side-effecting call or initialized overlay) in a declarative part containing a package or generic subprogram instance is not yet supported
+generic_actual_depends_on_pre.adb:27:19: error: "Dummy" is not allowed in SPARK (due to side effect (side-effecting call or initialized overlay) in a declarative part containing a package or generic subprogram instance)
+generic_actual_depends_on_pre.adb:27:19: error: violation of aspect SPARK_Mode at line 2
+initializer_exception.adb:19:22: error: exception raised in declarative part is not yet supported
+initializer_exception.adb:21:12: error: "Y" is not allowed in SPARK (due to exception raised in declarative part)
+initializer_exception.adb:21:12: error: violation of aspect SPARK_Mode at line 2
+package_instance.adb:12:28: error: package at line 13
+package_instance.adb:12:28: error: side effect (side-effecting call or initialized overlay) in a declarative part containing a package or generic subprogram instance is not yet supported
+package_instance.adb:15:29: error: "Y" is not allowed in SPARK (due to side effect (side-effecting call or initialized overlay) in a declarative part containing a package or generic subprogram instance)
+package_instance.adb:15:29: error: violation of aspect SPARK_Mode at line 1
+with_package.adb:10:23: error: package at line 11
+with_package.adb:10:23: error: side effect (side-effecting call or initialized overlay) in a declarative part containing a package or generic subprogram instance is not yet supported

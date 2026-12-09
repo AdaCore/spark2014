@@ -397,6 +397,17 @@ package body SPARK_Definition is
    --  all visible ancestors in SPARK, so this must not be called blindly in
    --  presence of violations.
 
+   procedure Check_No_Package_Along_Side_Effect
+     (Side_Effect_Node : Node_Id; Declaration_List : List_Id);
+   --  Nested packages are verified independently, using the enclosing
+   --  precondition and values established by their specifications. Side
+   --  effects can invalidate these facts before the package spec or body
+   --  elaborates. Actuals of generic subprogram instances are also affected
+   --  due to wrapper packages.
+   --  Checks whether Declaration_List contains a conflicting package
+   --  declaration, and emits appropriate limitation message if needed at
+   --  Side_Effect_Node.
+
    procedure Check_No_Relaxed_Init_Part
      (Typ   : Type_Kind_Id;
       N     : Node_Id;
@@ -1601,6 +1612,47 @@ package body SPARK_Definition is
          Next (Assoc);
       end loop;
    end Check_No_Deep_Duplicates_In_Assoc;
+
+   ----------------------------------------
+   -- Check_No_Package_Along_Side_Effect --
+   ----------------------------------------
+
+   procedure Check_No_Package_Along_Side_Effect
+     (Side_Effect_Node : Node_Id; Declaration_List : List_Id)
+   is
+      Cursor : Node_Id := First (Declaration_List);
+      Conts  : Message_Lists.List;
+
+   begin
+      while Present (Cursor) loop
+         if Nkind (Cursor)
+            in N_Package_Declaration | N_Package_Body | N_Package_Body_Stub
+           and then not Is_Generic_Unit (Unique_Defining_Entity (Cursor))
+         then
+            Conts.Append
+              (Create
+                 ((if Is_Wrapper_Package (Unique_Defining_Entity (Cursor))
+                   then "generic subprogram instance #"
+                   else "package #"),
+                  Secondary_Loc => Sloc (Cursor)));
+            if Is_Entity (Side_Effect_Node)
+              and then Is_Object (Side_Effect_Node)
+              and then Present (Overlaid_Entity (Side_Effect_Node))
+            then
+               Conts.Append
+                 (Create
+                    ("consider annotating & with Import",
+                     Names => [Side_Effect_Node]));
+            end if;
+            Mark_Unsupported
+              (Lim_Side_Effect_Along_Package,
+               Side_Effect_Node,
+               Continuations => Conts);
+            return;
+         end if;
+         Next (Cursor);
+      end loop;
+   end Check_No_Package_Along_Side_Effect;
 
    --------------------------------
    -- Check_No_Relaxed_Init_Part --
@@ -5349,36 +5401,14 @@ package body SPARK_Definition is
                     Nkind (Decl) = N_Object_Declaration
                     and then Present (Expression (Decl));
                begin
-                  --  Nested packages are verified independently, using the
-                  --  enclosing precondition and values established by their
-                  --  specifications. Initializing an overlay can invalidate
-                  --  these facts before the package spec or body elaborates.
+
+                  --  Initialized overlay declaration cause a side effect in
+                  --  declaration lists.
 
                   if Is_List_Member (Decl) then
-                     declare
-                        Other : Node_Id := First (List_Containing (Decl));
-                     begin
-                        while Present (Other) loop
-                           if Nkind (Other)
-                              in N_Package_Declaration
-                               | N_Package_Body
-                               | N_Package_Body_Stub
-                             and then
-                               not Is_Generic_Unit
-                                     (Unique_Defining_Entity (Other))
-                           then
-                              Mark_Unsupported
-                                (Lim_Overlay_With_Package,
-                                 E,
-                                 Continuations =>
-                                   [Create
-                                      ("consider annotating & with Import",
-                                       Names => [E])]);
-                              exit;
-                           end if;
-                           Next (Other);
-                        end loop;
-                     end;
+                     Check_No_Package_Along_Side_Effect
+                       (Side_Effect_Node => E,
+                        Declaration_List => List_Containing (Decl));
                   end if;
 
                   if not Is_Init
@@ -7146,8 +7176,10 @@ package body SPARK_Definition is
       end if;
 
       --  A call to a function with side-effects may only occur as the toplevel
-      --  expression (or dependent expression) of a statement, or of a local
-      --  object declaration without a block.
+      --  expression (or dependent expression) of a statement, or as the RHS of
+      --  a declaration. Such declarations must be 'equivalent' to a statement
+      --  (local without block, in the declarative part of a block statement,
+      --  or in the declarative part of a subprogram/entry body).
       --  Also reject declaration of internal objects introduced by the
       --  frontend.
 
@@ -7184,15 +7216,49 @@ package body SPARK_Definition is
                         exit;
 
                      when N_Object_Declaration =>
-                        if Nkind (Parent (Cursor))
-                          /= N_Extended_Return_Statement
-                          and then
-                            (Is_Internal (Defining_Entity (Cursor))
-                             or else not Is_Declared_In_Statements (Cursor))
-                        then
+                        if Is_Internal (Defining_Entity (Cursor)) then
                            Mark_Violation (Vio_Side_Effects_Call_Context, N);
                            return;
                         end if;
+                        exit when
+                          Nkind (Parent (Cursor)) = N_Extended_Return_Statement
+                          or else Is_Declared_In_Statements (Cursor);
+
+                        declare
+                           List : constant List_Id := List_Containing (Cursor);
+                           Par  : constant Node_Id := Parent (List);
+                        begin
+                           --  Only allow side effects in declaration
+                           --  initializer if it is at a position where we
+                           --  can easily convert/process it to/like a
+                           --  statement. Object declaration in package and
+                           --  declare-expressions cannot.
+
+                           if Nkind (Par)
+                              not in N_Block_Statement
+                                   | N_Subprogram_Body
+                                   | N_Entry_Body
+                                   | N_Task_Body
+                           then
+                              Mark_Violation
+                                (Vio_Side_Effects_Call_Context, N);
+                              return;
+                           end if;
+
+                           --  Raising exceptions in the middle of declarative
+                           --  actions means performing cleanup actions
+                           --  (memory leak checks, un-moved objects at
+                           --  end-of-borrow,...) on partial list of
+                           --  declarations. The tool internals currently does
+                           --  not support this pattern.
+
+                           if Has_Exceptional_Contract (E) then
+                              Mark_Unsupported (Lim_Raise_In_Declarative, N);
+                           end if;
+
+                           Check_No_Package_Along_Side_Effect
+                             (Side_Effect_Node => N, Declaration_List => List);
+                        end;
                         exit;
 
                      when others =>
