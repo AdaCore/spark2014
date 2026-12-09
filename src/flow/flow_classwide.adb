@@ -21,13 +21,13 @@
 --                                                                          --
 ------------------------------------------------------------------------------
 
-with Einfo.Utils;          use Einfo.Utils;
 with Errout_Wrapper;       use Errout_Wrapper;
+with Einfo.Utils;          use Einfo.Utils;
 with Flow_Dependency_Maps; use Flow_Dependency_Maps;
-with Flow_Error_Messages;  use Flow_Error_Messages;
 with Flow_Refinement;      use Flow_Refinement;
 with Flow_Types;           use Flow_Types;
 with Flow_Utility;         use Flow_Utility;
+with VC_Kinds;             use VC_Kinds;
 
 package body Flow_Classwide is
 
@@ -81,8 +81,6 @@ package body Flow_Classwide is
    is
       Anc_Globals : Global_Flow_Ids;
       My_Globals  : Global_Flow_Ids;
-
-      Suppressed : Boolean;
 
       Ancestor : constant Flow_Id :=
         Direct_Mapping_Id (Overridden_Operation (E));
@@ -145,41 +143,29 @@ package body Flow_Classwide is
          if not (Anc_Globals.Proof_Ins.Contains (F)
                  or else Anc_Globals.Inputs.Contains (F))
          then
-            Error_Msg_Flow
-              (E          => E,
-               Msg        =>
+            Error_Msg_N
+              (Kind  => Flow_Overriding_Proof_In,
+               Msg   =>
                  "& is a Proof_In of overriding subprogram, but not of "
                  & "overridden subprogram #",
-               Severity   => Severity_Error,
-               N          => E,
-               Suppressed => Suppressed,
-               F1         => F,
-               F2         => Ancestor,
-               SRM_Ref    => "6.1.6");
-            if not Suppressed then
-               Valid := False;
-            end if;
+               N     => E,
+               Names => [F, Ancestor]);
+            Valid := False;
          end if;
       end loop;
 
       for F of My_Globals.Inputs loop
          if not Anc_Globals.Inputs.Contains (F) then
-            Error_Msg_Flow
-              (E          => E,
-               Msg        =>
+            Error_Msg_N
+              (Kind  => Flow_Overriding_Input,
+               Msg   =>
                  "& is an "
                  & Mode (F)
                  & " of overriding subprogram, but it "
                  & "is not an Input of overridden subprogram #",
-               Severity   => Severity_Error,
-               N          => E,
-               Suppressed => Suppressed,
-               F1         => F,
-               F2         => Ancestor,
-               SRM_Ref    => "6.1.6");
-            if not Suppressed then
-               Valid := False;
-            end if;
+               N     => E,
+               Names => [F, Ancestor]);
+            Valid := False;
          end if;
       end loop;
 
@@ -187,22 +173,16 @@ package body Flow_Classwide is
       --  of G1 or a direct or indirect constituent thereof; and
       for F of My_Globals.Outputs loop
          if not Anc_Globals.Outputs.Contains (F) then
-            Error_Msg_Flow
-              (E          => E,
-               Msg        =>
+            Error_Msg_N
+              (Kind  => Flow_Overriding_Output,
+               Msg   =>
                  "& is an "
                  & Mode (F)
                  & " of overriding subprogram, but it "
                  & "is not an Output of overridden subprogram #",
-               Severity   => Severity_Error,
-               N          => E,
-               Suppressed => Suppressed,
-               F1         => F,
-               F2         => Ancestor,
-               SRM_Ref    => "6.1.6");
-            if not Suppressed then
-               Valid := False;
-            end if;
+               N     => E,
+               Names => [F, Ancestor]);
+            Valid := False;
          end if;
       end loop;
 
@@ -229,20 +209,14 @@ package body Flow_Classwide is
                 (My_Globals.Inputs.Contains (F_In)
                  or else My_Globals.Proof_Ins.Contains (F_In))
             then
-               Error_Msg_Flow
-                 (E          => E,
-                  Msg        =>
+               Error_Msg_N
+                 (Kind  => Flow_Overridden_Output,
+                  Msg   =>
                     "& is an Output of overridden subprogram # and must be "
                     & "an Output here",
-                  Severity   => Severity_Error,
-                  N          => E,
-                  Suppressed => Suppressed,
-                  F1         => F_Out,
-                  F2         => Ancestor,
-                  SRM_Ref    => "6.1.6");
-               if not Suppressed then
-                  Valid := False;
-               end if;
+                  N     => E,
+                  Names => [F_Out, Ancestor]);
+               Valid := False;
             end if;
          end;
       end loop;
@@ -348,8 +322,6 @@ package body Flow_Classwide is
         Get_Or_Make_Depends (Overridden_Operation (E));
       My_Dep  : constant Dependency_Maps.Map := Get_Or_Make_Depends (E);
 
-      Suppressed : Boolean;
-
       My_To_Anc : Flow_Id_Surjection.Map := Flow_Id_Surjection.Empty_Map;
       Anc_To_My : Flow_Id_Surjection.Map := Flow_Id_Surjection.Empty_Map;
 
@@ -407,25 +379,18 @@ package body Flow_Classwide is
             end if;
 
             for F of Tmp loop
-               Error_Msg_Flow
-                 (E          => E,
-                  Msg        =>
+               Error_Msg_N
+                 (Kind  => Flow_Classwide_Dependency,
+                  Msg   =>
                     "class-wide dependency ""% => %"" is not a "
                     & "class-wide dependency of overridden subprogram #",
-                  Severity   => Severity_Error,
-                  N          =>
+                  N     =>
                     Search_Depends_Contract
                       (E,
                        Get_Direct_Mapping_Id (My_Output),
                        Get_Direct_Mapping_Id (F)),
-                  Suppressed => Suppressed,
-                  F1         => My_Output,
-                  F2         => F,
-                  F3         => Ancestor,
-                  SRM_Ref    => "6.1.6");
-               if not Suppressed then
-                  Valid := False;
-               end if;
+                  Names => [My_Output, F, Ancestor]);
+               Valid := False;
             end loop;
          end;
       end loop;

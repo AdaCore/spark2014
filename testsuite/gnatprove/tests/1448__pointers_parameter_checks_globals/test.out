@@ -1,8 +1,23 @@
 global_params.ads:22:13: info: implicit aspect Always_Terminates on "Is_Reclaimed" has been proved, subprogram will terminate
+global_params.ads:25:04: error: "State" is referenced in Post but missing from the Global
+global_params.ads:25:04: error: "State" is referenced in Pre but missing from the Global
+global_params.ads:25:04: error: instantiation error at spark-pointers-explicit_reclamation-global_memory.ads:269
+global_params.ads:25:04: error: instantiation error at spark-pointers-explicit_reclamation-global_memory.ads:40
+global_params.ads:25:04: error: instantiation error at spark-pointers-parameter_checks.adb:77
 global_params.ads:33:13: info: implicit aspect Always_Terminates on "Copy_Reads_Global" has been proved, subprogram will terminate
 global_params.ads:35:09: info: data dependencies proved
+global_params.ads:37:04: error: "State" is referenced in Post but missing from the Global
+global_params.ads:37:04: error: "State" is referenced in Post but missing from the Global
+global_params.ads:37:04: error: "State" is referenced in Post but missing from the Global
+global_params.ads:37:04: error: "State" is referenced in Pre but missing from the Global
+global_params.ads:37:04: error: instantiation error at spark-pointers-explicit_reclamation-global_memory.ads:205
+global_params.ads:37:04: error: instantiation error at spark-pointers-explicit_reclamation-global_memory.ads:222
+global_params.ads:37:04: error: instantiation error at spark-pointers-explicit_reclamation-global_memory.ads:232
+global_params.ads:37:04: error: instantiation error at spark-pointers-explicit_reclamation-global_memory.ads:232
 global_params.ads:44:13: info: implicit aspect Always_Terminates on "Create_Reads_Global" has been proved, subprogram will terminate
 global_params.ads:46:09: info: data dependencies proved
+global_params.ads:48:04: error: "State" is referenced in Post but missing from the Global
+global_params.ads:48:04: error: instantiation error at spark-pointers-explicit_reclamation-global_memory.ads:254
 spark-pointers-abstract_maps.ads:70:13: info: implicit aspect Always_Terminates on "Is_Empty" has been proved, subprogram will terminate, in instantiation at spark-pointers-explicit_reclamation-global_memory.ads:102, in instantiation at global_params.ads:25
 spark-pointers-abstract_maps.ads:72:09: info: data dependencies proved, in instantiation at spark-pointers-explicit_reclamation-global_memory.ads:102, in instantiation at global_params.ads:25
 spark-pointers-abstract_maps.ads:91:13: info: implicit aspect Always_Terminates on "Logical_Eq" has been proved, subprogram will terminate, in instantiation at spark-pointers-explicit_reclamation-global_memory.ads:102, in instantiation at global_params.ads:25
@@ -27,16 +42,9 @@ spark-pointers-explicit_reclamation-global_memory.ads:165:16: info: implicit asp
 spark-pointers-explicit_reclamation-global_memory.ads:171:29: info: data dependencies proved, in instantiation at global_params.ads:25
 spark-pointers-explicit_reclamation-global_memory.ads:185:04: info: initialization of "Memory" proved, in instantiation at global_params.ads:25
 spark-pointers-explicit_reclamation-global_memory.ads:195:18: info: implicit aspect Always_Terminates on "Copy" has been proved, subprogram will terminate, in instantiation at global_params.ads:37
-spark-pointers-explicit_reclamation-global_memory.ads:205:09: error: "State" is referenced in Post but missing from the Global, in instantiation at global_params.ads:37
-spark-pointers-explicit_reclamation-global_memory.ads:222:09: error: "State" is referenced in Post but missing from the Global, in instantiation at global_params.ads:37
-spark-pointers-explicit_reclamation-global_memory.ads:232:09: error: "State" is referenced in Post but missing from the Global, in instantiation at global_params.ads:37
-spark-pointers-explicit_reclamation-global_memory.ads:232:09: error: "State" is referenced in Pre but missing from the Global, in instantiation at global_params.ads:37
 spark-pointers-explicit_reclamation-global_memory.ads:250:18: info: implicit aspect Always_Terminates on "Create_Object" has been proved, subprogram will terminate, in instantiation at global_params.ads:48
-spark-pointers-explicit_reclamation-global_memory.ads:254:06: error: "State" is referenced in Post but missing from the Global, in instantiation at global_params.ads:48
-spark-pointers-explicit_reclamation-global_memory.ads:269:06: error: "State" is referenced in Pre but missing from the Global, in instantiation at global_params.ads:25
 spark-pointers-explicit_reclamation-global_memory.ads:302:13: info: implicit aspect Always_Terminates on "At_End" has been proved, subprogram will terminate, in instantiation at global_params.ads:25
 spark-pointers-explicit_reclamation-global_memory.ads:304:16: info: data dependencies proved, in instantiation at global_params.ads:25
-spark-pointers-parameter_checks.adb:77:12: error: "State" is referenced in Post but missing from the Global, in instantiation at spark-pointers-explicit_reclamation-global_memory.ads:40, in instantiation at global_params.ads:25
 spark-pointers-parameter_checks.ads:47:17: info: aspect Always_Terminates on "Check_Reclamation" has been proved, subprogram will terminate, in instantiation at spark-pointers-explicit_reclamation-global_memory.ads:40, in instantiation at global_params.ads:25
 spark-pointers-parameter_checks.ads:48:12: info: data dependencies proved, in instantiation at spark-pointers-explicit_reclamation-global_memory.ads:40, in instantiation at global_params.ads:25
 gnatprove: error during flow analysis and proof

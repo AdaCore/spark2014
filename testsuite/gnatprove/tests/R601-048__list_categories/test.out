@@ -1,7 +1,27 @@
 [Flow analysis error categories]
-CRITICAL_GLOBAL_MISSING - critically incomplete Global or Initializes contract - A user-written Global or Initializes contract is inconsistent with the objects computed by flow analysis, in a case which is reported as an error and can therefore not be suppressed or justified. - MEDIUM
-NON_VOLATILE_FUNCTION_WITH_VOLATILE_EFFECTS - volatile function wrongly declared as non-volatile - A volatile function wrongly declared as non-volatile. - MEDIUM
-SIDE_EFFECTS - function with side effects - A function with side effects. - MEDIUM
+FLOW_CLASSWIDE_DEPENDENCY - invalid class-wide dependency - A class-wide dependency conflicts with an inherited contract. - MEDIUM
+FLOW_EQUALITY_GLOBAL - global in primitive equality - A user-defined equality references a global variable. - MEDIUM
+FLOW_EXPRESSION_FUNCTION_GLOBAL - missing global in expression function - An expression function references an object missing from Global. - MEDIUM
+FLOW_FUNCTION_OUTPUT_GLOBAL - output global in function - A function without side effects has an output global. - MEDIUM
+FLOW_GLOBAL_OUTPUT_NOT_WRITTEN - unwritten output global - A global output is not written by the subprogram. - MEDIUM
+FLOW_GLOBAL_PROOF_IN_NOT_READ - unread proof input - A proof input is not read by the subprogram. - MEDIUM
+FLOW_OVERRIDDEN_OUTPUT - missing overriding output - An overriding operation does not preserve an inherited output. - MEDIUM
+FLOW_OVERRIDING_INPUT - invalid overriding input - An overriding operation introduces an incompatible input. - MEDIUM
+FLOW_OVERRIDING_OUTPUT - invalid overriding output - An overriding operation introduces an incompatible output. - MEDIUM
+FLOW_OVERRIDING_PROOF_IN - invalid overriding proof input - An overriding operation introduces an incompatible proof input. - MEDIUM
+FLOW_PART_OF_PRIVATE_CHILD - missing Part_Of in private child - An object in a private child requires a Part_Of indicator. - MEDIUM
+FLOW_PART_OF_PRIVATE_PART - missing Part_Of in private part - An object in a private part requires a Part_Of indicator. - MEDIUM
+FLOW_POST_CLASS_GLOBAL - invalid class-wide postcondition global - A class-wide postcondition references an unsupported global. - MEDIUM
+FLOW_POST_GLOBAL - invalid postcondition global - A postcondition references an object missing from Global. - MEDIUM
+FLOW_PRE_CLASS_GLOBAL - invalid class-wide precondition global - A class-wide precondition references an unsupported global. - MEDIUM
+FLOW_PRE_GLOBAL - invalid precondition global - A precondition references an object missing from Global. - MEDIUM
+FLOW_PROTECTED_FUNCTION_EFFECTIVE_READS - effective reads in protected function - A protected function reads an object with effective reads. - MEDIUM
+FLOW_REFINEMENT_MISSING_CONSTITUENT - missing state constituent - A state refinement omits a constituent of the state. - MEDIUM
+FLOW_SIDE_EFFECTS_ABANDONED - side effects analysis abandoned - Flow analysis cannot complete side effects analysis. - MEDIUM
+FLOW_VARIABLE_INPUT - variable input in expression - An expression requiring constant inputs depends on a variable. - MEDIUM
+FLOW_VARIABLE_INPUTS_ABANDONED - variable inputs analysis abandoned - Flow analysis cannot complete variable inputs analysis. - MEDIUM
+FLOW_VOLATILE_GLOBAL - volatile global in nonvolatile function - A nonvolatile function references a global with volatile effects. - MEDIUM
+FLOW_VOLATILE_STATE_GLOBAL - volatile state in nonvolatile function - A nonvolatile function references a state with volatile effects. - MEDIUM
 [Flow analysis check categories]
 ALIASING - aliasing between subprogram parameters - Aliasing between formal parameters or global objects. - EASY
 CALL_IN_TYPE_INVARIANT - invalid call in type invariant - A type invariant calls a boundary subprogram for the type. - EASY

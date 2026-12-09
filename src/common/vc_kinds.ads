@@ -238,19 +238,7 @@ package VC_Kinds is
 
    type Flow_Tag_Kind is
      (Empty_Tag,
-      --  Used when a tag is not specified, only for errors/warnings not checks
-
-      --  Flow_Error_Kind - errors
-      ----------------------------
-
-      Critical_Global_Missing,
-      --  There is a critical variable missing from the Globals
-
-      Non_Volatile_Function_With_Volatile_Effects,
-      --  Non Volatile_Function refers to globals with volatile effects
-
-      Side_Effects,
-      --  A function with side effects has been found
+      --  Used when a tag is not specified, only for warnings, not checks
 
       --  Flow_Check_Kind - checks
       ----------------------------
@@ -358,9 +346,6 @@ package VC_Kinds is
      );
    pragma Ordered (Flow_Tag_Kind);
 
-   subtype Flow_Error_Kind is
-     Flow_Tag_Kind range Critical_Global_Missing .. Side_Effects;
-
    subtype Flow_Check_Kind is Flow_Tag_Kind range Aliasing .. Unused_Global;
 
    subtype Flow_Warning_Kind is
@@ -370,14 +355,11 @@ package VC_Kinds is
      Flow_Tag_Kind range Flow_Tag_Kind'Succ (Empty_Tag) .. Flow_Tag_Kind'Last;
    --  Non-empty tags
 
-   --  Each valid flow analysis kind is exactly one of error/check/warning
+   --  Each valid flow analysis kind is exactly one of check/warning
    pragma
      Assert
        (for all Kind in Valid_Flow_Tag_Kind =>
-          (if Kind in Flow_Error_Kind then 1 else 0)
-          + (if Kind in Flow_Check_Kind then 1 else 0)
-          + (if Kind in Flow_Warning_Kind then 1 else 0)
-          = 1);
+          Kind in Flow_Check_Kind xor Kind in Flow_Warning_Kind);
 
    subtype Data_Dependency_Tag is Flow_Tag_Kind
    with
@@ -504,6 +486,33 @@ package VC_Kinds is
 
    type Error_Message_Kind is
      (Err_Comp_Not_Present,
+
+      --  Flow_Error_Kind - errors
+      ----------------------------
+
+      Flow_Classwide_Dependency,
+      Flow_Equality_Global,
+      Flow_Expression_Function_Global,
+      Flow_Function_Output_Global,
+      Flow_Global_Output_Not_Written,
+      Flow_Global_Proof_In_Not_Read,
+      Flow_Overridden_Output,
+      Flow_Overriding_Input,
+      Flow_Overriding_Output,
+      Flow_Overriding_Proof_In,
+      Flow_Part_Of_Private_Child,
+      Flow_Part_Of_Private_Part,
+      Flow_Post_Class_Global,
+      Flow_Post_Global,
+      Flow_Pre_Class_Global,
+      Flow_Pre_Global,
+      Flow_Protected_Function_Effective_Reads,
+      Flow_Refinement_Missing_Constituent,
+      Flow_Side_Effects_Abandoned,
+      Flow_Variable_Input,
+      Flow_Variable_Inputs_Abandoned,
+      Flow_Volatile_Global,
+      Flow_Volatile_State_Global,
 
       --  Incorrect uses of pragma/aspect Annotate
 
@@ -830,6 +839,10 @@ package VC_Kinds is
       Lim_UU_Constrained_Attr,
       Lim_UU_Tagged_Comp);
 
+   subtype Flow_Error_Kind is
+     Error_Message_Kind
+       range Flow_Classwide_Dependency .. Flow_Volatile_State_Global;
+
    subtype Incorrect_Annotation_Kind is
      Error_Message_Kind
        range Annot_Argument_Number .. Annot_Predefined_Equality_Use_Eq;
@@ -1122,9 +1135,9 @@ package VC_Kinds is
            raise Program_Error);
 
    function Error_Message (Kind : Error_Message_Kind) return String
-   with Pre => Kind not in Marking_Error_Kind;
-   --  Return the error message for each kind of error except violations and
-   --  limitations which are handled specificaly.
+   with Pre => Kind not in Marking_Error_Kind | Flow_Error_Kind;
+   --  Return the text for errors with a fixed message. Marking errors use
+   --  their dedicated helpers; flow errors supply their text at the call.
 
    function Unsupported_Message
      (Kind       : Unsupported_Kind;
@@ -1667,7 +1680,8 @@ package VC_Kinds is
    function Description (Kind : VC_Kind) return String;
    function Description (Kind : Valid_Flow_Tag_Kind) return String;
    function Description (Kind : Misc_Warning_Kind) return String;
-   function Description (Kind : Unsupported_Kind) return String;
+   function Description (Kind : Error_Message_Kind) return String
+   with Pre => Kind in Unsupported_Kind | Flow_Error_Kind;
    --  Return a one-line description for each kind of message as a string
 
    function Violation_Description (Kind : Violation_Kind) return String;
@@ -1675,6 +1689,7 @@ package VC_Kinds is
 
    function Kind_Name (Kind : VC_Kind) return String;
    function Kind_Name (Kind : Valid_Flow_Tag_Kind) return String;
+   function Kind_Name (Kind : Flow_Error_Kind) return String;
    function Kind_Name (Kind : Misc_Warning_Kind) return String;
    --  Return a short string for each kind of message as a string, e.g. "index
    --  check" for VC_Index_Check.

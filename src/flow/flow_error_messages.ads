@@ -23,21 +23,17 @@
 
 --  This package provides mechanisms for emitting errors and warnings.
 
-with Atree;          use Atree;
-with Errout_Wrapper; use Errout_Wrapper;
-with Flow;           use Flow;
-with Flow_Types;     use Flow_Types;
-with GNATCOLL.JSON;  use GNATCOLL.JSON;
-with SPARK_Util;     use SPARK_Util;
-with Types;          use Types;
-with VC_Kinds;       use VC_Kinds;
+with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+with Atree;                 use Atree;
+with Errout_Wrapper;        use Errout_Wrapper;
+with Flow;                  use Flow;
+with Flow_Types;            use Flow_Types;
+with GNATCOLL.JSON;         use GNATCOLL.JSON;
+with SPARK_Util;            use SPARK_Util;
+with Types;                 use Types;
+with VC_Kinds;              use VC_Kinds;
 
 package Flow_Error_Messages is
-
-   Found_Flow_Error : Boolean := False;
-
-   --  This boolean becomes True if we find a error during flow analysis which
-   --  should stop further analysis (i.e. proof).
 
    function Get_Filtered_Variables_For_Proof
      (Expr : Node_Id; Context : Node_Id) return Flow_Id_Sets.Set;
@@ -76,14 +72,14 @@ package Flow_Error_Messages is
       Continuations : Message_Lists.List := Message_Lists.Empty)
    with
      Pre =>
-       (if Present (F2) then Present (F1))
+       Severity /= Severity_Error
+       and then (if Present (F2) then Present (F1))
        and then (if Present (F3) then Present (F2))
        and then (if Present (FF2) then Present (FF1))
        and then (if Severity in Check_Severity then Tag in Valid_Flow_Tag_Kind)
        and then
          (case Tag is
             when Empty_Tag         => True,
-            when Flow_Error_Kind   => Severity = Severity_Error,
             when Flow_Check_Kind   =>
               Severity in Check_Severity | Severity_Info,
             when Flow_Warning_Kind => Severity = Severity_Warning)
@@ -130,14 +126,14 @@ package Flow_Error_Messages is
       Continuations : Message_Lists.List := Message_Lists.Empty)
    with
      Pre =>
-       (if Present (F2) then Present (F1))
+       Severity /= Severity_Error
+       and then (if Present (F2) then Present (F1))
        and then (if Present (F3) then Present (F2))
        and then (if Present (FF2) then Present (FF1))
        and then (if Severity in Check_Severity then Tag in Valid_Flow_Tag_Kind)
        and then
          (case Tag is
             when Empty_Tag         => True,
-            when Flow_Error_Kind   => Severity = Severity_Error,
             when Flow_Check_Kind   =>
               Severity in Check_Severity | Severity_Info,
             when Flow_Warning_Kind => Severity = Severity_Warning);
@@ -152,6 +148,15 @@ package Flow_Error_Messages is
    --
    --  Finally, for debug purposes, Vertex should be set to the vertex
    --  where the error was detected. This is printed in debug mode.
+
+   function Substitute
+     (S : Unbounded_String; F : Flow_Id; Flag : Source_Ptr)
+      return Unbounded_String
+   with Pre => not Is_Internal (F);
+   --  Find the first '&' or '%' and substitute with the given flow id, with or
+   --  without enclosing quotes respectively. Alternatively, '#' works like
+   --  '&', but is followed by a line reference. Use '@' to substitute only
+   --  with sloc of F.
 
    function Substitute_Message
      (Text : String;

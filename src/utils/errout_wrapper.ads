@@ -22,6 +22,7 @@
 --                                                                          --
 ------------------------------------------------------------------------------
 
+with Ada.Containers.Doubly_Linked_Lists;
 with Ada.Containers.Indefinite_Doubly_Linked_Lists;
 with Ada.Strings.Unbounded;     use Ada.Strings.Unbounded;
 with Common_Containers;         use Common_Containers;
@@ -194,12 +195,14 @@ package Errout_Wrapper is
       First         : Boolean := False;
       Continuations : Message_Lists.List := Message_Lists.Empty;
       Error_Entry   : Boolean := True;
-      Tag           : String := "unknown-error");
+      Tag           : String := "unknown-error";
+      Force         : Boolean := False);
    --  Issue a message with the given Severity. If First is True, locate
    --  the message at the start of the sloc range of the node, otherwise at the
    --  sloc of the node. Continuations are issued at the same location.
    --  If Error_Entry is set, generate an entry in the table of
-   --  errors/warnings.
+   --  errors/warnings. Force emits the message even if the node already has
+   --  an error or is outside the main unit.
 
    procedure Error_Msg_N
      (Msg           : String;
@@ -232,6 +235,21 @@ package Errout_Wrapper is
    --  Derive the SRM reference, explain code, and reporting rule from Kind.
    --  Msg contains the complete text, without an SRM reference or
    --  explain code. Continuations retain their own metadata.
+
+   package Flow_Id_Lists is new Ada.Containers.Doubly_Linked_Lists (Flow_Id);
+
+   procedure Error_Msg_N
+     (Kind          : Flow_Error_Kind;
+      N             : Node_Id;
+      Msg           : String;
+      Names         : Flow_Id_Lists.List;
+      Secondary_Loc : Source_Ptr := No_Location;
+      First         : Boolean := False;
+      Continuations : Message_Lists.List := Message_Lists.Empty)
+   with Pre => Msg /= "" and then (for all F of Names => Present (F));
+   --  Translate Names using the flow message substitutions (&, %, #, @),
+   --  preserving flow-specific descriptions and qualifications. Then call
+   --  the shared typed overload to add metadata and emit the error.
 
    --  TODO overload with other warning kinds (VC and flow)
 

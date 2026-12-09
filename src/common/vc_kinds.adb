@@ -299,7 +299,6 @@ package body VC_Kinds is
 
            when Aliasing
               | Call_To_Current_Task
-              | Critical_Global_Missing
               | Depends_Missing
               | Depends_Missing_Clause
               | Depends_Null
@@ -314,11 +313,9 @@ package body VC_Kinds is
               | Initializes_Wrong
               | Inout_Only_Read
               | Missing_Return
-              | Non_Volatile_Function_With_Volatile_Effects
               | Not_Constant_After_Elaboration
               | Reference_To_Non_CAE_Variable
               | Refined_State_Wrong
-              | Side_Effects
               | Stable
               | Unused_Global                                   => "");
    end CWE_ID;
@@ -705,79 +702,70 @@ package body VC_Kinds is
 
    function Description (Kind : Valid_Flow_Tag_Kind) return String
    is (case Kind is
-         when Aliasing                                    =>
+         when Aliasing                          =>
            "Aliasing between formal parameters or global objects.",
-         when Call_In_Type_Invariant                      =>
+         when Call_In_Type_Invariant            =>
            "A type invariant calls a boundary subprogram for the type.",
-         when Call_To_Current_Task                        =>
+         when Call_To_Current_Task              =>
            "Current_Task is called from an invalid context.",
-         when Concurrent_Access                           =>
+         when Concurrent_Access                 =>
            "An unsynchronized global object is accessed concurrently.",
-         when Critical_Global_Missing                     =>
-           "A user-written Global or Initializes contract is inconsistent "
-           & "with the objects computed by flow analysis, in a case which is "
-           & "reported as an error and can therefore not be suppressed or "
-           & "justified.",
-         when Dead_Code                                   =>
+         when Dead_Code                         =>
            "A statement is never executed.",
-         when Default_Initialization_Mismatch             =>
+         when Default_Initialization_Mismatch   =>
            "A type is wrongly declared as initialized by default.",
-         when Depends_Missing                             =>
+         when Depends_Missing                   =>
            "An input is missing from the dependency clause.",
-         when Depends_Missing_Clause                      =>
+         when Depends_Missing_Clause            =>
            "An output item is missing from the dependency clause.",
-         when Depends_Null                                =>
+         when Depends_Null                      =>
            "An input item is missing from the null dependency clause.",
-         when Depends_Wrong                               =>
+         when Depends_Wrong                     =>
            "Extra input item in the dependency clause.",
-         when Export_Depends_On_Proof_In                  =>
+         when Export_Depends_On_Proof_In        =>
            "Subprogram output depends on a Proof_In global.",
-         when Ghost_Wrong                                 =>
+         when Ghost_Wrong                       =>
            "A ghost subprogram has a non-ghost global output.",
-         when Global_Missing                              =>
+         when Global_Missing                    =>
            "A Global or Initializes contract fails to mention some objects.",
-         when Global_Wrong                                =>
+         when Global_Wrong                      =>
            "A Global or Initializes contract wrongly mentions some objects.",
-         when Hidden_Unexposed_State                      =>
+         when Hidden_Unexposed_State            =>
            "Constants with variable inputs that are not state constituents.",
-         when Illegal_Update                              =>
+         when Illegal_Update                    =>
            "Illegal write of a global input.",
-         when Impossible_To_Initialize_State              =>
+         when Impossible_To_Initialize_State    =>
            "A state abstraction that is impossible to initialize.",
-         when Ineffective                                 =>
+         when Ineffective                       =>
            "A statement with no effect on subprogram's outputs.",
-         when Initializes_Wrong                           =>
+         when Initializes_Wrong                 =>
            "An object that shall not appear in the Initializes contract.",
-         when Inout_Only_Read                             =>
+         when Inout_Only_Read                   =>
            "An IN OUT parameter or an In_Out global that is not written.",
-         when Missing_Return                              =>
+         when Missing_Return                    =>
            "All execution paths raise exceptions or do not return.",
-         when Non_Volatile_Function_With_Volatile_Effects =>
-           "A volatile function wrongly declared as non-volatile.",
-         when Not_Constant_After_Elaboration              =>
+         when Not_Constant_After_Elaboration    =>
            "Illegal write of an object "
            & "declared as constant after elaboration.",
-         when Potentially_Blocking_In_Protected           =>
+         when Potentially_Blocking_In_Protected =>
            "A protected operation may block.",
-         when Reference_To_Non_CAE_Variable               =>
+         when Reference_To_Non_CAE_Variable     =>
            "An illegal reference to global "
            & "in precondition of a protected operation.",
-         when Refined_State_Wrong                         =>
+         when Refined_State_Wrong               =>
            "Constant with no variable inputs "
            & "as an abstract state's constituent.",
-         when Side_Effects                                =>
-           "A function with side effects.",
-         when Stable                                      =>
+         when Stable                            =>
            "A loop with stable statement.",
-         when Subprogram_Termination                      =>
+         when Subprogram_Termination            =>
            "A subprogram with aspect Always_Terminates may not terminate.",
-         when Uninitialized                               =>
+         when Uninitialized                     =>
            "Flow analysis has detected the use of an uninitialized variable.",
-         when Unused_Global                               =>
+         when Unused_Global                     =>
            "A global object is never used.",
-         when Unused_Initial_Value                        =>
+         when Unused_Initial_Value              =>
            "The initial value of an object is not used.",
-         when Unused_Variable                             =>
+         when Unused_Variable                   =>
            "A parameter or locally declared object is never used.");
 
    function Description (Kind : Misc_Warning_Kind) return String
@@ -1014,8 +1002,54 @@ package body VC_Kinds is
          when Warn_Volatile_Function_Without_Volatile_Effects =>
            "non-volatile function wrongly declared as volatile");
 
-   function Description (Kind : Unsupported_Kind) return String
+   function Description (Kind : Error_Message_Kind) return String
    is (case Kind is
+         when Flow_Classwide_Dependency                                   =>
+           "A class-wide dependency conflicts with an inherited contract.",
+         when Flow_Equality_Global                                        =>
+           "A user-defined equality references a global variable.",
+         when Flow_Expression_Function_Global                             =>
+           "An expression function references an object missing from Global.",
+         when Flow_Function_Output_Global                                 =>
+           "A function without side effects has an output global.",
+         when Flow_Global_Output_Not_Written                              =>
+           "A global output is not written by the subprogram.",
+         when Flow_Global_Proof_In_Not_Read                               =>
+           "A proof input is not read by the subprogram.",
+         when Flow_Overridden_Output                                      =>
+           "An overriding operation does not preserve an inherited output.",
+         when Flow_Overriding_Input                                       =>
+           "An overriding operation introduces an incompatible input.",
+         when Flow_Overriding_Output                                      =>
+           "An overriding operation introduces an incompatible output.",
+         when Flow_Overriding_Proof_In                                    =>
+           "An overriding operation introduces an incompatible proof input.",
+         when Flow_Part_Of_Private_Child                                  =>
+           "An object in a private child requires a Part_Of indicator.",
+         when Flow_Part_Of_Private_Part                                   =>
+           "An object in a private part requires a Part_Of indicator.",
+         when Flow_Post_Class_Global                                      =>
+           "A class-wide postcondition references an unsupported global.",
+         when Flow_Post_Global                                            =>
+           "A postcondition references an object missing from Global.",
+         when Flow_Pre_Class_Global                                       =>
+           "A class-wide precondition references an unsupported global.",
+         when Flow_Pre_Global                                             =>
+           "A precondition references an object missing from Global.",
+         when Flow_Protected_Function_Effective_Reads                     =>
+           "A protected function reads an object with effective reads.",
+         when Flow_Refinement_Missing_Constituent                         =>
+           "A state refinement omits a constituent of the state.",
+         when Flow_Side_Effects_Abandoned                                 =>
+           "Flow analysis cannot complete side effects analysis.",
+         when Flow_Variable_Input                                         =>
+           "An expression requiring constant inputs depends on a variable.",
+         when Flow_Variable_Inputs_Abandoned                              =>
+           "Flow analysis cannot complete variable inputs analysis.",
+         when Flow_Volatile_Global                                        =>
+           "A nonvolatile function references a global with volatile effects.",
+         when Flow_Volatile_State_Global                                  =>
+           "A nonvolatile function references a state with volatile effects.",
          when Lim_Abstract_State_Part_Of_Concurrent_Obj                   =>
            "an abstract state marked as Part_Of a concurrent object",
          when Lim_Access_Attr_With_Ownership_In_Unsupported_Context       =>
@@ -1332,7 +1366,9 @@ package body VC_Kinds is
            & "a non-executable context",
          when Lim_UU_Tagged_Comp                                          =>
            "a component of an unconstrained unchecked union type in a tagged "
-           & "extension");
+           & "extension",
+         when others                                                      =>
+           raise Program_Error);
 
    pragma Annotate (Xcov, Exempt_Off);
 
@@ -1643,10 +1679,10 @@ package body VC_Kinds is
    function Error_Message (Kind : Error_Message_Kind) return String is
    begin
       case Kind is
-         when Err_Comp_Not_Present =>
+         when Err_Comp_Not_Present                 =>
             return "component not present in &";
 
-         when Marking_Error_Kind   =>
+         when Marking_Error_Kind | Flow_Error_Kind =>
             raise Program_Error;
       end case;
    end Error_Message;
@@ -1657,6 +1693,8 @@ package body VC_Kinds is
 
    function Explain_Code (Kind : Error_Message_Kind) return Explain_Code_Kind
    is (case Kind is
+         when Flow_Variable_Input                      =>
+           EC_Variable_Input_In_Expression,
          when Vio_Access_Subprogram_Dispatching        =>
            EC_Access_To_Dispatch_Op,
          when Vio_Access_Subprogram_Volatile_Function  =>
@@ -2612,77 +2650,117 @@ package body VC_Kinds is
              & " target");
    end Kind_Name;
 
+   function Kind_Name (Kind : Flow_Error_Kind) return String
+   is (case Kind is
+         when Flow_Classwide_Dependency               =>
+           "invalid class-wide dependency",
+         when Flow_Equality_Global                    =>
+           "global in primitive equality",
+         when Flow_Expression_Function_Global         =>
+           "missing global in expression function",
+         when Flow_Function_Output_Global             =>
+           "output global in function",
+         when Flow_Global_Output_Not_Written          =>
+           "unwritten output global",
+         when Flow_Global_Proof_In_Not_Read           => "unread proof input",
+         when Flow_Overridden_Output                  =>
+           "missing overriding output",
+         when Flow_Overriding_Input                   =>
+           "invalid overriding input",
+         when Flow_Overriding_Output                  =>
+           "invalid overriding output",
+         when Flow_Overriding_Proof_In                =>
+           "invalid overriding proof input",
+         when Flow_Part_Of_Private_Child              =>
+           "missing Part_Of in private child",
+         when Flow_Part_Of_Private_Part               =>
+           "missing Part_Of in private part",
+         when Flow_Post_Class_Global                  =>
+           "invalid class-wide postcondition global",
+         when Flow_Post_Global                        =>
+           "invalid postcondition global",
+         when Flow_Pre_Class_Global                   =>
+           "invalid class-wide precondition global",
+         when Flow_Pre_Global                         =>
+           "invalid precondition global",
+         when Flow_Protected_Function_Effective_Reads =>
+           "effective reads in protected function",
+         when Flow_Refinement_Missing_Constituent     =>
+           "missing state constituent",
+         when Flow_Side_Effects_Abandoned             =>
+           "side effects analysis abandoned",
+         when Flow_Variable_Input                     =>
+           "variable input in expression",
+         when Flow_Variable_Inputs_Abandoned          =>
+           "variable inputs analysis abandoned",
+         when Flow_Volatile_Global                    =>
+           "volatile global in nonvolatile function",
+         when Flow_Volatile_State_Global              =>
+           "volatile state in nonvolatile function");
+
    function Kind_Name (Kind : Valid_Flow_Tag_Kind) return String
    is (case Kind is
-         when Aliasing                                    =>
+         when Aliasing                          =>
            "aliasing between subprogram parameters",
-         when Call_In_Type_Invariant                      =>
+         when Call_In_Type_Invariant            =>
            "invalid call in type invariant",
-         when Call_To_Current_Task                        =>
+         when Call_To_Current_Task              =>
            "invalid context for call to Current_Task",
-         when Concurrent_Access                           => "race condition",
-         when Critical_Global_Missing                     =>
-           "critically incomplete Global or Initializes contract",
-         when Dead_Code                                   => "dead code",
-         when Default_Initialization_Mismatch             =>
+         when Concurrent_Access                 => "race condition",
+         when Dead_Code                         => "dead code",
+         when Default_Initialization_Mismatch   =>
            "wrong Default_Initial_Condition aspect",
-         when Depends_Missing                             =>
+         when Depends_Missing                   =>
            "input item missing from the dependency clause",
-         when Depends_Missing_Clause                      =>
+         when Depends_Missing_Clause            =>
            "output item missing from the dependency clause",
-         when Depends_Null                                =>
+         when Depends_Null                      =>
            "input item missing from the null dependency clause",
-         when Depends_Wrong                               =>
+         when Depends_Wrong                     =>
            "extra input item in the dependency clause",
-         when Export_Depends_On_Proof_In                  =>
+         when Export_Depends_On_Proof_In        =>
            "subprogram output depends on a Proof_In global",
-         when Ghost_Wrong                                 =>
+         when Ghost_Wrong                       =>
            "non-ghost output of ghost subprogram",
-         when Global_Missing                              =>
+         when Global_Missing                    =>
            "incomplete Global or Initializes contract",
-         when Global_Wrong                                =>
+         when Global_Wrong                      =>
            "an extra item in the Global or Initializes contract",
-         when Hidden_Unexposed_State                      =>
+         when Hidden_Unexposed_State            =>
            "constants with variable inputs that is not a state constituent",
-         when Illegal_Update                              =>
+         when Illegal_Update                    =>
            "illegal write of a global input",
-         when Impossible_To_Initialize_State              =>
+         when Impossible_To_Initialize_State    =>
            "a state abstraction that is impossible to initialize",
-         when Ineffective                                 =>
+         when Ineffective                       =>
            "a statement with no effect on subprogram's outputs",
-         when Initializes_Wrong                           =>
+         when Initializes_Wrong                 =>
            "an extra item in the Initializes contract",
-         when Inout_Only_Read                             =>
+         when Inout_Only_Read                   =>
            "an IN OUT parameter or an In_Out global that is not written",
-         when Missing_Return                              =>
+         when Missing_Return                    =>
            "all execution paths raise exceptions or do not return",
-         when Non_Volatile_Function_With_Volatile_Effects =>
-           "volatile function wrongly declared as non-volatile",
-         when Not_Constant_After_Elaboration              =>
+         when Not_Constant_After_Elaboration    =>
            "illegal write of an object "
            & "declared as constant after elaboration",
-         when Potentially_Blocking_In_Protected           =>
+         when Potentially_Blocking_In_Protected =>
            "protected operation blocks",
-         when Reference_To_Non_CAE_Variable               =>
+         when Reference_To_Non_CAE_Variable     =>
            "illegal reference to a global object "
            & "in precondition of a protected operation",
-         when Refined_State_Wrong                         =>
+         when Refined_State_Wrong               =>
            "constant with no variable inputs "
            & "as an abstract state's constituent",
-         when Side_Effects                                =>
-           "function with side effects",
-         when Stable                                      =>
+         when Stable                            =>
            "loop with stable statement",
-         when Subprogram_Termination                      =>
+         when Subprogram_Termination            =>
            "subprogram with aspect Always_Terminates may not terminate",
-         when Uninitialized                               =>
+         when Uninitialized                     =>
            "use of an uninitialized variable",
-         when Unused_Global                               =>
-           "global object is not used",
-         when Unused_Initial_Value                        =>
+         when Unused_Global                     => "global object is not used",
+         when Unused_Initial_Value              =>
            "initial value of an object is not used",
-         when Unused_Variable                             =>
-           "object is not used");
+         when Unused_Variable                   => "object is not used");
 
    function Kind_Name (Kind : Misc_Warning_Kind) return String
    is (case Kind is
@@ -2881,6 +2959,7 @@ package body VC_Kinds is
    function Message_Tag (Kind : Error_Message_Kind) return String
    is (case Kind is
          when Unsupported_Kind => Unsupported_Tag (Kind),
+         when Flow_Error_Kind  => Error_Message_Kind'Image (Kind),
          when Violation_Kind   => Violation_Tag (Kind),
          when others           => Misc_Error_Tag);
 
@@ -2890,6 +2969,20 @@ package body VC_Kinds is
 
    function SRM_Reference (Kind : Error_Message_Kind) return String
    is (case Kind is
+         when Flow_Equality_Global
+         => "SPARK RM 6.6(1)",
+         when Flow_Classwide_Dependency
+            | Flow_Overridden_Output
+            | Flow_Overriding_Input
+            | Flow_Overriding_Output
+            | Flow_Overriding_Proof_In
+         => "SPARK RM 6.1.6",
+         when Flow_Part_Of_Private_Child
+         => "SPARK RM 7.2.6(3)",
+         when Flow_Part_Of_Private_Part
+         => "SPARK RM 7.2.6(2)",
+         when Flow_Refinement_Missing_Constituent
+         => "SPARK RM 7.2.6(6)",
          when Vio_Access_Constant
          => "SPARK RM 4.1.4(6)",
          when Vio_Access_Expression | Vio_Access_No_Root

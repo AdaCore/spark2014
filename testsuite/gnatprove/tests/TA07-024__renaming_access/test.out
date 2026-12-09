@@ -1,9 +1,10 @@
 renam2.adb:4:24: error: introduce a constant of an anonymous access type for the prefix of the dereference
 renam2.adb:4:24: error: launch "gnatprove --explain=E0007" for more information
 renam2.adb:4:24: error: renamed dereference cannot depend on variable input "X" [E0007]
-renam4.adb:8:29: error: introduce a constant of an anonymous access type for the prefix of the dereference
-renam4.adb:8:29: error: launch "gnatprove --explain=E0007" for more information
-renam4.adb:8:29: error: renamed dereference cannot depend on variable input "X", in instantiation at renam4.adb:11 [E0007]
+renam4.adb:11:04: error: instantiation error at line 8
+renam4.adb:11:04: error: introduce a constant of an anonymous access type for the prefix of the dereference
+renam4.adb:11:04: error: launch "gnatprove --explain=E0007" for more information
+renam4.adb:11:04: error: renamed dereference cannot depend on variable input "X" [E0007]
 renam4.adb:11:24: error: introduce a constant of an anonymous access type for the prefix of the dereference
 renam4.adb:11:24: error: launch "gnatprove --explain=E0007" for more information
 renam4.adb:11:24: error: renamed dereference cannot depend on variable input "X" [E0007]

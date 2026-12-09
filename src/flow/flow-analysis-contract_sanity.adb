@@ -47,7 +47,6 @@ package body Flow.Analysis.Contract_Sanity is
          --  We are looking from the subprogram spec
 
          Globals : Global_Flow_Ids;
-         Unused  : Boolean;
 
       begin
          if Is_Nonlimited_Record_Type (Etype (First_Formal (E))) then
@@ -60,14 +59,13 @@ package body Flow.Analysis.Contract_Sanity is
             if not (Globals.Proof_Ins.Is_Empty
                     and then Globals.Inputs.Is_Empty)
             then
-               Error_Msg_Flow
-                 (E          => E,
-                  Msg        =>
-                    "user-defined equality shall have a Global aspect of null",
-                  SRM_Ref    => "6.6(1)",
-                  N          => E,
-                  Severity   => Severity_Error,
-                  Suppressed => Unused);
+               Error_Msg_N
+                 (Kind => Flow_Equality_Global,
+                  Msg  =>
+                    Create
+                      ("user-defined equality shall have a Global "
+                       & "aspect of null"),
+                  N    => E);
             end if;
          end if;
       end;

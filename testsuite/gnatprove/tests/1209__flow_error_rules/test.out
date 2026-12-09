@@ -1,0 +1,8 @@
+SARIF rule: FLOW_VARIABLE_INPUT
+SARIF message: subtype constraint cannot depend on variable input "X"
+CLI message: subtype constraint cannot depend on variable input "X"
+SARIF explainCode: E0007
+SARIF explainCommand: gnatprove --explain=E0007
+SARIF rule: FLOW_PART_OF_PRIVATE_PART
+SARIF message: indicator Part_Of is required in this context: constant with variable input "A" is declared in the private part of package "P" (SPARK RM 7.2.6(2))
+CLI message: indicator Part_Of is required in this context: constant with variable input "A" is declared in the private part of package "P" (SPARK RM 7.2.6(2))

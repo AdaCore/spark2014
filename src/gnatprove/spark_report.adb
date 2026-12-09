@@ -414,16 +414,13 @@ package body Spark_Report is
             when Concurrent_Access | Potentially_Blocking_In_Protected =>
                return Concurrency;
 
-            when Critical_Global_Missing
-               | Global_Missing
+            when Global_Missing
                | Global_Wrong
                | Export_Depends_On_Proof_In
                | Ghost_Wrong
                | Hidden_Unexposed_State
                | Illegal_Update
-               | Non_Volatile_Function_With_Volatile_Effects
                | Refined_State_Wrong
-               | Side_Effects
                | Unused_Global                                         =>
                return Data_Dep;
 

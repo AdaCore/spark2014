@@ -78,27 +78,23 @@ package body Flow.Analysis.Sanity is
             Sane := False;
 
             for G of Globals.Outputs loop
-               Error_Msg_Flow
-                 (FA       => FA,
-                  Msg      =>
-                    "function with output global & "
-                    & "is not allowed in SPARK",
-                  N        => FA.Spec_Entity,
-                  F1       => G,
-                  Severity => Severity_Error,
-                  Tag      => Side_Effects);
+               Error_Msg_N
+                 (Kind  => Flow_Function_Output_Global,
+                  Msg   =>
+                    "function with output global & is not allowed in SPARK",
+                  N     => FA.Spec_Entity,
+                  Names => [G]);
             end loop;
 
             pragma Annotate (Xcov, Exempt_On, "Debugging code");
             if Gnat2Why_Args.Debug_Mode then
-               Error_Msg_Flow
-                 (FA       => FA,
-                  Msg      =>
+               Error_Msg_N
+                 (Kind  => Flow_Side_Effects_Abandoned,
+                  Msg   =>
                     "flow analysis of & abandoned due to "
                     & "function with side effects",
-                  N        => FA.Spec_Entity,
-                  Severity => Severity_Error,
-                  F1       => Direct_Mapping_Id (FA.Spec_Entity));
+                  N     => FA.Spec_Entity,
+                  Names => [Direct_Mapping_Id (FA.Spec_Entity)]);
             end if;
             pragma Annotate (Xcov, Exempt_Off);
 
@@ -816,14 +812,12 @@ package body Flow.Analysis.Sanity is
                  "use instead a constant initialized to the "
                  & "expression with variable input");
          begin
-            Error_Msg_Flow
-              (FA            => FA,
+            Error_Msg_N
+              (Kind          => Flow_Variable_Input,
                Msg           =>
                  Err_Desc & " cannot depend on variable input &",
-               Explain_Code  => EC_Variable_Input_In_Expression,
                N             => N,
-               Severity      => Severity_Error,
-               F1            => Entire_Variable (F),
+               Names         => [Entire_Variable (F)],
                Continuations => [Create (Continuation)]);
             Sane := False;
          end Emit_Error;
@@ -1496,14 +1490,13 @@ package body Flow.Analysis.Sanity is
       if not Sane then
          pragma Annotate (Xcov, Exempt_On, "Debugging code");
          if Gnat2Why_Args.Debug_Mode then
-            Error_Msg_Flow
-              (FA       => FA,
-               Msg      =>
+            Error_Msg_N
+              (Kind  => Flow_Variable_Inputs_Abandoned,
+               Msg   =>
                  "flow analysis of & abandoned due to"
                  & " expressions with variable inputs",
-               N        => FA.Spec_Entity,
-               Severity => Severity_Error,
-               F1       => Direct_Mapping_Id (FA.Spec_Entity));
+               N     => FA.Spec_Entity,
+               Names => [Direct_Mapping_Id (FA.Spec_Entity)]);
          end if;
          pragma Annotate (Xcov, Exempt_Off);
       end if;
@@ -1902,10 +1895,6 @@ package body Flow.Analysis.Sanity is
 
       procedure Error_Msg (Msg : String; Severity : Msg_Severity; F : Flow_Id)
       is
-         Tag : constant Flow_Tag_Kind :=
-           (if Severity = Severity_Error
-            then Critical_Global_Missing
-            else Global_Missing);
       begin
          Sane := False;
 
@@ -1916,7 +1905,7 @@ package body Flow.Analysis.Sanity is
             Severity => Severity,
             F1       => F,
             F2       => Direct_Mapping_Id (FA.Spec_Entity),
-            Tag      => Tag);
+            Tag      => Global_Missing);
       end Error_Msg;
 
       --  Local variables
@@ -2064,19 +2053,23 @@ package body Flow.Analysis.Sanity is
 
       for Unused of Unused_Outputs loop
          if not Is_Dummy_Abstract_State (Unused, FA.B_Scope) then
-            Error_Msg
-              (Msg      => "global Output & of & not written",
-               Severity => Severity_Error,
-               F        => Unused);
+            Sane := False;
+            Error_Msg_N
+              (Kind  => Flow_Global_Output_Not_Written,
+               Msg   => "global Output & of & not written",
+               N     => Error_Loc,
+               Names => [Unused, Direct_Mapping_Id (FA.Spec_Entity)]);
          end if;
       end loop;
 
       for Unused of Unused_Proof_Ins loop
          if not Is_Dummy_Abstract_State (Unused, FA.B_Scope) then
-            Error_Msg
-              (Msg      => "global Proof_In & of & not read",
-               Severity => Severity_Error,
-               F        => Unused);
+            Sane := False;
+            Error_Msg_N
+              (Kind  => Flow_Global_Proof_In_Not_Read,
+               Msg   => "global Proof_In & of & not read",
+               N     => Error_Loc,
+               Names => [Unused, Direct_Mapping_Id (FA.Spec_Entity)]);
          end if;
       end loop;
    end Check_Generated_Refined_Global;
@@ -2103,19 +2096,16 @@ package body Flow.Analysis.Sanity is
                      if Belongs_To_Concurrent_Type (Var)
                        and then Has_Effective_Reads (Var)
                      then
-                        Error_Msg_Flow
-                          (FA       => FA,
-                           Msg      =>
+                        Error_Msg_N
+                          (Kind  => Flow_Protected_Function_Effective_Reads,
+                           Msg   =>
                              "protected function with effective "
                              & "reads & is not allowed in SPARK",
-                           N        =>
+                           N     =>
                              (if Present (Atr.Error_Location)
                               then Atr.Error_Location
                               else FA.Spec_Entity),
-                           F1       => Var,
-                           Severity => Severity_Error,
-                           Tag      => Side_Effects,
-                           Vertex   => V);
+                           Names => [Var]);
                         --  ??? the Atr.Error_Location should be always present
                         --  (which should be enforced by the graph building
                         --  API); we check it only to be on the safe side.
