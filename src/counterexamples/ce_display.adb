@@ -356,15 +356,11 @@ package body CE_Display is
             File                : constant String :=
               Compute_Filename_Previous (Key (File_C), Is_Previous, LI_Node);
             Pretty_File_Cntexmp : Cntexample_Lines :=
-              (if No_Element /= Pretty_Cntexmp.Find (File)
-               then Element (Pretty_Cntexmp.Find (File))
-               else
-                 Cntexample_Lines'
-                   (VC_Line        => Cntexample_Elt_Lists.Empty_List,
-                    Other_Lines    => Cntexample_Line_Maps.Empty_Map,
-                    Previous_Lines => Previous_Line_Maps.Empty_Map));
+              (if Pretty_Cntexmp.Contains (File)
+               then Pretty_Cntexmp (File)
+               else Cntexample_Lines'(others => <>));
             Lines_Map           : Cntexample_Line_Maps.Map renames
-              Element (File_C).Other_Lines;
+              Remapped_Cntexmp (File_C).Other_Lines;
 
          begin
             for Line_C in Lines_Map.Iterate loop
@@ -449,13 +445,10 @@ package body CE_Display is
    function Get_Cntexmp_One_Liner
      (Cntexmp : Cntexample_File_Maps.Map; VC_Loc : Source_Ptr) return String
    is
-      File         : constant String := File_Name (VC_Loc);
-      Line         : constant Logical_Line_Number :=
-        Get_Logical_Line_Number (VC_Loc);
-      File_Cur     : constant Cntexample_File_Maps.Cursor :=
-        Cntexmp.Find (File);
-      Cntexmp_Line : Cntexample_Elt_Lists.List :=
-        Cntexample_Elt_Lists.Empty_List;
+      File : constant String := File_Name (VC_Loc);
+      Line : constant Logical_Line_Number := Get_Logical_Line_Number (VC_Loc);
+
+      File_Cur : constant Cntexample_File_Maps.Cursor := Cntexmp.Find (File);
 
    begin
       if Cntexample_File_Maps.Has_Element (File_Cur) then
@@ -466,11 +459,11 @@ package body CE_Display is
               Line_Map.Find (Natural (Line));
          begin
             if Cntexample_Line_Maps.Has_Element (Line_Cur) then
-               Cntexmp_Line := Line_Map (Line_Cur);
+               return Get_Cntexmp_Line_Str (Line_Map (Line_Cur));
             end if;
          end;
       end if;
-      return Get_Cntexmp_Line_Str (Cntexmp_Line);
+      return "";
    end Get_Cntexmp_One_Liner;
 
    ------------------------
@@ -1290,7 +1283,7 @@ package body CE_Display is
       procedure Search_Labels
         (S : in out Supp_Lines.Interval_Set;
          L : String_Lists.List;
-         V : Cntexmp_Value_Ptr);
+         V : Cntexmp_Value);
       --  This procedure fills S with new values corresponding to branches that
       --  should not be taken for display of counterexamples.
 
@@ -1497,7 +1490,7 @@ package body CE_Display is
       procedure Search_Labels
         (S : in out Supp_Lines.Interval_Set;
          L : String_Lists.List;
-         V : Cntexmp_Value_Ptr) is
+         V : Cntexmp_Value) is
       begin
          for Elt of L loop
             if Elt'Length > 10
@@ -1539,7 +1532,8 @@ package body CE_Display is
          --  Collect node_ids that remove lines in Suppressed_Lines
          for Lines of Files.Other_Lines loop
             for Elt of Lines loop
-               Search_Labels (Suppressed_Lines, Elt.Labels, Elt.Value);
+               Search_Labels
+                 (Suppressed_Lines, Elt.Labels, Elt.Value.Constant_Reference);
             end loop;
          end loop;
 

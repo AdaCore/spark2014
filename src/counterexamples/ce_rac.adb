@@ -1955,9 +1955,7 @@ package body CE_RAC is
             return No_Value;
          end if;
 
-         Val :=
-           Get_Counterexample_Value
-             (E, Cntexample_Line_Maps.Element (Lines_C));
+         Val := Get_Counterexample_Value (E, Lines.Other_Lines (Lines_C));
 
          if Val.Present then
             Cleanup_Counterexample_Value (Val.Content, E);
@@ -2017,7 +2015,7 @@ package body CE_RAC is
         and then Gnattest_Values.Pos in Gnattest_Values.Values.all'Range
       then
          declare
-            Bindings : constant Entity_Bindings.Map :=
+            Bindings : Entity_Bindings.Map renames
               Gnattest_Values.Values.all (Gnattest_Values.Pos);
          begin
             if not Bindings.Contains (E) then
@@ -2027,7 +2025,7 @@ package body CE_RAC is
                    & Get_Name_String (Chars (E))
                    & """";
             end if;
-            Res := Bindings.Element (E).all;
+            Res := Bindings (E).all;
          end;
          Origin := From_Gnattest;
       elsif Use_Fuzzing then
@@ -3482,8 +3480,7 @@ package body CE_RAC is
                            for Component in Iter_Comp_Values.Iterate loop
                               Res.Array_Values.Include
                                 (Big_Integer_To_Value_Maps.Key (Component),
-                                 Big_Integer_To_Value_Maps.Element
-                                   (Component));
+                                 Iter_Comp_Values (Component));
                            end loop;
                         end;
 
@@ -4367,11 +4364,9 @@ package body CE_RAC is
             Op_Ty        : Type_Kind_Id;
             Discr_Values : out Entity_To_Value_Maps.Map)
          is
-            Discr       : Entity_Id;
-            Elmt        : Elmt_Id;
-            Rec_Value   : Value_Type;
-            Discr_Value : Value_Access;
-            Discr_Cur   : Entity_To_Value_Maps.Cursor;
+            Discr     : Entity_Id;
+            Elmt      : Elmt_Id;
+            Rec_Value : Value_Type;
          begin
             Discr := First_Discriminant (Root_Retysp (Op_Ty));
 
@@ -4390,10 +4385,9 @@ package body CE_RAC is
             else
                Rec_Value := RAC_Expr (Op_Node);
                while Present (Discr) loop
-                  Discr_Cur := Rec_Value.Record_Fields.Find (Discr);
-                  Discr_Value := Entity_To_Value_Maps.Element (Discr_Cur);
                   Discr_Values.Insert
-                    (Discr, new Value_Type'(Discr_Value.all));
+                    (Discr,
+                     new Value_Type'(Rec_Value.Record_Fields (Discr).all));
 
                   Next_Discriminant (Discr);
                end loop;
@@ -5091,7 +5085,7 @@ package body CE_RAC is
                      begin
                         if Low <= K and then K <= High then
                            Res.Array_Values.Insert
-                             (K, Big_Integer_To_Value_Maps.Element (C));
+                             (K, Base_Array.Array_Values (C));
                         end if;
                      end;
                   end loop;
@@ -5402,8 +5396,7 @@ package body CE_RAC is
          for C in RHS.Array_Values.Iterate loop
             declare
                K : constant Big_Integer := Big_Integer_To_Value_Maps.Key (C);
-               E : constant Value_Access :=
-                 Big_Integer_To_Value_Maps.Element (C);
+               E : Value_Access renames RHS.Array_Values (C);
             begin
                if E /= A.Array_Others then
                   A.Array_Values.Include (K, new Value_Type'(Copy (E.all)));

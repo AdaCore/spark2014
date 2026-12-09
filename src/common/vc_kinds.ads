@@ -36,7 +36,8 @@
 --    - GPS plug-in spark2014.py
 
 with Ada.Characters.Handling;
-with Ada.Containers.Doubly_Linked_Lists;
+with Ada.Containers.Indefinite_Doubly_Linked_Lists;
+with Ada.Containers.Indefinite_Holders;
 with Ada.Containers.Indefinite_Ordered_Maps;
 with Ada.Containers.Ordered_Maps;
 with Ada.Strings.Fixed;     use Ada.Strings.Fixed;
@@ -1889,19 +1890,25 @@ package VC_Kinds is
       end case;
    end record;
 
-   type Float_Value_Ptr is not null access constant Float_Value;
+   package Float_Value_Holders is new
+     Ada.Containers.Indefinite_Holders (Float_Value);
+   --  Holders allow us to store an indefinite object as a record component.
+   --  Unlike with access types, the component will be deallocated when the
+   --  enclosing record goes out of scope.
 
    type Cntexmp_Value;
-   type Cntexmp_Value_Ptr is access constant Cntexmp_Value;
+   type Cntexmp_Value_Ptr is not null access constant Cntexmp_Value;
+   --  We need an access type for the mutually recursive data types that
+   --  represent counterexample values.
 
-   package Cntexmp_Value_Array is new
+   package Cntexmp_Value_Maps is new
      Ada.Containers.Indefinite_Ordered_Maps
        (Key_Type     => String, -- Indices can exceed MAX_INT
         Element_Type => Cntexmp_Value_Ptr);
    --  Map of counterexample values.
    --  In the case of counterexample array, the Key_Type represents the index.
 
-   type Cntexmp_Value (T : Cntexmp_Type := Cnt_Invalid) is record
+   type Cntexmp_Value (T : Cntexmp_Type) is record
       case T is
          when Cnt_Integer =>
             I : Unbounded_String;
@@ -1910,7 +1917,7 @@ package VC_Kinds is
             D : Unbounded_String;
 
          when Cnt_Float =>
-            F : Float_Value_Ptr;
+            F : Float_Value_Holders.Holder;
 
          when Cnt_Boolean =>
             Bo : Boolean;
@@ -1919,18 +1926,18 @@ package VC_Kinds is
             B : Unbounded_String;
 
          when Cnt_Record =>
-            Fi : Cntexmp_Value_Array.Map;
+            Fi : Cntexmp_Value_Maps.Map;
 
          when Cnt_Projection =>
             Er : Unbounded_String;
             --  Cnt_projection is an error case anywhere after vc_kinds
 
          when Cnt_Array =>
-            Array_Indices : Cntexmp_Value_Array.Map;
+            Array_Indices : Cntexmp_Value_Maps.Map;
             Array_Others  : Cntexmp_Value_Ptr;
 
          when Cnt_Invalid =>
-            S : Unbounded_String;
+            null;
       end case;
    end record;
    --  Counterexample values
@@ -1938,6 +1945,9 @@ package VC_Kinds is
    --  This record should be changed to take more precise type into account.
    --  For example, floats are actually the concatenation of two numbers "d.n"
    --  This is present in why3 and can be mimicked in SPARK.
+
+   package Cntexmp_Value_Holders is new
+     Ada.Containers.Indefinite_Holders (Cntexmp_Value);
 
    type CNT_Unbounded_String is record
       Str   : Unbounded_String;
@@ -1952,13 +1962,13 @@ package VC_Kinds is
 
    type Cntexample_Kind is (Raw, Pretty_Printed, Json_Format);
 
-   type Cntexample_Elt (K : Cntexample_Kind := Raw) is record
+   type Cntexample_Elt (K : Cntexample_Kind) is record
       Kind : CEE_Kind;
       Name : Unbounded_String;
       case K is
          when Raw =>
             Labels : String_Lists.List;
-            Value  : Cntexmp_Value_Ptr;
+            Value  : Cntexmp_Value_Holders.Holder;
 
          when Pretty_Printed =>
             Val_Str : CNT_Unbounded_String;
@@ -1972,7 +1982,7 @@ package VC_Kinds is
    is (A.Name = B.Name);
 
    package Cntexample_Elt_Lists is new
-     Ada.Containers.Doubly_Linked_Lists
+     Ada.Containers.Indefinite_Doubly_Linked_Lists
        (Element_Type => Cntexample_Elt,
         "="          => Eq_List);
 
