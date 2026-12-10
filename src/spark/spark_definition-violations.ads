@@ -127,7 +127,7 @@ private package SPARK_Definition.Violations is
       Name        : GNATprove_Annotation_Kind := Unknown_Annotation;
       Snd_Name    : String := "";
       Names       : Node_Lists.List := Node_Lists.Empty;
-      Cont_Msg    : Message := No_Message)
+      Cont_Msgs   : Message_Lists.List := [])
    with
      Global => (Output => Violation_Detected, Input => Current_SPARK_Pragma);
    --  Mark node N as an incorrect use of a GNATprove annotation. An error
@@ -136,7 +136,7 @@ private package SPARK_Definition.Violations is
    --  it is a Specific_Annotation_Kind.
    --  From_Aspect and Snd_Name are used to pretty print the annotation as a
    --  pragma/aspect for some messages.
-   --  If Cont_Msg is set, a continuation message is issued.
+   --  Cont_Msgs supplies continuation messages.
    --  If Names is set, use this to replace & in error messages.
 
    procedure Mark_Violation

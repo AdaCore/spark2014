@@ -290,7 +290,7 @@ package body SPARK_Definition.Violations is
       Name        : GNATprove_Annotation_Kind := Unknown_Annotation;
       Snd_Name    : String := "";
       Names       : Node_Lists.List := Node_Lists.Empty;
-      Cont_Msg    : Message := No_Message)
+      Cont_Msgs   : Message_Lists.List := [])
    is
       Error_Msg  : constant String :=
         (if Msg /= ""
@@ -331,8 +331,7 @@ package body SPARK_Definition.Violations is
            (Create (Error_Msg, Names => Names),
             N,
             Tag           => Tag,
-            Continuations =>
-              (if Cont_Msg = No_Message then [] else [Cont_Msg]));
+            Continuations => Cont_Msgs);
       end if;
    end Mark_Incorrect_Use_Of_Annotation;
 
