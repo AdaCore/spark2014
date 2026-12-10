@@ -1,0 +1,13 @@
+eliminated.adb:9:07: info: default initial condition proved (CVC5: 1 VC)
+eliminated.adb:9:07: info: in default value at eliminated.adb:9
+eliminated.ads:3:44: info: data dependencies proved
+eliminated.ads:5:35: info: default initial condition proved (CVC5: 1 VC)
+eliminated.ads:6:13: info: implicit aspect Always_Terminates on "Value" has been proved, subprogram will terminate
+strict.adb:5:64: medium: in default value at strict.adb:9
+strict.adb:5:64: medium: overflow check might fail, cannot prove upper bound for X + 1 [reason for check: result of addition must fit in a 32-bits machine integer]
+strict.adb:9:07: info: default initial condition proved (CVC5: 1 VC)
+strict.adb:9:07: info: in default value at strict.adb:9
+strict.ads:3:44: info: data dependencies proved
+strict.ads:5:35: info: default initial condition proved (CVC5: 1 VC)
+strict.ads:5:45: medium: overflow check might fail, cannot prove upper bound for Value (D) + 1 [reason for check: result of addition must fit in a 32-bits machine integer]
+strict.ads:6:13: info: implicit aspect Always_Terminates on "Value" has been proved, subprogram will terminate

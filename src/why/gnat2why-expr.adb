@@ -3323,7 +3323,12 @@ package body Gnat2Why.Expr is
                   2 =>
                     New_Ignore
                       (Prog =>
-                         Transform_Prog (Expr => Expr, Params => Params)),
+                         Transform_Prog
+                           (Expr   => Expr,
+                            Params =>
+                              (Params
+                               with delta
+                                 Overflow_Mode => Assertion_Overflow))),
                   3 =>
                     New_Located_Assert
                       (Ada_Node => Expr,
@@ -9491,7 +9496,9 @@ package body Gnat2Why.Expr is
 
       Result :=
         Transform_Expr
-          (Expr => Default_Init_Expr, Params => Params, Domain => Domain);
+          (Expr   => Default_Init_Expr,
+           Params => (Params with delta Overflow_Mode => Assertion_Overflow),
+           Domain => Domain);
 
       Ada_Ent_To_Why.Pop_Scope (Symbol_Table);
 
