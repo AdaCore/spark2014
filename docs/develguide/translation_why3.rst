@@ -1645,28 +1645,41 @@ different types have different tags. These constants are used to
 specify the value of the tag of an object when it is known, so that the
 object can be handled more precisely.
 
-The notion of derivation class is represented through an abstract
-``__compatible_tags`` predicate symbol. It is declared in the
+The notion of derivation class is represented through the
+``__compatible_tags`` predicate. It looks up the pair of
+tags in a map declared in the
 ``Compatible_Tags`` module of ``_gnatprove_standard``:
 
 .. code-block:: whyml
 
    module Compatible_Tags
-     (* A predicate to check compatibility between tags:
-        __compatible_tags tag1 tag2 means objects of type T1'Class also
-       have type T2'Class. *)
+      use map.Map
 
-      val predicate __compatible_tags (from_tag : int) (to_tag : int)
+      (* __compatible_tags tag1 tag2 means objects
+         of type T1'Class also have type T2'Class. *)
+
+      type tag_pair = { from_tag : int; to_tag : int }
+      val function compatibility [@model_trace:compatibility] : map tag_pair bool
+      let predicate __compatible_tags (from_tag : int) (to_tag : int) =
+        compatibility[{ from_tag = from_tag; to_tag = to_tag }]
    end
 
-This module also contains axioms which give useful properties of the
-derivation classes (``__compatible_tags`` is reflexive and transitive
-etc.). In addition to this general module, a specific
+The map allows counterexample checking to import and evaluate the relation
+from the prover's model. A dedicated record type for the key avoids the
+polymorphic encoding of tuples, which complicates model interpretation.
+The relation remains axiomatized, allowing for descendants whose tags are
+not known in the current unit.
+
+This module also contains axioms for reflexivity, transitivity,
+and separation of derivation trees. In addition to this general module, a specific
 ``Compatible_Tags`` module is generated for the root of each
 tagged derivation tree. It contains axioms giving the value of the
-``__compatible_tags`` predicate on each specific tag in the derivation
-tree which is visible from the current unit (see
+``__compatible_tags`` predicate on pairs of specific tags in the
+derivation tree which is visible from the current unit (see
 ``Why.Gen.Records.Create_Compatible_Tags_Theory``).
+
+For each known tag, this module also emits a ground reflexivity axiom
+``__compatible_tags tag tag``, including for the root of the derivation tree.
 
 In addition to the attr__tag top-level field, tagged types also have a
 special regular field named rec__ext__ of the abstract __private type.

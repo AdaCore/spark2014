@@ -68,7 +68,7 @@ test_conversions.adb:69:22: info: assertion proved (CVC5: 2 VC)
 test_conversions.adb:73:09: info: data dependencies proved
 test_conversions.adb:77:10: info: in value of subprogram parameter after the call at test_conversions.adb:77
 test_conversions.adb:77:10: info: tag check proved (CVC5: 1 VC)
-test_conversions.adb:77:21: medium: tag check might fail
+test_conversions.adb:77:21: medium: tag check might fail (e.g. when Obj = (Low => 0, High => 0))
 test_conversions.adb:77:25: info: non-aliasing of formal parameters "Low" and "High" proved
 test_conversions.adb:77:31: info: in value of subprogram parameter after the call at test_conversions.adb:77
 test_conversions.adb:77:31: info: tag check proved (CVC5: 1 VC)

@@ -18,12 +18,12 @@ dns_table_pkg.adb:37:14: info: range check proved (CVC5: 2 VC)
 dns_table_pkg.adb:38:13: warning: initialization of an array in FOR loop is handled imprecisely [array-initialization]
 dns_table_pkg.adb:44:16: info: implicit aspect Always_Terminates on "Same" has been proved, subprogram will terminate
 dns_table_pkg.adb:45:62: info: index check proved (CVC5: 2 VC)
-dns_table_pkg.adb:45:70: info: index check proved (CVC5: 2 VC)
+dns_table_pkg.adb:45:70: medium: array index check might fail [reason for check: value must be a valid index into the array]
 dns_table_pkg.adb:47:16: info: implicit aspect Always_Terminates on "Hash" has been proved, subprogram will terminate
-dns_table_pkg.adb:57:16: info: loop invariant initialization proved (CVC5: 3 VC)
 dns_table_pkg.adb:57:16: medium: loop invariant might not be preserved by an arbitrary iteration, cannot prove Val <= (I - 1)*Character'Pos (Character'Last)
-dns_table_pkg.adb:61:24: medium: overflow check might fail, cannot prove upper bound for Val + Character'Pos (DomainName (I)) [reason for check: result of addition must fit in a 32-bits machine integer]
-dns_table_pkg.adb:61:35: info: range check proved (CVC5: 2 VC)
+dns_table_pkg.adb:59:19: medium: loop invariant might fail in first iteration, cannot prove Character'Pos (DomainName (Q)) <= 255 [possible fix: subprogram at line 47 should mention DomainName in a precondition]
+dns_table_pkg.adb:61:24: medium: overflow check might fail, cannot prove lower bound for Val + Character'Pos (DomainName (I)) [reason for check: result of addition must fit in a 32-bits machine integer]
+dns_table_pkg.adb:61:35: medium: range check might fail, cannot prove lower bound for Character'Pos (DomainName (I)) [possible fix: subprogram at line 47 should mention DomainName in a precondition]
 dns_table_pkg.adb:63:22: info: division check proved (CVC5: 1 VC)
 dns_table_pkg.adb:72:10: info: initialization of "Bucket" proved
 dns_table_pkg.adb:73:10: info: initialization of "Lower_DomainName" proved

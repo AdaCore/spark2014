@@ -1,0 +1,15 @@
+feasibility.ads:4:13: info: function contract feasibility proved (CVC5: 1 VC)
+feasibility.ads:6:13: info: function contract feasibility proved (CVC5: 1 VC)
+feasibility.ads:9:13: medium: contract of function might not be feasible
+feasibility.ads:14:24: info: function contract feasibility proved (CVC5: 1 VC)
+feasibility.ads:18:13: info: function contract feasibility proved (CVC5: 1 VC)
+membership.adb:4:22: info: assertion proved (CVC5: 1 VC)
+membership.adb:5:22: info: assertion proved (CVC5: 1 VC)
+membership.adb:10:22: info: assertion proved (CVC5: 1 VC)
+membership.adb:18:22: info: assertion proved (CVC5: 1 VC)
+membership.adb:19:22: info: assertion proved (CVC5: 1 VC)
+membership.adb:25:22: medium: assertion might fail [possible fix: subprogram at membership.ads:6 should mention X in a precondition]
+membership.ads:4:14: warning: subprogram "Check_Classwide" has no effect
+membership.ads:5:14: warning: subprogram "Check_Specific" has no effect
+membership.ads:6:14: warning: subprogram "Check_Unknown" has no effect
+membership.ads:11:14: warning: subprogram "Check_Descendant" has no effect
