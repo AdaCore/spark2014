@@ -739,10 +739,60 @@ package body Why.Gen.Pointers is
          Des_Ty   : constant Entity_Id := Directly_Designated_Type (E);
 
       begin
+         --  The dynamic property of a null pointer requires its designated
+         --  value to be the dummy. For incomplete designated types, relate the
+         --  abstract dummies through open, conversion, and close so wrapper
+         --  conversions preserve this property.
+
+         if As_Axioms then
+            declare
+               Dummy         : constant W_Expr_Id :=
+                 +E_Symb (E, WNE_Dummy_Abstr);
+               Wrapped_Dummy : constant W_Expr_Id :=
+                 +E_Symb (E, WNE_Dummy_Abstr, Relaxed_Init => True);
+               Wrapped       : constant W_Expr_Id :=
+                 Insert_Simple_Conversion
+                   (Domain         => EW_Term,
+                    Expr           =>
+                      New_Call
+                        (Domain => EW_Term,
+                         Name   => E_Symb (E, WNE_Open),
+                         Args   => (1 => Dummy),
+                         Typ    =>
+                           EW_Abstract (Des_Ty, Has_Relaxed_Init (Des_Ty))),
+                    To             =>
+                      EW_Abstract (Des_Ty, Relaxed_Init => True),
+                    Force_No_Slide => True);
+            begin
+               Emit
+                 (Th,
+                  New_Guarded_Axiom
+                    (Name    => NID ("dummy__to_wrapper"),
+                     Binders => (1 .. 0 => <>),
+                     Def     =>
+                       New_Comparison
+                         (Symbol => Why_Eq,
+                          Left   => +Wrapped_Dummy,
+                          Right  =>
+                            New_Call
+                              (Name => To_Local (E_Symb (E, WNE_Close, True)),
+                               Args => (1 => Wrapped),
+                               Typ  => Get_Type (Wrapped_Dummy))),
+                     Dep     =>
+                       New_Axiom_Dep
+                         (Name => E_Symb (E, WNE_Dummy_Abstr, True),
+                          Kind => EW_Axdep_Func)));
+            end;
+         end if;
+
+         --  Converting to a wrapper and back must preserve every value of the
+         --  Why type: of_wrapper (to_wrapper x) = x. Convert the stored
+         --  designated value regardless of whether the pointer is null.
+
          declare
             Def : constant W_Term_Id :=
               Pointer_From_Split_Form
-                (A           =>
+                (A  =>
                    (1 =>
                       Insert_Simple_Conversion
                         (Domain         => EW_Term,
@@ -761,8 +811,7 @@ package body Why.Gen.Pointers is
                     2 =>
                       New_Pointer_Is_Null_Access
                         (E => E, Name => +A_Ident, Local => True)),
-                 Ty          => E,
-                 Force_Dummy => True);
+                 Ty => E);
             --  (value   = of_wrapper a.value,
             --   addr    = a.addr,
             --   is_null = a.is_null)
@@ -811,8 +860,7 @@ package body Why.Gen.Pointers is
                     3 => +True_Term),
                  Ty           => E,
                  Local        => True,
-                 Relaxed_Init => True,
-                 Force_Dummy  => True);
+                 Relaxed_Init => True);
             --  (value       = to_wrapper r.value,
             --   addr        = r.addr,
             --   is_null     = r.is_null,
