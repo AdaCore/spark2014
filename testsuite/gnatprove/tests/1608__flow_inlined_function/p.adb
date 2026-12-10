@@ -4,5 +4,5 @@ package body P with SPARK_Mode is
       return V;
    end Read_V;
 begin
-   W := Read_V;
+   W := Read_V; --  @GLOBAL:CHECK
 end P;
