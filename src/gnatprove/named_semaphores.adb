@@ -26,33 +26,61 @@
 with Interfaces.C; use Interfaces.C;
 
 package body Named_Semaphores is
+   subtype Error_Code is unsigned_long;
 
    function Create_Semaphore_C
-     (Name : char_array; Init : unsigned) return Semaphore
+     (Name : char_array; Init : unsigned; S : out Semaphore) return Error_Code
    with Import, Convention => C, External_Name => "create_semaphore";
 
-   function Open_Semaphore_C (Name : char_array) return Semaphore
+   function Open_Semaphore_C
+     (Name : char_array; S : out Semaphore) return Error_Code
    with Import, Convention => C, External_Name => "open_semaphore";
 
-   procedure Close_Semaphore_C (S : Semaphore)
+   function Close_Semaphore_C (S : Semaphore) return Error_Code
    with Import, Convention => C, External_Name => "close_semaphore";
 
-   procedure Wait_Semaphore_C (S : Semaphore)
+   function Wait_Semaphore_C (S : Semaphore) return Error_Code
    with Import, Convention => C, External_Name => "wait_semaphore";
 
-   procedure Release_Semaphore_C (S : Semaphore)
+   function Release_Semaphore_C (S : Semaphore) return Error_Code
    with Import, Convention => C, External_Name => "release_semaphore";
 
-   procedure Delete_Semaphore_C (Name : char_array)
+   function Delete_Semaphore_C
+     (Name : char_array; Missing_OK : int) return Error_Code
    with Import, Convention => C, External_Name => "delete_semaphore";
+
+   procedure Error_Message_C
+     (Error : Error_Code; Message : out char_array; Size : size_t)
+   with Import, Convention => C, External_Name => "semaphore_error_message";
+
+   procedure Check_Error (Operation : String; Error : Error_Code);
+   --  Raise Semaphore_Error with the native diagnostic if the call failed
+
+   -----------------
+   -- Check_Error --
+   -----------------
+
+   procedure Check_Error (Operation : String; Error : Error_Code) is
+   begin
+      if Error /= 0 then
+         declare
+            Message : char_array (0 .. 1023);
+         begin
+            Error_Message_C (Error, Message, Message'Length);
+            raise Semaphore_Error
+              with
+                "failed to " & Operation & " semaphore: " & To_Ada (Message);
+         end;
+      end if;
+   end Check_Error;
 
    -----------
    -- Close --
    -----------
 
-   procedure Close (S : in out Semaphore) is
+   procedure Close (S : Semaphore) is
    begin
-      Close_Semaphore_C (S);
+      Check_Error ("close", Close_Semaphore_C (S));
    end Close;
 
    ------------
@@ -61,16 +89,18 @@ package body Named_Semaphores is
 
    procedure Create (Name : String; Init : Natural; S : out Semaphore) is
    begin
-      S := Create_Semaphore_C (To_C (Name), unsigned (Init));
+      Check_Error
+        ("create", Create_Semaphore_C (To_C (Name), unsigned (Init), S));
    end Create;
 
    ------------
    -- Delete --
    ------------
 
-   procedure Delete (Name : String) is
+   procedure Delete (Name : String; Missing_OK : Boolean := False) is
    begin
-      Delete_Semaphore_C (To_C (Name));
+      Check_Error
+        ("delete", Delete_Semaphore_C (To_C (Name), Boolean'Pos (Missing_OK)));
    end Delete;
 
    ----------
@@ -79,25 +109,25 @@ package body Named_Semaphores is
 
    procedure Open (Name : String; S : out Semaphore) is
    begin
-      S := Open_Semaphore_C (To_C (Name));
+      Check_Error ("open", Open_Semaphore_C (To_C (Name), S));
    end Open;
 
    -------------
    -- Release --
    -------------
 
-   procedure Release (S : in out Semaphore) is
+   procedure Release (S : Semaphore) is
    begin
-      Release_Semaphore_C (S);
+      Check_Error ("release", Release_Semaphore_C (S));
    end Release;
 
    ----------
    -- Wait --
    ----------
 
-   procedure Wait (S : in out Semaphore) is
+   procedure Wait (S : Semaphore) is
    begin
-      Wait_Semaphore_C (S);
+      Check_Error ("wait for", Wait_Semaphore_C (S));
    end Wait;
 
 end Named_Semaphores;

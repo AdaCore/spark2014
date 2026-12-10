@@ -23,7 +23,7 @@
 --                                                                          --
 ------------------------------------------------------------------------------
 
-with System;
+private with System;
 
 package Named_Semaphores is
 
@@ -57,29 +57,34 @@ package Named_Semaphores is
 
    type Semaphore is limited private;
 
+   Semaphore_Error : exception;
+   --  Each operation raises Semaphore_Error on an operating system failure.
+   --  Exception_Message describes the operation and the error.
+
    procedure Create (Name : String; Init : Natural; S : out Semaphore);
    --  Creates a semaphore with the given name and the initial value Init
    --  in the semaphore namespace. The semaphore can be used directly in the
-   --  same process using Wait, Release or Close, or in it can be opened via
-   --  Open in other processes.
+   --  same process using Wait, Release or Close, or it can be opened via Open
+   --  in other processes.
 
    procedure Open (Name : String; S : out Semaphore);
    --  Open a semaphore that already has been created previously using Create
 
-   procedure Close (S : in out Semaphore);
+   procedure Close (S : Semaphore);
    --  Closes the handle on the semaphore
 
-   procedure Wait (S : in out Semaphore);
+   procedure Wait (S : Semaphore);
    --  Block until the value of the semaphore is larger than 0, then decrease
    --  the value of the semaphore by 1 and return.
 
-   procedure Release (S : in out Semaphore);
+   procedure Release (S : Semaphore);
    --  Increase the value of the semaphore by 1
 
-   procedure Delete (Name : String);
+   procedure Delete (Name : String; Missing_OK : Boolean := False);
    --  Deletes the name of the semaphore from the semaphore namespace. The
-   --  semaphore remains alive until all processes have closed it. This
-   --  procedure is a no-op on Windows.
+   --  semaphore remains alive until all processes have closed it. If
+   --  Missing_OK is True, an absent name counts as success. This procedure
+   --  is a no-op on Windows.
 
 private
 
