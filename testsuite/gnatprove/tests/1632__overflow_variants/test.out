@@ -1,0 +1,7 @@
+eliminated.adb:6:10: info: subprogram variant proved (CVC5: 1 VC)
+eliminated.adb:6:27: info: range check proved (CVC5: 2 VC)
+eliminated.ads:4:06: info: data dependencies proved
+strict.adb:6:10: info: subprogram variant proved (CVC5: 1 VC)
+strict.adb:6:27: info: range check proved (CVC5: 2 VC)
+strict.ads:4:06: info: data dependencies proved
+strict.ads:4:61: medium: overflow check might fail, cannot prove upper bound for (X + 1) (e.g. when X = Natural'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: add precondition (X <= Integer'Last - 1) to subprogram at line 3]
