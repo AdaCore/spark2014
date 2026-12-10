@@ -1,0 +1,1 @@
+!linux SKIP uses LD_PRELOAD to inject a semaphore failure
