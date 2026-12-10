@@ -6225,7 +6225,7 @@ package body Gnat2Why.Subprograms is
 
             Prog :=
               +Insert_Bindings_For_Modifies
-                 (E, +Prog, EW_Prog, Body_Params, Modifies_Old_Map);
+                 (E, +Prog, EW_Prog, Contract_VC_Params, Modifies_Old_Map);
 
             --  Add declarations for the initial value of outputs of E if they
             --  are constrained by the contract.
