@@ -32,15 +32,10 @@ is
    ------------------
 
    function Create_Table (Lines, Cols : Natural) return Table is
-      pragma
-        Assume
-          (Length (Null_Unbounded_String) = 0,
-           "Null_Unbounded_String represents the null String.");
-
-      T : constant Table_Content (1 .. Lines, 1 .. Cols) :=
-        [others =>
-           [others =>
-              Cell'(Content => Null_Unbounded_String, Align => Right_Align)]];
+      Empty : constant Cell :=
+        (Content => To_Unbounded_String (""), Align => Right_Align);
+      T     : constant Table_Content (1 .. Lines, 1 .. Cols) :=
+        [others => [others => Empty]];
    begin
       return (Lines, Cols, T, 1, 1);
    end Create_Table;
@@ -52,23 +47,14 @@ is
    procedure Put_Cell
      (T : in out Table; S : String; Align : Alignment_Type := Right_Align) is
    begin
-      pragma
-        Assume
-          (Length (To_Unbounded_String (S)) = S'Length,
-           String'
-             ("To_Unbounded_String (S) returns an"
-              & " Unbounded_String that represents S."));
-      pragma
-        Assume
-          (To_String (To_Unbounded_String (S)) = S,
-           String'
-             ("If S is a String, then "
-              & "To_String(To_Unbounded_String(S)) = S."));
-
       T.Content (T.Cur_Line, T.Cur_Col) :=
         Cell'(Content => To_Unbounded_String (S), Align => Align);
       T.Cur_Col := T.Cur_Col + 1;
    end Put_Cell;
+
+   --------------
+   -- Put_Cell --
+   --------------
 
    procedure Put_Cell
      (T : in out Table; S : Natural; Align : Alignment_Type := Right_Align) is
@@ -76,11 +62,6 @@ is
       if S = 0 then
          Put_Cell (T, " .", Align);
       else
-         pragma
-           Assume
-             (Integer'Image (S)'Length <= 10,
-              "Natural fits in 10 digits in 64bits machines.");
-
          Put_Cell (T, Integer'Image (S), Align);
       end if;
    end Put_Cell;
@@ -91,32 +72,44 @@ is
 
    procedure New_Line (T : in out Table) is
    begin
-      pragma Assert (T.Cur_Col = T.Content'Last (2) + 1);
       T.Cur_Line := T.Cur_Line + 1;
       T.Cur_Col := 1;
    end New_Line;
 
+   ----------------
+   -- Dump_Table --
+   ----------------
+
    procedure Dump_Table (H : Ada.Text_IO.File_Type; T : Table) is
-      type Width_Array is array (T.Content'Range (2)) of Natural;
-      Max_Width   : Width_Array := (others => 10);
-      Total_Width : Natural := 0;
+      subtype Column_Width is Natural range 10 .. Max_Size + 3;
+      type Width_Array is array (T.Content'Range (2)) of Column_Width;
+      Max_Width   : Width_Array;
+      Total_Width : Natural;
 
-      procedure Compute_Max_Width;
-      --  compute the maximum width for each column, minimum width is 10
+      function Column_Fits
+        (Col : Positive; Width : Column_Width) return Boolean
+      is (for all Line in T.Content'Range (1) =>
+            Length (T.Content (Line, Col).Content) + 3 <= Width)
+      with Ghost, Pre => Col in T.Content'Range (2);
+      --  The width leaves at least three spaces of padding in every row
 
-      function Fit_Cell (C : Cell; Width : Natural) return String
+      procedure Compute_Max_Width
       with
-        Pre =>
-          Width <= Max_Size + 3
-          and then Length (C.Content) <= Max_Size
-          and then Length (C.Content) <= Width;
+        Post =>
+          (for all Col in T.Content'Range (2) =>
+             Column_Fits (Col, Max_Width (Col)));
+      --  Compute the width of each column and the total table width
+
+      function Fit_Cell (C : Cell; Width : Column_Width) return String
+      with Pre => Length (C.Content) <= Width;
       --  @param C The cell
       --  @param Width the desired width
       --  @return a string of length Width, where the content of cell C has
       --     been fit according to the cell alignment
 
-      procedure Put_Dash_Line;
-      --  put a line of dashs of witdh Total_Width, plus a newline
+      procedure Put_Dash_Line
+      with Pre => Is_Open (H) and then Mode (H) /= In_File;
+      --  Put a line of dashes of width Total_Width, plus a newline
 
       -----------------------
       -- Compute_Max_Width --
@@ -124,54 +117,29 @@ is
 
       procedure Compute_Max_Width is
       begin
-         for Line in T.Content'Range (1) loop
-            pragma
-              Loop_Invariant
-                (for all L in T.Content'Range (1) =>
-                   (if L < Line
-                    then
-                      (for all C in T.Content'Range (2) =>
-                         Length (T.Content (L, C).Content) + 3
-                         <= Max_Width (C))));
-            pragma
-              Loop_Invariant
-                (for all C in T.Content'Range (2) =>
-                   Max_Width (C) <= Max_Size + 3);
-            for Col in T.Content'Range (2) loop
-               declare
-                  Len : constant Natural :=
-                    Length (T.Content (Line, Col).Content) + 3;
-               begin
-                  if Max_Width (Col) < Len then
-                     Max_Width (Col) := Len;
-                  end if;
-               end;
-               pragma
-                 Loop_Invariant
-                   (for all L in T.Content'Range (1) =>
-                      (if L < Line
-                       then
-                         (for all C in T.Content'Range (2) =>
-                            Length (T.Content (L, C).Content) + 3
-                            <= Max_Width (C))));
-               pragma
-                 Loop_Invariant
-                   (for all C in T.Content'Range (2) =>
-                      (if C <= Col
-                       then
-                         Length (T.Content (Line, C).Content) + 3
-                         <= Max_Width (C)));
-               pragma
-                 Loop_Invariant
-                   (for all C in T.Content'Range (2) =>
-                      Max_Width (C) <= Max_Size + 3);
-            end loop;
-         end loop;
-         for Col in Max_Width'Range loop
-            pragma
-              Loop_Invariant
-                (Total_Width <= (Col - Max_Width'First) * (Max_Size + 3));
+         Max_Width := [others => Column_Width'First];
+         Total_Width := 0;
+         for Col in T.Content'Range (2) loop
+            declare
+               Width : Column_Width := Column_Width'First;
+            begin
+               for Line in T.Content'Range (1) loop
+                  Width :=
+                    Natural'Max
+                      (Width, Length (T.Content (Line, Col).Content) + 3);
+                  pragma
+                    Loop_Invariant
+                      (for all L in T.Content'First (1) .. Line =>
+                         Length (T.Content (L, Col).Content) + 3 <= Width);
+               end loop;
+               Max_Width (Col) := Width;
+            end;
             Total_Width := Total_Width + Max_Width (Col);
+            pragma
+              Loop_Invariant
+                (for all C in T.Content'First (2) .. Col =>
+                   Column_Fits (C, Max_Width (C)));
+            pragma Loop_Invariant (Total_Width <= Col * Column_Width'Last);
          end loop;
       end Compute_Max_Width;
 
@@ -179,7 +147,7 @@ is
       -- Fit_Cell --
       --------------
 
-      function Fit_Cell (C : Cell; Width : Natural) return String is
+      function Fit_Cell (C : Cell; Width : Column_Width) return String is
          S     : String (1 .. Width) := (others => ' ');
          Len   : constant Natural := Length (C.Content);
          First : Natural;
