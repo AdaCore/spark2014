@@ -7013,7 +7013,8 @@ package body Gnat2Why.Subprograms is
          Prog := Wrap_Decls_For_CC_Guards (Prog);
          Prog := Wrap_Decls_For_EC_Guards (Prog);
          Prog := Wrap_Decls_For_Modifies (Prog);
-         Prog := Insert_Bindings_For_Variants (E, Prog, EW_Prog, Body_Params);
+         Prog :=
+           Insert_Bindings_For_Variants (E, Prog, EW_Prog, Contract_VC_Params);
          Prog := Declare_Termination_Condition (Prog);
 
          Prog :=
