@@ -1590,34 +1590,20 @@ package body Configuration is
    -- Create_Dir_And_Parents --
    ----------------------------
 
-   procedure Create_Dir_And_Parents (Dir : Path_Name.Object) is
+   function Create_Dir_And_Parents (Dir : String) return Boolean is
    begin
-      if Dir.Exists then
-         return;
-      end if;
-      if not Dir.Is_Root_Dir then
-         Create_Dir_And_Parents (Dir.Containing_Directory);
-      end if;
-      Create_Directory_Or_Exit (Dir.String_Value);
-   end Create_Dir_And_Parents;
-
-   ------------------------------
-   -- Create_Directory_Or_Exit --
-   ------------------------------
-
-   procedure Create_Directory_Or_Exit (New_Directory : String) is
-   begin
-      Ada.Directories.Create_Directory (New_Directory);
+      Ada.Directories.Create_Path (Dir);
+      return True;
    exception
-      when others =>
+      when Ada.Directories.Name_Error | Ada.Directories.Use_Error =>
          Ada.Text_IO.Put_Line
            (Ada.Text_IO.Standard_Error,
             "when creating directory "
-            & New_Directory
+            & Dir
             & ": "
             & GNAT.OS_Lib.Errno_Message);
-         GNAT.OS_Lib.OS_Exit (1);
-   end Create_Directory_Or_Exit;
+         return False;
+   end Create_Dir_And_Parents;
 
    -------------------------
    -- Create_File_Or_Exit --
@@ -3460,9 +3446,8 @@ package body Configuration is
                  Ada.Directories.Compose (Target_Dir, Name => File & ".v");
             begin
                --  Copy file
-               Create_Path_Or_Exit (Prover_Obj_Dir);
-               if not Ada.Directories.Exists (Target_Dir) then
-                  Create_Directory_Or_Exit (Target_Dir);
+               if not Create_Dir_And_Parents (Target_Dir) then
+                  Fail ("");
                end if;
                Ada.Directories.Copy_File
                  (Ada.Directories.Compose (Lib_Dir, Name => File & ".v"),

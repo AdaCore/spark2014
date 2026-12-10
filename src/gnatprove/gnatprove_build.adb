@@ -58,8 +58,10 @@ package body Gnatprove_Build is
      (Units : in out Unit_Set; Unit : GPR2.Build.Compilation_Unit.Object);
    --  Add Unit to Units
 
-   procedure Ensure_Object_Directory (View : GPR2.Project.View.Object);
-   --  Create View's object directory before scheduling custom actions
+   function Ensure_Object_Directory
+     (View : GPR2.Project.View.Object) return Boolean;
+   --  Create View's object directory before scheduling custom actions. Return
+   --  False if creation fails.
 
    function To_GPR_Unit_Map
      (Units : Unit_Set) return GPR2.Build.Compilation_Unit.Maps.Map;
@@ -97,11 +99,12 @@ package body Gnatprove_Build is
    -- Ensure_Object_Directory --
    -----------------------------
 
-   procedure Ensure_Object_Directory (View : GPR2.Project.View.Object) is
+   function Ensure_Object_Directory
+     (View : GPR2.Project.View.Object) return Boolean
+   is
+      Dir : constant String := View.Object_Directory.String_Value;
    begin
-      if View.Object_Directory.String_Value /= "" then
-         Ada.Directories.Create_Path (View.Object_Directory.String_Value);
-      end if;
+      return Dir = "" or else Create_Dir_And_Parents (Dir);
    end Ensure_Object_Directory;
 
    ---------------------
@@ -209,13 +212,14 @@ package body Gnatprove_Build is
       procedure Cleanup;
       --  Delete temp files, close semaphore, kill VC server
 
-      procedure Insert_Actions
+      function Insert_Actions
         (Mains             : Unit_Set;
          Selected_Units    : Unit_Set;
          SPARK_Error_Files : in out String_Lists.List;
-         Analyzed_Units    : in out Unit_Set);
+         Analyzed_Units    : in out Unit_Set) return Boolean;
       --  Build the DAG of actions for global gen and analysis. Analyzed_Units
       --  collects the units for which an analysis action was queued.
+      --  Return False if an object directory cannot be created.
 
       Object_Path_File : constant String := Create_Object_Path_File (Tree);
 
@@ -256,11 +260,11 @@ package body Gnatprove_Build is
       -- Insert_Actions --
       --------------------
 
-      procedure Insert_Actions
+      function Insert_Actions
         (Mains             : Unit_Set;
          Selected_Units    : Unit_Set;
          SPARK_Error_Files : in out String_Lists.List;
-         Analyzed_Units    : in out Unit_Set)
+         Analyzed_Units    : in out Unit_Set) return Boolean
       is
          To_Analyze    : Unit_Set;
          To_Global_Gen : Unit_Set;
@@ -363,7 +367,9 @@ package body Gnatprove_Build is
                    or else Tree.Namespace_Root_Projects.Contains (Owning))
                  and then not Owning.Is_Externally_Built
                then
-                  Ensure_Object_Directory (Owning);
+                  if not Ensure_Object_Directory (Owning) then
+                     return False;
+                  end if;
                   declare
                      GG_Act : Global_Gen.Object;
                   begin
@@ -411,7 +417,9 @@ package body Gnatprove_Build is
                    or else Tree.Namespace_Root_Projects.Contains (Owning))
                  and then not Owning.Is_Externally_Built
                then
-                  Ensure_Object_Directory (Owning);
+                  if not Ensure_Object_Directory (Owning) then
+                     return False;
+                  end if;
                   declare
                      Analysis_Act : Analysis.Object;
                      Elt_Set      : Unit_Set;
@@ -442,9 +450,11 @@ package body Gnatprove_Build is
             end;
          end loop;
 
+         return True;
       end Insert_Actions;
 
    begin
+      Success := False;
       Act_Sched.Set_JSON_File
         (Path_Name.Compose
            (Configuration.Artifact_Dir (Tree),
@@ -483,7 +493,9 @@ package body Gnatprove_Build is
             if Prj.Kind in With_Object_Dir_Kind
               and then not Prj.Is_Externally_Built
             then
-               Ensure_Object_Directory (Prj);
+               if not Ensure_Object_Directory (Prj) then
+                  return;
+               end if;
                Write_Why3_Conf_File (Prj.Object_Directory, Lib_Obj_Dir);
             end if;
          end loop;
@@ -532,8 +544,14 @@ package body Gnatprove_Build is
                end loop;
             end loop;
          end if;
-         Insert_Actions
-           (Main_Units, Selected_Units, SPARK_Error_Files, Analyzed_Units);
+         if not Insert_Actions
+                  (Main_Units,
+                   Selected_Units,
+                   SPARK_Error_Files,
+                   Analyzed_Units)
+         then
+            return;
+         end if;
       end;
 
       --  Prepare proof inputs once per object directory, including when all

@@ -255,7 +255,9 @@ begin
          & ": "
          & "could not determine working directory");
    end if;
-   Create_Dir_And_Parents (Artifact_Dir (Tree));
+   if not Create_Dir_And_Parents (Artifact_Dir (Tree).String_Value) then
+      Fail ("");
+   end if;
 
    for Cursor in
      Tree.Iterate
@@ -271,8 +273,11 @@ begin
       declare
          View : constant Project.View.Object := Project.Tree.Element (Cursor);
       begin
-         if View.Kind in With_Object_Dir_Kind then
-            Create_Dir_And_Parents (View.Object_Directory);
+         if View.Kind in With_Object_Dir_Kind
+           and then
+             not Create_Dir_And_Parents (View.Object_Directory.String_Value)
+         then
+            Fail ("");
          end if;
       end;
    end loop;

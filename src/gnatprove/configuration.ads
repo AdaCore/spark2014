@@ -274,13 +274,9 @@ package Configuration is
    Why3_Semaphore : Semaphore;
    --  The semaphore object used to synchronize spawned gnatwhy3 processes
 
-   procedure Create_Directory_Or_Exit (New_Directory : String);
-   --  Wrapper on Ada.Directories.Create_Directory that exits with a message
-   --  instead of propagating an exception in case of error.
-
-   procedure Create_Dir_And_Parents (Dir : Path_Name.Object);
-   --  Create the directory and necessary parent directories. Do nothing if the
-   --  directory already exists. Abort in case of failure.
+   function Create_Dir_And_Parents (Dir : String) return Boolean;
+   --  Ensure that Dir and its parents exist. Report an error and return False
+   --  if the directory cannot be created.
 
    procedure Create_File_Or_Exit
      (File : in out Ada.Text_IO.File_Type;
