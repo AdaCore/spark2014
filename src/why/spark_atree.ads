@@ -37,6 +37,7 @@ use all type Sinfo.Nodes.Node_Kind;
 with Sinfo.Utils;
 with Snames; use Snames;
 with SPARK_Util;
+with SPARK_Util.Subprograms;
 with Types;  use Types;
 with Uintp;  use Uintp;
 with Urealp; use Urealp;
@@ -629,6 +630,18 @@ package SPARK_Atree is
    --  Make the frontend routine to units that only use SPARK wrappers to
    --  access the GNAT AST.
 
+   function Is_Dispatching_Equality (N : Node_Id) return Boolean
+   with
+     Pre =>
+       Nkind (N) = N_Function_Call
+       and then Present (Controlling_Argument (N))
+       and then
+         not SPARK_Util.Subprograms.Is_Tagged_Predefined_Eq
+               (Get_Called_Entity (N));
+   --  Return True for a dispatching call to the user-defined primitive
+   --  equality of a tagged type. Predefined tagged equality is translated
+   --  separately as record equality.
+
    function Is_Iterator_Over_Array (N : Node_Id) return Boolean
    with Pre => Nkind (N) = N_Iterator_Specification;
 
@@ -639,11 +652,6 @@ package SPARK_Atree is
 
    function In_Non_Exec_Context (N : Node_Id) return Boolean
    renames Ghost.In_Non_Exec_Context;
-
-   function Is_Rewritten_Op_Eq (N : Node_Id) return Boolean;
-   --  Return true if N is a function call and its original node is an equality
-   --  operation. This is used to handle specifically dispatching calls to
-   --  primitive equality.
 
    function Is_Root_Prefix_Of_Deep_Choice (N : Node_Id) return Boolean
    renames Sem_Aggr.Is_Root_Prefix_Of_Deep_Choice;
