@@ -283,14 +283,14 @@ package body SPARK_Definition.Violations is
    --------------------------------------
 
    procedure Mark_Incorrect_Use_Of_Annotation
-     (Kind        : Incorrect_Annotation_Kind;
-      N           : Node_Id;
-      Msg         : String := "";
-      From_Aspect : Boolean := False;
-      Name        : GNATprove_Annotation_Kind := Unknown_Annotation;
-      Snd_Name    : String := "";
-      Names       : Node_Lists.List := Node_Lists.Empty;
-      Cont_Msgs   : Message_Lists.List := [])
+     (Kind          : Incorrect_Annotation_Kind;
+      N             : Node_Id;
+      Msg           : String := "";
+      From_Aspect   : Boolean := False;
+      Name          : GNATprove_Annotation_Kind := Unknown_Annotation;
+      Snd_Name      : String := "";
+      Names         : Node_Lists.List := Node_Lists.Empty;
+      Continuations : Message_Lists.List := [])
    is
       Error_Msg  : constant String :=
         (if Msg /= ""
@@ -331,7 +331,7 @@ package body SPARK_Definition.Violations is
            (Create (Error_Msg, Names => Names),
             N,
             Tag           => Tag,
-            Continuations => Cont_Msgs);
+            Continuations => Continuations);
       end if;
    end Mark_Incorrect_Use_Of_Annotation;
 
@@ -340,12 +340,12 @@ package body SPARK_Definition.Violations is
    ----------------------
 
    procedure Mark_Unsupported
-     (Kind      : Unsupported_Kind;
-      N         : Node_Id;
-      Msg       : String := "";
-      Names     : Node_Lists.List := Node_Lists.Empty;
-      Name      : String := "";
-      Cont_Msgs : Message_Lists.List := [])
+     (Kind          : Unsupported_Kind;
+      N             : Node_Id;
+      Msg           : String := "";
+      Names         : Node_Lists.List := Node_Lists.Empty;
+      Name          : String := "";
+      Continuations : Message_Lists.List := [])
    is
       Error_Msg : constant String :=
         (if Msg /= "" then Msg else Unsupported_Message (Kind, Name));
@@ -369,7 +369,7 @@ package body SPARK_Definition.Violations is
            (Kind,
             N,
             Create (Error_Msg & " is not yet supported", Names => Names),
-            Continuations => Cont_Msgs);
+            Continuations => Continuations);
       end if;
    end Mark_Unsupported;
 
@@ -378,11 +378,11 @@ package body SPARK_Definition.Violations is
    --------------------
 
    procedure Mark_Violation
-     (Kind      : Violation_Kind;
-      N         : Node_Id;
-      Msg       : String := "";
-      Names     : Node_Lists.List := Node_Lists.Empty;
-      Cont_Msgs : Message_Lists.List := []) is
+     (Kind          : Violation_Kind;
+      N             : Node_Id;
+      Msg           : String := "";
+      Names         : Node_Lists.List := Node_Lists.Empty;
+      Continuations : Message_Lists.List := []) is
    begin
       --  Flag the violation, so that the current entity is marked
       --  accordingly.
@@ -409,7 +409,7 @@ package body SPARK_Definition.Violations is
          Full_Msg : constant String :=
            (if Msg /= "" then Msg else Violation_Message (Kind))
            & " is not allowed in SPARK";
-         Conts    : Message_Lists.List := Cont_Msgs;
+         Conts    : Message_Lists.List := Continuations;
       begin
          Conts.Append (Mark_Violation_Of_SPARK_Mode);
          Error_Msg_N
@@ -422,7 +422,8 @@ package body SPARK_Definition.Violations is
    end Mark_Violation;
 
    procedure Mark_Violation
-     (N : Node_Id; From : Entity_Id; Cont_Msgs : Message_Lists.List := []) is
+     (N : Node_Id; From : Entity_Id; Continuations : Message_Lists.List := [])
+   is
    begin
       --  Flag the violation, so that the current entity is marked
       --  accordingly.
@@ -442,7 +443,7 @@ package body SPARK_Definition.Violations is
             Root_Cause : constant String := Get_Violation_Root_Cause (From);
             Root_Msg   : constant String :=
               (if Root_Cause = "" then "" else " (due to " & Root_Cause & ")");
-            Conts      : Message_Lists.List := Cont_Msgs;
+            Conts      : Message_Lists.List := Continuations;
          begin
             Conts.Append (Mark_Violation_Of_SPARK_Mode);
             Error_Msg_N

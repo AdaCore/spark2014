@@ -1594,7 +1594,7 @@ package body SPARK_Definition is
             Mark_Violation
               (Vio_Ownership_Duplicate_Aggregate_Value,
                First (Choices),
-               Cont_Msgs =>
+               Continuations =>
                  [Create ("singleton choice required to prevent aliasing")]);
          end if;
 
@@ -1993,9 +1993,10 @@ package body SPARK_Definition is
             for Anc_Id of Inherited loop
                if In_SPARK (Anc_Id) /= First_In_SPARK then
                   Mark_Unsupported
-                    (Kind      => Lim_Multiple_Inheritance_Mixed_SPARK_Mode,
-                     N         => Current_Marked_Entity,
-                     Cont_Msgs =>
+                    (Kind          =>
+                       Lim_Multiple_Inheritance_Mixed_SPARK_Mode,
+                     N             => Current_Marked_Entity,
+                     Continuations =>
                        [Create
                           ("conflicting SPARK_Mode for subprogram &, inherited"
                            & " from & and &",
@@ -2031,9 +2032,9 @@ package body SPARK_Definition is
             --  is implicitly inherited.
 
             Mark_Unsupported
-              (Kind      => Lim_Multiple_Inheritance,
-               N         => Current_Marked_Entity,
-               Cont_Msgs =>
+              (Kind          => Lim_Multiple_Inheritance,
+               N             => Current_Marked_Entity,
+               Continuations =>
                  [Create
                     ("subprogram & is inherited from " & To_String (Msg),
                      Names => Names)]);
@@ -2155,7 +2156,7 @@ package body SPARK_Definition is
          Mark_Violation
            (Vio_Ownership_Borrow_Of_Constant,
             Expr,
-            Cont_Msgs =>
+            Continuations =>
               [Create ("the root object of the borrowed path is a constant")]);
 
       --  In case of a borrow, the path should not traverse an
@@ -2165,7 +2166,7 @@ package body SPARK_Definition is
          Mark_Violation
            (Vio_Ownership_Borrow_Of_Constant,
             Expr,
-            Cont_Msgs =>
+            Continuations =>
               [Create
                  ("the borrowed path is an access-to-constant "
                   & "part of an object")]);
@@ -2179,7 +2180,7 @@ package body SPARK_Definition is
          Mark_Violation
            (Vio_Ownership_Borrow_Of_Constant,
             Expr,
-            Cont_Msgs =>
+            Continuations =>
               [Create
                  ("the borrowed path contains an observing traversal function "
                   & "call")]);
@@ -2191,7 +2192,7 @@ package body SPARK_Definition is
          Mark_Violation
            (Vio_Ownership_Borrow_Of_Constant,
             Expr,
-            Cont_Msgs =>
+            Continuations =>
               [Create
                  ("a qualified expression provides a constant "
                   & "view of an object")]);
@@ -2341,8 +2342,8 @@ package body SPARK_Definition is
          if not Entity_In_SPARK (Eq) then
             Mark_Violation
               (N,
-               From      => Eq,
-               Cont_Msgs =>
+               From          => Eq,
+               Continuations =>
                  [Create
                     (Msg
                      & " implicitly calls the primitive equality of "
@@ -3061,10 +3062,10 @@ package body SPARK_Definition is
                Mark_Violation
                  (Vio_Real_Root,
                   N,
-                  Msg       =>
+                  Msg           =>
                     "real literal argument to fixed-point "
                     & "multiplication or division",
-                  Cont_Msgs =>
+                  Continuations =>
                     [Create
                        ("use qualification to give a fixed-point type "
                         & "to the real literal")]);
@@ -3072,7 +3073,7 @@ package body SPARK_Definition is
                Mark_Violation
                  (Vio_Real_Root,
                   N,
-                  Cont_Msgs =>
+                  Continuations =>
                     [Create
                        ("value is dependent on the compiler and target")]);
             end if;
@@ -3309,7 +3310,7 @@ package body SPARK_Definition is
                   Mark_Violation
                     (Vio_Ownership_Assign_To_Constant,
                      Var,
-                     Cont_Msgs =>
+                     Continuations =>
                        [Create
                           ("the borrowed parameter of a traversal "
                            & "function cannot be modified")]);
@@ -3321,7 +3322,7 @@ package body SPARK_Definition is
                   Mark_Violation
                     (Vio_Ownership_Assign_To_Constant,
                      Var,
-                     Cont_Msgs =>
+                     Continuations =>
                        [Create
                           ("assignment into an access-to-constant part"
                            & " of an object")]);
@@ -3333,7 +3334,7 @@ package body SPARK_Definition is
                   Mark_Violation
                     (Vio_Ownership_Assign_To_Constant,
                      Var,
-                     Cont_Msgs =>
+                     Continuations =>
                        [Create
                           ("a qualified expression provides a constant "
                            & "view of an object")]);
@@ -3544,7 +3545,7 @@ package body SPARK_Definition is
                Mark_Violation
                  (Vio_Iterator_Specification,
                   N,
-                  Cont_Msgs =>
+                  Continuations =>
                     [Create
                        ("consider using the ""Iterable"" aspect instead")]);
             end if;
@@ -4237,7 +4238,7 @@ package body SPARK_Definition is
                            Mark_Unsupported
                              (Lim_Conv_Fixed_Integer,
                               N,
-                              Cont_Msgs =>
+                              Continuations =>
                                 [Create
                                    ("fixed-point with fractional small "
                                     & "leads to imprecise conversion")]);
@@ -5371,7 +5372,7 @@ package body SPARK_Definition is
                               Mark_Unsupported
                                 (Lim_Overlay_With_Package,
                                  E,
-                                 Cont_Msgs =>
+                                 Continuations =>
                                    [Create
                                       ("consider annotating & with Import",
                                        Names => [E])]);
@@ -5390,7 +5391,7 @@ package body SPARK_Definition is
                      Mark_Unsupported
                        (Lim_Overlay_Uninitialized,
                         E,
-                        Cont_Msgs =>
+                        Continuations =>
                           [Create
                              ("consider annotating & with Import",
                               Names => [E])]);
@@ -5497,7 +5498,7 @@ package body SPARK_Definition is
          Mark_Violation
            (Vio_Aggregate_Side_Effects,
             Add_Procedure,
-            Cont_Msgs => [Create ("the procedure has global outputs")]);
+            Continuations => [Create ("the procedure has global outputs")]);
       elsif not Globals.Proof_Ins.Is_Empty or else not Globals.Inputs.Is_Empty
       then
          Mark_Violation (Vio_Aggregate_Globals, Add_Procedure);
@@ -5505,18 +5506,18 @@ package body SPARK_Definition is
          Mark_Violation
            (Vio_Aggregate_Side_Effects,
             Add_Procedure,
-            Cont_Msgs => [Create ("the procedure might not terminate")]);
+            Continuations => [Create ("the procedure might not terminate")]);
       elsif Has_Exceptional_Contract (Add_Procedure) then
          Mark_Violation
            (Vio_Aggregate_Side_Effects,
             Add_Procedure,
-            Cont_Msgs =>
+            Continuations =>
               [Create ("the procedure might propagate exceptions")]);
       elsif Has_Program_Exit (Add_Procedure) then
          Mark_Violation
            (Vio_Aggregate_Side_Effects,
             Add_Procedure,
-            Cont_Msgs =>
+            Continuations =>
               [Create
                  ("the procedure might abruptly exit the whole program")]);
       end if;
@@ -5579,7 +5580,7 @@ package body SPARK_Definition is
             Mark_Unsupported
               (Lim_Null_Aggregate_In_Branching_Array_Aggregate,
                Inner,
-               Cont_Msgs =>
+               Continuations =>
                  [Create
                     ("consider combining associations of enclosing"
                      & " multi-dimensional array aggregate into one")]);
@@ -5867,7 +5868,7 @@ package body SPARK_Definition is
                   Mark_Violation
                     (Vio_At_Attribute_Assert_And_Cut,
                      N,
-                     Cont_Msgs =>
+                     Continuations =>
                        [Create
                           ("pragma Assert_And_Cut hides label & #",
                            Names         => [Label_Entity],
@@ -6138,7 +6139,7 @@ package body SPARK_Definition is
                         Mark_Unsupported
                           (Lim_Unknown_Size,
                            N,
-                           Cont_Msgs =>
+                           Continuations =>
                              (case Nkind (P) is
                                 when N_Slice =>
                                   [Create ("type of slice might have gaps")],
@@ -6184,7 +6185,7 @@ package body SPARK_Definition is
                   Mark_Violation
                     (Vio_Relaxed_Init_Initialized_Prefix,
                      N,
-                     Cont_Msgs =>
+                     Continuations =>
                        [Create
                           ("discriminant of object with relaxed "
                            & "initialization is always initialized")]);
@@ -6272,10 +6273,10 @@ package body SPARK_Definition is
                      Mark_Violation
                        (Vio_Ownership_Snapshot_Aliasing,
                         P,
-                        Msg       =>
+                        Msg           =>
                           Violation_Message
                             (Vio_Ownership_Snapshot_Aliasing, Name => Astring),
-                        Cont_Msgs =>
+                        Continuations =>
                           [Create
                              ("call a deep copy function for "
                               & Pretty_Source_Name (Etype (P))
@@ -6949,8 +6950,8 @@ package body SPARK_Definition is
                   Mark_Violation
                     (Vio_Ownership_Assign_To_Constant,
                      Actual,
-                     Msg       => "constant object as " & Mode,
-                     Cont_Msgs =>
+                     Msg           => "constant object as " & Mode,
+                     Continuations =>
                        [Create
                           ("the borrowed parameter of a traversal "
                            & "function cannot be modified")]);
@@ -6961,8 +6962,8 @@ package body SPARK_Definition is
                   Mark_Violation
                     (Vio_Ownership_Assign_To_Constant,
                      Actual,
-                     Msg       => "constant object as " & Mode,
-                     Cont_Msgs =>
+                     Msg           => "constant object as " & Mode,
+                     Continuations =>
                        [Create
                           ("parameter is an access-to-constant "
                            & "part of an object")]);
@@ -6974,8 +6975,8 @@ package body SPARK_Definition is
                   Mark_Violation
                     (Vio_Ownership_Assign_To_Constant,
                      Actual,
-                     Msg       => "constant object as " & Mode,
-                     Cont_Msgs =>
+                     Msg           => "constant object as " & Mode,
+                     Continuations =>
                        [Create
                           ("a qualified expression provides a constant "
                            & "view of an object")]);
@@ -7274,7 +7275,7 @@ package body SPARK_Definition is
                         & "body to allow calling it from SPARK code")]
                   else []);
             begin
-               Mark_Violation (N, From => E, Cont_Msgs => Cont_Msgs);
+               Mark_Violation (N, From => E, Continuations => Cont_Msgs);
             end;
          else
             --  Entry
@@ -7413,12 +7414,12 @@ package body SPARK_Definition is
                     (N : Node_Id; G_Name : String; Add_Cont : Boolean) is
                   begin
                      Mark_Unsupported
-                       (Kind      =>
+                       (Kind          =>
                           Lim_Program_Exit_Global_Modified_In_Callee,
-                        N         => N,
-                        Names     => [Scop],
-                        Name      => G_Name,
-                        Cont_Msgs =>
+                        N             => N,
+                        Names         => [Scop],
+                        Name          => G_Name,
+                        Continuations =>
                           (if Add_Cont
                            then
                              [Create
@@ -8645,7 +8646,7 @@ package body SPARK_Definition is
                         Mark_Unsupported
                           (Lim_Subp_Variant_Eq,
                            Id,
-                           Cont_Msgs =>
+                           Continuations =>
                              [Create
                                 ("consider introducing another recursive"
                                  & " function and defining ""="" as a "
@@ -8698,7 +8699,7 @@ package body SPARK_Definition is
                         Mark_Violation
                           (Vio_Function_Out_Param,
                            Id,
-                           Cont_Msgs =>
+                           Continuations =>
                              [Create
                                 ("consider using the Side_Effects aspect")]);
 
@@ -8709,7 +8710,7 @@ package body SPARK_Definition is
                            Mark_Violation
                              (Vio_Function_Out_Param,
                               Id,
-                              Cont_Msgs =>
+                              Continuations =>
                                 [Create
                                    ("consider using the Side_Effects "
                                     & "aspect")]);
@@ -8806,10 +8807,10 @@ package body SPARK_Definition is
                            Mark_Violation
                              (Vio_Function_Global_Output,
                               Id,
-                              Msg       =>
+                              Msg           =>
                                 "function & with output global " & G_Name,
-                              Names     => Names,
-                              Cont_Msgs =>
+                              Names         => Names,
+                              Continuations =>
                                 [Create
                                    ("consider using the Side_Effects "
                                     & "aspect")]);
@@ -9113,13 +9114,14 @@ package body SPARK_Definition is
                                        Mark_Violation
                                          (Vio_Program_Exit_Outputs,
                                           Cond,
-                                          Msg       =>
+                                          Msg           =>
                                             "reference to the implicit self "
                                             & "parameter of the protected "
                                             & "operation & in the expression "
                                             & "of its ""Program_Exit"" aspect",
-                                          Names     => [E],
-                                          Cont_Msgs => [Create (Cont_Str)]);
+                                          Names         => [E],
+                                          Continuations =>
+                                            [Create (Cont_Str)]);
 
                                     when Constant_Or_Variable_Kind =>
                                        null;
@@ -9128,12 +9130,13 @@ package body SPARK_Definition is
                                        Mark_Violation
                                          (Vio_Program_Exit_Outputs,
                                           Cond,
-                                          Msg       =>
+                                          Msg           =>
                                             "reference to &, output of &, in "
                                             & "the expression of its "
                                             & """Program_Exit"" aspect",
-                                          Names     => [Ent, E],
-                                          Cont_Msgs => [Create (Cont_Str)]);
+                                          Names         => [Ent, E],
+                                          Continuations =>
+                                            [Create (Cont_Str)]);
                                  end case;
                               end;
                            end if;
@@ -9362,7 +9365,7 @@ package body SPARK_Definition is
                         Mark_Violation
                           (Vio_Modifies_Not_Output,
                            N,
-                           Cont_Msgs =>
+                           Continuations =>
                              [Create
                                 ("self reference of protected operation is "
                                  & "implicit in Modifies contracts")]);
@@ -9371,7 +9374,7 @@ package body SPARK_Definition is
                         Mark_Violation
                           (Vio_Modifies_Not_Output,
                            N,
-                           Cont_Msgs =>
+                           Continuations =>
                              [Create
                                 ("Modifies aspect should mention "
                                  & "overlaid object instead")]);
@@ -9385,7 +9388,7 @@ package body SPARK_Definition is
                         Mark_Violation
                           (Vio_Modifies_Volatile,
                            N,
-                           Cont_Msgs =>
+                           Continuations =>
                              [Create
                                 ("volatile object should be entirely "
                                  & "modified")]);
@@ -9467,7 +9470,7 @@ package body SPARK_Definition is
                         Mark_Violation
                           (Vio_Modifies_Volatile,
                            Prag,
-                           Cont_Msgs =>
+                           Continuations =>
                              [Create
                                 ('"'
                                  & Flow_Id_To_String (F_Id, Pretty => True)
@@ -9571,7 +9574,7 @@ package body SPARK_Definition is
                   Mark_Unsupported
                     (Lim_Exceptional_Cases_Ownership,
                      Formal,
-                     Cont_Msgs =>
+                     Continuations =>
                        [Create
                           ("& should be marked as aliased",
                            Names => [Formal])]);
@@ -10512,7 +10515,7 @@ package body SPARK_Definition is
                      Mark_Violation
                        (Vio_Intrinsic_Operator,
                         Right,
-                        Cont_Msgs =>
+                        Continuations =>
                           [Create
                              ("type of operand should be a subtype of "
                               & """Integer""")]);
@@ -10520,7 +10523,7 @@ package body SPARK_Definition is
                      Mark_Violation
                        (Vio_Intrinsic_Operator,
                         Left,
-                        Cont_Msgs => [Create (Cont)]);
+                        Continuations => [Create (Cont)]);
                   end if;
                elsif Chars (E)
                      not in Name_Op_Add
@@ -10537,7 +10540,7 @@ package body SPARK_Definition is
                      Mark_Violation
                        (Vio_Intrinsic_Operator,
                         Left,
-                        Cont_Msgs => [Create (Cont)]);
+                        Continuations => [Create (Cont)]);
                   end if;
                   if Present (Right)
                     and then Base_Retysp (Etype (Right)) /= Result_Base
@@ -10545,7 +10548,7 @@ package body SPARK_Definition is
                      Mark_Violation
                        (Vio_Intrinsic_Operator,
                         Right,
-                        Cont_Msgs => [Create (Cont)]);
+                        Continuations => [Create (Cont)]);
                   end if;
                end if;
             end;
@@ -10578,7 +10581,7 @@ package body SPARK_Definition is
                      Mark_Violation
                        (Vio_Dispatch_Plain_Pre,
                         Pre,
-                        Cont_Msgs =>
+                        Continuations =>
                           [Create
                              ("use classwide precondition Pre'Class"
                               & " instead of Pre")]);
@@ -10645,8 +10648,8 @@ package body SPARK_Definition is
                      then
                         Mark_Unsupported
                           (Lim_Privacy,
-                           N         => E,
-                           Cont_Msgs =>
+                           N             => E,
+                           Continuations =>
                              [Errout_Wrapper.Create
                                 (Msg   =>
                                    "consider adding a specific precondition to"
@@ -10733,8 +10736,8 @@ package body SPARK_Definition is
                         if Bad then
                            Mark_Unsupported
                              (Lim_Hidden,
-                              N         => E,
-                              Cont_Msgs =>
+                              N             => E,
+                              Continuations =>
                                 [Errout_Wrapper.Create
                                    (Msg   =>
                                       "consider adding a class-wide"
@@ -10963,7 +10966,7 @@ package body SPARK_Definition is
                      Mark_Unsupported
                        (Kind,
                         E,
-                        Msg       =>
+                        Msg           =>
                           (if Bad_Intermediate
                            then
                              "tagged type with primitive subprograms inherited"
@@ -10977,7 +10980,7 @@ package body SPARK_Definition is
                              & (if Is_In_Potentially_Hidden_Private (Full)
                                 then "hidden private extension"
                                 else "private extension outside SPARK")),
-                        Cont_Msgs =>
+                        Continuations =>
                           [Errout_Wrapper.Create
                              (Msg   =>
                                 "consider overriding the following primitive"
@@ -12756,8 +12759,8 @@ package body SPARK_Definition is
                   Mark_Unsupported
                     (Lim_Relaxed_Init_Variant_Part,
                      E,
-                     Names     => [Base_Type (E)],
-                     Cont_Msgs =>
+                     Names         => [Base_Type (E)],
+                     Continuations =>
                        [Create
                           ("consider annotating & with Relaxed_Initialization",
                            Names => [Base_Type (E)])]);
@@ -12774,7 +12777,7 @@ package body SPARK_Definition is
                   Mark_Unsupported
                     (Lim_Hidden_Private_Relaxed_Init,
                      E,
-                     Cont_Msgs =>
+                     Continuations =>
                        [Create
                           ("consider annotating it with "
                            & "Relaxed_Initialization")]);
@@ -13170,7 +13173,7 @@ package body SPARK_Definition is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Hide_Info_Private_Ownership,
                   E,
-                  Cont_Msgs =>
+                  Continuations =>
                     [Create
                        ("consider annotating it with a "
                         & Annot_To_String
@@ -13189,7 +13192,7 @@ package body SPARK_Definition is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Hide_Info_Private_Eq,
                   E,
-                  Cont_Msgs =>
+                  Continuations =>
                     [Create
                        ("consider annotating it with a "
                         & Annot_To_String
@@ -13422,7 +13425,7 @@ package body SPARK_Definition is
                Mark_Unsupported
                  (Lim_Generic_In_Type_Inv,
                   E,
-                  Cont_Msgs =>
+                  Continuations =>
                     [Create
                        ("package & declares a type with an invariant",
                         Names => [Scop])]);
@@ -13444,7 +13447,7 @@ package body SPARK_Definition is
                   Mark_Unsupported
                     (Lim_Generic_In_Hidden_Private,
                      E,
-                     Cont_Msgs =>
+                     Continuations =>
                        [Create
                           ("the private part of package & is hidden for proof",
                            Names => [Scop])]);
@@ -13943,7 +13946,7 @@ package body SPARK_Definition is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Hide_Info_Private_Child,
                      N,
-                     Cont_Msgs =>
+                     Continuations =>
                        [Create
                           ("annotate the private part of & with the "
                            & Annot_To_String (Name => Hide_Info),
@@ -15603,9 +15606,9 @@ package body SPARK_Definition is
    begin
       Mark_Unsupported
         (Lim_Limited_Type_From_Limited_With,
-         N         => Marked_Entity,
-         Names     => [Limited_View, Limited_View],
-         Cont_Msgs =>
+         N             => Marked_Entity,
+         Names         => [Limited_View, Limited_View],
+         Continuations =>
            [Create ("consider restructuring code to avoid ""limited with""")]);
    end Reject_Incomplete_Type_From_Limited_With;
 

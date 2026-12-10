@@ -869,8 +869,8 @@ package body SPARK_Definition.Annotate is
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Container_Aggregates_Add,
                            Ent,
-                           Snd_Name  => Snd_Name,
-                           Cont_Msgs =>
+                           Snd_Name      => Snd_Name,
+                           Continuations =>
                              [Create ("procedure Add_Unnamed is expected")]);
                         return;
                      else
@@ -891,8 +891,8 @@ package body SPARK_Definition.Annotate is
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Container_Aggregates_Add,
                            Ent,
-                           Snd_Name  => Snd_Name,
-                           Cont_Msgs =>
+                           Snd_Name      => Snd_Name,
+                           Continuations =>
                              [Create ("procedure Add_Named is expected")]);
                         return;
                      else
@@ -916,7 +916,7 @@ package body SPARK_Definition.Annotate is
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Container_Aggregates_Add,
                            Ent,
-                           Cont_Msgs =>
+                           Continuations =>
                              [Create
                                 ("procedure Add_Named or Add_Unnamed is "
                                  & "expected")]);
@@ -1035,8 +1035,8 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Subp_Parameter_Number,
                      Ent,
-                     Name      => Prag_Name,
-                     Cont_Msgs => [Create ("expected no parameters")]);
+                     Name          => Prag_Name,
+                     Continuations => [Create ("expected no parameters")]);
                   return;
                end if;
 
@@ -1056,9 +1056,9 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Duplicated_Annotated_Entity,
                         Ent,
-                        Name      => Prag_Name,
-                        Snd_Name  => Snd_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Snd_Name      => Snd_Name,
+                        Continuations =>
                           [Create
                              ("& # also returns element type &",
                               Names         =>
@@ -1076,16 +1076,16 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Subp_Parameter_Number,
                      Ent,
-                     Name      => Prag_Name,
-                     Cont_Msgs => [Create ("expected no parameters")]);
+                     Name          => Prag_Name,
+                     Continuations => [Create ("expected no parameters")]);
                   return;
 
                elsif not Is_Signed_Or_Big_Integer_Type (Etype (Ent)) then
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Function_Return_Type,
                      Ent,
-                     Name      => Prag_Name,
-                     Cont_Msgs =>
+                     Name          => Prag_Name,
+                     Continuations =>
                        [Create
                           ("expected a signed integer type or a subtype of "
                            & "Big_Integer")]);
@@ -1108,9 +1108,9 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Duplicated_Annotated_Entity,
                         Ent,
-                        Name      => Prag_Name,
-                        Snd_Name  => Snd_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Snd_Name      => Snd_Name,
+                        Continuations =>
                           [Create
                              ("& # returns the same position type &",
                               Names         =>
@@ -1128,16 +1128,16 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Subp_Parameter_Number,
                      Ent,
-                     Name      => Prag_Name,
-                     Cont_Msgs => [Create ("expected 2 parameters")]);
+                     Name          => Prag_Name,
+                     Continuations => [Create ("expected 2 parameters")]);
                   return;
 
                elsif not Is_Standard_Boolean_Type (Etype (Ent)) then
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Function_Return_Type,
                      Ent,
-                     Name      => Prag_Name,
-                     Cont_Msgs => [Create ("expected a boolean")]);
+                     Name          => Prag_Name,
+                     Continuations => [Create ("expected a boolean")]);
                   return;
 
                elsif Etype (First_Formal (Ent))
@@ -1146,7 +1146,7 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Subp_Parameter_Type,
                      Ent,
-                     Cont_Msgs =>
+                     Continuations =>
                        [Create
                           ("parameters of equivalence relations shall "
                            & "have the same type")]);
@@ -1171,9 +1171,9 @@ package body SPARK_Definition.Annotate is
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Duplicated_Annotated_Entity,
                            Ent,
-                           Name      => Prag_Name,
-                           Snd_Name  => Snd_Name,
-                           Cont_Msgs =>
+                           Name          => Prag_Name,
+                           Snd_Name      => Snd_Name,
+                           Continuations =>
                              [Create
                                 ("& # has the same element type &",
                                  Names         =>
@@ -1200,9 +1200,9 @@ package body SPARK_Definition.Annotate is
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Duplicated_Annotated_Entity,
                            Ent,
-                           Name      => Prag_Name,
-                           Snd_Name  => Snd_Name,
-                           Cont_Msgs =>
+                           Name          => Prag_Name,
+                           Snd_Name      => Snd_Name,
+                           Continuations =>
                              [Create
                                 ("& # has the same key type &",
                                  Names         =>
@@ -1223,8 +1223,8 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Function_Return_Type,
                      Ent,
-                     Name      => Prag_Name,
-                     Cont_Msgs =>
+                     Name          => Prag_Name,
+                     Continuations =>
                        [Create
                           ("expected a signed integer type or a subtype of "
                            & "Big_Integer")]);
@@ -1252,9 +1252,9 @@ package body SPARK_Definition.Annotate is
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Duplicated_Annotated_Entity,
                            Ent,
-                           Name      => Prag_Name,
-                           Snd_Name  => Snd_Name,
-                           Cont_Msgs =>
+                           Name          => Prag_Name,
+                           Snd_Name      => Snd_Name,
+                           Continuations =>
                              [Create
                                 ("& # is declared in the same scope",
                                  Names         => [Element (Position)],
@@ -1281,8 +1281,8 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Subp_Parameter_Type,
                         Ent,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              ("type of parameter & shall have the "
                               & Annot_To_String (Name => Prag_Name),
@@ -1294,8 +1294,8 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Entity_Placement,
                         Ent,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              ("& shall be declared in the same list of "
                               & "declarations as the partial view of &",
@@ -1313,25 +1313,26 @@ package body SPARK_Definition.Annotate is
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Subp_Parameter_Number,
                            Ent,
-                           Name      => Prag_Name,
-                           Cont_Msgs => [Create ("expected no parameters")]);
+                           Name          => Prag_Name,
+                           Continuations =>
+                             [Create ("expected no parameters")]);
                         return;
 
                      elsif Number_Formals (Ent) /= 1 then
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Subp_Parameter_Number,
                            Ent,
-                           Name      => Prag_Name,
-                           Cont_Msgs => [Create ("expected 1 parameter")]);
+                           Name          => Prag_Name,
+                           Continuations => [Create ("expected 1 parameter")]);
                         return;
 
                      elsif Present (Annot.Capacity) then
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Duplicated_Annotated_Entity,
                            Ent,
-                           Name      => Prag_Name,
-                           Snd_Name  => Snd_Name,
-                           Cont_Msgs =>
+                           Name          => Prag_Name,
+                           Snd_Name      => Snd_Name,
+                           Continuations =>
                              [Create
                                 ("& # has the same container type &",
                                  Names         => [Annot.Capacity, Cont_Ty],
@@ -1352,8 +1353,8 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Subp_Parameter_Number,
                      Ent,
-                     Name      => Prag_Name,
-                     Cont_Msgs =>
+                     Name          => Prag_Name,
+                     Continuations =>
                        [Create ("at least one parameter expected")]);
                   return;
                end if;
@@ -1376,8 +1377,8 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Subp_Parameter_Type,
                      Ent,
-                     Name      => Prag_Name,
-                     Cont_Msgs =>
+                     Name          => Prag_Name,
+                     Continuations =>
                        [Create
                           ("type of parameter & shall have the "
                            & Annot_To_String (Name => Prag_Name),
@@ -1389,8 +1390,8 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Entity_Placement,
                      Ent,
-                     Name      => Prag_Name,
-                     Cont_Msgs =>
+                     Name          => Prag_Name,
+                     Continuations =>
                        [Create
                           ("& shall be declared in the same list of "
                            & "declarations as the partial view of &",
@@ -1415,8 +1416,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Number,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create ("expected 2 parameters")]);
                               return;
 
@@ -1424,9 +1425,9 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Duplicated_Annotated_Entity,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Snd_Name  => Snd_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Snd_Name      => Snd_Name,
+                                 Continuations =>
                                    [Create
                                       ("& # has the same container type &",
                                        Names         =>
@@ -1440,8 +1441,9 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Function_Return_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs => [Create ("expected a boolean")]);
+                                 Name          => Prag_Name,
+                                 Continuations =>
+                                   [Create ("expected a boolean")]);
                               return;
 
                            elsif Etype (Next_Formal (First_Formal (Ent)))
@@ -1450,8 +1452,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("parameter & shall have element type &",
                                        Names =>
@@ -1468,8 +1470,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Number,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create ("expected 1 parameter")]);
                               return;
 
@@ -1477,9 +1479,9 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Duplicated_Annotated_Entity,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Snd_Name  => Snd_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Snd_Name      => Snd_Name,
+                                 Continuations =>
                                    [Create
                                       ("& # has the same container type &",
                                        Names         =>
@@ -1494,8 +1496,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Function_Return_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("expected a signed integer type or a "
                                        & "subtype of Big_Integer")]);
@@ -1524,8 +1526,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Number,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create ("expected 2 parameters")]);
                               return;
 
@@ -1533,9 +1535,9 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Duplicated_Annotated_Entity,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Snd_Name  => Snd_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Snd_Name      => Snd_Name,
+                                 Continuations =>
                                    [Create
                                       ("& # has the same container type &",
                                        Names         =>
@@ -1549,8 +1551,9 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Function_Return_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs => [Create ("expected a boolean")]);
+                                 Name          => Prag_Name,
+                                 Continuations =>
+                                   [Create ("expected a boolean")]);
                               return;
 
                            elsif Etype (Next_Formal (First_Formal (Ent)))
@@ -1559,8 +1562,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("parameter & shall have key type &",
                                        Names =>
@@ -1578,8 +1581,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Number,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create ("expected 2 parameters")]);
                               return;
 
@@ -1587,9 +1590,9 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Duplicated_Annotated_Entity,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Snd_Name  => Snd_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Snd_Name      => Snd_Name,
+                                 Continuations =>
                                    [Create
                                       ("& # has the same container type &",
                                        Names         =>
@@ -1602,8 +1605,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Function_Return_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("expected element type &",
                                        Names => [Annot.Element_Type])]);
@@ -1615,8 +1618,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("parameter & shall have key type &",
                                        Names =>
@@ -1634,8 +1637,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Number,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create ("expected 1 parameter")]);
                               return;
 
@@ -1643,9 +1646,9 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Duplicated_Annotated_Entity,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Snd_Name  => Snd_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Snd_Name      => Snd_Name,
+                                 Continuations =>
                                    [Create
                                       ("& # has the same container type &",
                                        Names         =>
@@ -1660,8 +1663,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Function_Return_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("expected a signed integer type or a "
                                        & "subtype of Big_Integer")]);
@@ -1696,8 +1699,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Number,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create ("expected 2 parameters")]);
                               return;
 
@@ -1705,9 +1708,9 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Duplicated_Annotated_Entity,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Snd_Name  => Snd_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Snd_Name      => Snd_Name,
+                                 Continuations =>
                                    [Create
                                       ("& # has the same container type &",
                                        Names         =>
@@ -1720,8 +1723,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Function_Return_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("expected element type &",
                                        Names => [Annot.Element_Type])]);
@@ -1736,8 +1739,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("parameter & shall have index type &",
                                        Names =>
@@ -1753,8 +1756,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("parameter & shall be a signed integer "
                                        & "type or a subtype of Big_Integer",
@@ -1775,8 +1778,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Number,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create ("expected 1 parameter")]);
                               return;
 
@@ -1784,9 +1787,9 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Duplicated_Annotated_Entity,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Snd_Name  => Snd_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Snd_Name      => Snd_Name,
+                                 Continuations =>
                                    [Create
                                       ("& # has the same container type &",
                                        Names         => [Annot.Last, Cont_Ty],
@@ -1800,8 +1803,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Function_Return_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("expected a subtype of &",
                                        Names => [Annot.Index_Type])]);
@@ -1813,8 +1816,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Function_Return_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("expected a signed integer type or a "
                                        & "subtype of Big_Integer")]);
@@ -1847,8 +1850,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Subp_Parameter_Number,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create ("expected 1 parameter")]);
                               return;
 
@@ -1857,8 +1860,8 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Function_Return_Type,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Continuations =>
                                    [Create
                                       ("return type of & shall have the "
                                        & Annot_To_String (Name => Prag_Name),
@@ -1869,9 +1872,9 @@ package body SPARK_Definition.Annotate is
                               Mark_Incorrect_Use_Of_Annotation
                                 (Annot_Duplicated_Annotated_Entity,
                                  Ent,
-                                 Name      => Prag_Name,
-                                 Snd_Name  => Snd_Name,
-                                 Cont_Msgs =>
+                                 Name          => Prag_Name,
+                                 Snd_Name      => Snd_Name,
+                                 Continuations =>
                                    [Create
                                       ("& # has the same container type &",
                                        Names         => [Annot.Model, Cont_Ty],
@@ -1925,7 +1928,7 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Bad_Entity,
                Ent,
-               Cont_Msgs => [Create ("expected a type or a function")]);
+               Continuations => [Create ("expected a type or a function")]);
          end if;
       end;
    end Check_Aggregate_Annotation;
@@ -1969,9 +1972,9 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Bad_Entity,
                Arg,
-               Name        => Prag_Name,
-               From_Aspect => From_Aspect_Specification (Prag),
-               Cont_Msgs   =>
+               Name          => Prag_Name,
+               From_Aspect   => From_Aspect_Specification (Prag),
+               Continuations =>
                  [Create
                     ("expected a subprogram, a type, a constant, or a "
                      & "package")]);
@@ -2109,11 +2112,11 @@ package body SPARK_Definition.Annotate is
       end if;
       if not Ok then
          Mark_Incorrect_Use_Of_Annotation
-           (Kind        => Annot_Placement,
-            N           => Prag,
-            From_Aspect => From_Asp,
-            Name        => Prag_Name,
-            Cont_Msgs   =>
+           (Kind          => Annot_Placement,
+            N             => Prag,
+            From_Aspect   => From_Asp,
+            Name          => Prag_Name,
+            Continuations =>
               [Create
                  (Annot_To_String
                     (Format => Aspect_Or_Pragma (From_Asp), Name => Prag_Name)
@@ -2218,8 +2221,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Parameter_Number,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs => [Create ("expected 1 parameter")]);
+               Name          => Prag_Name,
+               Continuations => [Create ("expected 1 parameter")]);
          elsif not Is_Ghost_Entity (E) then
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Shall_Be_Ghost, E, Name => Prag_Name);
@@ -2266,9 +2269,9 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Bad_Entity,
                E,
-               Name        => Prag_Name,
-               From_Aspect => From_Aspect,
-               Cont_Msgs   =>
+               Name          => Prag_Name,
+               From_Aspect   => From_Aspect,
+               Continuations =>
                  [Create
                     ("function with "
                      & Annot_To_String (Name => Prag_Name)
@@ -2291,9 +2294,9 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Bad_Entity,
                      E,
-                     Name        => Prag_Name,
-                     From_Aspect => From_Aspect,
-                     Cont_Msgs   =>
+                     Name          => Prag_Name,
+                     From_Aspect   => From_Aspect,
+                     Continuations =>
                        [Create
                           ("function with "
                            & Annot_To_String (Name => Prag_Name)
@@ -2321,8 +2324,8 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            Name      => Prag_Name,
-            Cont_Msgs => [Create ("expected a function")]);
+            Name          => Prag_Name,
+            Continuations => [Create ("expected a function")]);
          return;
       else
          Check_At_End_Borrow_Entity (E, Ok);
@@ -2590,9 +2593,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            From_Aspect => From_Aspect,
-            Name        => Prag_Name,
-            Cont_Msgs   => [Create ("expected a procedure")]);
+            From_Aspect   => From_Aspect,
+            Name          => Prag_Name,
+            Continuations => [Create ("expected a procedure")]);
          return;
       elsif not Is_Ghost_Entity (E) then
          Mark_Incorrect_Use_Of_Annotation
@@ -2602,31 +2605,32 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Subp_Shall_Be_Pure,
             E,
-            Name      => Prag_Name,
-            Cont_Msgs => [Create ("& cannot return normally", Names => [E])]);
+            Name          => Prag_Name,
+            Continuations =>
+              [Create ("& cannot return normally", Names => [E])]);
          return;
       elsif Has_Exceptional_Contract (E) then
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Subp_Shall_Be_Pure,
             E,
-            Name      => Prag_Name,
-            Cont_Msgs =>
+            Name          => Prag_Name,
+            Continuations =>
               [Create ("& might propagate exceptions", Names => [E])]);
          return;
       elsif Has_Program_Exit (E) then
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Subp_Shall_Be_Pure,
             E,
-            Name      => Prag_Name,
-            Cont_Msgs =>
+            Name          => Prag_Name,
+            Continuations =>
               [Create ("& might exit the program abruptly", Names => [E])]);
          return;
       elsif Mutable_In_Params_Annotations.Contains (E) then
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Subp_Shall_Be_Pure,
             E,
-            Name      => Prag_Name,
-            Cont_Msgs =>
+            Name          => Prag_Name,
+            Continuations =>
               [Create ("& might mutate its ""in"" parameters", Names => [E])]);
          return;
       end if;
@@ -2654,8 +2658,8 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Subp_Shall_Be_Pure,
                      Formal,
-                     Name      => Prag_Name,
-                     Cont_Msgs =>
+                     Name          => Prag_Name,
+                     Continuations =>
                        [Create ("& has " & Param_String, Names => [E])]);
                   return;
                end;
@@ -2681,8 +2685,9 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Shall_Be_Pure,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs => [Create ("& has global outputs", Names => [E])]);
+               Name          => Prag_Name,
+               Continuations =>
+                 [Create ("& has global outputs", Names => [E])]);
             return;
          end if;
       end;
@@ -2709,8 +2714,8 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Entity_Placement,
                   E,
-                  Name      => Prag_Name,
-                  Cont_Msgs =>
+                  Name          => Prag_Name,
+                  Continuations =>
                     [Create
                        ("& shall be declared directly after a function",
                         Names => [E])]);
@@ -2754,8 +2759,8 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Entity_Placement,
                         E,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              ("& shall not be declared after a function with "
                               & "side-effects",
@@ -2770,8 +2775,8 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Entity_Placement,
                         E,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              ("& shall not be declared after a volatile "
                               & "function",
@@ -2812,8 +2817,8 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Entity_Placement,
                         E,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              ("& shall be declared directly after a function",
                               Names => [E])]);
@@ -2827,8 +2832,8 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Entity_Placement,
                   E,
-                  Name      => Prag_Name,
-                  Cont_Msgs =>
+                  Name          => Prag_Name,
+                  Continuations =>
                     [Create
                        ("& shall be declared directly after a function",
                         Names => [E])]);
@@ -2871,16 +2876,17 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            Name        => Prag_Name,
-            From_Aspect => From_Aspect,
-            Cont_Msgs   => [Create ("expected an access-to-subprogram type")]);
+            Name          => Prag_Name,
+            From_Aspect   => From_Aspect,
+            Continuations =>
+              [Create ("expected an access-to-subprogram type")]);
          return;
       elsif not Is_Library_Level_Entity (E) then
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Entity_Placement,
             Arg3_Exp,
-            Name      => Prag_Name,
-            Cont_Msgs =>
+            Name          => Prag_Name,
+            Continuations =>
               [Create
                  ("access-to-subprogram type "
                   & Annot_To_String (Name => Prag_Name)
@@ -2964,10 +2970,10 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Bad_Entity,
                   Prag,
-                  From_Aspect => From_Aspect,
-                  Name        => Annot,
-                  Snd_Name    => Package_Body_Name,
-                  Cont_Msgs   => [Create ("expected a package body")]);
+                  From_Aspect   => From_Aspect,
+                  Name          => Annot,
+                  Snd_Name      => Package_Body_Name,
+                  Continuations => [Create ("expected a package body")]);
                return;
             end if;
             Ent := Unique_Entity (Ent);
@@ -2979,10 +2985,10 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Argument_Number,
                Prag,
-               Name        => Annot,
-               Snd_Name    => Package_Body_Name,
-               From_Aspect => From_Aspect,
-               Cont_Msgs   => [Create ("expected 3 arguments")]);
+               Name          => Annot,
+               Snd_Name      => Package_Body_Name,
+               From_Aspect   => From_Aspect,
+               Continuations => [Create ("expected 3 arguments")]);
             return;
 
          --  Check that the pragma is located at the beginning of Ent's
@@ -3026,10 +3032,10 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Placement,
                Prag,
-               Name        => Annot,
-               Snd_Name    => Package_Body_Name,
-               From_Aspect => From_Aspect,
-               Cont_Msgs   =>
+               Name          => Annot,
+               Snd_Name      => Package_Body_Name,
+               From_Aspect   => From_Aspect,
+               Continuations =>
                  [Create
                     (Annot_To_String
                        (Name     => Annot,
@@ -3043,8 +3049,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Wrong_Third_Parameter,
                Prag,
-               Name      => Annot,
-               Cont_Msgs =>
+               Name          => Annot,
+               Continuations =>
                  [Create
                     (Annot_To_String (Name => Annot)
                      & " cannot be applied to package bodies")]);
@@ -3058,10 +3064,10 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Bad_Entity,
                   Prag,
-                  From_Aspect => From_Aspect,
-                  Name        => Annot,
-                  Snd_Name    => Package_Body_Name,
-                  Cont_Msgs   =>
+                  From_Aspect   => From_Aspect,
+                  Name          => Annot,
+                  Snd_Name      => Package_Body_Name,
+                  Continuations =>
                     [Create
                        ("the entity with the "
                         & Annot_To_String (Name => Annot)
@@ -3082,10 +3088,10 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Argument_Number,
                Prag,
-               Name        => Annot,
-               Snd_Name    => Private_Part_Name,
-               From_Aspect => From_Aspect,
-               Cont_Msgs   => [Create ("expected 3 arguments")]);
+               Name          => Annot,
+               Snd_Name      => Private_Part_Name,
+               From_Aspect   => From_Aspect,
+               Continuations => [Create ("expected 3 arguments")]);
             return;
          end if;
 
@@ -3128,10 +3134,10 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Placement,
                Prag,
-               Name        => Annot,
-               Snd_Name    => Private_Part_Name,
-               From_Aspect => From_Aspect,
-               Cont_Msgs   =>
+               Name          => Annot,
+               Snd_Name      => Private_Part_Name,
+               From_Aspect   => From_Aspect,
+               Continuations =>
                  [Create
                     (Annot_To_String
                        (Name     => Annot,
@@ -3145,8 +3151,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Wrong_Third_Parameter,
                Prag,
-               Name      => Annot,
-               Cont_Msgs =>
+               Name          => Annot,
+               Continuations =>
                  [Create
                     (Annot_To_String (Name => Annot)
                      & " cannot be applied to private part")]);
@@ -3160,10 +3166,10 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Bad_Entity,
                   Prag,
-                  From_Aspect => From_Aspect,
-                  Name        => Annot,
-                  Snd_Name    => Private_Part_Name,
-                  Cont_Msgs   => [Create ("expected a visible package")]);
+                  From_Aspect   => From_Aspect,
+                  Name          => Annot,
+                  Snd_Name      => Private_Part_Name,
+                  Continuations => [Create ("expected a visible package")]);
             end if;
             return;
 
@@ -3187,10 +3193,10 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Argument_Number,
                Prag,
-               Name        => Annot,
-               Snd_Name    => Expr_Fun_Body_Name,
-               From_Aspect => From_Aspect,
-               Cont_Msgs   => [Create ("expected 4 arguments")]);
+               Name          => Annot,
+               Snd_Name      => Expr_Fun_Body_Name,
+               From_Aspect   => From_Aspect,
+               Continuations => [Create ("expected 4 arguments")]);
             return;
          end if;
 
@@ -3209,10 +3215,10 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Placement,
                   Prag,
-                  Name        => Annot,
-                  Snd_Name    => Expr_Fun_Body_Name,
-                  From_Aspect => From_Aspect,
-                  Cont_Msgs   =>
+                  Name          => Annot,
+                  Snd_Name      => Expr_Fun_Body_Name,
+                  From_Aspect   => From_Aspect,
+                  Continuations =>
                     [Create
                        (Annot_To_String
                           (Name     => Annot,
@@ -3243,10 +3249,11 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Bad_Entity,
                   Prag,
-                  From_Aspect => From_Aspect,
-                  Name        => Annot,
-                  Snd_Name    => Expr_Fun_Body_Name,
-                  Cont_Msgs   => [Create ("expected an expression function")]);
+                  From_Aspect   => From_Aspect,
+                  Name          => Annot,
+                  Snd_Name      => Expr_Fun_Body_Name,
+                  Continuations =>
+                    [Create ("expected an expression function")]);
             end if;
             return;
 
@@ -3387,9 +3394,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            From_Aspect => From_Aspect,
-            Name        => Prag_Name,
-            Cont_Msgs   =>
+            From_Aspect   => From_Aspect,
+            Name          => Prag_Name,
+            Continuations =>
               [Create ("expected a function or a lemma procedure")]);
          return;
 
@@ -3434,24 +3441,24 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Shall_Be_Pure,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs =>
+               Name          => Prag_Name,
+               Continuations =>
                  [Create ("& cannot return normally", Names => [E])]);
             return;
          elsif Has_Exceptional_Contract (E) then
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Shall_Be_Pure,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs =>
+               Name          => Prag_Name,
+               Continuations =>
                  [Create ("& might propagate exceptions", Names => [E])]);
             return;
          elsif Has_Program_Exit (E) then
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Shall_Be_Pure,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs =>
+               Name          => Prag_Name,
+               Continuations =>
                  [Create ("& might exit the program abruptly", Names => [E])]);
             return;
          elsif Get_Termination_Condition (E)
@@ -3460,8 +3467,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Shall_Be_Pure,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs =>
+               Name          => Prag_Name,
+               Continuations =>
                  [Create ("& might fail to terminate", Names => [E])]);
             return;
          end if;
@@ -3489,8 +3496,8 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Subp_Shall_Be_Pure,
                         Formal,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create ("& has " & Param_String, Names => [E])]);
                      return;
                   end;
@@ -3516,8 +3523,8 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Subp_Shall_Be_Pure,
                   E,
-                  Name      => Prag_Name,
-                  Cont_Msgs =>
+                  Name          => Prag_Name,
+                  Continuations =>
                     [Create ("& has global outputs", Names => [E])]);
                return;
             end if;
@@ -3534,7 +3541,7 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_HO_Specialization_Inline,
             E,
-            Cont_Msgs =>
+            Continuations =>
               [Create
                  ("the body of expression functions is ignored on "
                   & "specializations")]);
@@ -3756,9 +3763,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            Name        => Prag_Name,
-            From_Aspect => From_Aspect,
-            Cont_Msgs   => [Create ("expected a function")]);
+            Name          => Prag_Name,
+            From_Aspect   => From_Aspect,
+            Continuations => [Create ("expected a function")]);
          return;
       end if;
 
@@ -3773,7 +3780,7 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Inline_For_Proof_Post,
                E,
-               Cont_Msgs => [Create ("no postconditions found")]);
+               Continuations => [Create ("no postconditions found")]);
             return;
          elsif not SPARK_Definition.Entity_Body_Compatible_With_SPARK (E) then
             Mark_Incorrect_Use_Of_Annotation
@@ -3787,7 +3794,7 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Inline_For_Proof_Post,
             NL.Element (NL.Next (Nodes.First)),
-            Cont_Msgs => [Create ("several postconditions found")]);
+            Continuations => [Create ("several postconditions found")]);
          return;
 
       --  Otherwise, its postcondition must be of the form F'Result = Expr
@@ -3880,7 +3887,7 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_HO_Specialization_Inline,
             E,
-            Cont_Msgs =>
+            Continuations =>
               [Create
                  ("the body of expression functions is ignored on "
                   & "specializations")]);
@@ -4117,8 +4124,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Parameter_Number,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs => [Create ("expected 2 parameters")]);
+               Name          => Prag_Name,
+               Continuations => [Create ("expected 2 parameters")]);
             return;
          end if;
 
@@ -4136,8 +4143,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Function_Return_Type,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs => [Create ("expected a boolean")]);
+               Name          => Prag_Name,
+               Continuations => [Create ("expected a boolean")]);
          else
 
             Prim := Get_Iterable_Type_Primitive (Container_Type, Name_Element);
@@ -4159,8 +4166,8 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Subp_Parameter_Type,
                   C_Param,
-                  Name      => Prag_Name,
-                  Cont_Msgs =>
+                  Name          => Prag_Name,
+                  Continuations =>
                     [Create
                        ("type of & shall allow container element iteration",
                         Names => [C_Param])]);
@@ -4170,8 +4177,8 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Subp_Parameter_Type,
                   E_Param,
-                  Name      => Prag_Name,
-                  Cont_Msgs =>
+                  Name          => Prag_Name,
+                  Continuations =>
                     [Create
                        ("& shall have type &",
                         Names => [E_Param, Cont_Element])]);
@@ -4208,8 +4215,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Parameter_Number,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs => [Create ("expected 2 parameters")]);
+               Name          => Prag_Name,
+               Continuations => [Create ("expected 2 parameters")]);
             return;
          end if;
 
@@ -4232,8 +4239,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Parameter_Type,
                C_Param,
-               Name      => Prag_Name,
-               Cont_Msgs =>
+               Name          => Prag_Name,
+               Continuations =>
                  [Create
                     ("type of & shall have a Constant_Reference primitive",
                      Names => [C_Param])]);
@@ -4249,15 +4256,16 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Function_Return_Type,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs => [Create ("expected &", Names => [Cont_Element])]);
+               Name          => Prag_Name,
+               Continuations =>
+                 [Create ("expected &", Names => [Cont_Element])]);
 
          elsif Retysp (Cont_Cursor) /= Retysp (Cursor_Type) then
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Parameter_Type,
                C_Param,
-               Name      => Prag_Name,
-               Cont_Msgs =>
+               Name          => Prag_Name,
+               Continuations =>
                  [Create
                     ("& shall have type &", Names => [P_Param, Cont_Cursor])]);
          else
@@ -4290,8 +4298,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Parameter_Number,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs => [Create ("expected 1 parameter")]);
+               Name          => Prag_Name,
+               Continuations => [Create ("expected 1 parameter")]);
             return;
          end if;
 
@@ -4336,8 +4344,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Subp_Parameter_Type,
                Param,
-               Name      => Prag_Name,
-               Cont_Msgs =>
+               Name          => Prag_Name,
+               Continuations =>
                  [Create
                     ("type of & shall allow container element iteration",
                      Names => [Param])]);
@@ -4347,16 +4355,16 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Function_Return_Type,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs =>
+               Name          => Prag_Name,
+               Continuations =>
                  [Create
                     ("return type shall allow container element iteration")]);
          elsif not In_SPARK (Model_Prim) then
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Function_Return_Type,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs =>
+               Name          => Prag_Name,
+               Continuations =>
                  [Create
                     ("primitive & for container element iteration on & shall "
                      & "be in SPARK",
@@ -4365,8 +4373,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Function_Return_Type,
                E,
-               Name      => Prag_Name,
-               Cont_Msgs =>
+               Name          => Prag_Name,
+               Continuations =>
                  [Create
                     ("return type shall allow container element iteration"
                      & " with element type &",
@@ -4475,9 +4483,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             New_Prim,
-            Name        => Prag_Name,
-            From_Aspect => From_Aspect_Specification (Prag),
-            Cont_Msgs   => [Create ("expected a function")]);
+            Name          => Prag_Name,
+            From_Aspect   => From_Aspect_Specification (Prag),
+            Continuations => [Create ("expected a function")]);
          return;
       end if;
 
@@ -4494,9 +4502,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Wrong_Third_Parameter,
             Arg3_Exp,
-            Name        => Prag_Name,
-            From_Aspect => From_Aspect_Specification (Prag),
-            Cont_Msgs   =>
+            Name          => Prag_Name,
+            From_Aspect   => From_Aspect_Specification (Prag),
+            Continuations =>
               [Create
                  ("expected """
                   & Model_Name
@@ -4555,9 +4563,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             E,
-            Name        => Prag_Name,
-            From_Aspect => From_Aspect_Specification (Prag),
-            Cont_Msgs   => [Create ("expected a function")]);
+            Name          => Prag_Name,
+            From_Aspect   => From_Aspect_Specification (Prag),
+            Continuations => [Create ("expected a function")]);
          return;
       end if;
 
@@ -4567,15 +4575,15 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Subp_Parameter_Number,
             E,
-            Name      => Prag_Name,
-            Cont_Msgs => [Create ("expected 2 parameters")]);
+            Name          => Prag_Name,
+            Continuations => [Create ("expected 2 parameters")]);
          return;
       elsif not Is_Standard_Boolean_Type (Etype (E)) then
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Function_Return_Type,
             E,
-            Name      => Prag_Name,
-            Cont_Msgs => [Create ("expected a boolean")]);
+            Name          => Prag_Name,
+            Continuations => [Create ("expected a boolean")]);
          return;
       elsif Has_Contracts (E, Pragma_Postcondition)
         or else Has_Contracts (E, Pragma_Postcondition, Classwide => True)
@@ -4610,8 +4618,8 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Subp_Parameter_Type,
                   E,
-                  Name      => Prag_Name,
-                  Cont_Msgs =>
+                  Name          => Prag_Name,
+                  Continuations =>
                     [Create
                        ("both parameters of an equality function shall have"
                         & " the same subtype")]);
@@ -4694,18 +4702,18 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            Name        => Prag_Name,
-            From_Aspect => False,
-            Cont_Msgs   => [Create ("expected a private type")]);
+            Name          => Prag_Name,
+            From_Aspect   => False,
+            Continuations => [Create ("expected a private type")]);
          return;
 
       elsif Has_Discriminants (Retysp (Ent)) then
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            From_Aspect => False,
-            Name        => Prag_Name,
-            Cont_Msgs   =>
+            From_Aspect   => False,
+            Name          => Prag_Name,
+            Continuations =>
               [Create ("& shall not have discriminants", Names => [Ent])]);
          return;
 
@@ -4713,9 +4721,10 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            From_Aspect => False,
-            Name        => Prag_Name,
-            Cont_Msgs   => [Create ("& shall not be tagged", Names => [Ent])]);
+            From_Aspect   => False,
+            Name          => Prag_Name,
+            Continuations =>
+              [Create ("& shall not be tagged", Names => [Ent])]);
          return;
 
       elsif not Is_Private_Type (Retysp (Ent))
@@ -4726,9 +4735,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            From_Aspect => False,
-            Name        => Prag_Name,
-            Cont_Msgs   =>
+            From_Aspect   => False,
+            Name          => Prag_Name,
+            Continuations =>
               [Create
                  ("the full view of & shall either be an"
                   & " access-to-variable type or not be visible in SPARK",
@@ -4745,9 +4754,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Placement,
             Prag,
-            Name        => Prag_Name,
-            From_Aspect => False,
-            Cont_Msgs   =>
+            Name          => Prag_Name,
+            From_Aspect   => False,
+            Continuations =>
               [Create
                  (Annot_To_String (Format => Pragma_Form, Name => Prag_Name)
                   & " shall be located just after a subprogram or entry")]);
@@ -4769,8 +4778,8 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Subp_Shall_Be_Pure,
             Scope,
-            Name      => Automatic_Instantiation,
-            Cont_Msgs =>
+            Name          => Automatic_Instantiation,
+            Continuations =>
               [Create
                  ("& might mutate its ""in"" parameters", Names => [Scope])]);
          return;
@@ -4843,9 +4852,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            Name        => Prag_Name,
-            From_Aspect => From_Aspect_Specification (Prag),
-            Cont_Msgs   => [Create ("expected a type declaration")]);
+            Name          => Prag_Name,
+            From_Aspect   => From_Aspect_Specification (Prag),
+            Continuations => [Create ("expected a type declaration")]);
          return;
 
       --  This entity must be a modular type
@@ -4854,9 +4863,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            Name        => Prag_Name,
-            From_Aspect => From_Aspect_Specification (Prag),
-            Cont_Msgs   => [Create ("expected a modular type")]);
+            Name          => Prag_Name,
+            From_Aspect   => From_Aspect_Specification (Prag),
+            Continuations => [Create ("expected a modular type")]);
          return;
       end if;
 
@@ -4915,9 +4924,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            Name        => Prag_Name,
-            From_Aspect => From_Aspect_Specification (Prag),
-            Cont_Msgs   => [Create ("expected a type declaration")]);
+            Name          => Prag_Name,
+            From_Aspect   => From_Aspect_Specification (Prag),
+            Continuations => [Create ("expected a type declaration")]);
          return;
 
       --  This entity must be a modular type
@@ -4926,9 +4935,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            Name        => Prag_Name,
-            From_Aspect => From_Aspect_Specification (Prag),
-            Cont_Msgs   => [Create ("expected a modular type")]);
+            Name          => Prag_Name,
+            From_Aspect   => From_Aspect_Specification (Prag),
+            Continuations => [Create ("expected a modular type")]);
          return;
       end if;
 
@@ -5024,9 +5033,9 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Bad_Entity,
                   Ent,
-                  Name        => Prag_Name,
-                  From_Aspect => From_Aspect,
-                  Cont_Msgs   => [Create ("expected a private type")]);
+                  Name          => Prag_Name,
+                  From_Aspect   => From_Aspect,
+                  Continuations => [Create ("expected a private type")]);
 
             elsif Retysp (Ent) /= Ent
               and then not Has_Hidden_Private_Part (Scope (Ent))
@@ -5103,8 +5112,8 @@ package body SPARK_Definition.Annotate is
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Compatible_Full_View,
                            Full_Ty,
-                           Name      => Prag_Name,
-                           Cont_Msgs => [Cont_Msg]);
+                           Name          => Prag_Name,
+                           Continuations => [Cont_Msg]);
                      end if;
                   end;
                end if;
@@ -5137,9 +5146,9 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Wrong_Third_Parameter,
                   Extra_Exp,
-                  Name        => Prag_Name,
-                  From_Aspect => From_Aspect,
-                  Cont_Msgs   =>
+                  Name          => Prag_Name,
+                  From_Aspect   => From_Aspect,
+                  Continuations =>
                     [Create ("expected """ & Needs_Reclamation_Name & '"')]);
             end if;
 
@@ -5151,9 +5160,9 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Wrong_Third_Parameter,
                   Prag,
-                  Name        => Prag_Name,
-                  From_Aspect => From_Aspect,
-                  Cont_Msgs   =>
+                  Name          => Prag_Name,
+                  From_Aspect   => From_Aspect,
+                  Continuations =>
                     [Create
                        ("expected """
                         & Needs_Reclamation_Name
@@ -5167,8 +5176,8 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Function_Return_Type,
                   Ent,
-                  Name      => Prag_Name,
-                  Cont_Msgs => [Create ("expected a boolean")]);
+                  Name          => Prag_Name,
+                  Continuations => [Create ("expected a boolean")]);
 
             --  Check that the function has only one parameter
 
@@ -5176,8 +5185,8 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Subp_Parameter_Number,
                   Ent,
-                  Name      => Prag_Name,
-                  Cont_Msgs => [Create ("expected 1 parameter")]);
+                  Name          => Prag_Name,
+                  Continuations => [Create ("expected 1 parameter")]);
 
             else
 
@@ -5227,8 +5236,8 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Subp_Parameter_Type,
                         Ent,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              ("type of & should be a classwide type",
                               [First_Formal (Ent)])]);
@@ -5239,8 +5248,8 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Subp_Parameter_Type,
                         Ent,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              (Needs_Reclamation_Cont,
                               Names => [First_Formal (Ent)])]);
@@ -5251,8 +5260,8 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Incompatible_Annotated_Entities,
                         Ent,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              ("& conflicts with &",
                               Names =>
@@ -5266,9 +5275,9 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Entity_Placement,
                         Ent,
-                        From_Aspect => From_Aspect,
-                        Name        => Prag_Name,
-                        Cont_Msgs   =>
+                        From_Aspect   => From_Aspect,
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              ("& shall be declared in same declaration list"
                               & " as &",
@@ -5303,9 +5312,9 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Wrong_Third_Parameter,
                         Extra_Exp,
-                        Name        => Prag_Name,
-                        From_Aspect => From_Aspect,
-                        Cont_Msgs   =>
+                        Name          => Prag_Name,
+                        From_Aspect   => From_Aspect,
+                        Continuations =>
                           [Create
                              ("expected """
                               & Needs_Reclamation_Name
@@ -5324,9 +5333,9 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Wrong_Third_Parameter,
                   Prag,
-                  Name        => Prag_Name,
-                  From_Aspect => From_Aspect,
-                  Cont_Msgs   =>
+                  Name          => Prag_Name,
+                  From_Aspect   => From_Aspect,
+                  Continuations =>
                     [Create ("expected """ & Reclaimed_Value_Name & '"')]);
 
             else
@@ -5352,16 +5361,16 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Object_Type,
                         Ent,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create (Needs_Reclamation_Cont, Names => [Ent])]);
 
                   elsif Is_Tagged_Type (Typ) then
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Object_Type,
                         Ent,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              ("type of & shall not be tagged; use a "
                               & "function instead",
@@ -5373,8 +5382,8 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Incompatible_Annotated_Entities,
                         Ent,
-                        Name      => Prag_Name,
-                        Cont_Msgs =>
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              ("& conflicts with &",
                               Names =>
@@ -5388,9 +5397,9 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Entity_Placement,
                         Ent,
-                        From_Aspect => From_Aspect,
-                        Name        => Prag_Name,
-                        Cont_Msgs   =>
+                        From_Aspect   => From_Aspect,
+                        Name          => Prag_Name,
+                        Continuations =>
                           [Create
                              ("& shall be declared in same declaration list"
                               & " as &",
@@ -5417,9 +5426,9 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Wrong_Third_Parameter,
                         Extra_Exp,
-                        Name        => Prag_Name,
-                        From_Aspect => From_Aspect,
-                        Cont_Msgs   =>
+                        Name          => Prag_Name,
+                        From_Aspect   => From_Aspect,
+                        Continuations =>
                           [Create
                              ("expected """ & Reclaimed_Value_Name & '"')]);
                   end if;
@@ -5429,9 +5438,9 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Bad_Entity,
                Ent,
-               Name        => Prag_Name,
-               From_Aspect => From_Aspect,
-               Cont_Msgs   =>
+               Name          => Prag_Name,
+               From_Aspect   => From_Aspect,
+               Continuations =>
                  [Create ("expected a type, a constant, or a function")]);
          end if;
       end;
@@ -5492,9 +5501,9 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Bad_Entity,
                   Ent,
-                  Name        => Prag_Name,
-                  From_Aspect => From_Aspect,
-                  Cont_Msgs   => [Create ("expected a private type")]);
+                  Name          => Prag_Name,
+                  From_Aspect   => From_Aspect,
+                  Continuations => [Create ("expected a private type")]);
 
             elsif Retysp (Ent) /= Ent
               and then not Has_Hidden_Private_Part (Scope (Ent))
@@ -5517,9 +5526,9 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Wrong_Third_Parameter,
                   Arg3_Exp,
-                  From_Aspect => From_Aspect,
-                  Name        => Prag_Name,
-                  Cont_Msgs   =>
+                  From_Aspect   => From_Aspect,
+                  Name          => Prag_Name,
+                  Continuations =>
                     [Create
                        ("expected """
                         & Only_Null_Name
@@ -5536,9 +5545,9 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Bad_Entity,
                   Ent,
-                  From_Aspect => From_Aspect,
-                  Name        => Prag_Name,
-                  Cont_Msgs   =>
+                  From_Aspect   => From_Aspect,
+                  Name          => Prag_Name,
+                  Continuations =>
                     [Create
                        ("tagged types cannot have a "
                         & Annot_To_String
@@ -5610,8 +5619,8 @@ package body SPARK_Definition.Annotate is
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Compatible_Full_View,
                            Full_Ty,
-                           Name      => Prag_Name,
-                           Cont_Msgs => [Cont_Msg]);
+                           Name          => Prag_Name,
+                           Continuations => [Cont_Msg]);
                      end if;
                   end;
                end if;
@@ -5650,8 +5659,8 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Wrong_Third_Parameter,
                      Arg3_Exp,
-                     Name      => Prag_Name,
-                     Cont_Msgs =>
+                     Name          => Prag_Name,
+                     Continuations =>
                        [Create ("expected """ & Null_Value_Name & '"')]);
 
                elsif not Predefined_Eq_Annotations.Contains (Typ)
@@ -5660,8 +5669,8 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Object_Type,
                      Ent,
-                     Name      => Prag_Name,
-                     Cont_Msgs =>
+                     Name          => Prag_Name,
+                     Continuations =>
                        [Create
                           ("type of & shall have a "
                            & Annot_To_String
@@ -5677,8 +5686,8 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Duplicated_Annotated_Entity,
                      Ent,
-                     Name      => Prag_Name,
-                     Cont_Msgs =>
+                     Name          => Prag_Name,
+                     Continuations =>
                        [Create
                           ("& conflicts with the current annotation",
                            Names =>
@@ -5689,9 +5698,9 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Entity_Placement,
                      Ent,
-                     From_Aspect => From_Aspect,
-                     Name        => Prag_Name,
-                     Cont_Msgs   =>
+                     From_Aspect   => From_Aspect,
+                     Name          => Prag_Name,
+                     Continuations =>
                        [Create
                           ("& shall be declared in same declaration list as "
                            & "&",
@@ -5723,9 +5732,9 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Bad_Entity,
                Ent,
-               Name        => Prag_Name,
-               From_Aspect => From_Aspect,
-               Cont_Msgs   => [Create ("expected a type or a constant")]);
+               Name          => Prag_Name,
+               From_Aspect   => From_Aspect,
+               Continuations => [Create ("expected a type or a constant")]);
          end if;
       end;
    end Check_Predefined_Eq_Annotation;
@@ -5795,8 +5804,8 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Subp_Parameter_Number,
                   Element (Position),
-                  Name      => Prag_Name,
-                  Cont_Msgs => [Create ("expected 1 parameter")]);
+                  Name          => Prag_Name,
+                  Continuations => [Create ("expected 1 parameter")]);
             else
                Annot.Capacity := Element (Position);
             end if;
@@ -5904,8 +5913,8 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Incompatible_Annotated_Entities,
                   Typ,
-                  Name      => Prag_Name,
-                  Cont_Msgs =>
+                  Name          => Prag_Name,
+                  Continuations =>
                     [Create
                        ("& conflict with &",
                         [Annot.Has_Key, Annot.Default_Item])]);
@@ -5930,8 +5939,8 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Incompatible_Annotated_Entities,
                   Typ,
-                  Name      => Prag_Name,
-                  Cont_Msgs =>
+                  Name          => Prag_Name,
+                  Continuations =>
                     [Create
                        ("& conflict with &",
                         [Annot.Maps_Length, Annot.Default_Item])]);
@@ -6096,7 +6105,8 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Container_Aggregates_Incompatible_Models,
                         Annot.Model,
-                        Cont_Msgs => [Create ("element types do not match")]);
+                        Continuations =>
+                          [Create ("element types do not match")]);
                      return;
                   elsif Present (Source_Add_Named)
                     and then
@@ -6106,7 +6116,7 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Container_Aggregates_Incompatible_Models,
                         Annot.Model,
-                        Cont_Msgs => [Create ("key types do not match")]);
+                        Continuations => [Create ("key types do not match")]);
                      return;
                   end if;
                end;
@@ -6133,7 +6143,7 @@ package body SPARK_Definition.Annotate is
                            Mark_Incorrect_Use_Of_Annotation
                              (Annot_Container_Aggregates_Incompatible_Models,
                               Annot.Model,
-                              Cont_Msgs =>
+                              Continuations =>
                                 [Create
                                    ("empty function on concrete type "
                                     & (if Present (Annot.Spec_Capacity)
@@ -6226,18 +6236,18 @@ package body SPARK_Definition.Annotate is
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Redundant_Annotation,
                         Prag,
-                        Name        => Hide_Info,
-                        From_Aspect => False,
-                        Cont_Msgs   =>
+                        Name          => Hide_Info,
+                        From_Aspect   => False,
+                        Continuations =>
                           [Create ("& is hidden by default", Names => [E])]);
 
                   when Unhide_Expr_Fun     =>
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Redundant_Annotation,
                         Prag,
-                        Name        => Unhide_Info,
-                        From_Aspect => False,
-                        Cont_Msgs   =>
+                        Name          => Unhide_Info,
+                        From_Aspect   => False,
+                        Continuations =>
                           [Create ("& is visible by default", Names => [E])]);
 
                   when Unhide_Package_Body =>
@@ -6271,9 +6281,9 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Compatible_Full_View,
                   Decl,
-                  Name      => Ownership,
-                  Snd_Name  => "Null_Value",
-                  Cont_Msgs =>
+                  Name          => Ownership,
+                  Snd_Name      => "Null_Value",
+                  Continuations =>
                     [Create
                        ("full view of & shall be a null value",
                         Names => [Ent])]);
@@ -6295,7 +6305,7 @@ package body SPARK_Definition.Annotate is
                Mark_Incorrect_Use_Of_Annotation
                  (Annot_Inline_For_Proof_Post,
                   F,
-                  Cont_Msgs =>
+                  Continuations =>
                     [Create
                        ("& does not have the "
                         & Pretty_Annotation_Name (Logical_Equal)
@@ -7476,9 +7486,9 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Argument_Number,
                Prag,
-               Name        => Name,
-               From_Aspect => From_Aspect,
-               Cont_Msgs   =>
+               Name          => Name,
+               From_Aspect   => From_Aspect,
+               Continuations =>
                  [Create ("expected" & Num'Image & " arguments")]);
          end if;
       end Check_Argument_Number;
@@ -7493,8 +7503,8 @@ package body SPARK_Definition.Annotate is
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Argument_Number,
                Prag,
-               From_Aspect => From_Aspect,
-               Cont_Msgs   => [Create ("expected at least 2 arguments")]);
+               From_Aspect   => From_Aspect,
+               Continuations => [Create ("expected at least 2 arguments")]);
             return "";
          else
             pragma Assert (Nkind (Get_Pragma_Arg (Arg)) = N_Identifier);
@@ -7707,9 +7717,9 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Wrong_Third_Parameter,
                      Arg3_Exp,
-                     From_Aspect => From_Aspect,
-                     Name        => Kind,
-                     Cont_Msgs   =>
+                     From_Aspect   => From_Aspect,
+                     Name          => Kind,
+                     Continuations =>
                        [Create
                           ("third argument ""Pattern"" shall be a string "
                            & "literal")]);
@@ -7722,9 +7732,9 @@ package body SPARK_Definition.Annotate is
                   Mark_Incorrect_Use_Of_Annotation
                     (Annot_Wrong_Fourth_Parameter,
                      Arg4_Exp,
-                     From_Aspect => From_Aspect,
-                     Name        => Kind,
-                     Cont_Msgs   =>
+                     From_Aspect   => From_Aspect,
+                     Name          => Kind,
+                     Continuations =>
                        [Create
                           ("fourth argument ""Reason"" shall be a string "
                            & "literal")]);
@@ -7776,9 +7786,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Bad_Entity,
             Arg3_Exp,
-            Name        => Name,
-            From_Aspect => From_Aspect,
-            Cont_Msgs   =>
+            Name          => Name,
+            From_Aspect   => From_Aspect,
+            Continuations =>
               [Create ("expected a subprogram, task, entry, or package")]);
          return;
       end if;
@@ -7796,9 +7806,9 @@ package body SPARK_Definition.Annotate is
          Mark_Incorrect_Use_Of_Annotation
            (Annot_Placement,
             Prag,
-            Name        => Name,
-            From_Aspect => From_Aspect,
-            Cont_Msgs   =>
+            Name          => Name,
+            From_Aspect   => From_Aspect,
+            Continuations =>
               [Create
                  ("entity with the "
                   & Annot_To_String (Name => Skip_Proof)
