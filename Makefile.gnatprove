@@ -7,6 +7,13 @@ all: build
 build:
 	gprbuild -p -j0 -P gnatprove.gpr $(PROD)
 
+# GNATcov uses GNATCOV_TRACE_FILE by default; anod sets it for tests.
+coverage-setup:
+	gnatcov instrument --no-subprojects -P gnatprove.gpr $(PROD) --level=stmt+atc --dump-trigger=atexit
+
+coverage: coverage-setup
+	gprbuild -p -j0 -P gnatprove.gpr $(PROD) --src-subdirs=gnatcov-instr --implicit-with=gnatcov_rts
+
 codepeer-run:
 	gnatsas analyze -P gnatprove.gpr --no-gnat
 

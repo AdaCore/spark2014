@@ -40,6 +40,7 @@ INSTALLDIR=$(CURDIR)/install
 GNATPROVE ?= $(INSTALLDIR)/bin/gnatprove
 SHAREDIR=$(INSTALLDIR)/share
 SIDDIR=$(SHAREDIR)/gnat2why-sids
+GNATPROVE_SIDDIR=$(SHAREDIR)/gnatprove-sids
 EXAMPLESDIR=$(SHAREDIR)/examples/spark
 DOCDIR=$(SHAREDIR)/doc/spark
 GNATPROVEDIR=$(SHAREDIR)/spark
@@ -62,7 +63,7 @@ all: gnat2why gnatprove why3
 
 # main target for nightly builds
 all-nightly: gnat2why-nightly gnatprove-nightly install install-examples
-coverage-nightly: coverage gnatprove-nightly install install-coverage install-examples
+coverage-nightly: install install-coverage install-examples
 
 # Setup and installation of why3
 # ==============================
@@ -166,11 +167,16 @@ gnat2why:
 coverage:
 	$(MAKE) -C gnat2why AUTOMATED=1 coverage GPRARGS=$(PROD)
 
-install-coverage:
-	rm -rf $(SIDDIR)
-	mkdir $(SIDDIR)
-	find gnat2why/obj -name '*.sid' -exec cp \{\} $(SIDDIR)/ \;
+gnatprove-coverage:
+	$(MAKE) -f Makefile.gnatprove coverage PROD=$(PROD)
 
+install-coverage: coverage gnatprove-coverage
+	rm -rf $(SIDDIR) $(GNATPROVE_SIDDIR)
+	mkdir -p $(SIDDIR) $(GNATPROVE_SIDDIR)
+	find gnat2why/obj -name '*.sid' -exec cp \{\} $(SIDDIR)/ \;
+	find obj -name '*.sid' -exec cp \{\} $(GNATPROVE_SIDDIR)/ \;
+
+# The local report covers Gnat2Why; anod reports GNATprove separately.
 coverage-report:
 	find $(COVERAGE_TRACES_DIR) -name "*.srctrace" > tracefiles
 
