@@ -9,7 +9,7 @@ test.adb:13:29: info: pointer dereference check proved (CVC5: 1 VC)
 test.adb:16:13: info: implicit aspect Always_Terminates on "F" has been proved, subprogram will terminate
 test.adb:16:13: warning: "F" is recursive; its contract might not be available on recursive calls from contracts and assertions [contracts-recursive]
 test.adb:18:14: info: postcondition proved (CVC5: 1 VC)
-test.adb:20:14: warning: "P" is recursive; (implicit) contract of mutally recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
+test.adb:20:14: warning: "P" is recursive; (implicit) contract of mutually recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
 test.adb:20:14: warning: potentially missing contract for "F" declared at line 16
 test.adb:21:14: medium: postcondition might fail
 test.adb:21:14: medium: subprogram variant might fail [possible explanation: structural variant of "F" might not be a strict subcomponent of "L"]

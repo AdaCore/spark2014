@@ -1,6 +1,6 @@
 test.adb:11:04: warning: "=" is recursive; its contract might not be available on recursive calls from contracts and assertions [contracts-recursive]
-test.adb:11:04: warning: "Count" is recursive; (implicit) contract of mutally recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
-test.adb:11:04: warning: "Count_Children" is recursive; (implicit) contract of mutally recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
+test.adb:11:04: warning: "Count" is recursive; (implicit) contract of mutually recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
+test.adb:11:04: warning: "Count_Children" is recursive; (implicit) contract of mutually recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
 test.adb:11:04: warning: "Height" is recursive; its contract might not be available on recursive calls from contracts and assertions [contracts-recursive]
 test.adb:11:04: warning: in instantiation at spark-containers-formal-unbounded_trees.ads:66
 test.adb:11:04: warning: in instantiation at spark-containers-formal-unbounded_trees.ads:66

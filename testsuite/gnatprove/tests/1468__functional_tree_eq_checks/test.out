@@ -1,7 +1,7 @@
 main.adb:3:11: high: all paths in "Main" raise exceptions or do not terminate normally
 main.adb:7:04: warning: "=" is recursive; its contract might not be available on recursive calls from contracts and assertions [contracts-recursive]
-main.adb:7:04: warning: "Count" is recursive; (implicit) contract of mutally recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
-main.adb:7:04: warning: "Count_Children" is recursive; (implicit) contract of mutally recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
+main.adb:7:04: warning: "Count" is recursive; (implicit) contract of mutually recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
+main.adb:7:04: warning: "Count_Children" is recursive; (implicit) contract of mutually recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
 main.adb:7:04: warning: "Height" is recursive; its contract might not be available on recursive calls from contracts and assertions [contracts-recursive]
 main.adb:7:04: warning: in instantiation at spark-containers-functional-trees.ads:106
 main.adb:7:04: warning: in instantiation at spark-containers-functional-trees.ads:114

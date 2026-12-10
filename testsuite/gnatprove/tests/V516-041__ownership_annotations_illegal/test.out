@@ -1,4 +1,4 @@
-test_ownership_flow.adb:4:12: warning: checks for ressource or memory reclamation will be unprovable
+test_ownership_flow.adb:4:12: warning: checks for resource or memory reclamation will be unprovable
 test_ownership_flow.adb:4:12: warning: no reclamation function nor reclaimed value found for type with ownership "T1" [no-reclamation-function]
 test_ownership_flow.adb:14:13: error: a subprogram with the "Ownership" annotation shall not access global data
 test_ownership_illegal.adb:2:04: error: expected 3 arguments
@@ -12,7 +12,7 @@ test_ownership_illegal.adb:10:14: error: wrong entity argument for aspect "Annot
 test_ownership_illegal.adb:14:09: error: expected a private type
 test_ownership_illegal.adb:14:09: error: wrong entity argument for aspect "Annotate => (GNATprove, Ownership[, ...])"
 test_ownership_illegal.adb:18:12: error: the private part of the scope of a private type with the "Ownership" annotation shall have either a "pragma SPARK_Mode (Off)" or a "pragma Annotate (GNATprove, Hide_Info, "Private_Part"[, ...])"
-test_ownership_illegal.adb:25:12: warning: checks for ressource or memory reclamation will be unprovable
+test_ownership_illegal.adb:25:12: warning: checks for resource or memory reclamation will be unprovable
 test_ownership_illegal.adb:25:12: warning: no reclamation function nor reclaimed value found for type with ownership "T1" [no-reclamation-function]
 test_ownership_illegal.adb:29:16: error: type of "X" should be a classwide type
 test_ownership_illegal.adb:29:16: error: wrong type for parameter of subprogram with the "Ownership" annotation
@@ -45,7 +45,7 @@ test_ownership_illegal.adb:105:16: error: wrong type for parameter of subprogram
 test_ownership_illegal.adb:109:16: error: type of "X" shall have a "(GNATprove, Ownership, "Needs_Reclamation"[, ...])" annotation
 test_ownership_illegal.adb:109:16: error: wrong type for parameter of subprogram with the "Ownership" annotation
 test_ownership_illegal.adb:115:16: error: a subprogram with the "Ownership" annotation shall not access global data
-test_reclaimed_value_illegal.adb:31:12: warning: checks for ressource or memory reclamation will be unprovable
+test_reclaimed_value_illegal.adb:31:12: warning: checks for resource or memory reclamation will be unprovable
 test_reclaimed_value_illegal.adb:31:12: warning: no reclamation function nor reclaimed value found for type with ownership "T" [no-reclamation-function]
 test_reclaimed_value_illegal.adb:34:07: error: "Null_T" is not allowed in SPARK (due to incorrect use of "Ownership" annotation)
 test_reclaimed_value_illegal.adb:34:07: error: violation of aspect SPARK_Mode at line 2
@@ -67,7 +67,7 @@ test_reclaimed_value_illegal.adb:122:07: error: "Is_Null" conflicts with "Null_T
 test_reclaimed_value_illegal.adb:122:07: error: incompatible entities with the "Ownership" annotation
 test_reclaimed_value_illegal.adb:141:07: error: "pragma Annotate (GNATprove, Ownership[, ...])" must immediately follow the declaration of constant "Null_T"
 test_reclaimed_value_illegal.adb:141:07: error: incorrect placement for "pragma Annotate (GNATprove, Ownership[, ...])"
-test_reclaimed_value_illegal.adb:152:12: warning: checks for ressource or memory reclamation will be unprovable
+test_reclaimed_value_illegal.adb:152:12: warning: checks for resource or memory reclamation will be unprovable
 test_reclaimed_value_illegal.adb:152:12: warning: no reclamation function nor reclaimed value found for type with ownership "T" [no-reclamation-function]
 test_reclaimed_value_illegal.adb:166:07: error: "Null_T" shall be declared in same declaration list as "T"
 test_reclaimed_value_illegal.adb:166:07: error: incorrect placement for entity with the "Ownership" annotation

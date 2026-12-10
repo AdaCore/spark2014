@@ -11,12 +11,12 @@ data_structure-basic_operations.adb:32:07: warning: potentially missing automati
 data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-higher_order-reachability.ads:210, instance at line 32
 data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-higher_order-reachability.ads:184, instance at line 32
 data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-higher_order-reachability.ads:184, instance at line 32
-data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
-data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-basic_operations.adb:58:16: info: implicit aspect Always_Terminates on "LL_Correct_Is_Acyclic_Buckets" has been proved, subprogram will terminate
 data_structure-basic_operations.adb:60:13: info: precondition proved
 data_structure-basic_operations.adb:60:36: info: index check proved
@@ -53,7 +53,7 @@ data_structure-basic_operations.adb:103:61: info: precondition proved
 data_structure-basic_operations.adb:105:16: info: implicit aspect Always_Terminates on "Values_From_Nodes" has been proved, subprogram will terminate
 data_structure-basic_operations.adb:105:16: warning: potentially missing contract for "LL_Model" declared at data_structure-basic_operations.ads:44
 data_structure-basic_operations.adb:105:16: warning: potentially missing contract for "Values_From_Nodes" declared at line 105
-data_structure-basic_operations.adb:105:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-basic_operations.adb:105:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-basic_operations.adb:111:11: info: postcondition proved
 data_structure-basic_operations.adb:117:17: info: aspect Always_Terminates on "Lemma_Values_Buckets" has been proved, subprogram will terminate
 data_structure-basic_operations.adb:126:11: info: postcondition proved
@@ -2084,7 +2084,7 @@ data_structure-basic_operations.ads:40:37: info: index check proved
 data_structure-basic_operations.ads:44:16: info: implicit aspect Always_Terminates on "LL_Model" has been proved, subprogram will terminate
 data_structure-basic_operations.ads:44:16: warning: potentially missing contract for "LL_Model" declared at line 44
 data_structure-basic_operations.ads:44:16: warning: potentially missing contract for "Values_From_Nodes" declared at data_structure-basic_operations.adb:105
-data_structure-basic_operations.ads:44:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-basic_operations.ads:44:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-basic_operations.ads:48:11: info: postcondition proved
 data_structure-basic_operations.ads:52:55: info: index check proved
 data_structure-basic_operations.ads:55:16: info: implicit aspect Always_Terminates on "Num_Allocated" has been proved, subprogram will terminate
@@ -2123,7 +2123,7 @@ data_structure-basic_operations.ads:96:40: info: predicate check proved
 data_structure-basic_operations.ads:99:17: info: aspect Always_Terminates on "Prove_Invariant_On_Default" has been proved, subprogram will terminate
 data_structure-basic_operations.ads:99:17: warning: potentially missing contract for "LL_Model" declared at line 44
 data_structure-basic_operations.ads:99:17: warning: potentially missing contract for "Values_From_Nodes" declared at data_structure-basic_operations.adb:105
-data_structure-basic_operations.ads:99:17: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-basic_operations.ads:99:17: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-basic_operations.ads:103:11: info: postcondition proved
 data_structure-basic_operations.ads:106:23: info: precondition proved
 data_structure-basic_operations.ads:106:23: info: predicate check proved
@@ -2516,7 +2516,7 @@ data_structure-operations.adb:20:16: info: implicit aspect Always_Terminates on 
 data_structure-operations.adb:20:16: warning: potentially missing contract for "HL_Allocated_Indexes" declared at line 63
 data_structure-operations.adb:20:16: warning: potentially missing contract for "HL_Model" declared at data_structure-operations.ads:28
 data_structure-operations.adb:20:16: warning: potentially missing contract for "LL_Model" declared at data_structure-basic_operations.ads:44
-data_structure-operations.adb:20:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-operations.adb:20:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-operations.adb:30:11: info: predicate check proved
 data_structure-operations.adb:30:41: info: precondition proved
 data_structure-operations.adb:30:41: info: predicate check proved
@@ -2554,13 +2554,13 @@ data_structure-operations.adb:50:16: info: implicit aspect Always_Terminates on 
 data_structure-operations.adb:50:16: warning: potentially missing contract for "HL_Allocated_Indexes" declared at line 63
 data_structure-operations.adb:50:16: warning: potentially missing contract for "HL_Model" declared at data_structure-operations.ads:28
 data_structure-operations.adb:50:16: warning: potentially missing contract for "LL_Model" declared at data_structure-basic_operations.ads:44
-data_structure-operations.adb:50:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-operations.adb:50:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-operations.adb:59:13: info: precondition proved
 data_structure-operations.adb:63:16: info: implicit aspect Always_Terminates on "HL_Allocated_Indexes" has been proved, subprogram will terminate
 data_structure-operations.adb:63:16: warning: potentially missing contract for "HL_Allocated_Indexes" declared at line 63
 data_structure-operations.adb:63:16: warning: potentially missing contract for "HL_Model" declared at data_structure-operations.ads:28
 data_structure-operations.adb:63:16: warning: potentially missing contract for "LL_Model" declared at data_structure-basic_operations.ads:44
-data_structure-operations.adb:63:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-operations.adb:63:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-operations.adb:67:11: info: postcondition proved
 data_structure-operations.adb:67:11: info: predicate check proved
 data_structure-operations.adb:68:13: info: precondition proved
@@ -3538,7 +3538,7 @@ data_structure-operations.ads:28:16: info: implicit aspect Always_Terminates on 
 data_structure-operations.ads:28:16: warning: potentially missing contract for "HL_Allocated_Indexes" declared at data_structure-operations.adb:63
 data_structure-operations.ads:28:16: warning: potentially missing contract for "HL_Model" declared at line 28
 data_structure-operations.ads:28:16: warning: potentially missing contract for "LL_Model" declared at data_structure-basic_operations.ads:44
-data_structure-operations.ads:28:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-operations.ads:28:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-operations.ads:32:11: info: postcondition proved
 data_structure-operations.ads:37:16: info: implicit aspect Always_Terminates on "No_Duplicated_Elements" has been proved, subprogram will terminate
 data_structure-operations.ads:41:20: info: predicate check proved
@@ -3551,7 +3551,7 @@ data_structure-operations.ads:48:16: info: implicit aspect Always_Terminates on 
 data_structure-operations.ads:48:16: warning: potentially missing contract for "HL_Allocated_Indexes" declared at data_structure-operations.adb:63
 data_structure-operations.ads:48:16: warning: potentially missing contract for "HL_Model" declared at line 28
 data_structure-operations.ads:48:16: warning: potentially missing contract for "LL_Model" declared at data_structure-basic_operations.ads:44
-data_structure-operations.ads:48:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-operations.ads:48:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-operations.ads:49:11: info: precondition proved
 data_structure-operations.ads:50:14: info: precondition proved
 data_structure-operations.ads:50:46: info: precondition proved
@@ -3559,7 +3559,7 @@ data_structure-operations.ads:53:16: info: implicit aspect Always_Terminates on 
 data_structure-operations.ads:53:16: warning: potentially missing contract for "HL_Allocated_Indexes" declared at data_structure-operations.adb:63
 data_structure-operations.ads:53:16: warning: potentially missing contract for "HL_Model" declared at line 28
 data_structure-operations.ads:53:16: warning: potentially missing contract for "LL_Model" declared at data_structure-basic_operations.ads:44
-data_structure-operations.ads:53:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-operations.ads:53:16: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-operations.ads:54:37: info: precondition proved
 data_structure-operations.ads:57:17: info: aspect Always_Terminates on "Lemma_HL_No_Duplicated_Indexes" has been proved, subprogram will terminate
 data_structure-operations.ads:60:17: info: postcondition proved
@@ -3568,7 +3568,7 @@ data_structure-operations.ads:63:17: info: aspect Always_Terminates on "Prove_In
 data_structure-operations.ads:63:17: warning: potentially missing contract for "HL_Allocated_Indexes" declared at data_structure-operations.adb:63
 data_structure-operations.ads:63:17: warning: potentially missing contract for "HL_Model" declared at line 28
 data_structure-operations.ads:63:17: warning: potentially missing contract for "LL_Model" declared at data_structure-basic_operations.ads:44
-data_structure-operations.ads:63:17: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure-operations.ads:63:17: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-operations.ads:64:27: info: postcondition proved
 data_structure-operations.ads:75:13: info: implicit aspect Always_Terminates on "Empty_Set" has been proved, subprogram will terminate
 data_structure-operations.ads:78:08: info: postcondition proved
@@ -4610,4 +4610,4 @@ data_structure.ads:789:13: info: implicit aspect Always_Terminates on "Default_I
 data_structure.ads:793:58: info: index check proved
 data_structure.ads:797:13: info: implicit aspect Always_Terminates on "Invariant" has been proved, subprogram will terminate
 data_structure.ads:797:13: warning: potentially missing contract for "HL_Model" declared at data_structure-operations.ads:28
-data_structure.ads:797:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutally dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
+data_structure.ads:797:13: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
