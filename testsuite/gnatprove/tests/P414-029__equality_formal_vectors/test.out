@@ -38,6 +38,7 @@ a-cofuve.ads:300:52: info: overflow check proved (CVC4: 1 VC), in instantiation 
 a-cofuve.ads:300:52: info: overflow check proved (CVC4: 1 VC), in instantiation at a-cfinve.ads:102, in instantiation at names.adb:44
 names.adb:34:04: info: initialization of "Char_Table" proved
 names.adb:34:38: info: range check proved (CVC4: 1 VC)
+names.adb:48:49: info: range check proved (CVC4: 1 VC)
 names.adb:48:49: medium: range check might fail
 names.adb:51:04: info: initialization of "Entry_Table" proved
 names.adb:51:39: info: range check proved (CVC4: 1 VC)
