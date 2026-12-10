@@ -13,7 +13,8 @@ compiler.adb:276:10: info: local subprogram "Char_Type" only analyzed in the con
 compiler.adb:300:20: info: initialization of "ch" proved
 compiler.adb:302:03: info: data dependencies proved
 compiler.adb:302:23: medium: constant without variable input "error_strings" cannot appear in Globals
-compiler.adb:313:29: medium: range check might fail
+compiler.adb:313:29: info: range check proved (Z3: 1 VC)
+compiler.adb:313:29: medium: range check might fail [reason for check: value must fit in the target type of the assignment]
 compiler.adb:323:21: medium: array index check might fail [reason for check: value must be a valid index into the array] [possible fix: subprogram at line 300 should mention char_pos in a precondition]
 compiler.adb:324:26: medium: range check might fail [reason for check: result of addition must fit in the target type of the assignment] [possible fix: subprogram at line 300 should mention char_pos in a precondition]
 compiler.adb:334:10: info: add a contract to analyze it separately from calling contexts
