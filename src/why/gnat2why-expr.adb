@@ -2909,11 +2909,36 @@ package body Gnat2Why.Expr is
       for C in Map.Regular.Iterate loop
          Result :=
            +Bind_From_Mapping_In_Expr
-              (Params => Params,
+              (Params =>
+                 (Params with delta Overflow_Mode => Assertion_Overflow),
                Expr   => +Result,
                N      => Ada_Node_To_Why_Id.Key (C),
                Name   => Ada_Node_To_Why_Id.Element (C),
                Domain => EW_Prog);
+      end loop;
+
+      return Result;
+   end Bind_From_Mapping_In_Prog;
+
+   function Bind_From_Mapping_In_Prog
+     (Params : Transformation_Params; Map : At_Values.Map; Expr : W_Prog_Id)
+      return W_Prog_Id
+   is
+      Result : W_Prog_Id := Expr;
+   begin
+      for C in Map.Iterate loop
+         declare
+            Value : constant At_Value := At_Values.Element (C);
+         begin
+            Result :=
+              +Bind_From_Mapping_In_Expr
+                 (Params =>
+                    (Params with delta Overflow_Mode => Value.Overflow_Mode),
+                  Expr   => +Result,
+                  N      => At_Values.Key (C),
+                  Name   => Value.Name,
+                  Domain => EW_Prog);
+         end;
       end loop;
 
       return Result;
@@ -17829,7 +17854,7 @@ package body Gnat2Why.Expr is
                W_Id : constant W_Identifier_Id :=
                  (if Attr_Id = Attribute_Loop_Entry
                   then Name_For_Loop_Entry (Expr)
-                  else Name_For_At (Expr));
+                  else Name_For_At (Expr, Params.Overflow_Mode));
 
             begin
                --  If Var does not depend on variables, ignore the attribute.
@@ -25799,7 +25824,7 @@ package body Gnat2Why.Expr is
 
                elsif Name = Name_At then
                   pragma Assert (not As_Old);
-                  W_Expr := +Name_For_At (Expr);
+                  W_Expr := +Name_For_At (Expr, Params.Overflow_Mode);
                   Valid_Flag := +Get_Valid_Flag_For_Id (+W_Expr, Etype (Expr));
 
                else

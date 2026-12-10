@@ -1005,6 +1005,11 @@ package Gnat2Why.Expr is
    --  protected subprogram.
 
    function Bind_From_Mapping_In_Prog
+     (Params : Transformation_Params; Map : At_Values.Map; Expr : W_Prog_Id)
+      return W_Prog_Id;
+   --  Bind At prefixes with the overflow policy of their attribute occurrences
+
+   function Bind_From_Mapping_In_Prog
      (Params       : Transformation_Params;
       Map          : Ada_Node_To_Why_Id.Map;
       Expr         : W_Prog_Id;

@@ -5762,7 +5762,7 @@ package body Gnat2Why.Subprograms is
 
          R :=
            +Bind_From_Mapping_In_Expr
-              (Params       => Body_Params,
+              (Params       => Contract_VC_Params,
                Map          => Map_For_Old,
                Expr         => +P,
                Domain       => EW_Prog,
@@ -5777,7 +5777,7 @@ package body Gnat2Why.Subprograms is
             Collect_Old_Parts (Aggr, CC_Old);
             R :=
               +Bind_From_Mapping_In_Expr
-                 (Params => Body_Params,
+                 (Params => Contract_VC_Params,
                   Map    => Map_For_Old,
                   Expr   => +R,
                   Domain => EW_Pterm,
@@ -5805,7 +5805,7 @@ package body Gnat2Why.Subprograms is
                           +New_Ignore
                              (Prog =>
                                 +Bind_From_Mapping_In_Expr
-                                   (Params => Body_Params,
+                                   (Params => Contract_VC_Params,
                                     Map    => Map_For_Old,
                                     Expr   => +Void,
                                     Domain => EW_Prog,

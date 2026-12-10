@@ -958,8 +958,22 @@ package Gnat2Why.Util is
    --  'Loop_Entry attribute and initial values introduced for frame
    --  conditions.
 
+   type At_Value is record
+      Name          : W_Identifier_Id;
+      Overflow_Mode : Overflow_Mode_Kind;
+   end record;
+   --  Preserve the overflow policy of an At attribute at its label
+
+   package At_Values is new
+     Ada.Containers.Hashed_Maps
+       (Key_Type        => Node_Id,
+        Element_Type    => At_Value,
+        Hash            => Node_Hash,
+        Equivalent_Keys => "=");
+
    function Name_For_At
-     (Attr : N_Attribute_Reference_Id) return W_Identifier_Id
+     (Attr : N_Attribute_Reference_Id; Overflow_Mode : Overflow_Mode_Kind)
+      return W_Identifier_Id
    with Pre => Attribute_Name (Attr) = Name_At;
    --  Return the name to use for occurrences of Attr
 
@@ -983,7 +997,7 @@ package Gnat2Why.Util is
    --  If No_Checks is True, no checks will be introduced for the value of
    --  Expr at the beginning of the loop.
 
-   function Map_For_At (Label_Id : E_Label_Id) return Ada_Node_To_Why_Id.Map;
+   function Map_For_At (Label_Id : E_Label_Id) return At_Values.Map;
    --  Returns the map of identifiers to use for At attribute references
    --  associated with label Label_Id.
 
@@ -1041,10 +1055,10 @@ private
    package At_Nodes is new
      Ada.Containers.Hashed_Maps
        (Key_Type        => Node_Id,
-        Element_Type    => Ada_Node_To_Why_Id.Map,
+        Element_Type    => At_Values.Map,
         Hash            => Node_Hash,
         Equivalent_Keys => "=",
-        "="             => Ada_Node_To_Why_Id."=");
+        "="             => At_Values."=");
 
    --  Mapping of all expressions whose 'Old attribute is used in the current
    --  postcondition to the translation of the corresponding expression in
