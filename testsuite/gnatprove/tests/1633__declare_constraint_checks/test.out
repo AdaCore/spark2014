@@ -1,0 +1,35 @@
+constraints.ads:8:13: info: implicit aspect Always_Terminates on "Scalar_Bound" has been proved, subprogram will terminate
+constraints.ads:10:10: medium: range check might fail
+constraints.ads:10:46: info: range check proved (CVC5: 2 VC)
+constraints.ads:15:13: info: implicit aspect Always_Terminates on "Array_Bound" has been proved, subprogram will terminate
+constraints.ads:15:26: warning: unused initial value of "X"
+constraints.ads:17:10: medium: range check might fail
+constraints.ads:17:40: info: length check proved (CVC5: 3 VC)
+constraints.ads:21:13: info: implicit aspect Always_Terminates on "Discriminant" has been proved, subprogram will terminate
+constraints.ads:21:27: warning: unused variable "X"
+constraints.ads:23:31: medium: overflow check might fail, cannot prove upper bound for (X + 1) (e.g. when X = Natural'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: add precondition (X <= Integer'Last - 1) to subprogram at line 21]
+constraints.ads:23:36: info: overflow check proved (CVC5: 2 VC)
+constraints.ads:23:36: info: range check proved (CVC5: 2 VC)
+constraints.ads:23:44: info: discriminant check proved (CVC5: 1 VC)
+constraints.ads:27:13: info: implicit aspect Always_Terminates on "Unused" has been proved, subprogram will terminate
+constraints.ads:27:21: warning: unused initial value of "X"
+constraints.ads:29:10: medium: range check might fail
+constraints.ads:29:40: info: length check proved (CVC5: 3 VC)
+constraints.ads:33:13: info: implicit aspect Always_Terminates on "Valid" has been proved, subprogram will terminate
+constraints.ads:35:10: info: range check proved (CVC5: 2 VC)
+constraints.ads:35:40: info: length check proved (CVC5: 3 VC)
+constraints.ads:37:13: info: index check proved (CVC5: 2 VC)
+division.adb:1:11: warning: subprogram "Division" has no effect
+division.adb:5:07: info: assertion proved (Trivial: 1 VC)
+division.adb:5:16: medium: range check might fail
+division.adb:5:42: medium: divide by zero might fail [possible fix: add precondition (X /= 0) to subprogram at line 1]
+division.adb:5:50: info: length check proved (CVC5: 3 VC)
+safe.adb:1:11: warning: subprogram "Safe" has no effect
+safe.adb:4:07: info: assertion proved (CVC5: 2 VC)
+safe.adb:6:11: info: range check proved (CVC5: 2 VC)
+safe.adb:6:43: info: length check proved (CVC5: 3 VC)
+safe.adb:8:58: info: index check proved (CVC5: 2 VC)
+safe.adb:11:07: info: assertion proved (CVC5: 1 VC)
+safe.adb:13:18: info: range check proved (CVC5: 2 VC)
+safe.adb:13:53: info: division check proved (CVC5: 1 VC)
+safe.adb:13:66: info: range check proved (CVC5: 2 VC)
