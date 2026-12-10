@@ -38,6 +38,8 @@ endif
 
 INSTALLDIR=$(CURDIR)/install
 GNATPROVE ?= $(INSTALLDIR)/bin/gnatprove
+# GNATprove uses all available CPUs for -j0.
+JOBS ?= 0
 SHAREDIR=$(INSTALLDIR)/share
 SIDDIR=$(SHAREDIR)/gnat2why-sids
 GNATPROVE_SIDDIR=$(SHAREDIR)/gnatprove-sids
@@ -221,8 +223,8 @@ gnatprove:
 
 # Run after installing the toolchain so the driver can use its own backend.
 prove:
-	"$(GNATPROVE)" -P gnatprove.gpr -u string_utils.adb \
-	  --subdirs=self-proof --level=0 --checks-as-errors=on
+	"$(GNATPROVE)" -P gnatprove.gpr -u string_utils.adb print_table.adb \
+	  -j$(JOBS) --subdirs=self-proof --level=0 --checks-as-errors=on
 
 gnatprove-nightly:
 	$(MAKE) -f Makefile.gnatprove build PROD=$(PROD)

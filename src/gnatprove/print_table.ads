@@ -26,7 +26,7 @@
 --  This package allows printing a text table which is nicely aligned.
 
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
-with Ada.Text_IO;
+with Ada.Text_IO;           use Ada.Text_IO;
 
 package Print_Table
   with SPARK_Mode
@@ -84,7 +84,7 @@ is
        and then
          (for all I in T'Range (1) =>
             (for all J in T'Range (2) =>
-               (if I /= L and J /= C then R (I, J) = T (I, J)))))
+               (if I /= L or J /= C then R (I, J) = T (I, J)))))
    with Ghost;
    --  Return True if R is S updated at position (L, C) with Cell (S, A)
 
@@ -148,11 +148,13 @@ is
    --           has the expected number of columns.
 
    procedure Dump_Table (H : Ada.Text_IO.File_Type; T : Table)
-   with Global => null;
+   with
+     Global => (In_Out => File_System),
+     Pre    => Is_Open (H) and then Mode (H) /= In_File;
    --  print the table T, nicely aligned, to the file H. The first line is
    --  considered a table header, so special markup is put there. Also, the
    --  last line is considered a summary, so special markup can apply.
-   --  @param H the file handle to print the table to
+   --  @param H the file handle, open for writing
    --  @param T the table to be dumped
 
 end Print_Table;
