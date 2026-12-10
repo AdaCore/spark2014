@@ -35,12 +35,12 @@ package body Operators with SPARK_Mode is
       return V;
    end "not";
 begin
-   Eq_Result := Integer'(1) = Integer'(2);
-   Ne_Result := Integer'(1) /= Integer'(2);
-   Lt_Result := Integer'(1) < Integer'(2);
-   Gt_Result := Integer'(1) > Integer'(2);
-   Le_Result := Integer'(1) <= Integer'(2);
-   Ge_Result := Integer'(1) >= Integer'(2);
-   Prefix_Result := "=" (Integer'(1), Integer'(2));
-   Not_Result := not Boolean'(False);
+   Eq_Result := Integer'(1) = Integer'(2); --  @GLOBAL:CHECK
+   Ne_Result := Integer'(1) /= Integer'(2); --  @GLOBAL:CHECK
+   Lt_Result := Integer'(1) < Integer'(2); --  @GLOBAL:CHECK
+   Gt_Result := Integer'(1) > Integer'(2); --  @GLOBAL:CHECK
+   Le_Result := Integer'(1) <= Integer'(2); --  @GLOBAL:CHECK
+   Ge_Result := Integer'(1) >= Integer'(2); --  @GLOBAL:CHECK
+   Prefix_Result := "=" (Integer'(1), Integer'(2)); --  @GLOBAL:CHECK
+   Not_Result := not Boolean'(False); --  @GLOBAL:CHECK
 end Operators;

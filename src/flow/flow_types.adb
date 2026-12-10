@@ -263,7 +263,8 @@ package body Flow_Types is
 
       --  For subprogram and entry calls it is enough to hash the call node,
       --  because it uniquely determines the entity of the called subprogram.
-      --  Same for elaboration of nested packages and higher-order actuals.
+      --  Same for elaboration of nested packages, higher-order actuals, and
+      --  calls to user-defined operators recovered after inlining.
 
       elsif Present (SC.N) then
          pragma
@@ -273,6 +274,7 @@ package body Flow_Types is
                | N_Block_Statement
                | N_Package_Declaration
                | N_Subprogram_Call
+              or else (Nkind (SC.N) in N_Op and then Ekind (SC.E) = E_Function)
               or else Is_Specialized_Actual (SC.N));
          return Node_Hash (SC.N);
 

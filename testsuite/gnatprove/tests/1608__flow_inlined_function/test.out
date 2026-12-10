@@ -16,15 +16,24 @@ operators.adb:26:13: info: local subprogram ">=" only analyzed in the context of
 operators.adb:32:13: info: add a contract to analyze it separately from calling contexts
 operators.adb:32:13: info: implicit aspect Always_Terminates on overriding operator "not" has been proved, subprogram will terminate
 operators.adb:32:13: info: local subprogram "not" only analyzed in the context of calls [info-unrolling-inlining]
+operators.adb:38:14: high: subprogram overriding operator "=" with global constant after elaboration "V" must not be called during elaboration of "Operators" (SPARK RM 6.1.4(22))
 operators.adb:38:29: info: analyzing call to "=" in context
+operators.adb:39:14: high: subprogram overriding operator "=" with global constant after elaboration "V" must not be called during elaboration of "Operators" (SPARK RM 6.1.4(22))
 operators.adb:39:29: info: analyzing call to "=" in context
+operators.adb:40:14: high: subprogram overriding operator "<" with global constant after elaboration "V" must not be called during elaboration of "Operators" (SPARK RM 6.1.4(22))
 operators.adb:40:29: info: analyzing call to "<" in context
+operators.adb:41:14: high: subprogram overriding operator ">" with global constant after elaboration "V" must not be called during elaboration of "Operators" (SPARK RM 6.1.4(22))
 operators.adb:41:29: info: analyzing call to ">" in context
+operators.adb:42:14: high: subprogram overriding operator "<=" with global constant after elaboration "V" must not be called during elaboration of "Operators" (SPARK RM 6.1.4(22))
 operators.adb:42:29: info: analyzing call to "<=" in context
+operators.adb:43:14: high: subprogram overriding operator ">=" with global constant after elaboration "V" must not be called during elaboration of "Operators" (SPARK RM 6.1.4(22))
 operators.adb:43:29: info: analyzing call to ">=" in context
+operators.adb:44:18: high: subprogram overriding operator "=" with global constant after elaboration "V" must not be called during elaboration of "Operators" (SPARK RM 6.1.4(22))
 operators.adb:44:21: info: analyzing call to "=" in context
+operators.adb:45:15: high: subprogram overriding operator "not" with global constant after elaboration "V" must not be called during elaboration of "Operators" (SPARK RM 6.1.4(22))
 operators.adb:45:18: info: analyzing call to "not" in context
 p.adb:2:13: info: add a contract to analyze it separately from calling contexts
 p.adb:2:13: info: implicit aspect Always_Terminates on "Read_V" has been proved, subprogram will terminate
 p.adb:2:13: info: local subprogram "Read_V" only analyzed in the context of calls [info-unrolling-inlining]
+p.adb:7:06: high: subprogram "Read_V" with global constant after elaboration "V" must not be called during elaboration of "P" (SPARK RM 6.1.4(22))
 p.adb:7:09: info: analyzing call to "Read_V" in context
