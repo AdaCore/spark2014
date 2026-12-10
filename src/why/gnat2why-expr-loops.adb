@@ -185,7 +185,7 @@ package body Gnat2Why.Expr.Loops is
       Prog          : W_Prog_Id := +Void;
       Variant       : Opt_N_Pragma_Argument_Association_Id;
       Assert_Params : constant Transformation_Params :=
-        (Params with delta Phase => Generate_VCs_For_Assert);
+        (Params with delta Overflow_Mode => Assertion_Overflow);
    begin
       Variant := First (Pragma_Argument_Associations (Stmt));
 
@@ -2040,7 +2040,7 @@ package body Gnat2Why.Expr.Loops is
       Variant       : Opt_N_Pragma_Argument_Association_Id;
       Count         : Natural := 0;
       Assert_Params : constant Transformation_Params :=
-        (Params with delta Phase => Generate_VCs_For_Assert);
+        (Params with delta Overflow_Mode => Assertion_Overflow);
    begin
       --  Count Variant items in the Loop_Variant pragma
 
@@ -2359,13 +2359,11 @@ package body Gnat2Why.Expr.Loops is
       --  disabled if any, it should not happen in practice.
 
       Loop_Try :=
-        Warn_On_Dead_Code
-          (First_Stmt, Loop_Try, Params.Phase, Params.Warn_On_Dead);
+        Warn_On_Dead_Code (First_Stmt, Loop_Try, Params.Warn_On_Dead);
 
       if Present (Next_Stmt) then
          Warn_Dead_Code :=
-           Warn_On_Dead_Code
-             (Next_Stmt, +Void, Params.Phase, Params.Warn_On_Dead);
+           Warn_On_Dead_Code (Next_Stmt, +Void, Params.Warn_On_Dead);
       end if;
 
       return
