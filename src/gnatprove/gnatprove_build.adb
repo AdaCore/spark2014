@@ -568,8 +568,10 @@ package body Gnatprove_Build is
                Inserted : Boolean;
             begin
                Prepared.Insert (Dir, Position, Inserted);
-               if Inserted then
-                  Configuration.Prepare_Proof_Inputs (Dir);
+               if Inserted
+                 and then not Configuration.Prepare_Proof_Inputs (Dir)
+               then
+                  return;
                end if;
             end;
          end loop;

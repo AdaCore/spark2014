@@ -5,7 +5,13 @@ import signal
 import subprocess
 
 
-def check_directory_creation_failure(blocker, directory):
+Path("lib").mkdir()
+Path("proof").mkdir()
+
+for blocker, directory in (
+    ("proof/sessions", "proof/sessions"),
+    ("ali", "ali/nested"),
+):
     Path(blocker).touch()
     with subprocess.Popen(
         ["gnatprove", "-P", "test.gpr", "--mode=prove", "-q"],
@@ -35,7 +41,3 @@ def check_directory_creation_failure(blocker, directory):
 
     Path(blocker).unlink()
     print(f"Directory creation failure cleaned up for {directory}")
-
-
-Path("lib").mkdir()
-check_directory_creation_failure("ali", "ali/nested")

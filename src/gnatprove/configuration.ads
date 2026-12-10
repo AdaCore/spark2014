@@ -286,10 +286,6 @@ package Configuration is
    --  Wrapper on Ada.Text_IO.Create that exits with a message instead of
    --  propagating an exception in case of error.
 
-   procedure Create_Path_Or_Exit (New_Directory : String);
-   --  Wrapper on Ada.Directories.Create_Path that exits with a message instead
-   --  of propagating an exception in case of error.
-
    function Semaphore_Name return String
    is (Ada.Directories.Base_Name (Socket_Name.all));
    --  The name used to create the semaphore object
@@ -332,9 +328,10 @@ package Configuration is
      (Unit : GPR2.Build.Compilation_Unit.Object) return String;
    --  Return the key used to retrieve file-specific switches for Unit.
 
-   procedure Prepare_Proof_Inputs (Obj_Dir : String);
+   function Prepare_Proof_Inputs (Obj_Dir : String) return Boolean;
    --  Create the proof sessions directory and prepare manual prover libraries
-   --  when required. Obj_Dir is the working directory for gnatwhy3.
+   --  when required. Obj_Dir is the working directory for gnatwhy3. Return
+   --  False if the sessions directory cannot be created.
 
    function Compute_Why3_Args (FS : File_Specific) return String_Lists.List;
    --  Compute gnatwhy3 arguments without preparing proof inputs. The list is

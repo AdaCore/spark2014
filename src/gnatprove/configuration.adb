@@ -26,6 +26,7 @@
 with Ada.Characters.Handling;
 with Ada.Command_Line;
 with Ada.Containers;        use Ada.Containers;
+with Ada.Exceptions;        use Ada.Exceptions;
 with Ada.IO_Exceptions;
 with Ada.Strings.Fixed;     use Ada.Strings.Fixed;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
@@ -1595,13 +1596,10 @@ package body Configuration is
       Ada.Directories.Create_Path (Dir);
       return True;
    exception
-      when Ada.Directories.Name_Error | Ada.Directories.Use_Error =>
+      when E : Ada.Directories.Name_Error | Ada.Directories.Use_Error =>
          Ada.Text_IO.Put_Line
            (Ada.Text_IO.Standard_Error,
-            "when creating directory "
-            & Dir
-            & ": "
-            & GNAT.OS_Lib.Errno_Message);
+            "when creating directory " & Dir & ": " & Exception_Message (E));
          return False;
    end Create_Dir_And_Parents;
 
@@ -1623,24 +1621,6 @@ package body Configuration is
             "when creating file " & Name & ": " & GNAT.OS_Lib.Errno_Message);
          GNAT.OS_Lib.OS_Exit (1);
    end Create_File_Or_Exit;
-
-   -------------------------
-   -- Create_Path_Or_Exit --
-   -------------------------
-
-   procedure Create_Path_Or_Exit (New_Directory : String) is
-   begin
-      Ada.Directories.Create_Path (New_Directory);
-   exception
-      when others =>
-         Ada.Text_IO.Put_Line
-           (Ada.Text_IO.Standard_Error,
-            "when creating directory "
-            & New_Directory
-            & ": "
-            & GNAT.OS_Lib.Errno_Message);
-         GNAT.OS_Lib.OS_Exit (1);
-   end Create_Path_Or_Exit;
 
    ----------------------------
    -- Generate_Manifest_Path --
@@ -5888,7 +5868,7 @@ package body Configuration is
    -- Prepare_Proof_Inputs --
    --------------------------
 
-   procedure Prepare_Proof_Inputs (Obj_Dir : String) is
+   function Prepare_Proof_Inputs (Obj_Dir : String) return Boolean is
       procedure Prepare_Why3_Manual;
       --  Build user libraries (if any) for manual provers
 
@@ -5964,12 +5944,16 @@ package body Configuration is
    begin
       if Proof_Dir /= null then
          pragma Assert (Proof_Dir.all /= "");
-         Create_Path_Or_Exit
-           (Ada.Directories.Compose (Proof_Dir.all, "sessions"));
+         if not Create_Dir_And_Parents
+                  (Ada.Directories.Compose (Proof_Dir.all, "sessions"))
+         then
+            return False;
+         end if;
          if Has_Manual_Prover then
             Prepare_Why3_Manual;
          end if;
       end if;
+      return True;
    end Prepare_Proof_Inputs;
 
    -----------------------
