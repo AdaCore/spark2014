@@ -6694,26 +6694,12 @@ package body Flow.Analysis is
    ----------------------------
 
    procedure Check_Ghost_Terminates (FA : in out Flow_Analysis_Graphs) is
-
-      function Is_Ghost_Subprogram_Call (N : Node_Id) return Boolean
-      with Pre => Nkind (N) in N_Subprogram_Call;
-      --  Return True if called entity from N denotes a ghost subprogram
-
-      function Is_Ghost_Subprogram_Call (N : Node_Id) return Boolean is
-         Id : constant Entity_Id := Get_Enclosing_Ghost_Entity (Name (N));
-      begin
-         return Is_Ghost_Entity (Id);
-      end Is_Ghost_Subprogram_Call;
-
    begin
-      --  We are only interested in calls originating from non-ghost entities.
-      --  Also, if the termination condition of the caller is statically true,
-      --  then we check the termination conditon of its callees anyway, so
-      --  messages emitted here would be duplicates.
+      --  If the termination condition of the caller is statically true, then
+      --  we check the termination condition of its callees anyway, so messages
+      --  emitted here would be duplicates.
 
-      if Is_Ghost_Entity (FA.Spec_Entity)
-        or else Get_Termination_Condition (FA.Spec_Entity) = (Static, True)
-      then
+      if Get_Termination_Condition (FA.Spec_Entity) = (Static, True) then
          return;
       end if;
 
@@ -6728,10 +6714,14 @@ package body Flow.Analysis is
 
                   --  Package elaboration is checked on the package itself,
                   --  and entries cannot be marked ghost, so we only check for
-                  --  ghost subprogram calls.
+                  --  ghost subprogram calls. Functions without side effects
+                  --  are already required to terminate independently of their
+                  --  calling context.
 
-                  if Nkind (SC.N) in N_Subprogram_Call
-                    and then Is_Ghost_Subprogram_Call (SC.N)
+                  if (Nkind (SC.N) = N_Procedure_Call_Statement
+                      or else Is_Inlined_Call (SC.N)
+                      or else Is_Function_Call_With_Side_Effects (SC.N))
+                    and then Is_Ghost_With_Respect_To_Context (SC.N)
                     and then
                       Get_Termination_Condition (SC.E, Compute => True)
                       = (Static, False)

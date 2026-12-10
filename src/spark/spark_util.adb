@@ -3955,7 +3955,18 @@ package body SPARK_Util is
             Ent := Defining_Entity (Stmt);
 
          when N_Procedure_Call_Statement | N_Entry_Call_Statement =>
-            Ent := Get_Called_Entity (Stmt);
+            --  For indirect calls, ghost status and assertion level come
+            --  from the access object, which can be ghost even when its
+            --  designated subprogram type is not.
+
+            if Nkind (Name (Stmt)) = N_Explicit_Dereference then
+               Ent := Get_Enclosing_Ghost_Entity (Prefix (Name (Stmt)));
+
+            --  Otherwise, just get the called entity
+
+            else
+               Ent := Get_Called_Entity (Stmt);
+            end if;
 
          when N_Block_Statement                                   =>
             Ent := Called_Entity_From_Inlined_Call (Stmt);
