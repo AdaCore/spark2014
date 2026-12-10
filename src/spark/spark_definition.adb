@@ -4778,10 +4778,8 @@ package body SPARK_Definition is
 
       begin
          while Present (N) loop
-            --  Only actions that consist in N_Object_Declaration nodes for
-            --  constants are translated. All types are accepted and
-            --  corresponding effects (for bounds of dynamic types) discarded
-            --  when translating to Why.
+            --  Accept constant declarations and type declarations, including
+            --  generated subtypes whose constraints require runtime checks.
 
             case Nkind (N) is
                when N_Subtype_Declaration | N_Full_Type_Declaration =>
