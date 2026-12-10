@@ -105,29 +105,29 @@ private package SPARK_Definition.Violations is
    --  the given Mode.
 
    procedure Mark_Unsupported
-     (Kind     : Unsupported_Kind;
-      N        : Node_Id;
-      Msg      : String := "";
-      Names    : Node_Lists.List := Node_Lists.Empty;
-      Name     : String := "";
-      Cont_Msg : Message := No_Message)
+     (Kind          : Unsupported_Kind;
+      N             : Node_Id;
+      Msg           : String := "";
+      Names         : Node_Lists.List := Node_Lists.Empty;
+      Name          : String := "";
+      Continuations : Message_Lists.List := [])
    with
      Global => (Output => Violation_Detected, Input => Current_SPARK_Pragma);
    --  Mark node N as an unsupported SPARK construct. An error message is
    --  issued if current SPARK_Mode is On. If Msg is supplied, use it instead
-   --  of the general message for Kind. Cont_Msg is a continuation message
-   --  when specified. The root cause uses the general message for Kind, as
-   --  Msg may contain references to elements in Names.
+   --  of the general message for Kind. Continuations supplies continuation
+   --  messages. The root cause uses the general message for Kind, as Msg
+   --  may contain references to elements in Names.
 
    procedure Mark_Incorrect_Use_Of_Annotation
-     (Kind        : Incorrect_Annotation_Kind;
-      N           : Node_Id;
-      Msg         : String := "";
-      From_Aspect : Boolean := False;
-      Name        : GNATprove_Annotation_Kind := Unknown_Annotation;
-      Snd_Name    : String := "";
-      Names       : Node_Lists.List := Node_Lists.Empty;
-      Cont_Msg    : Message := No_Message)
+     (Kind          : Incorrect_Annotation_Kind;
+      N             : Node_Id;
+      Msg           : String := "";
+      From_Aspect   : Boolean := False;
+      Name          : GNATprove_Annotation_Kind := Unknown_Annotation;
+      Snd_Name      : String := "";
+      Names         : Node_Lists.List := Node_Lists.Empty;
+      Continuations : Message_Lists.List := [])
    with
      Global => (Output => Violation_Detected, Input => Current_SPARK_Pragma);
    --  Mark node N as an incorrect use of a GNATprove annotation. An error
@@ -136,39 +136,30 @@ private package SPARK_Definition.Violations is
    --  it is a Specific_Annotation_Kind.
    --  From_Aspect and Snd_Name are used to pretty print the annotation as a
    --  pragma/aspect for some messages.
-   --  If Cont_Msg is set, a continuation message is issued.
+   --  Continuations supplies continuation messages.
    --  If Names is set, use this to replace & in error messages.
 
    procedure Mark_Violation
-     (Kind     : Violation_Kind;
-      N        : Node_Id;
-      Msg      : String := "";
-      Names    : Node_Lists.List := Node_Lists.Empty;
-      Cont_Msg : Message := No_Message)
+     (Kind          : Violation_Kind;
+      N             : Node_Id;
+      Msg           : String := "";
+      Names         : Node_Lists.List := Node_Lists.Empty;
+      Continuations : Message_Lists.List := [])
    with
      Global => (Output => Violation_Detected, Input => Current_SPARK_Pragma);
    --  Mark node N as a violation of SPARK. An error message pointing to the
    --  current SPARK_Mode pragma/aspect is issued if current SPARK_Mode is On.
-   --  If Cont_Msg is set, a continuation message is issued.
+   --  Continuations supplies additional continuation messages.
    --  If Names is set, use this to replace & in error messages.
 
    procedure Mark_Violation
-     (Kind     : Violation_Kind;
-      N        : Node_Id;
-      Msg      : String := "";
-      Names    : Node_Lists.List := Node_Lists.Empty;
-      Cont_Msg : String)
-   with
-     Global => (Output => Violation_Detected, Input => Current_SPARK_Pragma);
-   --  Same as above but with a single string continuation
-
-   procedure Mark_Violation
-     (N : Node_Id; From : Entity_Id; Cont_Msg : String := "")
+     (N : Node_Id; From : Entity_Id; Continuations : Message_Lists.List := [])
    with
      Global => (Output => Violation_Detected, Input => Current_SPARK_Pragma);
    --  Mark node N as a violation of SPARK, due to the use of entity
    --  From which is not in SPARK. An error message is issued if current
-   --  SPARK_Mode is On.
+   --  SPARK_Mode is On. Continuations supplies additional continuation
+   --  messages.
 
    procedure Mark_Force_Violation
      (E : Entity_Id; Reason : Message := No_Message);
