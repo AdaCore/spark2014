@@ -5832,7 +5832,8 @@ package body Gnat2Why.Subprograms is
             return
               New_Binding
                 (Name    => Termination_Condition_Name,
-                 Def     => Transform_Prog (Cond.Condition, Body_Params),
+                 Def     =>
+                   Transform_Prog (Cond.Condition, Contract_VC_Params),
                  Context => P);
          else
             return P;
