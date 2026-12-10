@@ -3384,7 +3384,10 @@ package body Gnat2Why.Expr is
                        Transform_Prog
                          (Expr          => Expr,
                           Expected_Type => EW_Bool_Type,
-                          Params        => Params)));
+                          Params        =>
+                            (Params
+                             with delta
+                               Overflow_Mode => Assertion_Overflow))));
             end loop;
 
             Ada_Ent_To_Why.Pop_Scope (Symbol_Table);
