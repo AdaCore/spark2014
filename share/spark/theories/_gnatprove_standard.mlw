@@ -761,7 +761,7 @@ module Floating_operations
        is_finite c /\ is_gt_zero c /\ tan_2_no_overflow x c ->
        is_finite (tan_2 x c)
   meta "remove_unused:dependency" axiom tan_2_finite, function tan_2
-  val tan_2_definition_domain (x : t) (c : t) : unit
+  val tan_2_definition_domain (_x : t) (c : t) : unit
     requires { is_gt_zero c }
   val tan_2_ (x : t) (c : t) : t
     requires { tan_2_no_overflow x c }
@@ -1813,7 +1813,7 @@ module Boolean
   val in_range (x : int) : bool
   ensures { result <-> in_range x }
 
-  predicate dynamic_property (f l x : int) = in_range x
+  predicate dynamic_property (_f _l x : int) = in_range x
 
   val function attr__ATTRIBUTE_IMAGE bool : __image
 
@@ -2057,7 +2057,7 @@ module Array__1
   meta "encoding:lskept" function concat_singleton_left
 
   axiom concat_singleton_left_def :
-    forall a : component_type, l b : map, a_first b_first b_last new_last : I1.t
+    forall a : component_type, b : map, a_first b_first b_last new_last : I1.t
       [concat_singleton_left a a_first b b_first b_last new_last].
       (* bounds *)
       (I1.le a_first new_last ->

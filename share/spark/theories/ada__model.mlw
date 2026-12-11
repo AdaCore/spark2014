@@ -88,7 +88,7 @@ module Static_Discrete_Base
     requires { in_range n }
     ensures { result = n /\ in_range n}
 
-  predicate dynamic_property (f l x : rep_type) = in_range x
+  predicate dynamic_property (_f _l x : rep_type) = in_range x
 end
 
 module Static_Discrete
@@ -125,7 +125,7 @@ module Static_Modular_Base
     requires { in_range_int n }
     ensures { result = n /\ in_range_int n }
 
-  predicate dynamic_property_int (f l x : int) = in_range_int x
+  predicate dynamic_property_int (_f _l x : int) = in_range_int x
 end
 
 module Rep_Proj_ltBVGen
@@ -881,7 +881,7 @@ module Static_Fixed_Point
     requires { in_range n }
     ensures { result = n }
 
-  predicate dynamic_property (f l x : __fixed) = in_range x
+  predicate dynamic_property (_f _l x : __fixed) = in_range x
 end
 
 module Rep_Proj_Fixed
@@ -1119,7 +1119,7 @@ module Static_Floating_Point
     requires { in_range n }
     ensures { result = n /\ is_finite n }
 
-  predicate dynamic_property (f l x : rep_type) = in_range x
+  predicate dynamic_property (_f _l x : rep_type) = in_range x
 end
 
 module Static_Float32
