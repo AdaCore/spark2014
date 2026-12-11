@@ -205,11 +205,10 @@ package body Gnatprove_Build is
       Success           : out Boolean;
       Make_JS           : in out GPR2.Build.Jobserver.Object)
    is
-      Act_Sched         : GPR2.Build.Actions_Scheduler.JSON.Object;
-      Exec_Opts         : GPR2.Build.Actions_Scheduler.Options;
-      Id                : GNAT.OS_Lib.Process_Id := GNAT.OS_Lib.Invalid_Pid;
-      Why3_Semaphore    : Semaphore;
-      Semaphore_Created : Boolean := False;
+      Act_Sched      : GPR2.Build.Actions_Scheduler.JSON.Object;
+      Exec_Opts      : GPR2.Build.Actions_Scheduler.Options;
+      Id             : GNAT.OS_Lib.Process_Id := GNAT.OS_Lib.Invalid_Pid;
+      Why3_Semaphore : aliased Semaphore;
       use type GPR2.Build.Actions_Scheduler.Execution_Status;
 
       procedure Cleanup;
@@ -259,7 +258,7 @@ package body Gnatprove_Build is
                pragma Assert (Pid = Id);
             end;
          end if;
-         if Semaphore_Created then
+         if Is_Open (Why3_Semaphore) then
             begin
                Close (Why3_Semaphore);
             exception
@@ -494,7 +493,6 @@ package body Gnatprove_Build is
          if Use_Semaphores then
             Delete (Semaphore_Name, Missing_OK => True);
             Create (Semaphore_Name, Max_Why3_Processes, Why3_Semaphore);
-            Semaphore_Created := True;
             Ada.Environment_Variables.Set
               ("GNATPROVE_SEMAPHORE", Semaphore_Name);
          end if;

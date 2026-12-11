@@ -82,7 +82,7 @@ begin
       Args (I) := new String'(Argument (I + 1));
    end loop;
    declare
-      Sem  : Semaphore;
+      Sem  : aliased Semaphore;
       Prog : constant String_Access := Locate_Exec_On_Path (Argument (1));
    begin
       if Prog = null then

@@ -24,25 +24,30 @@
 ------------------------------------------------------------------------------
 
 with Interfaces.C; use Interfaces.C;
+with System;       use System;
 
-package body Named_Semaphores is
+package body Named_Semaphores
+  with SPARK_Mode => Off
+is
+
    subtype Error_Code is unsigned_long;
 
    function Create_Semaphore_C
-     (Name : char_array; Init : unsigned; S : out Semaphore) return Error_Code
+     (Name : char_array; Init : unsigned; Handle : out Address)
+      return Error_Code
    with Import, Convention => C, External_Name => "create_semaphore";
 
    function Open_Semaphore_C
-     (Name : char_array; S : out Semaphore) return Error_Code
+     (Name : char_array; Handle : out Address) return Error_Code
    with Import, Convention => C, External_Name => "open_semaphore";
 
-   function Close_Semaphore_C (S : Semaphore) return Error_Code
+   function Close_Semaphore_C (Handle : Address) return Error_Code
    with Import, Convention => C, External_Name => "close_semaphore";
 
-   function Wait_Semaphore_C (S : Semaphore) return Error_Code
+   function Wait_Semaphore_C (Handle : Address) return Error_Code
    with Import, Convention => C, External_Name => "wait_semaphore";
 
-   function Release_Semaphore_C (S : Semaphore) return Error_Code
+   function Release_Semaphore_C (Handle : Address) return Error_Code
    with Import, Convention => C, External_Name => "release_semaphore";
 
    function Delete_Semaphore_C
@@ -78,19 +83,24 @@ package body Named_Semaphores is
    -- Close --
    -----------
 
-   procedure Close (S : Semaphore) is
+   procedure Close (S : aliased in out Semaphore) is
    begin
-      Check_Error ("close", Close_Semaphore_C (S));
+      Check_Error ("close", Close_Semaphore_C (S.Handle));
+      S.Handle := Null_Address;
    end Close;
 
    ------------
    -- Create --
    ------------
 
-   procedure Create (Name : String; Init : Natural; S : out Semaphore) is
+   procedure Create
+     (Name : String; Init : Natural; S : aliased in out Semaphore)
+   is
+      Handle : Address;
    begin
       Check_Error
-        ("create", Create_Semaphore_C (To_C (Name), unsigned (Init), S));
+        ("create", Create_Semaphore_C (To_C (Name), unsigned (Init), Handle));
+      S.Handle := Handle;
    end Create;
 
    ------------
@@ -103,13 +113,22 @@ package body Named_Semaphores is
         ("delete", Delete_Semaphore_C (To_C (Name), Boolean'Pos (Missing_OK)));
    end Delete;
 
+   -------------
+   -- Is_Open --
+   -------------
+
+   function Is_Open (S : Semaphore) return Boolean
+   is (S.Handle /= Null_Address);
+
    ----------
    -- Open --
    ----------
 
-   procedure Open (Name : String; S : out Semaphore) is
+   procedure Open (Name : String; S : aliased in out Semaphore) is
+      Handle : Address;
    begin
-      Check_Error ("open", Open_Semaphore_C (To_C (Name), S));
+      Check_Error ("open", Open_Semaphore_C (To_C (Name), Handle));
+      S.Handle := Handle;
    end Open;
 
    -------------
@@ -118,7 +137,7 @@ package body Named_Semaphores is
 
    procedure Release (S : Semaphore) is
    begin
-      Check_Error ("release", Release_Semaphore_C (S));
+      Check_Error ("release", Release_Semaphore_C (S.Handle));
    end Release;
 
    ----------
@@ -127,7 +146,7 @@ package body Named_Semaphores is
 
    procedure Wait (S : Semaphore) is
    begin
-      Check_Error ("wait for", Wait_Semaphore_C (S));
+      Check_Error ("wait for", Wait_Semaphore_C (S.Handle));
    end Wait;
 
 end Named_Semaphores;
