@@ -26,6 +26,7 @@ with Ada.Integer_Text_IO;                use Ada.Integer_Text_IO;
 with Ada.Text_IO;                        use Ada.Text_IO;
 with GNAT.OS_Lib;                        use GNAT.OS_Lib;
 with GNAT.Strings;
+with System.Pool_Local;
 
 with Hashing;                            use Hashing;
 
@@ -50,6 +51,17 @@ package body Graphs is
    --  instead of a graph representing a tree. The Dominator_Tree
    --  function calls this, and so does Dominance_Frontier as its
    --  easier to work with the array representation.
+
+   type Dominator_Tree_Visitor is record
+      Child  : Valid_Vertex_Id;
+      Parent : Vertex_Id;
+   end record;
+   --  For iterative implementation of DFS (depth-first search) in dominator
+   --  tree; the currently visited vertex and its parent, respectively.
+
+   package Dominator_Tree_Visitors is new
+     Ada.Containers.Vectors (Positive, Dominator_Tree_Visitor);
+   --  For iterative implementation of DFS in dominator tree
 
    ---------------
    -- Is_Frozen --
@@ -661,10 +673,17 @@ package body Graphs is
                                        return Boolean := null;
       Reversed      : Boolean := False)
    is
-      type Bit_Field is array
-        (Valid_Vertex_Id range 1 .. G.Vertices.Last_Index) of Boolean;
+      Local_Heap : System.Pool_Local.Unbounded_Reclaim_Pool;
+      --  Local pool of memory that will be released at subprogram exit
 
-      Will_Visit : Bit_Field         := Bit_Field'(others => False);
+      type Bit_Field is
+        array (Valid_Vertex_Id range 1 .. G.Vertices.Last_Index) of Boolean;
+
+      type Bit_Field_Ptr is access Bit_Field with Storage_Pool => Local_Heap;
+      --  We must keep track of visited vertices using heap memory, because the
+      --  graph might be large.
+
+      Will_Visit : constant Bit_Field_Ptr := new Bit_Field'(others => False);
       Stack      : Vertex_Index_List := VIL.Empty_Vector;
       TV         : Simple_Traversal_Instruction;
 
@@ -771,7 +790,7 @@ package body Graphs is
                when Skip_Children =>
                   null;
                when Abort_Traversal =>
-                  return;
+                  exit;
             end case;
          end;
       end loop;
@@ -818,19 +837,28 @@ package body Graphs is
    is
       pragma Annotate (CodePeer, Skip_Analysis);
 
+      Local_Heap : System.Pool_Local.Unbounded_Reclaim_Pool;
+      --  Local pool of memory that will be released at subprogram exit
+
       subtype V_To_V is Vertex_To_Vertex_T (0 .. G.Vertices.Last_Index);
       type V_To_VIL is array
         (Valid_Vertex_Id range 1 .. G.Vertices.Last_Index)
         of Vertex_Index_List;
 
-      Parent, Ancestor, Child, Vertex : V_To_V;
-      Label, Semi, Size, Dom          : V_To_V := (others => 0);
+      type V_To_V_Ptr is access V_To_V with Storage_Pool => Local_Heap;
+      type V_To_VIL_Ptr is access V_To_VIL with Storage_Pool => Local_Heap;
+      --  Arrays for vertices must be allocated on the heap, because the graph
+      --  might be large.
 
-      Bucket : V_To_VIL;
+      Parent, Ancestor, Child, Vertex : constant V_To_V_Ptr := new V_To_V;
+      Label, Semi, Size               : constant V_To_V_Ptr :=
+        new V_To_V'(others => 0);
+
+      Bucket : constant V_To_VIL_Ptr := new V_To_VIL;
 
       N : Vertex_Id := 0;
 
-      procedure DT_DFS (V : Valid_Vertex_Id);
+      procedure DT_DFS (Start : Valid_Vertex_Id);
       --  See paper by Tarjan and Lengauer.
 
       procedure Compress (V : Valid_Vertex_Id);
@@ -846,27 +874,61 @@ package body Graphs is
       -- DT_DFS --
       ------------
 
-      procedure DT_DFS (V : Valid_Vertex_Id) is
+      procedure DT_DFS (Start : Valid_Vertex_Id) is
+         Stack   : Dominator_Tree_Visitors.Vector;
+         Current : Dominator_Tree_Visitor;
+         --  In the original paper by Tarjan and Lengauer there is a recursive
+         --  DFS algorithm, but since our graphs might be large, we need an
+         --  iterative version. We follow a standard approach for this and
+         --  maintain a stack of vertices that need to be visited.
+
       begin
+         Stack.Append
+           (Dominator_Tree_Visitor'(Parent => Null_Vertex, Child => Start));
+
+         while not Stack.Is_Empty loop
+            Current := Stack.Last_Element;
+            Stack.Delete_Last;
+
+            if Semi (Current.Child) = 0 then
+
+               --  In the original paper Parent is assigned just before the
+               --  recursive call to DFS. We mimic this by passing the parent
+               --  vertex on the stack, together with its child that needs
+               --  to be visited (except for the vertex from where we start
+               --  the traversal). We do this assignment here, at the very
+               --  beginning of visiting the child vertex.
+
+               if Current.Parent in Valid_Vertex_Id then
+                  Parent (Current.Child) := Current.Parent;
+               end if;
+
          N         := N + 1;
-         Label (V) := V;
+               Label (Current.Child) := Current.Child;
 
-         Semi (V)     := N;
-         Vertex (N)   := Label (V);
-         Child (V)    := 0;
-         Ancestor (V) := 0;
-         Size (V)     := 1;
+               Semi (Current.Child) := N;
+               Vertex (N) := Label (Current.Child);
+               Child (Current.Child) := 0;
+               Ancestor (Current.Child) := 0;
+               Size (Current.Child) := 1;
 
-         for C in G.Vertices (V).Out_Neighbours.Iterate loop
+               for C in G.Vertices (Current.Child).Out_Neighbours.Iterate loop
             declare
                W : Valid_Vertex_Id renames Key (C);
             begin
                if Semi (W) = 0 then
-                  Parent (W) := V;
-                  DT_DFS (W);
+                        --  This is where Parent is assigned in the recursive
+                        --  DFS from the original paper, i.e. just before the
+                        --  recursive call (which we mimic my putting the child
+                        --  vertex on a stack).
+                        Stack.Append
+                          (Dominator_Tree_Visitor'
+                             (Parent => Current.Child, Child => W));
                end if;
                --  In_Neighbours is our version of Pred
             end;
+         end loop;
+            end if;
          end loop;
       end DT_DFS;
 
@@ -963,6 +1025,12 @@ package body Graphs is
       DT_DFS (R);
       --  Size, Label and Semi are already set to 0, see above.
 
+      --  An extended return statement will put the returned object on the
+      --  secondary stack; this is more convenient than returning a pointer
+      --  and releasing it.
+
+      return Dom : V_To_V := (others => 0) do
+
       for J in reverse Valid_Vertex_Id range 2 .. N loop
          declare
             W : constant Valid_Vertex_Id := Vertex (J);
@@ -1012,7 +1080,7 @@ package body Graphs is
 
       Dom (R) := 0;
 
-      return Dom;
+      end return;
    end Dominator_Tree_Internal;
 
    --------------------
