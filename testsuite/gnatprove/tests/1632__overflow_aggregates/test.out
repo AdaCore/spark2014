@@ -1,0 +1,11 @@
+eliminated.adb:6:22: info: assertion proved (CVC5: 1 VC)
+eliminated.adb:6:27: info: range check proved (CVC5: 2 VC)
+eliminated.adb:6:36: info: range check proved (CVC5: 2 VC)
+eliminated.ads:3:49: info: data dependencies proved
+strict.adb:6:22: info: assertion proved (CVC5: 1 VC)
+strict.adb:6:27: info: range check proved (CVC5: 2 VC)
+strict.adb:6:31: high: overflow check might fail, cannot prove upper bound for (X + 1) (e.g. when X = Natural'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.adb:6:31: medium: overflow check might fail, cannot prove upper bound for (X + 1) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.adb:6:36: info: overflow check proved (CVC5: 2 VC)
+strict.adb:6:36: info: range check proved (CVC5: 2 VC)
+strict.ads:3:49: info: data dependencies proved

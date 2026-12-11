@@ -2757,8 +2757,7 @@ package body Gnat2Why.Subprograms is
               Transform_Prog
                 (Consequence, (Params with delta Warn_On_Dead => Do_Warn));
             WP_Consequence :=
-              Warn_On_Dead_Branch
-                (Consequence, WP_Consequence, Params.Phase, Do_Warn);
+              Warn_On_Dead_Branch (Consequence, WP_Consequence, Do_Warn);
          end;
 
          return
@@ -4311,7 +4310,6 @@ package body Gnat2Why.Subprograms is
                --  Generate postcondition for generated subprogram, that
                --  corresponds to the initial condition of the package.
 
-               Params.Phase := Generate_Contract_For_Body;
                Conj := Transform_Pred (Expr, EW_Bool_Type, Params);
                Conj := New_VC_Pred (Expr, Conj, VC_Initial_Condition);
                Post := New_And_Pred (Left => Post, Right => Conj);
@@ -4319,7 +4317,7 @@ package body Gnat2Why.Subprograms is
                --  Generate program to check the absence of run-time errors in
                --  the initial condition.
 
-               Params.Phase := Generate_VCs_For_Contract;
+               Params.Overflow_Mode := Assertion_Overflow;
                Why_Body :=
                  Sequence
                    (Why_Body,
@@ -4357,7 +4355,7 @@ package body Gnat2Why.Subprograms is
          if Is_Compilation_Unit (E) then
             declare
                Local_Params : constant Transformation_Params :=
-                 (Params with delta Phase => Generate_VCs_For_Contract);
+                 (Params with delta Overflow_Mode => Assertion_Overflow);
             begin
                Prepend
                  (Assume_Initial_Condition_Of_Withed_Units
@@ -4399,7 +4397,7 @@ package body Gnat2Why.Subprograms is
       if Is_Compilation_Unit (E) then
          declare
             Local_Params : constant Transformation_Params :=
-              (Params with delta Phase => Generate_VCs_For_Contract);
+              (Params with delta Overflow_Mode => Assertion_Overflow);
          begin
             Prepend
               (Assume_Initial_Condition_Of_Withed_Units (E, Local_Params),
@@ -4459,7 +4457,7 @@ package body Gnat2Why.Subprograms is
       --  We assume that objects used in the program are in range, if
       --  they are of a dynamic type.
 
-      Params.Phase := Generate_VCs_For_Contract;
+      Params.Overflow_Mode := Assertion_Overflow;
 
       Prepend
         (Assume_Dynamic_Invariant_For_Variables
@@ -5250,8 +5248,7 @@ package body Gnat2Why.Subprograms is
               Sequence
                 (New_Ignore
                    (Post,
-                    Warn_On_Dead_Branch
-                      (Post, RTE_Post, Params.Phase, Params.Warn_On_Dead)),
+                    Warn_On_Dead_Branch (Post, RTE_Post, Params.Warn_On_Dead)),
                  New_Assert
                    (Ada_Node    => Post,
                     Pred        =>
@@ -5758,7 +5755,7 @@ package body Gnat2Why.Subprograms is
 
          R :=
            +Bind_From_Mapping_In_Expr
-              (Params       => Body_Params,
+              (Params       => Contract_VC_Params,
                Map          => Map_For_Old,
                Expr         => +P,
                Domain       => EW_Prog,
@@ -5773,7 +5770,7 @@ package body Gnat2Why.Subprograms is
             Collect_Old_Parts (Aggr, CC_Old);
             R :=
               +Bind_From_Mapping_In_Expr
-                 (Params => Body_Params,
+                 (Params => Contract_VC_Params,
                   Map    => Map_For_Old,
                   Expr   => +R,
                   Domain => EW_Pterm,
@@ -5801,7 +5798,7 @@ package body Gnat2Why.Subprograms is
                           +New_Ignore
                              (Prog =>
                                 +Bind_From_Mapping_In_Expr
-                                   (Params => Body_Params,
+                                   (Params => Contract_VC_Params,
                                     Map    => Map_For_Old,
                                     Expr   => +Void,
                                     Domain => EW_Prog,
@@ -5828,7 +5825,8 @@ package body Gnat2Why.Subprograms is
             return
               New_Binding
                 (Name    => Termination_Condition_Name,
-                 Def     => Transform_Prog (Cond.Condition, Body_Params),
+                 Def     =>
+                   Transform_Prog (Cond.Condition, Contract_VC_Params),
                  Context => P);
          else
             return P;
@@ -6227,7 +6225,7 @@ package body Gnat2Why.Subprograms is
 
             Prog :=
               +Insert_Bindings_For_Modifies
-                 (E, +Prog, EW_Prog, Body_Params, Modifies_Old_Map);
+                 (E, +Prog, EW_Prog, Contract_VC_Params, Modifies_Old_Map);
 
             --  Add declarations for the initial value of outputs of E if they
             --  are constrained by the contract.
@@ -6857,7 +6855,6 @@ package body Gnat2Why.Subprograms is
                                    Warn_On_Dead_Branch
                                      (Program_Exit,
                                       Transform_Prog (Program_Exit, Params),
-                                      Params.Phase,
                                       Params.Warn_On_Dead)),
 
                               3 =>
@@ -7010,7 +7007,8 @@ package body Gnat2Why.Subprograms is
          Prog := Wrap_Decls_For_CC_Guards (Prog);
          Prog := Wrap_Decls_For_EC_Guards (Prog);
          Prog := Wrap_Decls_For_Modifies (Prog);
-         Prog := Insert_Bindings_For_Variants (E, Prog, EW_Prog, Body_Params);
+         Prog :=
+           Insert_Bindings_For_Variants (E, Prog, EW_Prog, Contract_VC_Params);
          Prog := Declare_Termination_Condition (Prog);
 
          Prog :=

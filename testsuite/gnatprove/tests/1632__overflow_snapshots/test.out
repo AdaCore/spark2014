@@ -1,0 +1,90 @@
+eliminated.adb:26:23: info: unrolling loop [info-unrolling-inlining]
+eliminated.adb:26:23: warning: statement has no effect
+eliminated.adb:28:25: info: assertion proved (CVC5: 1 VC)
+eliminated.adb:36:33: info: loop invariant initialization proved (CVC5: 1 VC)
+eliminated.adb:36:33: info: loop invariant preservation proved (CVC5: 1 VC)
+eliminated.adb:42:23: info: unrolling loop [info-unrolling-inlining]
+eliminated.adb:42:23: warning: statement has no effect
+eliminated.adb:44:25: info: assertion proved (CVC5: 1 VC)
+eliminated.adb:52:22: info: assertion proved (CVC5: 1 VC)
+eliminated.adb:53:23: medium: overflow check might fail, cannot prove upper bound for X + 1 (e.g. when X = Integer'Last) [reason for check: result of addition must fit in a 32-bits machine integer]
+eliminated.adb:60:22: info: assertion proved (CVC5: 1 VC)
+eliminated.ads:4:24: warning: unused initial value of "X"
+eliminated.ads:5:06: info: data dependencies proved
+eliminated.ads:5:22: warning: postcondition does not check the outcome of calling "Post_Old" [-gnatw.t]
+eliminated.ads:5:30: info: postcondition proved (CVC5: 1 VC)
+eliminated.ads:6:24: warning: unused initial value of "X"
+eliminated.ads:7:06: info: data dependencies proved
+eliminated.ads:8:06: info: complete contract cases proved (CVC5: 1 VC)
+eliminated.ads:8:25: info: contract case proved (CVC5: 1 VC; Trivial: 1 VC)
+eliminated.ads:8:52: warning: contract case does not check the outcome of calling "Case_Old" [-gnatw.t]
+eliminated.ads:10:06: info: data dependencies proved
+eliminated.ads:10:22: info: complete contract cases proved (CVC5: 1 VC)
+eliminated.ads:10:41: info: contract case proved (CVC5: 1 VC; Trivial: 1 VC)
+eliminated.ads:10:55: warning: contract case does not check the outcome of calling "Case_Plain" [-gnatw.t]
+eliminated.ads:12:06: info: data dependencies proved
+eliminated.ads:13:25: info: contract case proved (Trivial: 2 VC)
+eliminated.ads:13:44: info: contract case proved (Trivial: 2 VC)
+eliminated.ads:14:54: info: data dependencies proved
+eliminated.ads:15:52: info: data dependencies proved
+eliminated.ads:16:53: info: data dependencies proved
+eliminated.ads:17:44: info: initialization of "R" proved
+eliminated.ads:17:66: info: data dependencies proved
+eliminated.ads:18:45: info: data dependencies proved
+eliminated.ads:19:13: info: implicit aspect Always_Terminates on "Ordinary" has been proved, subprogram will terminate
+eliminated.ads:19:57: high: overflow check might fail, cannot prove upper bound for X + 1 (e.g. when X = Integer'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: add precondition (X <= Integer'Last - 1) to subprogram at line 19]
+minimized_assertions.adb:4:54: info: initialization of "B" proved
+minimized_assertions.adb:9:11: high: overflow check might fail, cannot prove upper bound for X + 1 (e.g. when X = Integer'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: subprogram at line 3 should mention X in a precondition]
+minimized_assertions.adb:12:19: info: assertion proved (CVC5: 1 VC)
+minimized_assertions.adb:12:30: info: overflow check proved (CVC5: 2 VC)
+minimized_assertions.adb:13:19: info: assertion proved (CVC5: 1 VC)
+minimized_assertions.adb:13:30: medium: overflow check might fail, cannot prove upper bound for Y + 1 (e.g. when Y = Long_Long_Integer'Last) [reason for check: result of addition must fit in a 64-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.adb:26:23: info: unrolling loop [info-unrolling-inlining]
+strict.adb:26:23: warning: statement has no effect
+strict.adb:28:25: info: assertion proved (CVC5: 1 VC)
+strict.adb:28:36: high: overflow check might fail, cannot prove upper bound for X + 1 (e.g. when X = Integer'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.adb:36:33: info: loop invariant initialization proved (CVC5: 1 VC)
+strict.adb:36:33: info: loop invariant preservation proved (CVC5: 1 VC)
+strict.adb:36:44: high: overflow check might fail, cannot prove upper bound for X + 1 (e.g. when X = Natural'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.adb:42:23: info: unrolling loop [info-unrolling-inlining]
+strict.adb:42:23: warning: statement has no effect
+strict.adb:44:25: info: assertion proved (CVC5: 1 VC)
+strict.adb:44:38: high: overflow check might fail, cannot prove upper bound for X'Loop_Entry + 1 (e.g. when X'Loop_Entry = Integer'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.adb:52:22: info: assertion proved (CVC5: 1 VC)
+strict.adb:52:33: medium: overflow check might fail, cannot prove upper bound for X + 1 (e.g. when X = Integer'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.adb:60:22: info: assertion proved (CVC5: 1 VC)
+strict.adb:60:33: info: overflow check proved (CVC5: 2 VC)
+strict.adb:60:33: medium: overflow check might fail, cannot prove upper bound for X + 1 (e.g. when X = Integer'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.ads:4:24: warning: unused initial value of "X"
+strict.ads:5:06: info: data dependencies proved
+strict.ads:5:22: warning: postcondition does not check the outcome of calling "Post_Old" [-gnatw.t]
+strict.ads:5:30: info: postcondition proved (CVC5: 1 VC)
+strict.ads:5:41: high: overflow check might fail, cannot prove upper bound for X + 1 (e.g. when X = Integer'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.ads:6:24: warning: unused initial value of "X"
+strict.ads:7:06: info: data dependencies proved
+strict.ads:8:06: info: complete contract cases proved (CVC5: 1 VC)
+strict.ads:8:25: info: contract case proved (CVC5: 1 VC; Trivial: 1 VC)
+strict.ads:8:44: medium: overflow check might fail, cannot prove upper bound for X + 1 [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.ads:8:52: warning: contract case does not check the outcome of calling "Case_Old" [-gnatw.t]
+strict.ads:10:06: info: data dependencies proved
+strict.ads:10:22: info: complete contract cases proved (CVC5: 1 VC)
+strict.ads:10:41: info: contract case proved (CVC5: 1 VC; Trivial: 1 VC)
+strict.ads:10:51: medium: overflow check might fail, cannot prove upper bound for X + 1 [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.ads:10:55: warning: contract case does not check the outcome of calling "Case_Plain" [-gnatw.t]
+strict.ads:12:06: info: data dependencies proved
+strict.ads:13:25: info: contract case proved (Trivial: 2 VC)
+strict.ads:13:27: medium: overflow check might fail, cannot prove upper bound for X + 1 (e.g. when X = Integer'Last) [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict.ads:13:44: info: contract case proved (Trivial: 2 VC)
+strict.ads:14:54: info: data dependencies proved
+strict.ads:15:52: info: data dependencies proved
+strict.ads:16:53: info: data dependencies proved
+strict.ads:17:44: info: initialization of "R" proved
+strict.ads:17:66: info: data dependencies proved
+strict.ads:18:45: info: data dependencies proved
+strict.ads:19:13: info: implicit aspect Always_Terminates on "Ordinary" has been proved, subprogram will terminate
+strict_assertions.adb:4:54: info: initialization of "B" proved
+strict_assertions.adb:9:11: info: overflow check proved (CVC5: 2 VC)
+strict_assertions.adb:12:19: info: assertion proved (CVC5: 1 VC)
+strict_assertions.adb:12:30: medium: overflow check might fail, cannot prove upper bound for X + 1 [reason for check: result of addition must fit in a 32-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]
+strict_assertions.adb:13:19: info: assertion proved (CVC5: 1 VC)
+strict_assertions.adb:13:30: medium: overflow check might fail, cannot prove upper bound for Y + 1 (e.g. when Y = Long_Long_Integer'Last) [reason for check: result of addition must fit in a 64-bits machine integer] [possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers]

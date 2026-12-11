@@ -3682,7 +3682,7 @@ package body Gnat2Why.Expr.Aggregates is
                   Append
                     (Choice_Checks,
                      Check_Scalar_Range
-                       (Params => Body_Params,
+                       (Params => Params,
                         N      => Etype (Index),
                         Base   => Etype (Index_Base)));
                   Next_Index (Index);

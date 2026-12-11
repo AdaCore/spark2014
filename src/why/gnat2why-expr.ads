@@ -939,19 +939,13 @@ package Gnat2Why.Expr is
    --  @param Variables used in the expression for Ty's invariant
 
    function Warn_On_Dead_Branch
-     (N       : N_Subexpr_Id;
-      W       : W_Prog_Id;
-      Phase   : Transformation_Phase;
-      Do_Warn : Boolean) return W_Prog_Id;
+     (N : N_Subexpr_Id; W : W_Prog_Id; Do_Warn : Boolean) return W_Prog_Id;
    --  In cases where we want to detect unreachable branches, wrap program
    --  expression W with a warning by proof on reachability. Otherwise simply
    --  return W (which may or not be a program in that case).
 
    function Warn_On_Dead_Code
-     (N       : Node_Id;
-      W       : W_Prog_Id;
-      Phase   : Transformation_Phase;
-      Do_Warn : Boolean) return W_Prog_Id;
+     (N : Node_Id; W : W_Prog_Id; Do_Warn : Boolean) return W_Prog_Id;
    --  Same as Warn_On_Dead_Branch except for dead code
 
    function Warn_On_Inconsistent_Assume
@@ -985,6 +979,11 @@ package Gnat2Why.Expr is
    --  Name to use to refer to the state (i.e. fields) of a protected object.
    --  It should be equal to empty when we are not generating code for a
    --  protected subprogram.
+
+   function Bind_From_Mapping_In_Prog
+     (Params : Transformation_Params; Map : At_Values.Map; Expr : W_Prog_Id)
+      return W_Prog_Id;
+   --  Bind At prefixes with the overflow policy of their attribute occurrences
 
    function Bind_From_Mapping_In_Prog
      (Params       : Transformation_Params;
