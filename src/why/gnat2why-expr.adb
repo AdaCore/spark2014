@@ -918,11 +918,8 @@ package body Gnat2Why.Expr is
    --          applied on Expr.
 
    function Warn_On_Dead_Branch_Or_Code
-     (N       : Node_Id;
-      W       : W_Prog_Id;
-      Branch  : Boolean;
-      Phase   : Transformation_Phase;
-      Do_Warn : Boolean) return W_Prog_Id;
+     (N : Node_Id; W : W_Prog_Id; Branch : Boolean; Do_Warn : Boolean)
+      return W_Prog_Id;
    --  Shared functionality for warning on dead branch or dead code.
 
    function Transform_Attr
@@ -951,10 +948,7 @@ package body Gnat2Why.Expr is
       Runtime   : out W_Prog_Id;
       Premise   : out W_Pred_Id;
       Result    : out W_Pred_Id)
-   with
-     Pre =>
-       Contains_Cut_Operations (Assertion)
-       and then Params.Phase = Generate_VCs_For_Assert;
+   with Pre => Contains_Cut_Operations (Assertion);
    --  Expressions containing occurrences of the cut operations By and So are
    --  translated differently depending on whether they occur as an assumption
    --  or a goal. The fact that the two translations are compatible is checked
@@ -2915,11 +2909,36 @@ package body Gnat2Why.Expr is
       for C in Map.Regular.Iterate loop
          Result :=
            +Bind_From_Mapping_In_Expr
-              (Params => Params,
+              (Params =>
+                 (Params with delta Overflow_Mode => Assertion_Overflow),
                Expr   => +Result,
                N      => Ada_Node_To_Why_Id.Key (C),
                Name   => Ada_Node_To_Why_Id.Element (C),
                Domain => EW_Prog);
+      end loop;
+
+      return Result;
+   end Bind_From_Mapping_In_Prog;
+
+   function Bind_From_Mapping_In_Prog
+     (Params : Transformation_Params; Map : At_Values.Map; Expr : W_Prog_Id)
+      return W_Prog_Id
+   is
+      Result : W_Prog_Id := Expr;
+   begin
+      for C in Map.Iterate loop
+         declare
+            Value : constant At_Value := At_Values.Element (C);
+         begin
+            Result :=
+              +Bind_From_Mapping_In_Expr
+                 (Params =>
+                    (Params with delta Overflow_Mode => Value.Overflow_Mode),
+                  Expr   => +Result,
+                  N      => At_Values.Key (C),
+                  Name   => Value.Name,
+                  Domain => EW_Prog);
+         end;
       end loop;
 
       return Result;
@@ -3304,7 +3323,12 @@ package body Gnat2Why.Expr is
                   2 =>
                     New_Ignore
                       (Prog =>
-                         Transform_Prog (Expr => Expr, Params => Params)),
+                         Transform_Prog
+                           (Expr   => Expr,
+                            Params =>
+                              (Params
+                               with delta
+                                 Overflow_Mode => Assertion_Overflow))),
                   3 =>
                     New_Located_Assert
                       (Ada_Node => Expr,
@@ -3384,7 +3408,10 @@ package body Gnat2Why.Expr is
                        Transform_Prog
                          (Expr          => Expr,
                           Expected_Type => EW_Bool_Type,
-                          Params        => Params)));
+                          Params        =>
+                            (Params
+                             with delta
+                               Overflow_Mode => Assertion_Overflow))));
             end loop;
 
             Ada_Ent_To_Why.Pop_Scope (Symbol_Table);
@@ -9472,7 +9499,9 @@ package body Gnat2Why.Expr is
 
       Result :=
         Transform_Expr
-          (Expr => Default_Init_Expr, Params => Params, Domain => Domain);
+          (Expr   => Default_Init_Expr,
+           Params => (Params with delta Overflow_Mode => Assertion_Overflow),
+           Domain => Domain);
 
       Ada_Ent_To_Why.Pop_Scope (Symbol_Table);
 
@@ -17835,7 +17864,7 @@ package body Gnat2Why.Expr is
                W_Id : constant W_Identifier_Id :=
                  (if Attr_Id = Attribute_Loop_Entry
                   then Name_For_Loop_Entry (Expr)
-                  else Name_For_At (Expr));
+                  else Name_For_At (Expr, Params.Overflow_Mode));
 
             begin
                --  If Var does not depend on variables, ignore the attribute.
@@ -22549,10 +22578,7 @@ package body Gnat2Why.Expr is
                   if Domain = EW_Prog then
                      Right :=
                        +Warn_On_Dead_Branch
-                          (Right_Opnd (Expr),
-                           +Right,
-                           Local_Params.Phase,
-                           Warn_On_Right);
+                          (Right_Opnd (Expr), +Right, Warn_On_Right);
                   end if;
 
                   if Present (Actions (Expr)) then
@@ -22599,8 +22625,6 @@ package body Gnat2Why.Expr is
                   Else_Part   : constant Opt_N_Subexpr_Id := Next (Then_Part);
                   Cond_Domain : constant EW_Domain :=
                     (if Domain = EW_Term then EW_Pred else Domain);
-                  Phase       : constant Transformation_Phase :=
-                    Local_Params.Phase;
                   Warn_Then   : constant Boolean :=
                     Local_Params.Warn_On_Dead
                     and then
@@ -22628,8 +22652,7 @@ package body Gnat2Why.Expr is
 
                   if Domain = EW_Prog then
                      Then_Expr :=
-                       +Warn_On_Dead_Branch
-                          (Then_Part, +Then_Expr, Phase, Warn_Then);
+                       +Warn_On_Dead_Branch (Then_Part, +Then_Expr, Warn_Then);
                   end if;
 
                   Else_Expr :=
@@ -22653,8 +22676,7 @@ package body Gnat2Why.Expr is
 
                   elsif Domain = EW_Prog then
                      Else_Expr :=
-                       +Warn_On_Dead_Branch
-                          (Else_Part, +Else_Expr, Phase, Warn_Else);
+                       +Warn_On_Dead_Branch (Else_Part, +Else_Expr, Warn_Else);
                   end if;
 
                   Local_Params.Gen_Marker := GM_None;
@@ -23058,10 +23080,7 @@ package body Gnat2Why.Expr is
                      if Domain = EW_Prog then
                         T :=
                           +Warn_On_Dead_Branch
-                             (Expression (N),
-                              +T,
-                              Params.Phase,
-                              Params.Warn_On_Dead);
+                             (Expression (N), +T, Params.Warn_On_Dead);
                      end if;
 
                      return T;
@@ -23452,15 +23471,12 @@ package body Gnat2Why.Expr is
             declare
                Mode : Overflow_Mode_Type;
             begin
-               case Params.Phase is
-                  when Generate_VCs_For_Body      =>
+               case Params.Overflow_Mode is
+                  when General_Overflow   =>
                      Mode := Sem.Scope_Suppress.Overflow_Mode_General;
 
-                  when Generate_VCs_For_Assertion =>
+                  when Assertion_Overflow =>
                      Mode := Sem.Scope_Suppress.Overflow_Mode_Assertions;
-
-                  when others                     =>
-                     raise Program_Error;
                end case;
 
                case Mode is
@@ -24049,8 +24065,7 @@ package body Gnat2Why.Expr is
 
             if Warn_On_Dead_Branches then
                return
-                 +Warn_On_Dead_Branch
-                    (Expr, +Result, Params.Phase, Params.Warn_On_Dead);
+                 +Warn_On_Dead_Branch (Expr, +Result, Params.Warn_On_Dead);
             else
                return Result;
             end if;
@@ -24629,7 +24644,6 @@ package body Gnat2Why.Expr is
              (First (Statements (Handler)),
               +Transform_Statements_And_Declarations
                  (Statements (Handler), Params),
-              Params.Phase,
               Params.Warn_On_Dead));
       --  Transform the statements and warn on dead code if necessary
 
@@ -25820,7 +25834,7 @@ package body Gnat2Why.Expr is
 
                elsif Name = Name_At then
                   pragma Assert (not As_Old);
-                  W_Expr := +Name_For_At (Expr);
+                  W_Expr := +Name_For_At (Expr, Params.Overflow_Mode);
                   Valid_Flag := +Get_Valid_Flag_For_Id (+W_Expr, Etype (Expr));
 
                else
@@ -26036,7 +26050,7 @@ package body Gnat2Why.Expr is
                   Expr          : constant Node_Id :=
                     Expression (First (Pragma_Argument_Associations (Prag)));
                   Assert_Params : Transformation_Params :=
-                    (Params with delta Phase => Generate_VCs_For_Assert);
+                    (Params with delta Overflow_Mode => Assertion_Overflow);
                   Result        : W_Prog_Id;
 
                begin
@@ -26385,7 +26399,7 @@ package body Gnat2Why.Expr is
       Arg2          : constant Node_Id := Next (Arg1);
       Arg3          : constant Node_Id := Next (Arg2);
       Assert_Params : Transformation_Params :=
-        (Params with delta Phase => Generate_VCs_For_Assert);
+        (Params with delta Overflow_Mode => Assertion_Overflow);
 
    begin
       Expr := Expression (Arg2);
@@ -26642,10 +26656,7 @@ package body Gnat2Why.Expr is
          if Domain = EW_Prog then
             return
               +Warn_On_Dead_Branch
-                 (Expr,
-                  New_Ignore (Prog => +Result),
-                  Params.Phase,
-                  Params.Warn_On_Dead);
+                 (Expr, New_Ignore (Prog => +Result), Params.Warn_On_Dead);
          else
             return Result;
          end if;
@@ -27789,8 +27800,7 @@ package body Gnat2Why.Expr is
                    (Then_Part, (Params with delta Warn_On_Dead => Warn_Then));
 
                Then_Stmt :=
-                 +Warn_On_Dead_Code
-                    (First (Then_Part), +Then_Stmt, Params.Phase, Warn_Then);
+                 +Warn_On_Dead_Code (First (Then_Part), +Then_Stmt, Warn_Then);
 
                Do_Warn :=
                  Do_Warn
@@ -27842,7 +27852,6 @@ package body Gnat2Why.Expr is
                           +Warn_On_Dead_Code
                              (First (Then_Statements (Cur)),
                               +Elsif_Stmts (I),
-                              Params.Phase,
                               Warn_Then);
 
                         Do_Warn :=
@@ -27863,7 +27872,7 @@ package body Gnat2Why.Expr is
                if Is_Non_Empty_List (Else_Part) then
                   Else_Stmt :=
                     +Warn_On_Dead_Code
-                       (First (Else_Part), +Else_Stmt, Params.Phase, Do_Warn);
+                       (First (Else_Part), +Else_Stmt, Do_Warn);
                end if;
 
                --  Go over the elsif branches to reconstruct the conditional
@@ -27961,10 +27970,7 @@ package body Gnat2Why.Expr is
 
                   T :=
                     +Warn_On_Dead_Code
-                       (First (Statements (N)),
-                        +T,
-                        Params.Phase,
-                        Params.Warn_On_Dead);
+                       (First (Statements (N)), +T, Params.Warn_On_Dead);
 
                   return T;
                end Transform_Branch;
@@ -29342,23 +29348,16 @@ package body Gnat2Why.Expr is
    -------------------------
 
    function Warn_On_Dead_Branch
-     (N       : N_Subexpr_Id;
-      W       : W_Prog_Id;
-      Phase   : Transformation_Phase;
-      Do_Warn : Boolean) return W_Prog_Id
-   is (Warn_On_Dead_Branch_Or_Code
-         (N, W, Branch => True, Phase => Phase, Do_Warn => Do_Warn));
+     (N : N_Subexpr_Id; W : W_Prog_Id; Do_Warn : Boolean) return W_Prog_Id
+   is (Warn_On_Dead_Branch_Or_Code (N, W, Branch => True, Do_Warn => Do_Warn));
 
    ---------------------------------
    -- Warn_On_Dead_Branch_Or_Code --
    ---------------------------------
 
    function Warn_On_Dead_Branch_Or_Code
-     (N       : Node_Id;
-      W       : W_Prog_Id;
-      Branch  : Boolean;
-      Phase   : Transformation_Phase;
-      Do_Warn : Boolean) return W_Prog_Id
+     (N : Node_Id; W : W_Prog_Id; Branch : Boolean; Do_Warn : Boolean)
+      return W_Prog_Id
    is
       Stmt : W_Prog_Id;
 
@@ -29368,14 +29367,12 @@ package body Gnat2Why.Expr is
       --  - and warnings are not suppressed
       --  - and this specific warning is not suppressed
       --  - and a warning can be issued on that node
-      --  - and the phase corresponds to generating VCs
       --  - and when the next statement if not an unconditional error, signaled
       --    typically as a raise statement or a pragma Assert (False).
       if Gnat2Why_Args.Proof_Warnings
         and then Opt.Warning_Mode /= Opt.Suppress
         and then Do_Warn
         and then May_Issue_Warning_On_Node (N)
-        and then Phase in Generate_VCs
         and then not Is_Error_Signaling_Statement (N)
       then
          Stmt :=
@@ -29409,12 +29406,9 @@ package body Gnat2Why.Expr is
    -----------------------
 
    function Warn_On_Dead_Code
-     (N       : Node_Id;
-      W       : W_Prog_Id;
-      Phase   : Transformation_Phase;
-      Do_Warn : Boolean) return W_Prog_Id
+     (N : Node_Id; W : W_Prog_Id; Do_Warn : Boolean) return W_Prog_Id
    is (+Warn_On_Dead_Branch_Or_Code
-          (N, +W, Branch => False, Phase => Phase, Do_Warn => Do_Warn));
+          (N, +W, Branch => False, Do_Warn => Do_Warn));
 
    ---------------------------------
    -- Warn_On_Inconsistent_Assume --

@@ -2185,14 +2185,11 @@ package body Gnat2Why.Util is
    -- Map_For_At --
    ----------------
 
-   function Map_For_At (Label_Id : E_Label_Id) return Ada_Node_To_Why_Id.Map is
+   function Map_For_At (Label_Id : E_Label_Id) return At_Values.Map is
       use At_Nodes;
       C : constant At_Nodes.Cursor := At_Map.Find (Label_Id);
    begin
-      return
-        (if Has_Element (C)
-         then Element (C)
-         else Ada_Node_To_Why_Id.Empty_Map);
+      return (if Has_Element (C) then Element (C) else At_Values.Empty_Map);
    end Map_For_At;
 
    ------------------------
@@ -2234,13 +2231,14 @@ package body Gnat2Why.Util is
    -----------------
 
    function Name_For_At
-     (Attr : N_Attribute_Reference_Id) return W_Identifier_Id
+     (Attr : N_Attribute_Reference_Id; Overflow_Mode : Overflow_Mode_Kind)
+      return W_Identifier_Id
    is
       Label_Id : constant E_Label_Id := Entity (First (Expressions (Attr)));
       Expr     : constant Node_Id := Prefix (Attr);
 
       function Name_For_At
-        (Map : in out Ada_Node_To_Why_Id.Map; Typ : W_Type_Id; Nd : Node_Id)
+        (Map : in out At_Values.Map; Typ : W_Type_Id; Nd : Node_Id)
          return W_Identifier_Id;
       --  Look for an identifier for Expr in Map. If there is none, create one
       --  of type Typ with node Nd.
@@ -2250,26 +2248,27 @@ package body Gnat2Why.Util is
       -----------------
 
       function Name_For_At
-        (Map : in out Ada_Node_To_Why_Id.Map; Typ : W_Type_Id; Nd : Node_Id)
+        (Map : in out At_Values.Map; Typ : W_Type_Id; Nd : Node_Id)
          return W_Identifier_Id
       is
-         Position : Ada_Node_To_Why_Id.Cursor;
+         Position : At_Values.Cursor;
          Inserted : Boolean;
 
       begin
          Map.Insert
            (Key      => Expr,
-            New_Item => W_Identifier_Id'(Why_Empty),
+            New_Item =>
+              At_Value'(Name => Why_Empty, Overflow_Mode => Overflow_Mode),
             Position => Position,
             Inserted => Inserted);
 
          if Inserted then
-            Map (Position) :=
+            Map (Position).Name :=
               New_Temp_Identifier
                 (Base_Name => "at", Typ => Typ, Ada_Node => Nd);
          end if;
 
-         return Map (Position);
+         return Map (Position).Name;
       end Name_For_At;
 
       Cur   : At_Nodes.Cursor;
