@@ -22,47 +22,47 @@
  info: postcondition proved
 --> array_max.ads:32:17
 
- info: aspect Always_Terminates on "Prove_Ind" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:35:17
+ info: aspect Always_Terminates on "Prove_Ind" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:36:17
 
- info: precondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:38:39
+ info: precondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:39:39
 
- info: precondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:39:17
+ info: precondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:40:17
 
- info: postcondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:39:17
+ info: postcondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:40:17
 
- info: index check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:39:36
+ info: index check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:40:36
 
- info: overflow check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:39:46
+ info: overflow check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:40:46
 
- info: aspect Always_Terminates on "Prove_Last" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:42:17
+ info: aspect Always_Terminates on "Prove_Last" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:43:17
 
- info: precondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:45:39
-
- info: range check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:45:56
-
- info: postcondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:46:17
-
- info: index check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
+ info: precondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
 --> spark-higher_order-fold.ads:46:39
 
- info: precondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:54:39
+ info: range check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:46:56
 
- info: range check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:54:59
+ info: postcondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:47:17
+
+ info: index check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:47:39
+
+ info: precondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:55:39
+
+ info: range check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at array_max.ads:21
+--> spark-higher_order-fold.ads:55:59
 
  info: precondition proved, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:103:38
+--> spark-higher_order-fold.ads:105:38
 
  info: range check proved, in instantiation at array_max.ads:21
---> spark-higher_order-fold.ads:103:58
+--> spark-higher_order-fold.ads:105:58

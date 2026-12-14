@@ -134,4 +134,4 @@ infinite_sequence.adb:171:19: info: precondition proved (CVC5: 1 VC)
 infinite_sequence.adb:172:19: info: assertion proved (CVC5: 1 VC)
 infinite_sequence.adb:172:19: info: precondition proved (CVC5: 1 VC)
 infinite_sequence.adb:6:04: warning: check will fail at run time [-gnatw.a]
-infinite_sequence.adb:6:04: warning: in instantiation at spark-containers-functional-infinite_sequences.ads:162 [-gnatw.a]
+infinite_sequence.adb:6:04: warning: in instantiation at spark-containers-functional-infinite_sequences.ads:161 [-gnatw.a]

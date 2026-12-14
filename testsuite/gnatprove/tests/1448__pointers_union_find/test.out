@@ -3,30 +3,30 @@ union_find_global.adb:31:26: info: data dependencies proved
 union_find_global.adb:46:13: info: implicit aspect Always_Terminates on "Cell_Parent" has been proved, subprogram will terminate
 union_find_global.adb:47:40: info: precondition proved (CVC5: 1 VC)
 union_find_global.adb:48:26: info: data dependencies proved
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:104
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:114
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:130
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:157
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:176
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:227
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:231
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:245
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:249
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:273
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:277
-union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:97
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:104, instance at line 61
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:104, instance at line 61
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:176, instance at line 61
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:176, instance at line 61
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:130, instance at line 61
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:130, instance at line 61
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:231, instance at line 61
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:231, instance at line 61
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:277, instance at line 61
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:277, instance at line 61
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:249, instance at line 61
-union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:249, instance at line 61
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:105
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:115
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:131
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:158
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:177
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:228
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:232
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:246
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:250
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:274
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:278
+union_find_global.adb:61:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:98
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:105, instance at line 61
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:105, instance at line 61
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:177, instance at line 61
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:177, instance at line 61
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:131, instance at line 61
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:131, instance at line 61
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:232, instance at line 61
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:232, instance at line 61
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:278, instance at line 61
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:278, instance at line 61
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:250, instance at line 61
+union_find_global.adb:61:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:250, instance at line 61
 union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 union_find_global.adb:61:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
@@ -193,30 +193,30 @@ union_find_global.adb:366:07: info: precondition proved (CVC5: 6 VC; Trivial: 1 
 union_find_separate.adb:35:13: info: implicit aspect Always_Terminates on "Cell_Parent" has been proved, subprogram will terminate
 union_find_separate.adb:36:40: info: precondition proved (CVC5: 1 VC)
 union_find_separate.adb:37:26: info: data dependencies proved
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:104
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:114
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:130
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:157
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:176
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:227
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:231
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:245
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:249
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:273
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:277
-union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:97
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:104, instance at line 47
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:104, instance at line 47
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:176, instance at line 47
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:176, instance at line 47
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:130, instance at line 47
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:130, instance at line 47
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:231, instance at line 47
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:231, instance at line 47
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:277, instance at line 47
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:277, instance at line 47
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:249, instance at line 47
-union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:249, instance at line 47
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:105
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:115
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:131
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:158
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:177
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:228
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:232
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:246
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:250
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:274
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:278
+union_find_separate.adb:47:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:98
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:105, instance at line 47
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:105, instance at line 47
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:177, instance at line 47
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:177, instance at line 47
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:131, instance at line 47
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:131, instance at line 47
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:232, instance at line 47
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:232, instance at line 47
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:278, instance at line 47
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:278, instance at line 47
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:250, instance at line 47
+union_find_separate.adb:47:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:250, instance at line 47
 union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 union_find_separate.adb:47:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]

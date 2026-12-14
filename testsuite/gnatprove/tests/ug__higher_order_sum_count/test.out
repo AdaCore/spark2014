@@ -16,113 +16,113 @@
  info: overflow check proved
 --> count_zeros.ads:21:40
 
- info: aspect Always_Terminates on "Prove_Ind" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:35:17
+ info: aspect Always_Terminates on "Prove_Ind" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:36:17
 
- info: precondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:38:39
+ info: precondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:39:39
 
- info: precondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:39:17
+ info: precondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:40:17
 
- info: postcondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:39:17
+ info: postcondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:40:17
 
- info: precondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:39:30
+ info: precondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:40:30
 
- info: index check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:39:36
+ info: index check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:40:36
 
- info: overflow check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:39:46
+ info: overflow check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:40:46
 
- info: aspect Always_Terminates on "Prove_Last" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:42:17
+ info: aspect Always_Terminates on "Prove_Last" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:43:17
 
- info: precondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:45:39
-
- info: range check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:45:56
-
- info: postcondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:46:17
-
- info: precondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:46:32
-
- info: index check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
+ info: precondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
 --> spark-higher_order-fold.ads:46:39
 
- info: precondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:54:39
+ info: range check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:46:56
 
- info: range check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:54:59
+ info: postcondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:47:17
 
- info: precondition proved, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:103:38
+ info: precondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:47:32
 
- info: range check proved, in instantiation at spark-higher_order-fold.ads:452, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:103:58
+ info: index check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:47:39
+
+ info: precondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:55:39
+
+ info: range check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:55:59
+
+ info: precondition proved, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:105:38
+
+ info: range check proved, in instantiation at spark-higher_order-fold.ads:460, in instantiation at count_zeros.ads:9
+--> spark-higher_order-fold.ads:105:58
 
  info: implicit aspect Always_Terminates on "In_Range" has been proved, subprogram will terminate, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:438:16
+--> spark-higher_order-fold.ads:446:16
 
  info: overflow check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:440:27
+--> spark-higher_order-fold.ads:448:27
 
  info: range check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:440:27
+--> spark-higher_order-fold.ads:448:27
 
  info: implicit aspect Always_Terminates on "In_Range_Last" has been proved, subprogram will terminate, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:443:16
+--> spark-higher_order-fold.ads:451:16
 
  info: range check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:444:17
+--> spark-higher_order-fold.ads:452:17
 
  info: implicit aspect Always_Terminates on "Add_One" has been proved, subprogram will terminate, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:447:16
+--> spark-higher_order-fold.ads:455:16
 
  info: overflow check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:448:32
+--> spark-higher_order-fold.ads:456:32
 
  info: implicit aspect Always_Terminates on "Count" has been proved, subprogram will terminate, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:462:16
+--> spark-higher_order-fold.ads:470:16
 
  info: precondition proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:463:21
+--> spark-higher_order-fold.ads:471:21
 
  info: index check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:472:66
+--> spark-higher_order-fold.ads:480:66
 
  info: index check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:472:75
+--> spark-higher_order-fold.ads:480:75
 
  info: disjoint contract or exit cases proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:473:09
+--> spark-higher_order-fold.ads:481:09
 
  info: complete contract cases proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:473:09
+--> spark-higher_order-fold.ads:481:09
 
  info: index check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:474:24
+--> spark-higher_order-fold.ads:482:24
 
  info: index check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:474:42
+--> spark-higher_order-fold.ads:482:42
 
  info: index check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:475:24
+--> spark-higher_order-fold.ads:483:24
 
  info: index check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:475:48
+--> spark-higher_order-fold.ads:483:48
 
  info: index check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:477:28
+--> spark-higher_order-fold.ads:485:28
 
  info: index check proved, in instantiation at count_zeros.ads:9
---> spark-higher_order-fold.ads:477:48
+--> spark-higher_order-fold.ads:485:48
  info: implicit aspect Always_Terminates on "In_Integer_Range" has been proved, subprogram will terminate
 --> sum_ints.ads:8:13
 
@@ -138,122 +138,122 @@
  info: implicit aspect Always_Terminates on "Value" has been proved, subprogram will terminate
 --> sum_ints.ads:17:13
 
- info: aspect Always_Terminates on "Prove_Ind" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:364, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:35:17
+ info: aspect Always_Terminates on "Prove_Ind" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:371, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:36:17
 
- info: postcondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:364, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:39:17
+ info: postcondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:371, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:40:17
 
- info: index check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:364, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:39:36
+ info: index check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:371, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:40:36
 
- info: overflow check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:364, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:39:46
+ info: overflow check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:371, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:40:46
 
- info: aspect Always_Terminates on "Prove_Last" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:364, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:42:17
+ info: aspect Always_Terminates on "Prove_Last" has been proved, subprogram will terminate, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:371, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:43:17
 
- info: range check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:364, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:45:56
+ info: range check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:371, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:46:56
 
- info: postcondition proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:364, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:46:17
+ info: postcondition proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:371, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:47:17
 
- info: index check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:364, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:46:39
+ info: index check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:371, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:47:39
 
- info: range check proved, in instantiation at spark-higher_order-fold.ads:91, in instantiation at spark-higher_order-fold.ads:364, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:54:59
+ info: range check proved, in instantiation at spark-higher_order-fold.ads:93, in instantiation at spark-higher_order-fold.ads:371, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:55:59
 
- info: range check proved, in instantiation at spark-higher_order-fold.ads:364, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:103:58
+ info: range check proved, in instantiation at spark-higher_order-fold.ads:371, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:105:58
 
  info: implicit aspect Always_Terminates on overriding operator "+" has been proved, subprogram will terminate, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:324:16
+--> spark-higher_order-fold.ads:331:16
 
  info: precondition proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:325:11
+--> spark-higher_order-fold.ads:332:11
 
  info: aspect Always_Terminates on "Prove_Add" has been proved, subprogram will terminate, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:331:17
-
- info: postcondition proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:335:17
-
- info: precondition proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:335:63
-
- info: aspect Always_Terminates on "Prove_Zero" has been proved, subprogram will terminate, in instantiation at sum_ints.ads:19
 --> spark-higher_order-fold.ads:338:17
 
  info: postcondition proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:339:27
+--> spark-higher_order-fold.ads:342:17
+
+ info: precondition proved, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:342:63
+
+ info: aspect Always_Terminates on "Prove_Zero" has been proved, subprogram will terminate, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:345:17
+
+ info: postcondition proved, in instantiation at sum_ints.ads:19
+--> spark-higher_order-fold.ads:346:27
 
  info: predicate check proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:339:43
+--> spark-higher_order-fold.ads:346:43
 
  info: implicit aspect Always_Terminates on "Always_True" has been proved, subprogram will terminate, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:349:19
+--> spark-higher_order-fold.ads:356:19
 
  info: implicit aspect Always_Terminates on "Always_True" has been proved, subprogram will terminate, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:355:19
+--> spark-higher_order-fold.ads:362:19
 
  info: implicit aspect Always_Terminates on "Add_Value" has been proved, subprogram will terminate, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:359:19
+--> spark-higher_order-fold.ads:366:19
 
  info: predicate check proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:361:35
+--> spark-higher_order-fold.ads:368:35
 
  info: implicit aspect Always_Terminates on "Sum" has been proved, subprogram will terminate, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:374:19
+--> spark-higher_order-fold.ads:381:19
 
  info: precondition proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:375:22
+--> spark-higher_order-fold.ads:382:22
 
  info: index check proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:384:62
+--> spark-higher_order-fold.ads:391:62
 
  info: index check proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:384:71
+--> spark-higher_order-fold.ads:391:71
 
  info: implicit aspect Always_Terminates on "Length" has been proved, subprogram will terminate, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:390:19
+--> spark-higher_order-fold.ads:397:19
 
  info: range check proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:393:30
+--> spark-higher_order-fold.ads:400:30
 
  info: range check proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:393:50
+--> spark-higher_order-fold.ads:400:50
 
  info: predicate check proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:393:60
+--> spark-higher_order-fold.ads:400:60
 
  info: implicit aspect Always_Terminates on "No_Overflows" has been proved, subprogram will terminate, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:404:16
+--> spark-higher_order-fold.ads:411:16
 
  info: index check proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:414:52
+--> spark-higher_order-fold.ads:421:52
 
  info: precondition proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:416:33
+--> spark-higher_order-fold.ads:423:33
 
  info: subprogram variant proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:416:33
+--> spark-higher_order-fold.ads:423:33
 
  info: precondition proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:416:52
+--> spark-higher_order-fold.ads:423:52
 
  info: index check proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:416:64
+--> spark-higher_order-fold.ads:423:64
 
  info: overflow check proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:416:71
+--> spark-higher_order-fold.ads:423:71
 
  info: implicit aspect Always_Terminates on "No_Overflows" has been proved, subprogram will terminate, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:418:16
+--> spark-higher_order-fold.ads:425:16
 
  info: precondition proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:419:32
+--> spark-higher_order-fold.ads:426:32
 
  info: range check proved, in instantiation at sum_ints.ads:19
---> spark-higher_order-fold.ads:419:56
+--> spark-higher_order-fold.ads:426:56
