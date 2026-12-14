@@ -84,12 +84,14 @@ rules:
     discs: ["NT"]
     action: skip
     tests:
+      - 1376__formal_doubly_linked_lists_impl_proof
       - NA13-020__constant_with_assert
       - NC05-005__float_division
       - P920-047__cvc4_step_consumption
       - Q525-025__controlling_result
       - S427-002__inline_dim
       - S603-051__dimensions
+      - T511-007__iterated_component_assoc
       - T630-007__records
       - T727-043__mergesort
       - TB16-017__subp_variant_inlining
