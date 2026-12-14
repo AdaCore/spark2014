@@ -87,9 +87,6 @@ package Why.Gen.Progs is
      Pre =>
        Has_Empty_Or_Unit_Type (Left) and then Has_Empty_Or_Unit_Type (Right1);
 
-   procedure Append (Left : in out W_Expr_Id; Right : W_Prog_Id)
-   with Pre => Has_Empty_Or_Unit_Type (+Left);
-
    procedure Append (Left : in out W_Expr_Id; Right1, Right2 : W_Prog_Id)
    with
      Pre =>
