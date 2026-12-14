@@ -338,9 +338,6 @@ package body Flow_Utility is
                   then Entity (Call)
                   else Get_Called_Entity (Call));
             begin
-               --  Rewriting also replaces generic formal calls with their
-               --  actual operators. Only recover calls inlined for proof.
-
                if Ekind (Subp) = E_Function
                  and then Is_Local_Subprogram_Always_Inlined (Subp)
                then
