@@ -5106,42 +5106,6 @@ package body Gnat2Why.Expr is
               Get_Logic_Args (Subp, Params.Ref_Allowed, More_Reads);
          end if;
 
-         --  We collect all overlay aliases of any global outputs of the
-         --  call and add to Store and Handler a call to havoc them.
-
-         declare
-            Call_Outputs : Node_Sets.Set;
-            Read_Ids     : Flow_Types.Flow_Id_Sets.Set;
-            Write_Ids    : Flow_Types.Flow_Id_Sets.Set;
-
-         begin
-            --  We compute the global outputs of the procedure call in
-            --  Call_Outputs.
-
-            Flow_Utility.Get_Proof_Globals
-              (Subprogram      => Subp,
-               Reads           => Read_Ids,
-               Writes          => Write_Ids,
-               Erase_Constants => True);
-
-            for Write_Id of Write_Ids loop
-               case Write_Id.Kind is
-                  when Direct_Mapping =>
-                     declare
-                        Obj : constant Entity_Id :=
-                          Get_Direct_Mapping_Id (Write_Id);
-                     begin
-                        if Is_Object (Obj) then
-                           Call_Outputs.Insert (Obj);
-                        end if;
-                     end;
-
-                  when others =>
-                     null;
-               end case;
-            end loop;
-         end;
-
          --  Check predicates on enclosing objects after all copy-back stores
 
          Append (Store, Pred_Checks);
