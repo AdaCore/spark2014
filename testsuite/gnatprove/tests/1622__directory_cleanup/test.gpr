@@ -1,0 +1,10 @@
+library project Test is
+   for Object_Dir use "obj";
+   for Library_Name use "example";
+   for Library_Dir use "lib";
+   for Library_ALI_Dir use "ali/nested";
+
+   package Prove is
+      for Proof_Dir use "proof";
+   end Prove;
+end Test;

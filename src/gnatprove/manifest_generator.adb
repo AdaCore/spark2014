@@ -305,7 +305,9 @@ package body Manifest_Generator is
    procedure Generate (Units : Gnatprove_Build.Unit_Set; Output_Dir : String)
    is
    begin
-      Create_Path_Or_Exit (Output_Dir);
+      if not Create_Dir_And_Parents (Output_Dir) then
+         Fail ("");
+      end if;
 
       for Unit of Units loop
          declare

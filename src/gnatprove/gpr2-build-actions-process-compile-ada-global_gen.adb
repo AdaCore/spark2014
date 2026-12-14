@@ -321,7 +321,11 @@ package body GPR2.Build.Actions.Process.Compile.Ada.Global_Gen is
             if View.Kind not in With_Object_Dir_Kind
               or else View.Object_Directory /= Lib_Dir
             then
-               Configuration.Create_Dir_And_Parents (Lib_Dir);
+               if not Configuration.Create_Dir_And_Parents
+                        (Lib_Dir.String_Value)
+               then
+                  return False;
+               end if;
                Copy_File
                  (Self.Dep_File.Path.String_Value,
                   Lib_Dir.String_Value,

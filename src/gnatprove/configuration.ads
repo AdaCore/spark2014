@@ -274,13 +274,9 @@ package Configuration is
    Why3_Semaphore : Semaphore;
    --  The semaphore object used to synchronize spawned gnatwhy3 processes
 
-   procedure Create_Directory_Or_Exit (New_Directory : String);
-   --  Wrapper on Ada.Directories.Create_Directory that exits with a message
-   --  instead of propagating an exception in case of error.
-
-   procedure Create_Dir_And_Parents (Dir : Path_Name.Object);
-   --  Create the directory and necessary parent directories. Do nothing if the
-   --  directory already exists. Abort in case of failure.
+   function Create_Dir_And_Parents (Dir : String) return Boolean;
+   --  Ensure that Dir and its parents exist. Report an error and return False
+   --  if the directory cannot be created.
 
    procedure Create_File_Or_Exit
      (File : in out Ada.Text_IO.File_Type;
@@ -289,10 +285,6 @@ package Configuration is
       Form : String := "");
    --  Wrapper on Ada.Text_IO.Create that exits with a message instead of
    --  propagating an exception in case of error.
-
-   procedure Create_Path_Or_Exit (New_Directory : String);
-   --  Wrapper on Ada.Directories.Create_Path that exits with a message instead
-   --  of propagating an exception in case of error.
 
    function Semaphore_Name return String
    is (Ada.Directories.Base_Name (Socket_Name.all));
@@ -336,9 +328,10 @@ package Configuration is
      (Unit : GPR2.Build.Compilation_Unit.Object) return String;
    --  Return the key used to retrieve file-specific switches for Unit.
 
-   procedure Prepare_Proof_Inputs (Obj_Dir : String);
+   function Prepare_Proof_Inputs (Obj_Dir : String) return Boolean;
    --  Create the proof sessions directory and prepare manual prover libraries
-   --  when required. Obj_Dir is the working directory for gnatwhy3.
+   --  when required. Obj_Dir is the working directory for gnatwhy3. Return
+   --  False if the sessions directory cannot be created.
 
    function Compute_Why3_Args (FS : File_Specific) return String_Lists.List;
    --  Compute gnatwhy3 arguments without preparing proof inputs. The list is
