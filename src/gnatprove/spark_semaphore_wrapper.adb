@@ -29,7 +29,9 @@ with Ada.Text_IO;
 with GNAT.OS_Lib;      use GNAT.OS_Lib;
 with Named_Semaphores; use Named_Semaphores;
 
-procedure SPARK_Semaphore_Wrapper with No_Return is
+procedure SPARK_Semaphore_Wrapper
+with No_Return
+is
 
    --  This is a wrapper program, which runs the wrapped program only if the
    --  named semaphore is available for locking.

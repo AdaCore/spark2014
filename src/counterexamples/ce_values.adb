@@ -161,7 +161,7 @@ package body CE_Values is
       end if;
 
       case V1.K is
-         when Scalar_K   =>
+         when Scalar_K =>
 
             --  Equality should only be called on initialized scalars
 
@@ -171,7 +171,7 @@ package body CE_Values is
 
             return V1.Scalar_Content.all = V2.Scalar_Content.all;
 
-         when Record_K   =>
+         when Record_K =>
             return
               Entity_To_Value_Maps."=" (V1.Record_Fields, V2.Record_Fields);
 
@@ -180,7 +180,7 @@ package body CE_Values is
          when Multidim_K =>
             raise Program_Error;
 
-         when Array_K    =>
+         when Array_K =>
             declare
                use Checked_Indices_Set;
 
@@ -223,7 +223,7 @@ package body CE_Values is
                end if;
             end;
 
-         when Access_K   =>
+         when Access_K =>
 
             --  Equality on access should only be called when one operand in
             --  null. This case is currently unused as the rac does not support
@@ -343,7 +343,7 @@ package body CE_Values is
                end loop;
             end;
 
-         when others   =>
+         when others =>
             null;
       end case;
       return True;

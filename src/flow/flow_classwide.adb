@@ -283,17 +283,17 @@ package body Flow_Classwide is
 
                begin
                   case Ekind (P) is
-                     when E_In_Parameter     =>
+                     when E_In_Parameter =>
                         Inputs.Insert (Formal);
 
-                     when E_Out_Parameter    =>
+                     when E_Out_Parameter =>
                         Outputs.Insert (Formal);
 
                      when E_In_Out_Parameter =>
                         Inputs.Insert (Formal);
                         Outputs.Insert (Formal);
 
-                     when others             =>
+                     when others =>
                         raise Program_Error;
                   end case;
                end;

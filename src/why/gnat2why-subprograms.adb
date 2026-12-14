@@ -1112,10 +1112,10 @@ package body Gnat2Why.Subprograms is
                               end if;
                            end;
 
-                        when Magic_String   =>
+                        when Magic_String =>
                            pragma Assert (Is_Opaque_For_Proof (F));
 
-                        when others         =>
+                        when others =>
                            raise Program_Error;
                      end case;
                   end loop;
@@ -1484,7 +1484,7 @@ package body Gnat2Why.Subprograms is
                end;
             end if;
 
-         when others            =>
+         when others =>
             raise Program_Error;
       end case;
 
@@ -1742,7 +1742,7 @@ package body Gnat2Why.Subprograms is
 
                end;
 
-            when Magic_String   =>
+            when Magic_String =>
                declare
                   Cu : constant Ada_Ent_To_Why.Cursor :=
                     Ada_Ent_To_Why.Find (Symbol_Table, To_Name (Write_Id));
@@ -1775,7 +1775,7 @@ package body Gnat2Why.Subprograms is
                   end if;
                end;
 
-            when others         =>
+            when others =>
                raise Program_Error;
          end case;
       end loop;
@@ -1824,7 +1824,7 @@ package body Gnat2Why.Subprograms is
                   end if;
                end;
 
-            when Magic_String   =>
+            when Magic_String =>
                declare
                   Cu : constant Ada_Ent_To_Why.Cursor :=
                     Ada_Ent_To_Why.Find (Symbol_Table, To_Name (Read_Id));
@@ -1845,7 +1845,7 @@ package body Gnat2Why.Subprograms is
                   end if;
                end;
 
-            when others         =>
+            when others =>
                raise Program_Error;
          end case;
       end loop;
@@ -1900,7 +1900,7 @@ package body Gnat2Why.Subprograms is
                             Left   => W_Tag,
                             Right  => +B.Tag.Id));
 
-               when others  =>
+               when others =>
                   raise Program_Error;
             end case;
          end if;
@@ -2164,10 +2164,10 @@ package body Gnat2Why.Subprograms is
                      end if;
                   end;
 
-               when Magic_String   =>
+               when Magic_String =>
                   null;
 
-               when others         =>
+               when others =>
                   raise Program_Error;
             end case;
          end loop;
@@ -3081,7 +3081,7 @@ package body Gnat2Why.Subprograms is
                case Nkind (Exit_Kind) is
                   when N_Identifier =>
                      case Chars (Exit_Kind) is
-                        when Name_Exception_Raised                  =>
+                        when Name_Exception_Raised =>
                            null;
 
                         when Name_Normal_Return | Name_Program_Exit =>
@@ -3097,11 +3097,11 @@ package body Gnat2Why.Subprograms is
                                       Kind       => EW_Assert,
                                       Check_Info => Check_Info)));
 
-                        when others                                 =>
+                        when others =>
                            raise Program_Error;
                      end case;
 
-                  when N_Aggregate  =>
+                  when N_Aggregate =>
                      Append
                        (Result,
                         New_Ignore
@@ -3126,7 +3126,7 @@ package body Gnat2Why.Subprograms is
                                 Kind       => EW_Assert,
                                 Check_Info => Check_Info)));
 
-                  when others       =>
+                  when others =>
                      raise Program_Error;
                end case;
             end;
@@ -3198,7 +3198,7 @@ package body Gnat2Why.Subprograms is
                         then True_Pred
                         else False_Pred);
 
-                  when N_Aggregate  =>
+                  when N_Aggregate =>
                      W_Conseq :=
                        New_Comparison
                          (Symbol => Why_Eq,
@@ -3211,7 +3211,7 @@ package body Gnat2Why.Subprograms is
                                         (Component_Associations
                                            (Exit_Kind))))));
 
-                  when others       =>
+                  when others =>
                      raise Program_Error;
                end case;
 
@@ -3308,10 +3308,10 @@ package body Gnat2Why.Subprograms is
                   when N_Identifier =>
                      Exclude := Chars (Exit_Kind) /= Name;
 
-                  when N_Aggregate  =>
+                  when N_Aggregate =>
                      Exclude := True;
 
-                  when others       =>
+                  when others =>
                      raise Program_Error;
                end case;
 
@@ -3396,10 +3396,10 @@ package body Gnat2Why.Subprograms is
                   when N_Identifier =>
                      Is_Name := Chars (Exit_Kind) = Name;
 
-                  when N_Aggregate  =>
+                  when N_Aggregate =>
                      Is_Name := False;
 
-                  when others       =>
+                  when others =>
                      raise Program_Error;
                end case;
 
@@ -4788,7 +4788,7 @@ package body Gnat2Why.Subprograms is
          begin
             while Present (Decl) loop
                case Nkind (Decl) is
-                  when N_Pragma           =>
+                  when N_Pragma =>
                      case Get_Pragma_Id (Decl) is
                         when Pragma_Interrupt_Priority | Pragma_Priority =>
                            declare
@@ -4802,7 +4802,7 @@ package body Gnat2Why.Subprograms is
                               end if;
                            end;
 
-                        when Pragma_Attach_Handler                       =>
+                        when Pragma_Attach_Handler =>
                            Collect_Objects
                              (Get_Variables_For_Proof
                                 (Expression
@@ -4812,7 +4812,7 @@ package body Gnat2Why.Subprograms is
                                             (Decl)))),
                                  E));
 
-                        when others                                      =>
+                        when others =>
                            null;
                      end case;
 
@@ -4822,7 +4822,7 @@ package body Gnat2Why.Subprograms is
                      | N_Ignored_In_SPARK =>
                      null;
 
-                  when others             =>
+                  when others =>
                      pragma Assert (False);
                end case;
                Next (Decl);
@@ -4840,10 +4840,10 @@ package body Gnat2Why.Subprograms is
                   when Direct_Mapping =>
                      Inputs.Insert (V.Node);
 
-                  when Magic_String   =>
+                  when Magic_String =>
                      null;
 
-                  when others         =>
+                  when others =>
                      raise Program_Error;
                end case;
             end loop;
@@ -5922,14 +5922,14 @@ package body Gnat2Why.Subprograms is
                              (Base_Name => "old",
                               Typ       => Type_Of_Node (F.Node)));
 
-                     when Magic_String   =>
+                     when Magic_String =>
 
                         --  Do not store anything for opaque symbols, their
                         --  name is computed using Modifies_Old_Append.
 
                         null;
 
-                     when others         =>
+                     when others =>
                         raise Program_Error;
                   end case;
                end loop;
@@ -6302,7 +6302,7 @@ package body Gnat2Why.Subprograms is
                            Wrap_Object_Decl (F.Node);
                         end if;
 
-                     when Magic_String   =>
+                     when Magic_String =>
                         declare
                            W_Id : constant W_Identifier_Id :=
                              To_Why_Id (To_Name (F), Local => False);
@@ -6320,7 +6320,7 @@ package body Gnat2Why.Subprograms is
                                 Context => Prog);
                         end;
 
-                     when others         =>
+                     when others =>
                         raise Program_Error;
                   end case;
                end loop;
@@ -7326,7 +7326,7 @@ package body Gnat2Why.Subprograms is
                     Is_Statically_False (Left_Opnd (N))
                     or else Is_Statically_False (Right_Opnd (N));
 
-               when others                =>
+               when others =>
                   return
                     Compile_Time_Known_Value (N)
                     and then not Is_True (Expr_Value (N));
@@ -9265,7 +9265,7 @@ package body Gnat2Why.Subprograms is
                when N_Identifier | N_Expanded_Name =>
                   return;
 
-               when N_Indexed_Component            =>
+               when N_Indexed_Component =>
                   declare
                      Index : Node_Id := First (Expressions (Expr));
                   begin
@@ -9309,7 +9309,7 @@ package body Gnat2Why.Subprograms is
                      end loop;
                   end;
 
-               when others                         =>
+               when others =>
                   null;
             end case;
 
@@ -9550,7 +9550,7 @@ package body Gnat2Why.Subprograms is
                when N_Identifier | N_Expanded_Name =>
                   return;
 
-               when N_Indexed_Component            =>
+               when N_Indexed_Component =>
                   declare
                      Index : Node_Id := First (Expressions (Expr));
                   begin
@@ -9569,7 +9569,7 @@ package body Gnat2Why.Subprograms is
                      end loop;
                   end;
 
-               when others                         =>
+               when others =>
                   null;
             end case;
 
@@ -9912,7 +9912,7 @@ package body Gnat2Why.Subprograms is
          end loop;
 
          case Writes.Kind is
-            when Entire_Object     =>
+            when Entire_Object =>
 
                --  The object is entirely preserved if it is not entirely
                --  written.
@@ -10097,7 +10097,7 @@ package body Gnat2Why.Subprograms is
                   end if;
                end;
 
-            when Array_Components  =>
+            when Array_Components =>
 
                --  Generate:
                --
@@ -10241,7 +10241,7 @@ package body Gnat2Why.Subprograms is
                   end if;
                end;
 
-            when Designated_Data   =>
+            when Designated_Data =>
 
                --  Access types cannot be invalid
 
@@ -10358,7 +10358,7 @@ package body Gnat2Why.Subprograms is
             when Direct_Mapping =>
                return Preservation_Of_Object (F.Node);
 
-            when Magic_String   =>
+            when Magic_String =>
                declare
                   W_Id     : constant W_Identifier_Id :=
                     To_Why_Id (To_Name (F), Local => False);
@@ -10375,7 +10375,7 @@ package body Gnat2Why.Subprograms is
                   return Preserved_Value (Empty, New_Term, Old_Term);
                end;
 
-            when others         =>
+            when others =>
                raise Program_Error;
          end case;
       end Preservation_Of_Object;

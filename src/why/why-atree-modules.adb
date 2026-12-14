@@ -170,24 +170,20 @@ package body Why.Atree.Modules is
       --  Sanity checking
 
       case K is
-         when Regular | Axiom
-         =>
+         when Regular | Axiom =>
             null;
 
-         when Expr_Fun_Axiom
-         =>
+         when Expr_Fun_Axiom =>
             pragma
               Assert
                 (E in Callable_Kind_Id
                  and then Is_Expression_Function_Or_Completion (E)
                  and then Entity_Body_Compatible_With_SPARK (E));
 
-         when Fun_Post_Axiom
-         =>
+         when Fun_Post_Axiom =>
             pragma Assert (E in Callable_Kind_Id);
 
-         when Logic_Function_Decl
-         =>
+         when Logic_Function_Decl =>
             pragma
               Assert
                 (Nkind (E) in N_Aggregate | N_Delta_Aggregate
@@ -196,47 +192,40 @@ package body Why.Atree.Modules is
                     and then not Has_Pragma_Volatile_Function (E)
                     and then not Is_Function_With_Side_Effects (E)));
 
-         when Program_Function_Decl
-         =>
+         when Program_Function_Decl =>
             pragma
               Assert
                 (Nkind (E) in N_Aggregate | N_Delta_Aggregate
                  or else E in Callable_Kind_Id);
 
-         when Dispatch | Dispatch_Axiom | Dispatch_Post_Axiom
-         =>
+         when Dispatch | Dispatch_Axiom | Dispatch_Post_Axiom =>
             pragma
               Assert
                 (E in Callable_Kind_Id
                  and then Is_Dispatching_Operation (E)
                  and then not Is_Hidden_Dispatching_Operation (E));
 
-         when Refined_Post_Axiom
-         =>
+         when Refined_Post_Axiom =>
             pragma
               Assert
                 (E in Callable_Kind_Id
                  and then Entity_Body_In_SPARK (E)
                  and then Has_Contracts (E, Pragma_Refined_Post));
 
-         when Lemma_Axiom
-         =>
+         when Lemma_Axiom =>
             pragma Assert (Has_Automatic_Instantiation_Annotation (E));
 
-         when Validity_Wrapper
-         =>
+         when Validity_Wrapper =>
             pragma
               Assert (E in Type_Kind_Id and then Type_Might_Be_Invalid (E));
 
-         when Type_Completion | Type_Representative
-         =>
+         when Type_Completion | Type_Representative =>
             pragma Assert (E in Type_Kind_Id);
             if E in Access_Kind_Id then
                pragma Assert (E = Repr_Pointer_Type (E));
             end if;
 
-         when Record_Rep_Completion
-         =>
+         when Record_Rep_Completion =>
             pragma Assert (Is_Record_Type_In_Why (E));
 
          when Init_Wrapper | Init_Wrapper_Completion | Init_Wrapper_Pointer_Rep
@@ -248,37 +237,31 @@ package body Why.Atree.Modules is
                    (E in Access_Kind_Id and then E = Repr_Pointer_Type (E));
             end if;
 
-         when Default_Initialialization
-         =>
+         when Default_Initialialization =>
             pragma
               Assert
                 (E in Type_Kind_Id
                  and then not Is_Itype (E)
                  and then Can_Be_Default_Initialized (E));
 
-         when Invariant
-         =>
+         when Invariant =>
             pragma
               Assert (E in Type_Kind_Id and then Has_Invariants_In_SPARK (E));
 
-         when User_Equality | User_Equality_Axiom
-         =>
+         when User_Equality | User_Equality_Axiom =>
             pragma
               Assert
                 (E in Type_Kind_Id
                  and then not Use_Predefined_Equality_For_Type (E));
 
-         when Dispatch_Equality | Dispatch_Equality_Axiom
-         =>
+         when Dispatch_Equality | Dispatch_Equality_Axiom =>
             pragma Assert (Is_Tagged_Type (E) and then E = Root_Retysp (E));
 
-         when Move_Tree | Incomp_Move_Tree
-         =>
+         when Move_Tree | Incomp_Move_Tree =>
             pragma
               Assert (E in Type_Kind_Id and then Contains_Allocated_Parts (E));
 
-         when Validity_Tree
-         =>
+         when Validity_Tree =>
             pragma
               Assert
                 (E in Type_Kind_Id

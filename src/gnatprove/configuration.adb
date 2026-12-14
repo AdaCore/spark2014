@@ -1545,21 +1545,21 @@ package body Configuration is
    begin
       for Switch in Switch_Id loop
          case Switch_Definitions (Switch).Value_Kind is
-            when Flag_Value        =>
+            when Flag_Value =>
                Base.Values (Switch).Boolean_Val :=
                  Base.Values (Switch).Boolean_Val
                  or else Over.Values (Switch).Boolean_Val;
                Base.Present (Switch) :=
                  Base.Present (Switch) or else Over.Present (Switch);
 
-            when Integer_Value     =>
+            when Integer_Value =>
                if Over.Present (Switch) then
                   Base.Values (Switch).Integer_Val :=
                     Over.Values (Switch).Integer_Val;
                   Base.Present (Switch) := True;
                end if;
 
-            when String_Value      =>
+            when String_Value =>
                if Over.Present (Switch) then
                   Copy_String
                     (Over.Values (Switch).String_Val,
@@ -1812,10 +1812,10 @@ package body Configuration is
          Current_Parsed_Switches.Present (Id) := True;
 
          case Switch_Definitions (Id).Value_Kind is
-            when Flag_Value        =>
+            when Flag_Value =>
                Current_Parsed_Switches.Values (Id).Boolean_Val := True;
 
-            when Integer_Value     =>
+            when Integer_Value =>
                begin
                   Current_Parsed_Switches.Values (Id).Integer_Val :=
                     Integer'Value (Parameter);
@@ -1824,7 +1824,7 @@ package body Configuration is
                      raise Invalid_Parameter;
                end;
 
-            when String_Value      =>
+            when String_Value =>
                if Current_Parsed_Switches.Values (Id).String_Val /= null then
                   Free (Current_Parsed_Switches.Values (Id).String_Val);
                end if;
@@ -1933,10 +1933,10 @@ package body Configuration is
    function Initial_Switch_Value (Switch : Switch_Id) return Switch_Value is
    begin
       case Switch_Definitions (Switch).Value_Kind is
-         when Flag_Value        =>
+         when Flag_Value =>
             return (Kind => Flag_Value, Boolean_Val => False);
 
-         when Integer_Value     =>
+         when Integer_Value =>
             return
               (Kind        => Integer_Value,
                Integer_Val =>
@@ -1947,7 +1947,7 @@ package body Configuration is
                     when Sw_Proof_Warn_Timeout  => Invalid_Timeout,
                     when others                 => 0));
 
-         when String_Value      =>
+         when String_Value =>
             return (Kind => String_Value, String_Val => null);
 
          when String_List_Value =>
@@ -3580,19 +3580,19 @@ package body Configuration is
    function To_String (P : Proof_Mode) return String is
    begin
       case P is
-         when No_WP       =>
+         when No_WP =>
             return "no_wp";
 
-         when All_Split   =>
+         when All_Split =>
             return "all_split";
 
          when Progressive =>
             return "progressive";
 
-         when Per_Path    =>
+         when Per_Path =>
             return "per_path";
 
-         when Per_Check   =>
+         when Per_Check =>
             return "per_check";
       end case;
    end To_String;
@@ -3673,13 +3673,13 @@ package body Configuration is
       function Category (K : VC_Kind) return String is
       begin
          case K is
-            when VC_RTE_Kind     =>
+            when VC_RTE_Kind =>
                return "(run-time-check)";
 
-            when VC_Assert_Kind  =>
+            when VC_Assert_Kind =>
                return "(assertion)";
 
-            when VC_LSP_Kind     =>
+            when VC_LSP_Kind =>
                return "(liskov-substitution-principle)";
 
             when VC_Warning_Kind =>
@@ -3697,7 +3697,7 @@ package body Configuration is
             when VC_RTE_Kind | VC_Assert_Kind | VC_LSP_Kind =>
                return "MEDIUM";
 
-            when VC_Warning_Kind                            =>
+            when VC_Warning_Kind =>
                return "EASY";
          end case;
       end Effort;

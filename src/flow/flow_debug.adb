@@ -55,7 +55,7 @@ package body Flow_Debug is
                   end if;
                   Prev := C;
 
-               when others                    =>
+               when others =>
                   Append (Temp_String, C);
                   Prev := C;
             end case;

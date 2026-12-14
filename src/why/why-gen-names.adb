@@ -166,9 +166,9 @@ package body Why.Gen.Names is
       To_Kind   : constant EW_Type := Get_Type_Kind (To);
    begin
       case From_Kind is
-         when EW_Builtin             =>
+         when EW_Builtin =>
             case To_Kind is
-               when EW_Builtin             =>
+               when EW_Builtin =>
 
                   --  Only certain conversions are OK
 
@@ -289,7 +289,7 @@ package body Why.Gen.Names is
 
          when EW_Abstract | EW_Split =>
             case To_Kind is
-               when EW_Builtin             =>
+               when EW_Builtin =>
                   declare
                      A : constant Node_Id := Get_Ada_Node (+From);
                   begin
@@ -1176,10 +1176,10 @@ package body Why.Gen.Names is
 
             when RCK_Range_Not_Last
                | RCK_Overflow_Not_Last
-               | RCK_FP_Overflow_Not_Last  =>
+               | RCK_FP_Overflow_Not_Last =>
                return M_Boolean.Check_Not_Last;
 
-            when others                    =>
+            when others =>
                return M_Boolean.Range_Check;
          end case;
       else

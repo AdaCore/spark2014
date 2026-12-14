@@ -243,7 +243,7 @@ package body Flow.Analysis is
    is
    begin
       case F.Kind is
-         when Direct_Mapping | Record_Field      =>
+         when Direct_Mapping | Record_Field =>
             declare
                Target : constant Entity_Id := Get_Direct_Mapping_Id (F);
                Result : Node_Or_Entity_Id := S;
@@ -300,7 +300,7 @@ package body Flow.Analysis is
                return Result;
             end;
 
-         when Magic_String                       =>
+         when Magic_String =>
             return S;
 
          when Null_Value | Synthetic_Null_Export =>
@@ -499,7 +499,7 @@ package body Flow.Analysis is
    begin
       if Targeted then
          case Nkind (N) is
-            when N_Assignment_Statement        =>
+            when N_Assignment_Statement =>
                --  ??? The object might appear in the LHS of the assignment,
                --  e.g. in the array index expressions, but we only search on
                --  the RHS to better locate checks on self-assignment of
@@ -507,16 +507,16 @@ package body Flow.Analysis is
 
                Search_Under := Expression (N);
 
-            when N_Case_Statement              =>
+            when N_Case_Statement =>
                Search_Under := Expression (N);
 
             when N_If_Statement | N_Elsif_Part =>
                Search_Under := Condition (N);
 
-            when N_Loop_Statement              =>
+            when N_Loop_Statement =>
                Search_Under := Iteration_Scheme (N);
 
-            when others                        =>
+            when others =>
                null;
          end case;
       end if;
@@ -623,13 +623,13 @@ package body Flow.Analysis is
             when N_If_Statement | N_Elsif_Part =>
                First_Use := Condition (First_Use);
 
-            when N_Case_Statement              =>
+            when N_Case_Statement =>
                First_Use := Expression (First_Use);
 
-            when N_Loop_Statement              =>
+            when N_Loop_Statement =>
                First_Use := Iteration_Scheme (First_Use);
 
-            when others                        =>
+            when others =>
                null;
          end case;
 
@@ -2907,7 +2907,7 @@ package body Flow.Analysis is
 
                      --  Abstract state can't be annotated
 
-                     when E_Abstract_State                                   =>
+                     when E_Abstract_State =>
                         return False;
 
                      --  Other objects can be either annotated directly, or
@@ -2924,12 +2924,12 @@ package body Flow.Analysis is
                              then Fun_Has_Relaxed_Init (E)
                              else Obj_Has_Relaxed_Init (E));
 
-                     when others                                             =>
+                     when others =>
                         return False;
                   end case;
                end;
 
-            when Record_Field   =>
+            when Record_Field =>
 
                declare
                   E : constant Entity_Id := Get_Direct_Mapping_Id (F);
@@ -2965,10 +2965,10 @@ package body Flow.Analysis is
             --  Objects not visible by Entity_Id are assumed to have no
             --  Relaxed_Initialization.
 
-            when Magic_String   =>
+            when Magic_String =>
                return False;
 
-            when others         =>
+            when others =>
                raise Program_Error;
          end case;
       end Has_Relaxed_Initialization;
@@ -3469,7 +3469,7 @@ package body Flow.Analysis is
                   --  modified in the loop body, then the loop is considered
                   --  stable.
 
-                  when N_Loop_Statement     =>
+                  when N_Loop_Statement =>
                      if Is_While_Loop (Cond_Id.Node)
                        and then
                          Is_Stable
@@ -3482,7 +3482,7 @@ package body Flow.Analysis is
                            N   => Cond_Id.Node);
                      end if;
 
-                  when N_Exit_Statement     =>
+                  when N_Exit_Statement =>
                      if Is_Stable
                           (Loop_Id        =>
                              Loop_Entity_Of_Exit_Statement (Cond_Id.Node),
@@ -3504,7 +3504,7 @@ package body Flow.Analysis is
                            N   => Cond_Id.Node);
                      end if;
 
-                  when others               =>
+                  when others =>
                      null;
                end case;
             end if;
@@ -4012,18 +4012,18 @@ package body Flow.Analysis is
 
             begin
                case Ekind (Param) is
-                  when E_In_Parameter                 =>
+                  when E_In_Parameter =>
                      Inputs.Insert (Formal_Param);
                      if Is_Access_Type (Underlying_Type (Etype (Param))) then
                         --  ??? this should be added to Get_Depends
                         Outputs.Insert (Formal_Param);
                      end if;
 
-                  when E_In_Out_Parameter             =>
+                  when E_In_Out_Parameter =>
                      Inputs.Insert (Formal_Param);
                      Outputs.Insert (Formal_Param);
 
-                  when E_Out_Parameter                =>
+                  when E_Out_Parameter =>
                      Outputs.Insert (Formal_Param);
 
                   when E_Protected_Type | E_Task_Type =>
@@ -4032,7 +4032,7 @@ package body Flow.Analysis is
                         Outputs.Insert (Formal_Param);
                      end if;
 
-                  when others                         =>
+                  when others =>
                      raise Program_Error;
                end case;
             end;

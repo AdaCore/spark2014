@@ -1090,7 +1090,7 @@ package body Manifest_Generator is
       Node       : JSON_Value) is
    begin
       case Kind (Node) is
-         when JSON_Array_Type  =>
+         when JSON_Array_Type =>
             declare
                Items : constant JSON_Array := Get (Node);
             begin
@@ -1124,7 +1124,7 @@ package body Manifest_Generator is
                end;
             end if;
 
-         when others           =>
+         when others =>
             null;
       end case;
    end Process_Check_Tree;

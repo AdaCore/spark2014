@@ -339,57 +339,57 @@ package body VC_Kinds is
    function Description (Kind : VC_Kind) return String is
    begin
       case Kind is
-         when VC_Assert                           =>
+         when VC_Assert =>
             return "Check that the given assertion evaluates to True.";
 
-         when VC_Assert_Premise                   =>
+         when VC_Assert_Premise =>
             return
               "Check that the premise of an assertion with cut "
               & "operations evaluates to True.";
 
-         when VC_Assert_Step                      =>
+         when VC_Assert_Step =>
             return
               "Check that the side-condition of a cut operation "
               & "evaluates to True.";
 
-         when VC_Ceiling_Interrupt                =>
+         when VC_Ceiling_Interrupt =>
             return
               "Check that the ceiling priority specified for a "
               & "protected object containing a procedure with an aspect "
               & "Attach_Handler is in Interrupt_Priority.";
 
-         when VC_Ceiling_Priority_Protocol        =>
+         when VC_Ceiling_Priority_Protocol =>
             return
               "Check that the ceiling priority protocol is respected, "
               & "i.e., when a task calls a protected operation, the active "
               & "priority of the task is not higher than the priority of the "
               & "protected object (Ada RM Annex D.3).";
 
-         when VC_Complete_Cases                   =>
+         when VC_Complete_Cases =>
             return
               "Check that the cases of the contract cases aspect cover "
               & "the state space that is allowed by the precondition aspect.";
 
-         when VC_Container_Aggr_Check             =>
+         when VC_Container_Aggr_Check =>
             return
               "Check the invariants used to translate container "
               & "aggregates using the primitives provided by the Aggregate "
               & "aspect and the Container_Aggregates annotation.";
 
-         when VC_Contract_Case                    =>
+         when VC_Contract_Case =>
             return
               "Check that all cases of the contract case evaluate to "
               & "true at the end of the subprogram.";
 
-         when VC_Dead_Code                        =>
+         when VC_Dead_Code =>
             return "Warn if code is found to be unreachable.";
 
-         when VC_Default_Initial_Condition        =>
+         when VC_Default_Initial_Condition =>
             return
               "Check that the default initial condition of a type is "
               & "true after default initialization of an object of the type.";
 
-         when VC_Discriminant_Check               =>
+         when VC_Discriminant_Check =>
             return
               "Check that the discriminant of the given discriminated "
               & "record has the expected value. For variant records, this can "
@@ -397,75 +397,75 @@ package body VC_Kinds is
               & "other cases where a fixed value of the discriminant is "
               & "required.";
 
-         when VC_Disjoint_Cases                   =>
+         when VC_Disjoint_Cases =>
             return
               "Check that the cases of the contract or exit cases"
               & " aspect are all mutually disjoint.";
 
-         when VC_Division_Check                   =>
+         when VC_Division_Check =>
             return
               "Check that the second operand of the division, mod or "
               & "rem operation is different from zero.";
 
-         when VC_Dynamic_Accessibility_Check      =>
+         when VC_Dynamic_Accessibility_Check =>
             return
               "Check that the accessibility level of the result of a "
               & "traversal function call is not deeper than the accessibility "
               & "level of its traversed parameter.";
 
-         when VC_Exceptional_Case                 =>
+         when VC_Exceptional_Case =>
             return
               "Check that all cases of the exceptional cases evaluate "
               & "to true on exceptional exits.";
 
-         when VC_Exit_Case                        =>
+         when VC_Exit_Case =>
             return
               "Check that, for all cases of the exit cases, the exit "
               & "happens as specified.";
 
-         when VC_Feasible_Post                    =>
+         when VC_Feasible_Post =>
             return
               "Check that an abstract function or access-to-function "
               & "type is feasible.";
 
-         when VC_FP_Overflow_Check                =>
+         when VC_FP_Overflow_Check =>
             return
               "Check that the result of the given floating point "
               & "operation is within the bounds of the base type.";
 
-         when VC_Inconsistent_Assume              =>
+         when VC_Inconsistent_Assume =>
             return "Warn if pragma Assume is found to be always False.";
 
-         when VC_Inconsistent_Post                =>
+         when VC_Inconsistent_Post =>
             return "Warn if postcondition is found to be always False.";
 
-         when VC_Inconsistent_Pre                 =>
+         when VC_Inconsistent_Pre =>
             return "Warn if precondition is found to be always False.";
 
-         when VC_Index_Check                      =>
+         when VC_Index_Check =>
             return
               "Check that the given index is within the bounds of "
               & "the array.";
 
-         when VC_Initial_Condition                =>
+         when VC_Initial_Condition =>
             return
               "Check that the initial condition of a package is true "
               & "after elaboration.";
 
-         when VC_Initialization_Check             =>
+         when VC_Initialization_Check =>
             return "Check that a variable is initialized.";
 
-         when VC_Inline_Check                     =>
+         when VC_Inline_Check =>
             return
               "Check that an Annotate pragma with the Inline_For_Proof "
               & "or Logical_Equal identifier is correct.";
 
-         when VC_Interrupt_Reserved               =>
+         when VC_Interrupt_Reserved =>
             return
               "Check that the interrupt specified by Attach_Handler is "
               & "not reserved.";
 
-         when VC_Invariant_Check                  =>
+         when VC_Invariant_Check =>
             return
               "Check that the given value respects the applicable type "
               & "invariant.";
@@ -475,73 +475,73 @@ package body VC_Kinds is
               "Check that the default value for the type respects the "
               & "applicable type invariant.";
 
-         when VC_Iterable_Check                   =>
+         when VC_Iterable_Check =>
             return
               "Check that an Annotate pragma with the Iterable_For_Proof "
               & "identifier is correct.";
 
-         when VC_Length_Check                     =>
+         when VC_Length_Check =>
             return
               "Check that the given array is of the length of the "
               & "expected array subtype.";
 
-         when VC_Loop_Invariant                   =>
+         when VC_Loop_Invariant =>
             return
               "Check that the loop invariant evaluates to True on all "
               & "iterations of the loop.";
 
-         when VC_Loop_Invariant_Init              =>
+         when VC_Loop_Invariant_Init =>
             return
               "Check that the loop invariant evaluates to True on the "
               & "first iteration of the loop.";
 
-         when VC_Loop_Invariant_Preserv           =>
+         when VC_Loop_Invariant_Preserv =>
             return
               "Check that the loop invariant evaluates to True at each "
               & "further iteration of the loop.";
 
-         when VC_Loop_Variant                     =>
+         when VC_Loop_Variant =>
             return
               "Check that the given loop variant decreases/increases "
               & "as specified during each iteration of the loop. This "
               & "implies termination of the loop.";
 
-         when VC_Modifies                         =>
+         when VC_Modifies =>
             return
               "Check that all parts of outputs that are not mentioned in a "
               & "modifies contract are preserved.";
 
-         when VC_Null_Exclusion                   =>
+         when VC_Null_Exclusion =>
             return
               "Check that the subtype_indication of the allocator "
               & "does not specify a null_exclusion.";
 
-         when VC_Null_Pointer_Dereference         =>
+         when VC_Null_Pointer_Dereference =>
             return
               "Check that the given pointer is not null so that it can "
               & "be dereferenced.";
 
-         when VC_Overflow_Check                   =>
+         when VC_Overflow_Check =>
             return
               "Check that the result of the given integer arithmetic "
               & "operation is within the bounds of the base type.";
 
-         when VC_Postcondition                    =>
+         when VC_Postcondition =>
             return
               "Check that the postcondition aspect of the subprogram "
               & "evaluates to True.";
 
-         when VC_Precondition                     =>
+         when VC_Precondition =>
             return
               "Check that the precondition aspect of the given call "
               & "evaluates to True.";
 
-         when VC_Precondition_Main                =>
+         when VC_Precondition_Main =>
             return
               "Check that the precondition aspect of the given main "
               & "procedure evaluates to True after elaboration.";
 
-         when VC_Predicate_Check                  =>
+         when VC_Predicate_Check =>
             return
               "Check that the given value respects the applicable type "
               & "predicate.";
@@ -551,148 +551,148 @@ package body VC_Kinds is
               "Check that the default value for the type respects the "
               & "applicable type predicate.";
 
-         when VC_Program_Exit_Post                =>
+         when VC_Program_Exit_Post =>
             return
               "Check that the program exit postcondition evaluates to "
               & "true when the program is exited.";
 
-         when VC_Raise                            =>
+         when VC_Raise =>
             return
               "Check that raise expressions can never be reached and "
               & "that all exceptions raised by raise statement and procedure "
               & "calls are expected.";
 
-         when VC_Range_Check                      =>
+         when VC_Range_Check =>
             return
               "Check that the given value is within the bounds of the "
               & "expected scalar subtype.";
 
-         when VC_Reclamation_Check                =>
+         when VC_Reclamation_Check =>
             return
               "Check that confirming annotations on hidden types which "
               & "need reclamation are consistent with their full view.";
 
-         when VC_Refined_Post                     =>
+         when VC_Refined_Post =>
             return
               "Check that the refined postcondition aspect of the "
               & "subprogram evaluates to True.";
 
-         when VC_Resource_Leak                    =>
+         when VC_Resource_Leak =>
             return
               "Check that the assignment does not lead to a resource"
               & " or memory leak.";
 
-         when VC_Resource_Leak_At_End_Of_Scope    =>
+         when VC_Resource_Leak_At_End_Of_Scope =>
             return
               "Check that the declaration does not lead to a resource"
               & " or memory leak.";
 
-         when VC_Stronger_Classwide_Post          =>
+         when VC_Stronger_Classwide_Post =>
             return
               "Check that the class-wide postcondition aspect of the "
               & "subprogram is stronger than its overridden class-wide "
               & "postcondition.";
 
-         when VC_Stronger_Post                    =>
+         when VC_Stronger_Post =>
             return
               "Check that the postcondition aspect of the subprogram "
               & "is stronger than its class-wide postcondition.";
 
-         when VC_Stronger_Post_Access             =>
+         when VC_Stronger_Post_Access =>
             return
               "Check that the postcondition aspect of the"
               & " access-to-subprogram type used as the target of a conversion"
               & " is implied by the postcondition of the source.";
 
-         when VC_Subprogram_Variant               =>
+         when VC_Subprogram_Variant =>
             return
               "Check that the given subprogram variant decreases/"
               & "increases as specified during each recursive call. This "
               & "implies there will be no infinite recursion.";
 
-         when VC_Tag_Check                        =>
+         when VC_Tag_Check =>
             return
               "Check that the tag of the given tagged object has the "
               & "expected value.";
 
-         when VC_Task_Termination                 =>
+         when VC_Task_Termination =>
             return
               "Check that the task does not terminate, as required by "
               & "Ravenscar.";
 
-         when VC_Termination_Check                =>
+         when VC_Termination_Check =>
             return
               "Check the termination of subprograms annotated with"
               & " an Always_Terminates aspect whose value is not known at "
               & "compile time and of calls to such subprograms.";
 
-         when VC_Trivial_Weaker_Pre               =>
+         when VC_Trivial_Weaker_Pre =>
             return
               "Check that the precondition aspect of the subprogram is "
               & "True if its class-wide precondition is True.";
 
-         when VC_UC_Align_Overlay                 =>
+         when VC_UC_Align_Overlay =>
             return
               "Check that the address within address clause is "
               & "a multiple of the object's alignment.";
 
-         when VC_UC_Align_UC                      =>
+         when VC_UC_Align_UC =>
             return
               "Check that the alignment of the source of the unchecked "
               & "conversion is a multiple of the alignment of the target.";
 
-         when VC_UC_Same_Size                     =>
+         when VC_UC_Same_Size =>
             return
               "Check that the two types in an unchecked conversion "
               & "instance are of the same size.";
 
-         when VC_UC_Source                        =>
+         when VC_UC_Source =>
             return
               "Check that a source type in an unchecked conversion can "
               & "safely be used for such conversions. This means that the "
               & "memory occupied by objects of this type is fully used by the "
               & "object.";
 
-         when VC_UC_Target                        =>
+         when VC_UC_Target =>
             return
               "Check that a target type in an unchecked conversion can "
               & "safely be used for such conversions. This means that the "
               & "memory occupied by objects of this type is fully used by the "
               & "object, and no invalid bitpatterns occur.";
 
-         when VC_UC_Volatile                      =>
+         when VC_UC_Volatile =>
             return
               "Check that, if an object has an address clause that is "
               & "not simply the address of another object, it is volatile.";
 
-         when VC_Unchecked_Union_Restriction      =>
+         when VC_Unchecked_Union_Restriction =>
             return
               "Check restrictions imposed on expressions of an unchecked"
               & " union type.";
 
-         when VC_Unexpected_Program_Exit          =>
+         when VC_Unexpected_Program_Exit =>
             return
               "Check that a subprogram call cannot exit the whole "
               & "program.";
 
-         when VC_Unreachable_Branch               =>
+         when VC_Unreachable_Branch =>
             return "Warn if branch is found to be unreachable.";
 
-         when VC_Validity_Check                   =>
+         when VC_Validity_Check =>
             return "Check that no invalid value is read.";
 
-         when VC_Weaker_Classwide_Pre             =>
+         when VC_Weaker_Classwide_Pre =>
             return
               "Check that the class-wide precondition aspect of the "
               & "subprogram is weaker than its overridden class-wide "
               & "precondition.";
 
-         when VC_Weaker_Pre                       =>
+         when VC_Weaker_Pre =>
             return
               "Check that the precondition aspect of the subprogram is "
               & "weaker than its class-wide precondition.";
 
-         when VC_Weaker_Pre_Access                =>
+         when VC_Weaker_Pre_Access =>
             return
               "Check that the precondition aspect of the"
               & " access-to-subprogram type used as the target of a conversion"
@@ -1679,7 +1679,7 @@ package body VC_Kinds is
    function Error_Message (Kind : Error_Message_Kind) return String is
    begin
       case Kind is
-         when Err_Comp_Not_Present                 =>
+         when Err_Comp_Not_Present =>
             return "component not present in &";
 
          when Marking_Error_Kind | Flow_Error_Kind =>
@@ -2019,7 +2019,7 @@ package body VC_Kinds is
       T : constant Cntexmp_Type := From_JSON (V);
    begin
       case T is
-         when Cnt_Array      =>
+         when Cnt_Array =>
             declare
                Array_Val       : constant JSON_Value := Get (V, "val");
                JS_Array_Elts   : constant JSON_Array :=
@@ -2057,13 +2057,13 @@ package body VC_Kinds is
                                     "bv_value_as_decimal"),
                                  Elem_Ptr);
 
-                           when Cnt_Boolean   =>
+                           when Cnt_Boolean =>
                               Cntexmp_Value_Maps.Insert
                                 (Indexed_Values,
                                  Get (Get (Json_Element, "indice"), "val"),
                                  Elem_Ptr);
 
-                           when Cnt_Decimal   =>
+                           when Cnt_Decimal =>
                               Cntexmp_Value_Maps.Insert
                                 (Indexed_Values,
                                  Get
@@ -2071,7 +2071,7 @@ package body VC_Kinds is
                                     "real_verbatim"),
                                  Elem_Ptr);
 
-                           when Cnt_Integer   =>
+                           when Cnt_Integer =>
                               Cntexmp_Value_Maps.Insert
                                 (Indexed_Values,
                                  Get
@@ -2079,7 +2079,7 @@ package body VC_Kinds is
                                     "int_verbatim"),
                                  Elem_Ptr);
 
-                           when others        =>
+                           when others =>
                               return (T => Cnt_Invalid);
                         end case;
                      end;
@@ -2098,22 +2098,22 @@ package body VC_Kinds is
                end;
             end;
 
-         when Cnt_Bitvector  =>
+         when Cnt_Bitvector =>
             return
               (T => Cnt_Bitvector,
                B => Get (Get (V, "val"), "bv_value_as_decimal"));
 
-         when Cnt_Boolean    =>
+         when Cnt_Boolean =>
             return (T => Cnt_Boolean, Bo => Get (V, "val"));
 
-         when Cnt_Decimal    =>
+         when Cnt_Decimal =>
             return
               (T => Cnt_Decimal, D => Get (Get (V, "val"), "real_verbatim"));
 
          --  Float values are complex so they are sent as JSON records. Example
          --  of values are infinities, zeroes, etc
 
-         when Cnt_Float      =>
+         when Cnt_Float =>
             declare
                Val        : constant JSON_Value := Get (V, "val");
                Float_Type : constant String := Get (Val, "float_type");
@@ -2168,11 +2168,11 @@ package body VC_Kinds is
                end if;
             end;
 
-         when Cnt_Integer    =>
+         when Cnt_Integer =>
             return
               (T => Cnt_Integer, I => Get (Get (V, "val"), "int_verbatim"));
 
-         when Cnt_Invalid    =>
+         when Cnt_Invalid =>
             return (T => Cnt_Invalid);
 
          when Cnt_Projection =>
@@ -2181,7 +2181,7 @@ package body VC_Kinds is
             return
               Get_Typed_Cntexmp_Value (Get (Get (V, "val"), "proj_value"));
 
-         when Cnt_Record     =>
+         when Cnt_Record =>
             declare
                Record_Val   : constant JSON_Array := Get (V, "val");
                Field_Values : Cntexmp_Value_Maps.Map;
@@ -3343,13 +3343,13 @@ package body VC_Kinds is
       Set_Field (Obj, "name", C.Name);
       Set_Field (Obj, "kind", To_JSON (C.Kind));
       case C.K is
-         when Json_Format    =>
+         when Json_Format =>
             Set_Field (Obj, "value", C.JSON_Obj);
 
          when Pretty_Printed =>
             Set_Field (Obj, "value", C.Val_Str.Str);
 
-         when Raw            =>
+         when Raw =>
             declare
                V : Cntexmp_Value renames C.Value.Constant_Reference;
             begin

@@ -41,7 +41,9 @@ with GNATCOLL.JSON;    use GNATCOLL.JSON;
 with GNATCOLL.Mmap;
 with Memcache_Client;
 
-procedure SPARK_Memcached_Wrapper with No_Return is
+procedure SPARK_Memcached_Wrapper
+with No_Return
+is
 
    subtype Hash_Context is GNATCOLL.Hash.Blake3.Blake3_Context;
    subtype Message_Digest is GNATCOLL.Hash.Blake3.Blake3_Digest;
@@ -472,7 +474,7 @@ procedure SPARK_Memcached_Wrapper with No_Return is
    function Init_Client (Spec : Cache_Spec) return Cache_Client.Cache'Class is
    begin
       case Spec.Kind is
-         when File_Cache      =>
+         when File_Cache =>
             return
               Filecache_Client.Init
                 (Ada.Strings.Unbounded.To_String (Spec.Directory));

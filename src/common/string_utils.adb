@@ -28,7 +28,7 @@ with GNATCOLL.Utils; use GNATCOLL.Utils;
 with GNAT.Case_Util;
 
 package body String_Utils
-  with SPARK_Mode
+with SPARK_Mode
 is
 
    ----------------------

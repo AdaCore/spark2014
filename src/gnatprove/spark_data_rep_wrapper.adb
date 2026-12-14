@@ -30,7 +30,9 @@ with Ada.Text_IO;
 with GNAT.Expect;      use GNAT.Expect;
 with GNAT.OS_Lib;      use GNAT.OS_Lib;
 
-procedure SPARK_Data_Rep_Wrapper with No_Return is
+procedure SPARK_Data_Rep_Wrapper
+with No_Return
+is
 
    --  This wrapper invokes the compiler (given as its first argument) to
    --  generate data-representation JSON files via -gnatR2js. In normal

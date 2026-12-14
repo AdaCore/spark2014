@@ -95,12 +95,12 @@ package body Gnat2Why.Data_Decomposition is
    begin
       --  Return the known value if any
       case Attr_Id is
-         when Attribute_Alignment      =>
+         when Attribute_Alignment =>
             if Known_Alignment (E) then
                return Alignment (E);
             end if;
 
-         when Attribute_Size           =>
+         when Attribute_Size =>
             if Is_Type (E) then
                if Known_RM_Size (E) then
                   return RM_Size (E);
@@ -112,13 +112,13 @@ package body Gnat2Why.Data_Decomposition is
                end if;
             end if;
 
-         when Attribute_Value_Size     =>
+         when Attribute_Value_Size =>
             pragma Assert (Is_Type (E));
             if Known_RM_Size (E) then
                return RM_Size (E);
             end if;
 
-         when Attribute_Object_Size    =>
+         when Attribute_Object_Size =>
             pragma Assert (Is_Type (E));
             if Known_Esize (E) then
                return Esize (E);
@@ -160,10 +160,10 @@ package body Gnat2Why.Data_Decomposition is
                when Attribute_Size | Attribute_Value_Size =>
                   return Data_Entry.Value_Size;
 
-               when Attribute_Object_Size                 =>
+               when Attribute_Object_Size =>
                   return Data_Entry.Object_Size;
 
-               when Attribute_Component_Size              =>
+               when Attribute_Component_Size =>
                   return Data_Entry.Component_Size;
             end case;
          end if;
@@ -354,16 +354,16 @@ package body Gnat2Why.Data_Decomposition is
          Parse_Next_Event;
 
          case Event.Kind is
-            when ARRAY_START                                 =>
+            when ARRAY_START =>
                Ignore_Array;
 
-            when OBJECT_START                                =>
+            when OBJECT_START =>
                Ignore_Object;
 
             when INTEGER_VALUE | NUMBER_VALUE | STRING_VALUE =>
                null;
 
-            when others                                      =>
+            when others =>
                Bad_Input;
          end case;
       end Ignore;

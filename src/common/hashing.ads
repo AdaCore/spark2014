@@ -29,7 +29,7 @@
 with Ada.Containers;
 
 package Hashing
-  with Pure
+with Pure
 is
 
    function Generic_Integer_Hash (N : Integer) return Ada.Containers.Hash_Type;

@@ -141,19 +141,19 @@ package body Flow_Utility.Proof_Dependencies is
       Add_Proof_Dependency (Annot.Capacity);
 
       case Annot.Kind is
-         when Sets  =>
+         when Sets =>
             Add_Proof_Dependency (Annot.Contains);
             Add_Proof_Dependency (Annot.Equivalent_Elements);
             Add_Proof_Dependency (Annot.Sets_Length);
 
-         when Maps  =>
+         when Maps =>
             Add_Proof_Dependency (Annot.Has_Key);
             Add_Proof_Dependency (Annot.Default_Item);
             Add_Proof_Dependency (Annot.Equivalent_Keys);
             Add_Proof_Dependency (Annot.Maps_Length);
             Add_Proof_Dependency (Annot.Maps_Length);
 
-         when Seqs  =>
+         when Seqs =>
             Add_Proof_Dependency (Annot.Seqs_Get);
             Add_Proof_Dependency (Annot.First);
             Add_Proof_Dependency (Annot.Last);

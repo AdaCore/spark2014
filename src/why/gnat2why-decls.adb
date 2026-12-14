@@ -644,7 +644,7 @@ package body Gnat2Why.Decls is
       --  Emit the item's value parts, retaining their individual mutability
 
       case Var.Kind is
-         when DRecord                =>
+         when DRecord =>
             if Var.Fields.Present then
 
                --  Generate a global ref for the fields
@@ -694,7 +694,7 @@ package body Gnat2Why.Decls is
                   Mutable => False);
             end if;
 
-         when UCArray                =>
+         when UCArray =>
 
             --  Generate a global ref for the content
 
@@ -743,7 +743,7 @@ package body Gnat2Why.Decls is
                end;
             end loop;
 
-         when Pointer                =>
+         when Pointer =>
 
             --  Generate a global ref for the value
 
@@ -759,7 +759,7 @@ package body Gnat2Why.Decls is
                Labels  => Get_Counterexample_Labels (E, "'" & Is_Null_Label),
                Mutable => Var.Mutable);
 
-         when Regular                =>
+         when Regular =>
             declare
                Elmt : constant Entity_Id :=
                  (if Present (Loop_Iterator_Parameter (E))

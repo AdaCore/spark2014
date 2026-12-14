@@ -763,7 +763,7 @@ package body Errout_Wrapper is
          when N_Pragma =>
             return Raw_Source_Name (Pragma_Identifier (N));
 
-         when others   =>
+         when others =>
             return Raw_Source_Name (N);
       end case;
    end Node_To_Name;
@@ -829,7 +829,7 @@ package body Errout_Wrapper is
          when FPA_Gave_Up =>
             Set_Field (Result, "status", "gave_up");
 
-         when FPA_Limit   =>
+         when FPA_Limit =>
             Set_Field (Result, "status", "limit");
             Set_Field (Result, "time", FPA.Timeout);
             Set_Field (Result, "steps", FPA.Step);
@@ -853,7 +853,7 @@ package body Errout_Wrapper is
       Contains_Placeholder := False;
       while Index in 1 .. Len loop
          case Element (S, Index) is
-            when '''    =>
+            when ''' =>
                if Index < Len and then Element (S, Index + 1) in '&' | '#' then
                   Append (Result, Element (S, Index + 1));
                   Index := Index + 1;
@@ -861,7 +861,7 @@ package body Errout_Wrapper is
                   Append (Result, ''');
                end if;
 
-            when '&'    =>
+            when '&' =>
                declare
                   Img : constant String := Counter'Img;
                begin
@@ -872,7 +872,7 @@ package body Errout_Wrapper is
                Counter := Counter + 1;
                Contains_Placeholder := True;
 
-            when '#'    =>
+            when '#' =>
                Append (Result, "[here](0)");
 
             when others =>
@@ -896,7 +896,7 @@ package body Errout_Wrapper is
          when FPA_Gave_Up =>
             return "provers gave up before completing the proof";
 
-         when FPA_Limit   =>
+         when FPA_Limit =>
             declare
                Limits_Text : Unbounded_String := Null_Unbounded_String;
             begin
@@ -1098,7 +1098,7 @@ package body Errout_Wrapper is
             when Erroutc.Error | Erroutc.Non_Serious_Error =>
                return Severity_Error;
 
-            when Warning                                   =>
+            when Warning =>
                --  Warnings promoted to errors keep Severity_Error
                if Obj.Warn_Err /= None then
                   return Severity_Error;
@@ -1106,19 +1106,19 @@ package body Errout_Wrapper is
                   return Severity_Warning;
                end if;
 
-            when Style                                     =>
+            when Style =>
                return Severity_Warning;
 
-            when Info                                      =>
+            when Info =>
                return Severity_Info;
 
-            when Low_Check                                 =>
+            when Low_Check =>
                return Severity_Low;
 
-            when Medium_Check                              =>
+            when Medium_Check =>
                return Severity_Medium;
 
-            when High_Check                                =>
+            when High_Check =>
                return Severity_High;
          end case;
       end Frontend_Severity;

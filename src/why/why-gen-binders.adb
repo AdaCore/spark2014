@@ -102,10 +102,10 @@ package body Why.Gen.Binders is
                Effects_Append (Eff, Binder.Main.B_Name);
             end if;
 
-         when UCArray                   =>
+         when UCArray =>
             Effects_Append (Eff, Binder.Content.B_Name);
 
-         when Pointer                   =>
+         when Pointer =>
             if Binder.Mutable then
                Effects_Append (Eff, Binder.Value.B_Name);
                Effects_Append (Eff, Binder.Is_Null);
@@ -113,7 +113,7 @@ package body Why.Gen.Binders is
                Effects_Append (Eff, Binder.Value.B_Name);
             end if;
 
-         when DRecord                   =>
+         when DRecord =>
             if Binder.Fields.Present then
                Effects_Append (Eff, Binder.Fields.Binder.B_Name);
             end if;
@@ -121,7 +121,7 @@ package body Why.Gen.Binders is
                Effects_Append (Eff, Binder.Discrs.Binder.B_Name);
             end if;
 
-         when Subp                      =>
+         when Subp =>
             raise Program_Error;
       end case;
    end Effects_Append_Binder;
@@ -136,20 +136,20 @@ package body Why.Gen.Binders is
          when Regular | Concurrent_Self =>
             return B.Main.Ada_Node;
 
-         when DRecord                   =>
+         when DRecord =>
             if B.Fields.Present then
                return B.Fields.Binder.Ada_Node;
             else
                return B.Discrs.Binder.Ada_Node;
             end if;
 
-         when UCArray                   =>
+         when UCArray =>
             return B.Content.Ada_Node;
 
-         when Pointer                   =>
+         when Pointer =>
             return B.Value.Ada_Node;
 
-         when Subp                      =>
+         when Subp =>
             raise Program_Error;
       end case;
    end Get_Ada_Node_From_Item;
@@ -161,7 +161,7 @@ package body Why.Gen.Binders is
    function Get_Ada_Type_From_Item (B : Item_Type) return Entity_Id is
    begin
       case B.Kind is
-         when Subp              =>
+         when Subp =>
             raise Program_Error;
 
          when Regular | UCArray =>
@@ -175,13 +175,13 @@ package body Why.Gen.Binders is
                return Empty;
             end if;
 
-         when Concurrent_Self   =>
+         when Concurrent_Self =>
             return B.Main.Ada_Node;
 
-         when DRecord           =>
+         when DRecord =>
             return B.Typ;
 
-         when Pointer           =>
+         when Pointer =>
             return B.P_Typ;
       end case;
    end Get_Ada_Type_From_Item;
@@ -409,7 +409,7 @@ package body Why.Gen.Binders is
          when Regular | Concurrent_Self =>
             return Get_Typ (B.Main.B_Name);
 
-         when DRecord                   =>
+         when DRecord =>
 
             --  To know if we should use the wrapper type, see if the
             --  fields component comes from the wrapper module.
@@ -425,7 +425,7 @@ package body Why.Gen.Binders is
                return EW_Abstract (B.Typ, Relaxed_Init => Relaxed_Init);
             end;
 
-         when UCArray                   =>
+         when UCArray =>
             declare
                Typ : constant W_Type_Id := Get_Typ (B.Content.B_Name);
             begin
@@ -434,7 +434,7 @@ package body Why.Gen.Binders is
                  EW_Abstract (Get_Ada_Node (+Typ), Get_Relaxed_Init (Typ));
             end;
 
-         when Pointer                   =>
+         when Pointer =>
 
             --  Use the wrapper type if either we have an init field or if the
             --  designated value is of a wrapper type when the designated type
@@ -453,7 +453,7 @@ package body Why.Gen.Binders is
                return EW_Abstract (B.P_Typ, Relaxed_Init => Relaxed_Init);
             end;
 
-         when Subp                      =>
+         when Subp =>
             raise Program_Error;
 
       end case;
@@ -498,7 +498,7 @@ package body Why.Gen.Binders is
                      Count := Count + 1;
                   end if;
 
-               when Pointer                   =>
+               when Pointer =>
                   pragma Assert (B.Value.Mutable);
                   if B.Mutable or else Keep_Local (B.Local) then
                      Count := Count + 2;
@@ -506,7 +506,7 @@ package body Why.Gen.Binders is
                      Count := Count + 1;
                   end if;
 
-               when UCArray                   =>
+               when UCArray =>
                   pragma Assert (B.Content.Mutable);
                   if Keep_Local (B.Local) then
                      Count := Count + 1 + 2 * B.Dim;
@@ -514,7 +514,7 @@ package body Why.Gen.Binders is
                      Count := Count + 1;
                   end if;
 
-               when DRecord                   =>
+               when DRecord =>
 
                   if B.Discrs.Present
                     and then
@@ -538,7 +538,7 @@ package body Why.Gen.Binders is
                      Count := Count + 1;
                   end if;
 
-               when Subp                      =>
+               when Subp =>
                   raise Program_Error;
             end case;
          end;
@@ -553,13 +553,13 @@ package body Why.Gen.Binders is
    function Item_Is_Mutable (B : Item_Type) return Boolean is
    begin
       case B.Kind is
-         when Regular | Concurrent_Self   =>
+         when Regular | Concurrent_Self =>
             return B.Main.Mutable;
 
          when UCArray | DRecord | Pointer =>
             return True;
 
-         when Subp                        =>
+         when Subp =>
             raise Program_Error;
       end case;
    end Item_Is_Mutable;
@@ -635,12 +635,12 @@ package body Why.Gen.Binders is
                   pragma Assert (Suffix = "");
                   null;
 
-               when Regular         =>
+               when Regular =>
                   if B.Main.Mutable or else not Only_Variables then
                      B.Main.B_Name := Local_Name (B.Main.B_Name);
                   end if;
 
-               when UCArray         =>
+               when UCArray =>
                   pragma Assert (B.Content.Mutable);
                   B.Content.B_Name := Local_Name (B.Content.B_Name);
 
@@ -653,7 +653,7 @@ package body Why.Gen.Binders is
                      end loop;
                   end if;
 
-               when Pointer         =>
+               when Pointer =>
                   pragma Assert (B.Value.Mutable);
                   B.Value.B_Name := Local_Name (B.Value.B_Name);
 
@@ -661,7 +661,7 @@ package body Why.Gen.Binders is
                      B.Is_Null := Local_Name (B.Is_Null);
                   end if;
 
-               when DRecord         =>
+               when DRecord =>
                   if B.Discrs.Present
                     and then
                       (B.Discrs.Binder.Mutable or else not Only_Variables)
@@ -686,7 +686,7 @@ package body Why.Gen.Binders is
                      B.Tag.Id := Local_Name (B.Tag.Id);
                   end if;
 
-               when Subp            =>
+               when Subp =>
                   raise Program_Error;
             end case;
             B.Local := B.Local or not Only_Variables;
@@ -1470,7 +1470,7 @@ package body Why.Gen.Binders is
       T : W_Expr_Id;
    begin
       case E.Kind is
-         when Subp                      =>
+         when Subp =>
             raise Program_Error;
 
          when Regular | Concurrent_Self =>
@@ -1478,13 +1478,13 @@ package body Why.Gen.Binders is
               Reconstruct_Binder
                 (E.Main.B_Name, E.Main.Mutable, Domain, Ref_Allowed, Alias);
 
-         when UCArray                   =>
+         when UCArray =>
             T := Array_From_Split_Form (E, Domain, Ref_Allowed, Alias);
 
-         when DRecord                   =>
+         when DRecord =>
             T := Record_From_Split_Form (E, Domain, Ref_Allowed, Alias);
 
-         when Pointer                   =>
+         when Pointer =>
             pragma Assert (No (Alias));
 
             T := +Pointer_From_Split_Form (E, Ref_Allowed);
@@ -1535,7 +1535,7 @@ package body Why.Gen.Binders is
                      Count := Count + 1;
                   end if;
 
-               when UCArray                   =>
+               when UCArray =>
                   Result (Count) := Cur.Content;
                   Count := Count + 1;
 
@@ -1551,7 +1551,7 @@ package body Why.Gen.Binders is
                      end loop;
                   end if;
 
-               when Pointer                   =>
+               when Pointer =>
                   Result (Count) := Cur.Value;
                   Count := Count + 1;
 
@@ -1563,7 +1563,7 @@ package body Why.Gen.Binders is
                      Count := Count + 1;
                   end if;
 
-               when DRecord                   =>
+               when DRecord =>
                   if Cur.Fields.Present
                     and then
                       (Keep_Local (Cur.Local)
@@ -1589,7 +1589,7 @@ package body Why.Gen.Binders is
                      Count := Count + 1;
                   end if;
 
-               when Subp                      =>
+               when Subp =>
                   raise Program_Error;
             end case;
          end;

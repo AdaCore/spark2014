@@ -71,17 +71,17 @@ package body Flow.Slice is
          F : Flow_Id renames FA.PDG.Get_Key (V);
       begin
          case F.Variant is
-            when Initial_Value                     =>
+            when Initial_Value =>
                Deps.Insert (V);
 
             --  Final values don't depend on each other and there is no
             --  self-dependency of V_Final, because the DFS skips the start
             --  vertex.
 
-            when Final_Value                       =>
+            when Final_Value =>
                raise Program_Error;
 
-            when In_View | Out_View                =>
+            when In_View | Out_View =>
                if IPFA then
                   Deps.Insert (V);
                end if;
@@ -89,7 +89,7 @@ package body Flow.Slice is
             when Initial_Grouping | Final_Grouping =>
                null;
 
-            when Normal_Use                        =>
+            when Normal_Use =>
                null;
          end case;
          TV := Flow_Graphs.Continue;
