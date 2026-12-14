@@ -22,6 +22,14 @@ rules:
       - 281__sorts
       - 308__counterexample
       - 325__difficult_proofs
+      - 665__c_strings_test
+      - 665__formal_hashed_maps_test
+      - 665__formal_hashed_sets_test
+      - 665__formal_ordered_maps_test
+      - 665__formal_unbounded_doubly_linked_lists_test
+      - 665__formal_unbounded_hashed_maps_test
+      - 665__formal_unbounded_hashed_sets_test
+      - 665__formal_unbounded_ordered_maps_test
       - 668__container_aggr_scalar
       - 67__unbounded_strings
       - 921__relaxed_mutable_discrs
