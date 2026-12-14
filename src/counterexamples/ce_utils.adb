@@ -322,7 +322,7 @@ package body CE_Utils is
                when Integer_K =>
                   Int_Val := Val.Scalar_Content.Integer_Content;
 
-               when Char_K    =>
+               when Char_K =>
                   declare
                      N : constant Node_Id := Val.Scalar_Content.Char_Node;
                   begin
@@ -331,7 +331,7 @@ package body CE_Utils is
                        From_String (UI_Image (Char_Literal_Value (N)));
                   end;
 
-               when Enum_K    =>
+               when Enum_K =>
                   declare
                      Ent : constant Entity_Id :=
                        Val.Scalar_Content.Enum_Entity;
@@ -340,7 +340,7 @@ package body CE_Utils is
                      Int_Val := From_String (UI_Image (Enumeration_Pos (Ent)));
                   end;
 
-               when others    =>
+               when others =>
                   raise Program_Error;
             end case;
 

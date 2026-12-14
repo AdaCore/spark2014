@@ -342,7 +342,7 @@ package body Gnat2Why.Driver is
                end if;
             end if;
 
-         when Type_Kind                          =>
+         when Type_Kind =>
             pragma Assert (Entity_In_SPARK (E));
 
             if Retysp (E) = E
@@ -352,7 +352,7 @@ package body Gnat2Why.Driver is
                Generate_Type_Completion (E);
             end if;
 
-         when others                             =>
+         when others =>
             null;
       end case;
 
@@ -632,27 +632,27 @@ package body Gnat2Why.Driver is
             Timing_Phase_Completed
               (Timing, Entity_To_Report_Subp (E), "gnat2why.vc_generation");
 
-         when E_Package                             =>
+         when E_Package =>
             Generate_VCs_For_Package_Elaboration (E);
 
-         when Type_Kind                             =>
+         when Type_Kind =>
 
             if Generates_Concurrent_Type_VCs (E) then
                case Ekind (E) is
                   when E_Protected_Type =>
                      Generate_VCs_For_Protected_Type (E);
 
-                  when E_Task_Type      =>
+                  when E_Task_Type =>
                      Generate_VCs_For_Task_Type (E);
 
-                  when others           =>
+                  when others =>
                      raise Program_Error;
                end case;
             elsif Generates_Type_VCs (E) then
                Generate_VCs_For_Type (E);
             end if;
 
-         when others                                =>
+         when others =>
             raise Program_Error;
       end case;
       if Num_Registered_VCs_In_Why3 > Old_Num then
@@ -1030,10 +1030,10 @@ package body Gnat2Why.Driver is
                     Do_Sideeffects => True);
             begin
                case Res.Res_Kind is
-                  when Res_Normal                   =>
+                  when Res_Normal =>
                      null;
 
-                  when Res_Failure                  =>
+                  when Res_Failure =>
                      Put_Line (Standard_Error, "");
                      Put_Line
                        (Standard_Error,
@@ -1047,7 +1047,7 @@ package body Gnat2Why.Driver is
                                (Get_Logical_Line_Number (Sloc (Res.Res_Node))),
                              0));
 
-                  when Res_Incomplete               =>
+                  when Res_Incomplete =>
                      Put_Line
                        (Standard_Error,
                         "RAC incomplete: " & To_String (Res.Res_Reason));
@@ -1224,14 +1224,14 @@ package body Gnat2Why.Driver is
               and then not Is_Hardcoded_Entity (E)
               and then not Subprogram_Is_Ignored_For_Proof (E);
 
-         when E_Package                             =>
+         when E_Package =>
             return Entity_Spec_In_SPARK (E);
 
-         when Type_Kind                             =>
+         when Type_Kind =>
             return
               Generates_Concurrent_Type_VCs (E) or else Generates_Type_VCs (E);
 
-         when others                                =>
+         when others =>
             raise Program_Error;
       end case;
    end Is_Proof_Generation_Entity;
@@ -1480,7 +1480,7 @@ package body Gnat2Why.Driver is
             case Analysis_Status'
                 (Analysis_Requested (E, With_Inlined => False))
             is
-               when Analyzed                                            =>
+               when Analyzed =>
                   Do_Generate_VCs (E);
 
                --  This subprogram is only analyzed contextually. In the case
@@ -1488,7 +1488,7 @@ package body Gnat2Why.Driver is
                --  address for example) or if all calls are in non-SPARK code,
                --  the subprogram may not be analyzed at all.
 
-               when Contextually_Analyzed                               =>
+               when Contextually_Analyzed =>
                   if Warning_Status (Warn_Info_Unrolling_Inlining) = WS_Enabled
                   then
                      Error_Msg_N
@@ -1524,7 +1524,7 @@ package body Gnat2Why.Driver is
                        (E, Hide_Info => Expr_Fun_Hidden_By_Default (E)));
                end if;
 
-            when Object_Kind                        =>
+            when Object_Kind =>
 
                if Is_Discriminal (E)
                  or else Is_Protected_Component_Or_Discr_Or_Part_Of (E)
@@ -1541,7 +1541,7 @@ package body Gnat2Why.Driver is
 
                Insert_Item (E, Mk_Item_Of_Entity (E));
 
-            when others                             =>
+            when others =>
                null;
          end case;
       end Register_Symbol;
@@ -1668,16 +1668,16 @@ package body Gnat2Why.Driver is
                Append (Result, "_ : ");
 
                case Ekind (Formal) is
-                  when E_In_Parameter     =>
+                  when E_In_Parameter =>
                      null;
 
-                  when E_Out_Parameter    =>
+                  when E_Out_Parameter =>
                      Append (Result, "out ");
 
                   when E_In_Out_Parameter =>
                      Append (Result, "in out ");
 
-                  when others             =>
+                  when others =>
                      raise Program_Error;
                end case;
 
@@ -1703,23 +1703,23 @@ package body Gnat2Why.Driver is
          function Entity_Kind (E : Entity_Id) return String is
          begin
             case Ekind (E) is
-               when E_Entry     =>
+               when E_Entry =>
                   return "entry";
 
-               when E_Function  =>
+               when E_Function =>
                   return "function";
 
-               when E_Package   =>
+               when E_Package =>
                   return "package";
 
                when E_Procedure =>
                   return "procedure";
 
-               when Type_Kind   =>
+               when Type_Kind =>
 
                   return "type";
 
-               when others      =>
+               when others =>
                   raise Program_Error;
             end case;
          end Entity_Kind;
@@ -2105,17 +2105,17 @@ package body Gnat2Why.Driver is
                   Invalid (Index) := True;
                elsif I.Has_Proof_Match then
                   case I.Last_Status is
-                     when Analyzed                    =>
+                     when Analyzed =>
                         null;
 
-                     when Contextually_Analyzed       =>
+                     when Contextually_Analyzed =>
                         Manifest_Warning
                           (Index,
                            "matches an entity analyzed only in calling"
                            & " contexts");
                         Invalid (Index) := True;
 
-                     when Not_In_Analyzed_Files       =>
+                     when Not_In_Analyzed_Files =>
                         Manifest_Warning
                           (Index, "matches an entity outside analyzed files");
                         Invalid (Index) := True;
@@ -2239,7 +2239,7 @@ package body Gnat2Why.Driver is
       Current_Subp := E;
 
       case Ekind (E) is
-         when Type_Kind                          =>
+         when Type_Kind =>
 
             --  For a type with partial and full view, both entities will be
             --  encountered here, but only one should be translated. We pick
@@ -2254,7 +2254,7 @@ package body Gnat2Why.Driver is
                Translate_Type (E);
             end if;
 
-         when Object_Kind                        =>
+         when Object_Kind =>
 
             --  Ignore discriminals, i.e. objects that occur for discriminants
             --  of record types, protected types, and task types.
@@ -2316,14 +2316,14 @@ package body Gnat2Why.Driver is
                Translate_Subprogram_Spec (E);
             end if;
 
-         when E_Loop                             =>
+         when E_Loop =>
             Translate_Loop_Entity (E);
             Generate_Empty_Axiom_Theory (E);
 
-         when E_Package                          =>
+         when E_Package =>
             null;
 
-         when others                             =>
+         when others =>
             raise Program_Error;
       end case;
 

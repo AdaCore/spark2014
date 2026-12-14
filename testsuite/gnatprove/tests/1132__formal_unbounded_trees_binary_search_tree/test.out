@@ -2,19 +2,19 @@ test.adb:11:04: warning: "=" is recursive; its contract might not be available o
 test.adb:11:04: warning: "Count" is recursive; (implicit) contract of mutually recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
 test.adb:11:04: warning: "Count_Children" is recursive; (implicit) contract of mutually recursive functions might not be available on calls from contracts and assertions [contracts-recursive]
 test.adb:11:04: warning: "Height" is recursive; its contract might not be available on recursive calls from contracts and assertions [contracts-recursive]
-test.adb:11:04: warning: in instantiation at spark-containers-formal-unbounded_trees.ads:66
-test.adb:11:04: warning: in instantiation at spark-containers-formal-unbounded_trees.ads:66
-test.adb:11:04: warning: in instantiation at spark-containers-formal-unbounded_trees.ads:66
-test.adb:11:04: warning: in instantiation at spark-containers-formal-unbounded_trees.ads:66
-test.adb:11:04: warning: in instantiation at spark-containers-functional-trees.ads:134
-test.adb:11:04: warning: in instantiation at spark-containers-functional-trees.ads:149
-test.adb:11:04: warning: in instantiation at spark-containers-functional-trees.ads:242
-test.adb:11:04: warning: in instantiation at spark-containers-functional-trees.ads:87
+test.adb:11:04: warning: in instantiation at spark-containers-formal-unbounded_trees.ads:65
+test.adb:11:04: warning: in instantiation at spark-containers-formal-unbounded_trees.ads:65
+test.adb:11:04: warning: in instantiation at spark-containers-formal-unbounded_trees.ads:65
+test.adb:11:04: warning: in instantiation at spark-containers-formal-unbounded_trees.ads:65
+test.adb:11:04: warning: in instantiation at spark-containers-functional-trees.ads:135
+test.adb:11:04: warning: in instantiation at spark-containers-functional-trees.ads:150
+test.adb:11:04: warning: in instantiation at spark-containers-functional-trees.ads:243
+test.adb:11:04: warning: in instantiation at spark-containers-functional-trees.ads:88
 test.adb:11:04: warning: its contract might be missing
 test.adb:11:04: warning: its contract might be missing
-test.adb:11:04: warning: potentially missing automatically instanciated lemma "Lemma_Count_Children_Tail" declared at spark-containers-functional-trees.ads:258, instance at spark-containers-formal-unbounded_trees.ads:66, instance at line 11
-test.adb:11:04: warning: potentially missing contract for "Count" declared at spark-containers-functional-trees.ads:149, instance at spark-containers-formal-unbounded_trees.ads:66, instance at line 11
-test.adb:11:04: warning: potentially missing contract for "Count_Children" declared at spark-containers-functional-trees.ads:242, instance at spark-containers-formal-unbounded_trees.ads:66, instance at line 11
+test.adb:11:04: warning: potentially missing automatically instanciated lemma "Lemma_Count_Children_Tail" declared at spark-containers-functional-trees.ads:259, instance at spark-containers-formal-unbounded_trees.ads:65, instance at line 11
+test.adb:11:04: warning: potentially missing contract for "Count" declared at spark-containers-functional-trees.ads:150, instance at spark-containers-formal-unbounded_trees.ads:65, instance at line 11
+test.adb:11:04: warning: potentially missing contract for "Count_Children" declared at spark-containers-functional-trees.ads:243, instance at spark-containers-formal-unbounded_trees.ads:65, instance at line 11
 test.adb:15:14: warning: subprogram "Test_Tree" has no effect
 test.adb:18:07: info: precondition proved (CVC5: 1 VC)
 test.adb:19:07: info: precondition proved (CVC5: 3 VC)

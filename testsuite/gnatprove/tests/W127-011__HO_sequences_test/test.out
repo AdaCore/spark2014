@@ -1,60 +1,60 @@
-spark-containers-functional-infinite_sequences-higher_order.ads:19:18: info: function contract feasibility proved (Z3: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:36:18: info: function contract feasibility proved (Z3: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:52:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:65:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:70:41: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:70:49: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:78:25: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:85:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:85:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:86:17: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:86:25: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:87:17: info: precondition proved (CVC5: 2 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:87:38: info: predicate check proved (CVC5: 1 VC; Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:95:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:104:18: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:104:26: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:113:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:119:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:119:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:120:59: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:128:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:137:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:137:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:138:63: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:143:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:157:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:162:41: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:162:49: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:173:25: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:180:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:180:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:181:17: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:181:25: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:184:34: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:184:47: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:195:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:204:24: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:204:32: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:208:15: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:222:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:232:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:232:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:233:59: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:240:24: info: function contract feasibility proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:252:24: info: function contract feasibility proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:257:41: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:257:49: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:264:25: info: function contract feasibility proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:274:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:274:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:275:17: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:275:25: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:276:17: info: precondition proved (CVC5: 2 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:276:38: info: predicate check proved (CVC5: 1 VC; Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:282:24: info: function contract feasibility proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:291:18: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
-spark-containers-functional-infinite_sequences-higher_order.ads:291:26: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:17:18: info: function contract feasibility proved (Z3: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:34:18: info: function contract feasibility proved (Z3: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:50:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:63:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:68:41: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:68:49: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:76:25: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:83:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:83:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:84:17: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:84:25: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:85:17: info: precondition proved (CVC5: 2 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:85:38: info: predicate check proved (CVC5: 1 VC; Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:93:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:102:18: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:102:26: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:111:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:117:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:117:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:118:59: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:126:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:135:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:135:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:136:63: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:141:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:155:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:160:41: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:160:49: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:171:25: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:178:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:178:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:179:17: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:179:25: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:182:34: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:182:47: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:193:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:202:24: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:202:32: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:206:15: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:220:23: info: function contract feasibility proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:230:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:230:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:231:59: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:238:24: info: function contract feasibility proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:250:24: info: function contract feasibility proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:255:41: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:255:49: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:262:25: info: function contract feasibility proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:272:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:272:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:273:17: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:273:25: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:274:17: info: precondition proved (CVC5: 2 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:274:38: info: predicate check proved (CVC5: 1 VC; Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:280:24: info: function contract feasibility proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:289:18: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
+spark-containers-functional-infinite_sequences-higher_order.ads:289:26: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:13
 spark-containers-functional-infinite_sequences.ads:32:16: info: aspect Always_Terminates on "Eq_Logical_Eq" has been proved, subprogram will terminate, in instantiation at use_sequence_ho.adb:9
 spark-containers-functional-infinite_sequences.ads:39:16: info: aspect Always_Terminates on "Eq_Reflexive" has been proved, subprogram will terminate, in instantiation at use_sequence_ho.adb:9
 spark-containers-functional-infinite_sequences.ads:42:16: info: aspect Always_Terminates on "Eq_Symmetric" has been proved, subprogram will terminate, in instantiation at use_sequence_ho.adb:9
@@ -62,95 +62,95 @@ spark-containers-functional-infinite_sequences.ads:45:16: info: aspect Always_Te
 spark-containers-functional-infinite_sequences.ads:52:16: info: aspect Always_Terminates on "Equivalent_Elements_Reflexive" has been proved, subprogram will terminate, in instantiation at use_sequence_ho.adb:9
 spark-containers-functional-infinite_sequences.ads:55:16: info: aspect Always_Terminates on "Equivalent_Elements_Symmetric" has been proved, subprogram will terminate, in instantiation at use_sequence_ho.adb:9
 spark-containers-functional-infinite_sequences.ads:58:16: info: aspect Always_Terminates on "Equivalent_Elements_Transitive" has been proved, subprogram will terminate, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:84:06: info: Container_Aggregates annotation proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:84:06: info: Container_Aggregates annotation proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:84:06: info: Container_Aggregates annotation proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:84:06: info: after a call to "Aggr_Append" at spark-containers-functional-infinite_sequences.ads:534, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:84:06: info: after a call to "Aggr_Append" at spark-containers-functional-infinite_sequences.ads:534, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:84:06: info: after a call to "Empty_Sequence" at spark-containers-functional-infinite_sequences.ads:245, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:84:06: info: when establishing invariant on "Length" at spark-containers-functional-infinite_sequences.ads:103, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:84:06: info: when reestablishing invariant on "Get" at spark-containers-functional-infinite_sequences.ads:110, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:84:06: info: when reestablishing invariant on "Length" at spark-containers-functional-infinite_sequences.ads:103, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:110:13: info: during checks for quantification at spark-containers-functional-infinite_sequences.ads:74, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:110:13: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:127:13: info: implicit aspect Always_Terminates on "First" has been proved, subprogram will terminate, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:128:08: info: predicate check proved (CVC5: 1 VC; Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:132:06: info: data dependencies proved, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:216:39: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:216:46: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:233:40: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:260:39: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:260:51: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:290:39: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:290:51: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:290:70: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:315:39: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:315:51: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:341:13: info: implicit aspect Always_Terminates on "Copy_Element" has been proved, subprogram will terminate, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:383:13: info: during checks for quantification at spark-containers-functional-infinite_sequences.ads:74, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:383:13: info: precondition proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:386:13: info: during checks for quantification at spark-containers-functional-infinite_sequences.ads:74, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:386:13: info: precondition proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:396:13: info: during checks for quantification at spark-containers-functional-infinite_sequences.ads:74, in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:396:13: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:425:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:425:23: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:456:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:456:28: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:473:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:473:21: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:473:37: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:473:42: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:490:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:490:23: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:490:39: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:490:46: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:510:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:510:15: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:512:14: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:512:21: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:513:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:513:25: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:513:32: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:513:38: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:513:47: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-functional-infinite_sequences.ads:513:54: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:33:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:46:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:49:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:64:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:65:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:66:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:97:10: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:112:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:115:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:129:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:130:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.adb:131:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:45:17: info: aspect Always_Terminates on "Eq_Reflexive" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:46:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:46:36: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:48:17: info: aspect Always_Terminates on "Eq_Symmetric" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:49:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:49:54: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:51:17: info: aspect Always_Terminates on "Eq_Transitive" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:52:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:52:68: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:57:17: info: aspect Always_Terminates on "Eq_Logical_Eq" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:59:09: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:61:19: info: postcondition proved (CVC5: 2 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:354, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:98:17: info: aspect Always_Terminates on "Eq_Reflexive" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:99:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:99:50: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:104:17: info: aspect Always_Terminates on "Eq_Reflexive" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:105:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:105:36: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:107:17: info: aspect Always_Terminates on "Eq_Symmetric" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:108:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:108:54: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:110:17: info: aspect Always_Terminates on "Eq_Transitive" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:111:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
-spark-containers-parameter_checks.ads:111:68: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:365, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:83:06: info: Container_Aggregates annotation proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:83:06: info: Container_Aggregates annotation proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:83:06: info: Container_Aggregates annotation proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:83:06: info: after a call to "Aggr_Append" at spark-containers-functional-infinite_sequences.ads:533, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:83:06: info: after a call to "Aggr_Append" at spark-containers-functional-infinite_sequences.ads:533, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:83:06: info: after a call to "Empty_Sequence" at spark-containers-functional-infinite_sequences.ads:244, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:83:06: info: when establishing invariant on "Length" at spark-containers-functional-infinite_sequences.ads:102, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:83:06: info: when reestablishing invariant on "Get" at spark-containers-functional-infinite_sequences.ads:109, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:83:06: info: when reestablishing invariant on "Length" at spark-containers-functional-infinite_sequences.ads:102, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:109:13: info: during checks for quantification at spark-containers-functional-infinite_sequences.ads:73, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:109:13: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:126:13: info: implicit aspect Always_Terminates on "First" has been proved, subprogram will terminate, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:127:08: info: predicate check proved (CVC5: 1 VC; Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:131:06: info: data dependencies proved, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:215:39: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:215:46: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:232:40: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:259:39: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:259:51: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:289:39: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:289:51: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:289:70: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:314:39: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:314:51: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:340:13: info: implicit aspect Always_Terminates on "Copy_Element" has been proved, subprogram will terminate, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:382:13: info: during checks for quantification at spark-containers-functional-infinite_sequences.ads:73, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:382:13: info: precondition proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:385:13: info: during checks for quantification at spark-containers-functional-infinite_sequences.ads:73, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:385:13: info: precondition proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:395:13: info: during checks for quantification at spark-containers-functional-infinite_sequences.ads:73, in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:395:13: info: precondition proved (CVC5: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:424:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:424:23: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:455:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:455:28: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:472:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:472:21: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:472:37: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:472:42: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:489:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:489:23: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:489:39: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:489:46: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:509:08: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:509:15: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:511:14: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:511:21: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:512:16: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:512:25: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:512:32: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:512:38: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:512:47: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-functional-infinite_sequences.ads:512:54: info: predicate check proved (Trivial: 1 VC), in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:33:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:46:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:49:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:64:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:65:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:66:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:99:10: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:114:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:117:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:131:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:132:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.adb:133:13: info: precondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:46:17: info: aspect Always_Terminates on "Eq_Reflexive" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:47:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:47:36: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:49:17: info: aspect Always_Terminates on "Eq_Symmetric" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:50:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:50:54: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:52:17: info: aspect Always_Terminates on "Eq_Transitive" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:53:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:53:68: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:58:17: info: aspect Always_Terminates on "Eq_Logical_Eq" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:60:09: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:62:19: info: postcondition proved (CVC5: 2 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:353, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:100:17: info: aspect Always_Terminates on "Eq_Reflexive" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:101:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:101:50: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:106:17: info: aspect Always_Terminates on "Eq_Reflexive" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:107:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:107:36: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:109:17: info: aspect Always_Terminates on "Eq_Symmetric" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:110:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:110:54: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:112:17: info: aspect Always_Terminates on "Eq_Transitive" has been proved, subprogram will terminate, in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:113:12: info: data dependencies proved, in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
+spark-containers-parameter_checks.ads:113:68: info: postcondition proved (CVC5: 1 VC), in instantiation at spark-containers-functional-infinite_sequences.ads:364, in instantiation at use_sequence_ho.adb:9
 use_sequence_ho.adb:17:16: info: implicit aspect Always_Terminates on "Starts_With_Z" has been proved, subprogram will terminate
 use_sequence_ho.adb:18:36: info: index check proved (CVC5: 2 VC)
 use_sequence_ho.adb:20:16: info: implicit aspect Always_Terminates on "Add_Zero" has been proved, subprogram will terminate

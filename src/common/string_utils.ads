@@ -32,7 +32,7 @@ with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 with GNAT.Strings;          use GNAT.Strings;
 
 package String_Utils
-  with SPARK_Mode
+with SPARK_Mode
 is
 
    package String_Lists is new

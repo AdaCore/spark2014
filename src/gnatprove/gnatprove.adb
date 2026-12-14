@@ -80,7 +80,9 @@ with Spark_Report;
 with String_Utils;    use String_Utils;
 with VC_Kinds;        use VC_Kinds;
 
-procedure Gnatprove with SPARK_Mode is
+procedure Gnatprove
+with SPARK_Mode
+is
 
    Success_Exit_Code : Ada.Command_Line.Exit_Status := 0;
    --  This variable contains the exit code emitted by gnatprove in case of

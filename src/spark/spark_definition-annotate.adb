@@ -886,7 +886,7 @@ package body SPARK_Definition.Annotate is
                         Annot.Element_Type := Etype (Elem_Formal);
                      end;
 
-                  when Maps        =>
+                  when Maps =>
                      if No (Add_Named_Subp) then
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Container_Aggregates_Add,
@@ -911,7 +911,7 @@ package body SPARK_Definition.Annotate is
                         Annot.Element_Type := Etype (Elem_Formal);
                      end;
 
-                  when Model       =>
+                  when Model =>
                      if No (Add_Named_Subp) and then No (Add_Unnamed_Subp) then
                         Mark_Incorrect_Use_Of_Annotation
                           (Annot_Container_Aggregates_Add,
@@ -1406,7 +1406,7 @@ package body SPARK_Definition.Annotate is
                     Aggregate_Annotations (Cont_Ty);
                begin
                   case Annot.Kind is
-                     when Sets  =>
+                     when Sets =>
                         --  The type of the parameters of Contains
                         --  should match those of the Add_Unnamed primitive.
                         --  Length should return an integer type.
@@ -1516,7 +1516,7 @@ package body SPARK_Definition.Annotate is
                            return;
                         end if;
 
-                     when Maps  =>
+                     when Maps =>
                         --  The type of the parameters/return type of Has_Key,
                         --  and Get should match those of the Add_Named
                         --  primitive. Length should return an integer type.
@@ -1684,7 +1684,7 @@ package body SPARK_Definition.Annotate is
                            return;
                         end if;
 
-                     when Seqs  =>
+                     when Seqs =>
 
                         --  The index parameter of Get and the return type of
                         --  Last should have the same base type. Store it in
@@ -1954,13 +1954,13 @@ package body SPARK_Definition.Annotate is
       end if;
       E := Entity (Arg);
       case Ekind (E) is
-         when E_Package | E_Package_Body                            =>
+         when E_Package | E_Package_Body =>
             Continue := True;
 
          when Subprogram_Kind | Type_Kind | Entry_Kind | E_Constant =>
             Continue := Ignore_SPARK_Status or else In_SPARK (E);
 
-         when Generic_Unit_Kind                                     =>
+         when Generic_Unit_Kind =>
             --  For generic units: SPARK does not verify anything,
             --  so we delay most checks on instance copy.
             --  We nevertheless check the placement to make sure the pragma
@@ -1968,7 +1968,7 @@ package body SPARK_Definition.Annotate is
             Check_Annotate_Placement (E, Prag, Prag_Name, Continue);
             Continue := False;
 
-         when others                                                =>
+         when others =>
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Bad_Entity,
                Arg,
@@ -2011,9 +2011,9 @@ package body SPARK_Definition.Annotate is
          Ok := False;
       else
          case Ent_Decl_Kind is
-            when Placed_At_Specification      =>
+            when Placed_At_Specification =>
                case Ekind (Ent) is
-                  when Generic_Subprogram_Kind     =>
+                  when Generic_Subprogram_Kind =>
                      --  For generic subprograms, only aspect form of
                      --  annotate will be duplicated as instances.
                      Ok := False;
@@ -2023,7 +2023,7 @@ package body SPARK_Definition.Annotate is
                         From_Aspect => False);
                      return;
 
-                  when E_Generic_Package           =>
+                  when E_Generic_Package =>
                      Target := Empty;
 
                   when E_Package | Subprogram_Kind =>
@@ -2049,10 +2049,10 @@ package body SPARK_Definition.Annotate is
                             (Defining_Entity (Parent (Target)));
                      end if;
 
-                  when Entry_Kind                  =>
+                  when Entry_Kind =>
                      Target := Declaration_Node (Ent);
 
-                  when others                      =>
+                  when others =>
                      raise Program_Error;
                end case;
 
@@ -2074,7 +2074,7 @@ package body SPARK_Definition.Annotate is
                goto Not_Found;
             end if;
             case Ent_Decl_Kind is
-               when Placed_At_Specification      =>
+               when Placed_At_Specification =>
                   exit when Cursor = Target;
 
                when Placed_At_Task_Specification =>
@@ -2082,19 +2082,19 @@ package body SPARK_Definition.Annotate is
                     Nkind (Cursor) in N_Task_Type_Declaration
                     and then Unique_Defining_Entity (Cursor) = Target;
 
-               when Placed_At_Full_View          =>
+               when Placed_At_Full_View =>
                   exit when
                     Nkind (Cursor) in N_Full_Type_Declaration
                     and then Unique_Defining_Entity (Cursor) = Target;
 
-               when Placed_At_Private_View       =>
+               when Placed_At_Private_View =>
                   exit when
                     Nkind (Cursor)
                     in N_Private_Type_Declaration
                      | N_Private_Extension_Declaration
                     and then Unique_Defining_Entity (Cursor) = Target;
 
-               when Placed_At_Declaration        =>
+               when Placed_At_Declaration =>
                   exit when
                     Nkind (Cursor) = N_Object_Declaration
                     and then Unique_Defining_Entity (Cursor) = Target;
@@ -2142,7 +2142,7 @@ package body SPARK_Definition.Annotate is
                "specification of subprogram " & Pretty_Source_Name (E),
                Ok);
 
-         when Entry_Kind                                =>
+         when Entry_Kind =>
             Check_Annotate_Placement
               (E,
                Placed_At_Specification,
@@ -2151,7 +2151,7 @@ package body SPARK_Definition.Annotate is
                "declaration of entry " & Pretty_Source_Name (E),
                Ok);
 
-         when E_Package                                 =>
+         when E_Package =>
             Check_Annotate_Placement
               (E,
                Placed_At_Specification,
@@ -2161,7 +2161,7 @@ package body SPARK_Definition.Annotate is
                & Pretty_Source_Name (E),
                Ok);
 
-         when E_Generic_Package                         =>
+         when E_Generic_Package =>
             Check_Annotate_Placement
               (E,
                Placed_At_Specification,
@@ -2170,7 +2170,7 @@ package body SPARK_Definition.Annotate is
                "beginning of package specification " & Pretty_Source_Name (E),
                Ok);
 
-         when E_Task_Type                               =>
+         when E_Task_Type =>
             Check_Annotate_Placement
               (E,
                Placed_At_Task_Specification,
@@ -2179,7 +2179,7 @@ package body SPARK_Definition.Annotate is
                "declaration of task " & Pretty_Source_Name (E),
                Ok);
 
-         when E_Constant                                =>
+         when E_Constant =>
             Check_Annotate_Placement
               (E,
                Placed_At_Declaration,
@@ -2188,7 +2188,7 @@ package body SPARK_Definition.Annotate is
                "declaration of constant " & Pretty_Source_Name (E),
                Ok);
 
-         when others                                    =>
+         when others =>
             pragma Assert (False);
       end case;
    end Check_Annotate_Placement;
@@ -4412,7 +4412,7 @@ package body SPARK_Definition.Annotate is
                   when Contains | Element =>
                      Found := False;
 
-                  when Model              =>
+                  when Model =>
                      Cursor := Etype (Annot.Entity);
                end case;
             end if;
@@ -5813,7 +5813,7 @@ package body SPARK_Definition.Annotate is
       end;
 
       case Annot.Kind is
-         when Sets   =>
+         when Sets =>
 
             --  Search for an applicable Equivalent_Elements function. It is
             --  mandatory.
@@ -5857,7 +5857,7 @@ package body SPARK_Definition.Annotate is
                        ("the cardinality of aggregates will be unknown")]);
             end if;
 
-         when Maps   =>
+         when Maps =>
 
             --  Search for applicable Equivalent_Keys and Default_Item
             --  functions. Equivalent_Keys is mandatory.
@@ -5958,7 +5958,7 @@ package body SPARK_Definition.Annotate is
                        ("the cardinality of aggregates will be unknown")]);
             end if;
 
-         when Seqs   =>
+         when Seqs =>
 
             --  Search for an applicable First function. It is mandatory.
 
@@ -6232,7 +6232,7 @@ package body SPARK_Definition.Annotate is
          begin
             if Potentially_Hidden_Entities (E) = Kind then
                case Kind is
-                  when Hide_Expr_Fun       =>
+                  when Hide_Expr_Fun =>
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Redundant_Annotation,
                         Prag,
@@ -6241,7 +6241,7 @@ package body SPARK_Definition.Annotate is
                         Continuations =>
                           [Create ("& is hidden by default", Names => [E])]);
 
-                  when Unhide_Expr_Fun     =>
+                  when Unhide_Expr_Fun =>
                      Mark_Incorrect_Use_Of_Annotation
                        (Annot_Redundant_Annotation,
                         Prag,
@@ -7101,7 +7101,7 @@ package body SPARK_Definition.Annotate is
          when False =>
             return;
 
-         when True  =>
+         when True =>
             if Consider_Next then
                Insert_With_Next
                  (N, Result.Kind, Result.Pattern, Result.Reason, Preceding);
@@ -7546,13 +7546,11 @@ package body SPARK_Definition.Annotate is
       --  Check the name and number of arguments
 
       case Kind is
-         when External_Axiomatization
-         =>
+         when External_Axiomatization =>
             Warning_Msg_N_If (Warn_Pragma_External_Axiomatization, Prag);
             return;
 
-         when Always_Return | Might_Not_Return | Terminating
-         =>
+         when Always_Return | Might_Not_Return | Terminating =>
             declare
                Conts : Message_Lists.List;
             begin
@@ -7602,8 +7600,7 @@ package body SPARK_Definition.Annotate is
             | No_Bitwise_Operations
             | No_Wrap_Around
             | Skip_Proof
-            | Skip_Flow_And_Proof
-         =>
+            | Skip_Flow_And_Proof =>
             Check_Argument_Number (Kind, 3, Ok);
 
          when Iterable_For_Proof | Container_Aggregates | Predefined_Equality
@@ -7613,8 +7610,7 @@ package body SPARK_Definition.Annotate is
          --  Ownership and Hide_Info/Unhide_Info annotations can have 3 or 4
          --  arguments.
 
-         when Ownership | Hide_Info | Unhide_Info
-         =>
+         when Ownership | Hide_Info | Unhide_Info =>
             if Number_Of_Pragma_Args <= 3 then
                Check_Argument_Number (Kind, 3, Ok);
             else
@@ -7625,12 +7621,10 @@ package body SPARK_Definition.Annotate is
          --  entity through an aspect notation, in which case a fifth generated
          --  argument denotes the entity to which the aspect applies.
 
-         when Check_Annotate_Kind
-         =>
+         when Check_Annotate_Kind =>
             Check_Argument_Number (Kind, (if From_Aspect then 5 else 4), Ok);
 
-         when Unknown_Annotation
-         =>
+         when Unknown_Annotation =>
             Mark_Incorrect_Use_Of_Annotation
               (Annot_Invalid_Name,
                Arg2,
@@ -7649,59 +7643,59 @@ package body SPARK_Definition.Annotate is
 
       case Kind is
 
-         when At_End_Borrow                    =>
+         when At_End_Borrow =>
             Check_At_End_Borrow_Annotation (Arg3_Exp, Prag);
 
-         when Automatic_Instantiation          =>
+         when Automatic_Instantiation =>
             Check_Automatic_Instantiation_Annotation (Arg3_Exp, Prag);
 
-         when Container_Aggregates             =>
+         when Container_Aggregates =>
             Check_Aggregate_Annotation (Arg3_Exp, Arg4_Exp, Prag);
 
-         when Inline_For_Proof                 =>
+         when Inline_For_Proof =>
             Check_Inline_Annotation (Arg3_Exp, Prag);
 
-         when Handler                          =>
+         when Handler =>
             Check_Handler_Annotation (Arg3_Exp, Prag);
 
-         when Hide_Info                        =>
+         when Hide_Info =>
             Check_Hide_Annotation (Arg3_Exp, Arg4_Exp, False, Prag);
 
-         when Unhide_Info                      =>
+         when Unhide_Info =>
             Check_Hide_Annotation (Arg3_Exp, Arg4_Exp, True, Prag);
 
-         when HO_Specialization                =>
+         when HO_Specialization =>
             Check_Higher_Order_Specialization_Annotation (Arg3_Exp, Prag);
 
-         when Logical_Equal                    =>
+         when Logical_Equal =>
             Check_Logical_Equal_Annotation (Arg3_Exp, Prag);
 
-         when Mutable_In_Params                =>
+         when Mutable_In_Params =>
             Check_Mutable_In_Parameters_Annotation (Arg3_Exp, Prag);
 
-         when No_Bitwise_Operations            =>
+         when No_Bitwise_Operations =>
             Check_No_Bitwise_Operations_Annotation (Arg3_Exp, Prag);
 
-         when No_Wrap_Around                   =>
+         when No_Wrap_Around =>
             Check_No_Wrap_Around_Annotation (Arg3_Exp, Prag);
 
-         when Ownership                        =>
+         when Ownership =>
             Check_Ownership_Annotation (Arg3_Exp, Arg4_Exp, Prag);
 
-         when Iterable_For_Proof               =>
+         when Iterable_For_Proof =>
             Check_Iterable_Annotation (Arg3_Exp, Arg4_Exp, Prag);
 
          when Skip_Proof | Skip_Flow_And_Proof =>
             Check_Skip_Annotations (Kind, Arg3_Exp, Prag);
 
-         when Predefined_Equality              =>
+         when Predefined_Equality =>
             Check_Predefined_Eq_Annotation (Arg3_Exp, Arg4_Exp, Prag);
 
          --  Annotation for justifying check messages. This is where we set
          --  Result.Present to True and fill in values for components Kind,
          --  Pattern and Reason.
 
-         when False_Positive | Intentional     =>
+         when False_Positive | Intentional =>
 
             declare
                Pattern, Reason : String_Id;
@@ -7749,7 +7743,7 @@ package body SPARK_Definition.Annotate is
                     Reason  => Reason);
             end;
 
-         when others                           =>
+         when others =>
             raise Program_Error;
       end case;
    end Check_Pragma_Annotate_GNATprove;

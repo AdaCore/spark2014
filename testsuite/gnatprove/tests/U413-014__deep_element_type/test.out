@@ -3,67 +3,67 @@ test_deep_element_type.adb:26:13: info: implicit aspect Always_Terminates on ove
 test_deep_element_type.adb:30:13: info: implicit aspect Always_Terminates on "Hash" has been proved, subprogram will terminate
 test_deep_element_type.adb:32:13: info: implicit aspect Always_Terminates on "Hash" has been proved, subprogram will terminate
 test_deep_element_type.adb:35:04: error: "Item" is not writable
-test_deep_element_type.adb:35:04: error: instantiation error at spark-containers-formal-doubly_linked_lists.ads:117
-test_deep_element_type.adb:35:04: error: instantiation error at spark-containers-functional-vectors.ads:366
-test_deep_element_type.adb:35:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:365, instance at spark-containers-formal-doubly_linked_lists.ads:117, instance at line 35
+test_deep_element_type.adb:35:04: error: instantiation error at spark-containers-formal-doubly_linked_lists.ads:116
+test_deep_element_type.adb:35:04: error: instantiation error at spark-containers-functional-vectors.ads:367
+test_deep_element_type.adb:35:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:366, instance at spark-containers-formal-doubly_linked_lists.ads:116, instance at line 35
 test_deep_element_type.adb:36:04: error: "Item" is not writable
-test_deep_element_type.adb:36:04: error: instantiation error at spark-containers-functional-vectors.ads:366
-test_deep_element_type.adb:36:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:365, instance at line 36
+test_deep_element_type.adb:36:04: error: instantiation error at spark-containers-functional-vectors.ads:367
+test_deep_element_type.adb:36:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:366, instance at line 36
 test_deep_element_type.adb:37:04: error: "Item" is not writable
-test_deep_element_type.adb:37:04: error: instantiation error at spark-containers-formal-vectors.ads:159
-test_deep_element_type.adb:37:04: error: instantiation error at spark-containers-functional-vectors.ads:366
-test_deep_element_type.adb:37:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:365, instance at spark-containers-formal-vectors.ads:159, instance at line 37
+test_deep_element_type.adb:37:04: error: instantiation error at spark-containers-formal-vectors.ads:160
+test_deep_element_type.adb:37:04: error: instantiation error at spark-containers-functional-vectors.ads:367
+test_deep_element_type.adb:37:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:366, instance at spark-containers-formal-vectors.ads:160, instance at line 37
 test_deep_element_type.adb:38:04: error: "Item" is not writable
-test_deep_element_type.adb:38:04: error: instantiation error at spark-containers-formal-unbounded_vectors.ads:139
-test_deep_element_type.adb:38:04: error: instantiation error at spark-containers-functional-vectors.ads:366
-test_deep_element_type.adb:38:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:365, instance at spark-containers-formal-unbounded_vectors.ads:139, instance at line 38
+test_deep_element_type.adb:38:04: error: instantiation error at spark-containers-formal-unbounded_vectors.ads:138
+test_deep_element_type.adb:38:04: error: instantiation error at spark-containers-functional-vectors.ads:367
+test_deep_element_type.adb:38:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:366, instance at spark-containers-formal-unbounded_vectors.ads:138, instance at line 38
 test_deep_element_type.adb:39:04: error: "Item" is not writable
 test_deep_element_type.adb:39:04: error: "Item" is not writable
-test_deep_element_type.adb:39:04: error: instantiation error at spark-containers-formal-hashed_sets.ads:174
-test_deep_element_type.adb:39:04: error: instantiation error at spark-containers-formal-hashed_sets.ads:187
-test_deep_element_type.adb:39:04: error: instantiation error at spark-containers-functional-sets.ads:426
-test_deep_element_type.adb:39:04: error: instantiation error at spark-containers-functional-vectors.ads:366
-test_deep_element_type.adb:39:04: error: object was declared as not writable at spark-containers-functional-sets.ads:425, instance at spark-containers-formal-hashed_sets.ads:174, instance at line 39
-test_deep_element_type.adb:39:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:365, instance at spark-containers-formal-hashed_sets.ads:187, instance at line 39
+test_deep_element_type.adb:39:04: error: instantiation error at spark-containers-formal-hashed_sets.ads:175
+test_deep_element_type.adb:39:04: error: instantiation error at spark-containers-formal-hashed_sets.ads:188
+test_deep_element_type.adb:39:04: error: instantiation error at spark-containers-functional-sets.ads:427
+test_deep_element_type.adb:39:04: error: instantiation error at spark-containers-functional-vectors.ads:367
+test_deep_element_type.adb:39:04: error: object was declared as not writable at spark-containers-functional-sets.ads:426, instance at spark-containers-formal-hashed_sets.ads:175, instance at line 39
+test_deep_element_type.adb:39:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:366, instance at spark-containers-formal-hashed_sets.ads:188, instance at line 39
 test_deep_element_type.adb:40:04: error: "Item" is not writable
 test_deep_element_type.adb:40:04: error: "Item" is not writable
-test_deep_element_type.adb:40:04: error: instantiation error at spark-containers-formal-ordered_sets.ads:163
-test_deep_element_type.adb:40:04: error: instantiation error at spark-containers-formal-ordered_sets.ads:176
-test_deep_element_type.adb:40:04: error: instantiation error at spark-containers-functional-sets.ads:426
-test_deep_element_type.adb:40:04: error: instantiation error at spark-containers-functional-vectors.ads:366
-test_deep_element_type.adb:40:04: error: object was declared as not writable at spark-containers-functional-sets.ads:425, instance at spark-containers-formal-ordered_sets.ads:163, instance at line 40
-test_deep_element_type.adb:40:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:365, instance at spark-containers-formal-ordered_sets.ads:176, instance at line 40
+test_deep_element_type.adb:40:04: error: instantiation error at spark-containers-formal-ordered_sets.ads:164
+test_deep_element_type.adb:40:04: error: instantiation error at spark-containers-formal-ordered_sets.ads:177
+test_deep_element_type.adb:40:04: error: instantiation error at spark-containers-functional-sets.ads:427
+test_deep_element_type.adb:40:04: error: instantiation error at spark-containers-functional-vectors.ads:367
+test_deep_element_type.adb:40:04: error: object was declared as not writable at spark-containers-functional-sets.ads:426, instance at spark-containers-formal-ordered_sets.ads:164, instance at line 40
+test_deep_element_type.adb:40:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:366, instance at spark-containers-formal-ordered_sets.ads:177, instance at line 40
 test_deep_element_type.adb:41:04: error: "Item" is not writable
-test_deep_element_type.adb:41:04: error: instantiation error at spark-containers-functional-sets.ads:426
-test_deep_element_type.adb:41:04: error: object was declared as not writable at spark-containers-functional-sets.ads:425, instance at line 41
+test_deep_element_type.adb:41:04: error: instantiation error at spark-containers-functional-sets.ads:427
+test_deep_element_type.adb:41:04: error: object was declared as not writable at spark-containers-functional-sets.ads:426, instance at line 41
 test_deep_element_type.adb:42:04: error: "Item" is not writable
-test_deep_element_type.adb:42:04: error: instantiation error at spark-containers-formal-hashed_maps.ads:180
-test_deep_element_type.adb:42:04: error: instantiation error at spark-containers-functional-maps.ads:530
-test_deep_element_type.adb:42:04: error: object was declared as not writable at spark-containers-functional-maps.ads:529, instance at spark-containers-formal-hashed_maps.ads:180, instance at line 42
+test_deep_element_type.adb:42:04: error: instantiation error at spark-containers-formal-hashed_maps.ads:181
+test_deep_element_type.adb:42:04: error: instantiation error at spark-containers-functional-maps.ads:531
+test_deep_element_type.adb:42:04: error: object was declared as not writable at spark-containers-functional-maps.ads:530, instance at spark-containers-formal-hashed_maps.ads:181, instance at line 42
 test_deep_element_type.adb:43:04: error: "Item" is not writable
-test_deep_element_type.adb:43:04: error: instantiation error at spark-containers-formal-ordered_maps.ads:168
-test_deep_element_type.adb:43:04: error: instantiation error at spark-containers-functional-maps.ads:530
-test_deep_element_type.adb:43:04: error: object was declared as not writable at spark-containers-functional-maps.ads:529, instance at spark-containers-formal-ordered_maps.ads:168, instance at line 43
+test_deep_element_type.adb:43:04: error: instantiation error at spark-containers-formal-ordered_maps.ads:169
+test_deep_element_type.adb:43:04: error: instantiation error at spark-containers-functional-maps.ads:531
+test_deep_element_type.adb:43:04: error: object was declared as not writable at spark-containers-functional-maps.ads:530, instance at spark-containers-formal-ordered_maps.ads:169, instance at line 43
 test_deep_element_type.adb:44:04: error: "Item" is not writable
-test_deep_element_type.adb:44:04: error: instantiation error at spark-containers-functional-maps.ads:530
-test_deep_element_type.adb:44:04: error: object was declared as not writable at spark-containers-functional-maps.ads:529, instance at line 44
+test_deep_element_type.adb:44:04: error: instantiation error at spark-containers-functional-maps.ads:531
+test_deep_element_type.adb:44:04: error: object was declared as not writable at spark-containers-functional-maps.ads:530, instance at line 44
 test_deep_element_type.adb:45:04: error: "Item" is not writable
 test_deep_element_type.adb:45:04: error: "Key" is not writable
-test_deep_element_type.adb:45:04: error: instantiation error at spark-containers-formal-hashed_maps.ads:180
-test_deep_element_type.adb:45:04: error: instantiation error at spark-containers-formal-hashed_maps.ads:205
-test_deep_element_type.adb:45:04: error: instantiation error at spark-containers-functional-maps.ads:528
-test_deep_element_type.adb:45:04: error: instantiation error at spark-containers-functional-vectors.ads:366
-test_deep_element_type.adb:45:04: error: object was declared as not writable at spark-containers-functional-maps.ads:527, instance at spark-containers-formal-hashed_maps.ads:180, instance at line 45
-test_deep_element_type.adb:45:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:365, instance at spark-containers-formal-hashed_maps.ads:205, instance at line 45
+test_deep_element_type.adb:45:04: error: instantiation error at spark-containers-formal-hashed_maps.ads:181
+test_deep_element_type.adb:45:04: error: instantiation error at spark-containers-formal-hashed_maps.ads:206
+test_deep_element_type.adb:45:04: error: instantiation error at spark-containers-functional-maps.ads:529
+test_deep_element_type.adb:45:04: error: instantiation error at spark-containers-functional-vectors.ads:367
+test_deep_element_type.adb:45:04: error: object was declared as not writable at spark-containers-functional-maps.ads:528, instance at spark-containers-formal-hashed_maps.ads:181, instance at line 45
+test_deep_element_type.adb:45:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:366, instance at spark-containers-formal-hashed_maps.ads:206, instance at line 45
 test_deep_element_type.adb:46:04: error: "Item" is not writable
 test_deep_element_type.adb:46:04: error: "Key" is not writable
-test_deep_element_type.adb:46:04: error: instantiation error at spark-containers-formal-ordered_maps.ads:168
-test_deep_element_type.adb:46:04: error: instantiation error at spark-containers-formal-ordered_maps.ads:193
-test_deep_element_type.adb:46:04: error: instantiation error at spark-containers-functional-maps.ads:528
-test_deep_element_type.adb:46:04: error: instantiation error at spark-containers-functional-vectors.ads:366
-test_deep_element_type.adb:46:04: error: object was declared as not writable at spark-containers-functional-maps.ads:527, instance at spark-containers-formal-ordered_maps.ads:168, instance at line 46
-test_deep_element_type.adb:46:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:365, instance at spark-containers-formal-ordered_maps.ads:193, instance at line 46
+test_deep_element_type.adb:46:04: error: instantiation error at spark-containers-formal-ordered_maps.ads:169
+test_deep_element_type.adb:46:04: error: instantiation error at spark-containers-formal-ordered_maps.ads:194
+test_deep_element_type.adb:46:04: error: instantiation error at spark-containers-functional-maps.ads:529
+test_deep_element_type.adb:46:04: error: instantiation error at spark-containers-functional-vectors.ads:367
+test_deep_element_type.adb:46:04: error: object was declared as not writable at spark-containers-functional-maps.ads:528, instance at spark-containers-formal-ordered_maps.ads:169, instance at line 46
+test_deep_element_type.adb:46:04: error: object was declared as not writable at spark-containers-functional-vectors.ads:366, instance at spark-containers-formal-ordered_maps.ads:194, instance at line 46
 test_deep_element_type.adb:47:04: error: "Key" is not writable
-test_deep_element_type.adb:47:04: error: instantiation error at spark-containers-functional-maps.ads:528
-test_deep_element_type.adb:47:04: error: object was declared as not writable at spark-containers-functional-maps.ads:527, instance at line 47
+test_deep_element_type.adb:47:04: error: instantiation error at spark-containers-functional-maps.ads:529
+test_deep_element_type.adb:47:04: error: object was declared as not writable at spark-containers-functional-maps.ads:528, instance at line 47
 gnatprove: error during flow analysis and proof

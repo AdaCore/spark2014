@@ -1,30 +1,30 @@
 doubly_linked_list_separate_mem.adb:64:13: info: implicit aspect Always_Terminates on "Cell_Next" has been proved, subprogram will terminate
 doubly_linked_list_separate_mem.adb:65:38: info: precondition proved (CVC5: 1 VC)
 doubly_linked_list_separate_mem.adb:66:26: info: data dependencies proved
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:104
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:114
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:130
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:157
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:176
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:227
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:231
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:245
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:249
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:273
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:277
-doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:97
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:104, instance at line 80
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:104, instance at line 80
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:176, instance at line 80
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:176, instance at line 80
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:130, instance at line 80
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:130, instance at line 80
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:231, instance at line 80
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:231, instance at line 80
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:277, instance at line 80
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:277, instance at line 80
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:249, instance at line 80
-doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:249, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:105
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:115
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:131
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:158
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:177
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:228
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:232
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:246
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:250
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:274
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:278
+doubly_linked_list_separate_mem.adb:80:04: warning: in instantiation at spark-pointers-abstract_reachability.ads:98
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:105, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:105, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:177, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Model_Def" declared at spark-pointers-abstract_reachability.ads:177, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:131, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Automatically_Instantiate_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:131, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:232, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-pointers-abstract_reachability.ads:232, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:278, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-pointers-abstract_reachability.ads:278, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:250, instance at line 80
+doubly_linked_list_separate_mem.adb:80:04: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-pointers-abstract_reachability.ads:250, instance at line 80
 doubly_linked_list_separate_mem.adb:80:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 doubly_linked_list_separate_mem.adb:80:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 doubly_linked_list_separate_mem.adb:80:04: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]

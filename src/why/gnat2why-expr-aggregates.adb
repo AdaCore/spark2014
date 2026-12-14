@@ -585,7 +585,7 @@ package body Gnat2Why.Expr.Aggregates is
       end if;
 
       case Model_Annot.Kind is
-         when Sets  =>
+         when Sets =>
 
             --  For predefined sets, we want to generate the following
             --  programs to checks the initialization and the preservation
@@ -887,7 +887,7 @@ package body Gnat2Why.Expr.Aggregates is
                end if;
             end;
 
-         when Seqs  =>
+         when Seqs =>
 
             --  For predefined sequences, we want to generate the following
             --  programs to checks the initialization and the preservation
@@ -1155,7 +1155,7 @@ package body Gnat2Why.Expr.Aggregates is
                end if;
             end;
 
-         when Maps  =>
+         when Maps =>
 
             --  For predefined maps, we want to generate the following
             --  programs to checks the initialization and the preservation
@@ -2221,7 +2221,7 @@ package body Gnat2Why.Expr.Aggregates is
                Aggr_Name : W_Identifier_Id;
             begin
                case Domain is
-                  when EW_Term            =>
+                  when EW_Term =>
                      Aggr_Name := New_Temp_Identifier (Typ => Ret_Type);
                      R :=
                        New_Epsilon
@@ -2255,7 +2255,7 @@ package body Gnat2Why.Expr.Aggregates is
                           Return_Type => Ret_Type,
                           Labels      => Symbol_Sets.Empty_Set);
 
-                  when others             =>
+                  when others =>
                      raise Program_Error;
                end case;
             end;
@@ -2757,7 +2757,7 @@ package body Gnat2Why.Expr.Aggregates is
                              (Value => High_Bound (Rng),
                               Typ   => Etype (High_Bound (Rng))));
 
-                     when N_Aggregate                    =>
+                     when N_Aggregate =>
 
                         --  This is a special choice, the LHS of an
                         --  association of a 'Update of a
@@ -2784,7 +2784,7 @@ package body Gnat2Why.Expr.Aggregates is
                            pragma Assert (No (Multi_Expr));
                         end;
 
-                     when others                         =>
+                     when others =>
                         if Is_Entity_Name (Choice)
                           and then Is_Type (Entity (Choice))
                         then
@@ -2862,10 +2862,10 @@ package body Gnat2Why.Expr.Aggregates is
                      Value_Expr := Expression (Expr_Or_Association);
                      In_Iterated_Assoc := True;
 
-                  when N_Component_Association          =>
+                  when N_Component_Association =>
                      Value_Expr := Expression (Expr_Or_Association);
 
-                  when others                           =>
+                  when others =>
                      Value_Expr := Expr_Or_Association;
                end case;
 
@@ -3484,7 +3484,7 @@ package body Gnat2Why.Expr.Aggregates is
                                  N      => Get_Range (Choice),
                                  Base   => Entity (Subtype_Mark (Choice))));
 
-                        when others               =>
+                        when others =>
                            null;
                      end case;
                      Next (Choice);
@@ -4366,7 +4366,7 @@ package body Gnat2Why.Expr.Aggregates is
                                 Expr => +Indexes (Integer (Dim)));
                         end;
 
-                     when N_Aggregate                    =>
+                     when N_Aggregate =>
                         pragma Assert (Nb_Dim /= 1 and then Dim = 1);
 
                         --  This is a choice of a multidimensional 'Update,
@@ -4400,7 +4400,7 @@ package body Gnat2Why.Expr.Aggregates is
                            Rng_Expr := Conjunct;
                         end;
 
-                     when others                         =>
+                     when others =>
                         if Is_Entity_Name (Choice)
                           and then Is_Type (Entity (Choice))
                         then
@@ -5211,7 +5211,7 @@ package body Gnat2Why.Expr.Aggregates is
                Check_Info : Check_Info_Type := New_Check_Info;
             begin
                case Model_Annot.Kind is
-                  when Sets  =>
+                  when Sets =>
                      Check_Info.Continuation.Append
                        (Continuation_Type'
                           (Annot.Annotate_Node,
@@ -5229,7 +5229,7 @@ package body Gnat2Why.Expr.Aggregates is
                                  else "")
                               & " for set aggregates")));
 
-                  when Seqs  =>
+                  when Seqs =>
                      Check_Info.Continuation.Append
                        (Continuation_Type'
                           (Annot.Annotate_Node,
@@ -5240,7 +5240,7 @@ package body Gnat2Why.Expr.Aggregates is
                                  else "")
                               & " for sequence aggregates")));
 
-                  when Maps  =>
+                  when Maps =>
                      Check_Info.Continuation.Append
                        (Continuation_Type'
                           (Annot.Annotate_Node,
@@ -5410,7 +5410,7 @@ package body Gnat2Why.Expr.Aggregates is
          end loop;
 
          case Model_Annot.Kind is
-            when Sets  =>
+            when Sets =>
 
                --  For the precondition of an aggregate (E1, E2, ...),
                --  generate:
@@ -5637,7 +5637,7 @@ package body Gnat2Why.Expr.Aggregates is
                   end;
                end if;
 
-            when Maps  =>
+            when Maps =>
 
                --  For the precondition of a map aggregate
                --  (K1 -> E1, K2 -> E2, ...), generate:
@@ -5975,7 +5975,7 @@ package body Gnat2Why.Expr.Aggregates is
                   end if;
                end;
 
-            when Seqs  =>
+            when Seqs =>
 
                --  For the precondition of (E1, E2, ...), generate:
                --
@@ -7092,7 +7092,7 @@ package body Gnat2Why.Expr.Aggregates is
 
             --  The object is entirely written, there is nothing more to do
 
-            when Entire_Object     =>
+            when Entire_Object =>
                null;
 
             when Record_Components =>
@@ -7275,7 +7275,7 @@ package body Gnat2Why.Expr.Aggregates is
 
                Ada_Ent_To_Why.Pop_Scope (Symbol_Table);
 
-            when Array_Components  =>
+            when Array_Components =>
 
                --  Introduce bindings and checks for the index values
 
@@ -7479,7 +7479,7 @@ package body Gnat2Why.Expr.Aggregates is
             --  Dereferences are not expected in choices of deep delta
             --  aggregates.
 
-            when Designated_Data   =>
+            when Designated_Data =>
                raise Program_Error;
          end case;
 
@@ -7672,7 +7672,7 @@ package body Gnat2Why.Expr.Aggregates is
                when Entire_Object | Array_Components =>
                   null;
 
-               when Record_Components                =>
+               when Record_Components =>
 
                   --  The tag and extension are preserved
 
@@ -7814,7 +7814,7 @@ package body Gnat2Why.Expr.Aggregates is
                --  Dereferences are not expected in choices of deep delta
                --  aggregates.
 
-               when Designated_Data                  =>
+               when Designated_Data =>
                   raise Program_Error;
             end case;
          end Collect_Preserved_Fields;
@@ -7842,7 +7842,7 @@ package body Gnat2Why.Expr.Aggregates is
 
          begin
             case Writes.Kind is
-               when Entire_Object     =>
+               when Entire_Object =>
 
                   --  For a sequence of constrained values:
                   --
@@ -7874,13 +7874,13 @@ package body Gnat2Why.Expr.Aggregates is
                            Term    : W_Term_Id;
                         begin
                            case C_Value.Status.Kind is
-                              when Partial   =>
+                              when Partial =>
                                  raise Program_Error;
 
                               when Preserved =>
                                  null;
 
-                              when Entire    =>
+                              when Entire =>
                                  Top := Top + 1;
                                  Conditions (Top) :=
                                    Transform_Choices
@@ -8003,7 +8003,7 @@ package body Gnat2Why.Expr.Aggregates is
                               when Partial | Preserved =>
                                  null;
 
-                              when Entire              =>
+                              when Entire =>
                                  Top := Top + 1;
                                  Conditions (Top) :=
                                    Transform_Choices
@@ -8058,7 +8058,7 @@ package body Gnat2Why.Expr.Aggregates is
                             Root_Values => Root_Values,
                             Indices     => Indices));
 
-               when Array_Components  =>
+               when Array_Components =>
 
                   --  For a sequence of constrained values:
                   --
@@ -8196,7 +8196,7 @@ package body Gnat2Why.Expr.Aggregates is
                --  Dereferences are not expected in choices of deep delta
                --  aggregates.
 
-               when Designated_Data   =>
+               when Designated_Data =>
                   raise Program_Error;
             end case;
 
@@ -8470,10 +8470,10 @@ package body Gnat2Why.Expr.Aggregates is
                   --  This simpler translation is only used when there are no
                   --  array indexed components in the selectors.
 
-                  when Array_Components  =>
+                  when Array_Components =>
                      raise Program_Error;
 
-                  when Entire_Object     =>
+                  when Entire_Object =>
 
                      --  Search for a constrained value which is not preserved.
                      --  There should be exactly one and its Value should be a
@@ -8542,7 +8542,7 @@ package body Gnat2Why.Expr.Aggregates is
                   --  Dereferences are not expected in choices of deep delta
                   --  aggregates.
 
-                  when Designated_Data   =>
+                  when Designated_Data =>
                      raise Program_Error;
                end case;
 
@@ -8623,10 +8623,10 @@ package body Gnat2Why.Expr.Aggregates is
          end loop;
 
          case Writes.Kind is
-            when Entire_Object     =>
+            when Entire_Object =>
                null;
 
-            when Array_Components  =>
+            when Array_Components =>
 
                --  Go over the choice indexes and store them in Value_Map
 
@@ -8665,7 +8665,7 @@ package body Gnat2Why.Expr.Aggregates is
             --  Dereferences are not expected in choices of deep delta
             --  aggregates.
 
-            when Designated_Data   =>
+            when Designated_Data =>
                raise Program_Error;
          end case;
       end Get_Aggregate_Elements;
@@ -8678,10 +8678,10 @@ package body Gnat2Why.Expr.Aggregates is
         (Writes : Write_Status) return Boolean is
       begin
          case Writes.Kind is
-            when Entire_Object     =>
+            when Entire_Object =>
                return True;
 
-            when Array_Components  =>
+            when Array_Components =>
                return False;
 
             when Record_Components =>
@@ -8692,7 +8692,7 @@ package body Gnat2Why.Expr.Aggregates is
             --  Dereferences are not expected in choices of deep delta
             --  aggregates.
 
-            when Designated_Data   =>
+            when Designated_Data =>
                raise Program_Error;
          end case;
       end Is_Simple_Record_Aggregate;

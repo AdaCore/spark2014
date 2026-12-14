@@ -29,7 +29,7 @@
 --> spark-pointers-static_allocation.ads:24:15
 
  info: flow dependencies proved, in instantiation at buffers.adb:5
---> spark-pointers-static_allocation.ads:29:05
+--> spark-pointers-static_allocation.ads:30:03
 
  info: initialization of "P" proved, in instantiation at buffers.adb:5
---> spark-pointers-static_allocation.ads:46:04
+--> spark-pointers-static_allocation.ads:47:04

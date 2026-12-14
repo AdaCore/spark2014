@@ -237,19 +237,19 @@ package body Gnat2Why.Util is
          procedure Apply_Action (A : Action) is
          begin
             case A.Kind is
-               when Insert_Ent  =>
+               when Insert_Ent =>
                   M.Entity_Ids.Include (A.Ins_Entity, A.Ins_Binder);
 
                when Insert_Name =>
                   M.Entity_Names.Include (A.Ins_Name, A.Ins_Binder);
 
-               when Remove_Ent  =>
+               when Remove_Ent =>
                   M.Entity_Ids.Delete (A.Rem_Entity);
 
                when Remove_Name =>
                   M.Entity_Names.Delete (A.Rem_Name);
 
-               when Boundary    =>
+               when Boundary =>
                   raise Program_Error;
             end case;
          end Apply_Action;
@@ -483,7 +483,7 @@ package body Gnat2Why.Util is
          end loop;
 
          case Writes.Kind is
-            when Entire_Object     =>
+            when Entire_Object =>
                null;
 
             when Record_Components =>
@@ -491,10 +491,10 @@ package body Gnat2Why.Util is
                   Finalize (Comp_Writes);
                end loop;
 
-            when Array_Components  =>
+            when Array_Components =>
                Finalize (Writes.Content_Status);
 
-            when Designated_Data   =>
+            when Designated_Data =>
                Finalize (Writes.Designated_Status);
          end case;
          Free (Writes);
@@ -703,7 +703,7 @@ package body Gnat2Why.Util is
             --  Insert the last association
 
             case Nkind (Deep_Access) is
-               when N_Indexed_Component    =>
+               when N_Indexed_Component =>
                   declare
                      Dim         : constant Array_Dim :=
                        Array_Dim (List_Length (Expressions (Deep_Access)));
@@ -726,7 +726,7 @@ package body Gnat2Why.Util is
                         Local_Writes => Local_Writes);
                   end;
 
-               when N_Selected_Component   =>
+               when N_Selected_Component =>
                   declare
                      Sel_Ent : constant Entity_Id :=
                        Entity (Selector_Name (Deep_Access));
@@ -752,7 +752,7 @@ package body Gnat2Why.Util is
                      Unfold       => Unfold,
                      Local_Writes => Local_Writes);
 
-               when others                 =>
+               when others =>
                   raise Program_Error;
             end case;
          end if;
@@ -932,7 +932,7 @@ package body Gnat2Why.Util is
             end loop;
             Ada.Text_IO.New_Line;
             case Writes.Kind is
-               when Entire_Object     =>
+               when Entire_Object =>
                   null;
 
                when Record_Components =>
@@ -947,11 +947,11 @@ package body Gnat2Why.Util is
                        (Write_Status_Maps.Element (Position).all, Padding + 6);
                   end loop;
 
-               when Array_Components  =>
+               when Array_Components =>
                   Ada.Text_IO.Put_Line (Spaces & "Content =>");
                   Print_Writes (Writes.Content_Status.all, Padding + 3);
 
-               when Designated_Data   =>
+               when Designated_Data =>
                   Ada.Text_IO.Put_Line (Spaces & "all =>");
                   Print_Writes (Writes.Designated_Status.all, Padding + 3);
             end case;
@@ -984,7 +984,7 @@ package body Gnat2Why.Util is
          --  Propagate the new association to all subtrees
 
          case Writes.Kind is
-            when Entire_Object     =>
+            when Entire_Object =>
                null;
 
             when Record_Components =>
@@ -996,7 +996,7 @@ package body Gnat2Why.Util is
                      Record_Access (Status, Write_Status_Maps.Key (Position)));
                end loop;
 
-            when Array_Components  =>
+            when Array_Components =>
                Propagate
                  (Writes.Content_Status,
                   Guard,
@@ -1006,7 +1006,7 @@ package body Gnat2Why.Util is
                        Indices => (others => Empty)),
                   Array_Access (Status, Choices'Length + 1));
 
-            when Designated_Data   =>
+            when Designated_Data =>
                Propagate
                  (Writes.Designated_Status,
                   Guard,
@@ -1536,10 +1536,10 @@ package body Gnat2Why.Util is
                Is_Range := False;
             end if;
 
-         when N_Others_Choice                =>
+         when N_Others_Choice =>
             Is_Range := True;
 
-         when others                         =>
+         when others =>
             Is_Range := False;
       end case;
       return Is_Range;
@@ -1668,7 +1668,7 @@ package body Gnat2Why.Util is
 
       else
          case Ekind (E_Type) is
-            when Scalar_Kind                            =>
+            when Scalar_Kind =>
                Labels := Model_Trace;
 
                --  If the type used in Why3 for the entity is not abstract or
@@ -1695,7 +1695,7 @@ package body Gnat2Why.Util is
                Labels := Model_Trace;
                Labels.Include (Model_Projected);
 
-            when others                                 =>
+            when others =>
                null;
          end case;
       end if;
@@ -1845,10 +1845,7 @@ package body Gnat2Why.Util is
                     &
                     --  Add information whether labels are generated for a
                     --  variable holding result of a function.
-                                                                (if Ekind (E)
-                                                                   = E_Function
-                                                                 then "@result"
-                                                                 else "")))));
+                    (if Ekind (E) = E_Function then "@result" else "")))));
    begin
       S.Include (NID ("name:" & Raw_Source_Name (E)));
       return S;
@@ -1999,10 +1996,10 @@ package body Gnat2Why.Util is
          --  be initialized. In the same way, concurrent types can only access
          --  synchronized or Part_Of objects, which are always initialized.
 
-         when E_Package | Concurrent_Kind        =>
+         when E_Package | Concurrent_Kind =>
             return not Obj_Has_Relaxed_Init (Obj);
 
-         when others                             =>
+         when others =>
             raise Program_Error;
       end case;
    end Is_Initialized_In_Scope;
@@ -2017,14 +2014,14 @@ package body Gnat2Why.Util is
       --  SPARK/Ada or due to its represententation in Why.
 
       case Ekind (E) is
-         when E_Loop_Parameter                     =>
+         when E_Loop_Parameter =>
 
             --  A loop parameter of an genuine loop (but not of a quantified
             --  expression) is mutable.
 
             return not Is_Quantified_Loop_Param (E);
 
-         when E_Variable                           =>
+         when E_Variable =>
 
             --  Same for variables that are Part_Ofs protected objects; they
             --  are like components for proof.
@@ -2033,13 +2030,13 @@ package body Gnat2Why.Util is
               not Is_Quantified_Loop_Param (E)
               and then not Is_Part_Of_Protected_Object (E);
 
-         when E_Task_Type                          =>
+         when E_Task_Type =>
 
             --  Tasks are modeled as constants
 
             return False;
 
-         when E_Component | E_Discriminant         =>
+         when E_Component | E_Discriminant =>
 
             --  A component or discriminant is not separately considered
             --  as mutable, only the enclosing object is. This ensures that
@@ -2056,10 +2053,10 @@ package body Gnat2Why.Util is
 
             return not Is_Constant_In_SPARK (E);
 
-         when E_Protected_Type                     =>
+         when E_Protected_Type =>
             return True;
 
-         when E_Constant                           =>
+         when E_Constant =>
 
             --  Volatile constants with async writers are mutable
 
@@ -2086,7 +2083,7 @@ package body Gnat2Why.Util is
                return not Is_Constant_In_SPARK (E);
             end if;
 
-         when E_In_Parameter                       =>
+         when E_In_Parameter =>
 
             --  Volatile in parameters with async writers are mutable
 
@@ -2102,7 +2099,7 @@ package body Gnat2Why.Util is
                return not Is_Constant_In_SPARK (E);
             end if;
 
-         when others                               =>
+         when others =>
             raise Program_Error;
       end case;
    end Is_Mutable_In_Why;
@@ -2615,8 +2612,8 @@ package body Gnat2Why.Util is
    is (Base_Why_Type_No_Bool
          (Nth_Index_Type
             ((if Ekind (E) = E_String_Literal_Subtype
-                --  If E is a string literal subtype then use its base type's
-                --  index type type's.
+              --  If E is a string literal subtype then use its base type's
+              --  index type type's.
               then Retysp (Etype (E))
               else E),
              Dim)));

@@ -24,7 +24,7 @@
 ------------------------------------------------------------------------------
 
 package body Print_Table
-  with SPARK_Mode
+with SPARK_Mode
 is
 
    ------------------
@@ -153,10 +153,10 @@ is
          First : Natural;
       begin
          case C.Align is
-            when Left_Align  =>
+            when Left_Align =>
                First := 1;
 
-            when Centered    =>
+            when Centered =>
                First := (Width - Len) / 2 + 1;
 
             when Right_Align =>

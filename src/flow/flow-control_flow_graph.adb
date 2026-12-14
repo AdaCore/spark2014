@@ -2405,7 +2405,7 @@ package body Flow.Control_Flow_Graph is
       loop
          L := Parent (L);
          case Nkind (L) is
-            when N_Loop_Statement  =>
+            when N_Loop_Statement =>
                --  When completing the iteration of a loop without name, we
                --  complete the iteration of the first loop; when there is
                --  a name, we look for the matching loop.
@@ -2418,7 +2418,7 @@ package body Flow.Control_Flow_Graph is
             when N_Block_Statement =>
                Unwind_Marker_Lists.Previous (Mark);
 
-            when others            =>
+            when others =>
                null;
          end case;
       end loop;
@@ -2602,7 +2602,7 @@ package body Flow.Control_Flow_Graph is
       loop
          L := Parent (L);
          case Nkind (L) is
-            when N_Loop_Statement  =>
+            when N_Loop_Statement =>
                --  When exiting without name, we exit at the first loop;
                --  when exiting with name, we look for the matching loop.
                if No (Name (N))
@@ -2614,7 +2614,7 @@ package body Flow.Control_Flow_Graph is
             when N_Block_Statement =>
                Unwind_Marker_Lists.Previous (Mark);
 
-            when others            =>
+            when others =>
                null;
          end case;
       end loop;
@@ -3832,10 +3832,10 @@ package body Flow.Control_Flow_Graph is
                   | N_Subprogram_Declaration
                   | N_Package_Declaration
                   | N_Package_Body
-                  | N_Generic_Declaration                                   =>
+                  | N_Generic_Declaration =>
                   return Skip;
 
-               when others                                                  =>
+               when others =>
                   return OK;
             end case;
          end Proc;
@@ -4130,7 +4130,7 @@ package body Flow.Control_Flow_Graph is
                   | N_Extended_Return_Statement
                   | N_Exit_Statement
                   | N_Goto_Statement
-                  | N_Continue_Statement  =>
+                  | N_Continue_Statement =>
                   return Abandon;
 
                --  In those the EXIT/RETURN statement, if present, will
@@ -4144,7 +4144,7 @@ package body Flow.Control_Flow_Graph is
                   | N_Generic_Declaration =>
                   return Skip;
 
-               when others                =>
+               when others =>
                   return OK;
             end case;
          end Proc_Search;
@@ -4282,10 +4282,10 @@ package body Flow.Control_Flow_Graph is
                   when N_Identifier | N_Expanded_Name =>
                      exit;
 
-                  when N_Selected_Component           =>
+                  when N_Selected_Component =>
                      Root := Prefix (Root);
 
-                  when others                         =>
+                  when others =>
                      return Null_Target;
                end case;
             end loop;
@@ -4321,16 +4321,16 @@ package body Flow.Control_Flow_Graph is
                         end if;
                      end;
 
-                  when N_Selected_Component           =>
+                  when N_Selected_Component =>
                      F :=
                        Add_Component
                          (F, Unique_Component (Entity (Selector_Name (Root))));
 
-                  when N_Indexed_Component            =>
+                  when N_Indexed_Component =>
                      pragma Assert (Root = N);
                      exit;
 
-                  when others                         =>
+                  when others =>
                      raise Program_Error;
                end case;
 
@@ -4447,7 +4447,7 @@ package body Flow.Control_Flow_Graph is
 
                         L.Append (Entity (Param_Expr));
 
-                     when others                         =>
+                     when others =>
                         --  This is not a simple entity, so just abort.
                         --  For example:
                         --
@@ -4598,7 +4598,7 @@ package body Flow.Control_Flow_Graph is
             T : constant Target := Get_Array_Index (N);
          begin
             case T.Kind is
-               when Precise   =>
+               when Precise =>
                   if Fully_Defined_In_Original_Loop (T) then
                      Fully_Initialized.Include (T.Var);
                   else
@@ -4608,7 +4608,7 @@ package body Flow.Control_Flow_Graph is
                when Imprecise =>
                   Emit_Warning (T, N);
 
-               when Invalid   =>
+               when Invalid =>
                   null;
             end case;
          end Potentially_Defined;
@@ -4620,7 +4620,7 @@ package body Flow.Control_Flow_Graph is
          function Proc_Search (N : Node_Id) return Traverse_Result is
          begin
             case Nkind (N) is
-               when N_Loop_Statement                                    =>
+               when N_Loop_Statement =>
                   if N = Current_Loop then
                      return OK;
 
@@ -4643,7 +4643,7 @@ package body Flow.Control_Flow_Graph is
                      return Skip;
                   end if;
 
-               when N_Assignment_Statement                              =>
+               when N_Assignment_Statement =>
                   Potentially_Defined (Name (N));
 
                when N_Procedure_Call_Statement | N_Entry_Call_Statement =>
@@ -4679,10 +4679,10 @@ package body Flow.Control_Flow_Graph is
                   | N_Subprogram_Declaration
                   | N_Package_Declaration
                   | N_Package_Body
-                  | N_Generic_Declaration                               =>
+                  | N_Generic_Declaration =>
                   return Skip;
 
-               when others                                              =>
+               when others =>
                   null;
             end case;
             return OK;
@@ -5469,7 +5469,7 @@ package body Flow.Control_Flow_Graph is
                Create_Initial_And_Final_Vertices (E, FA);
             end if;
 
-         when others     =>
+         when others =>
             raise Program_Error;
       end case;
 
@@ -7553,10 +7553,10 @@ package body Flow.Control_Flow_Graph is
             Actual  : Node_Id;
          begin
             case Nkind (Context) is
-               when N_Assignment_Statement    =>
+               when N_Assignment_Statement =>
                   Actual := Name (Context);
 
-               when N_Object_Declaration      =>
+               when N_Object_Declaration =>
                   Actual := Defining_Identifier (Context);
 
                when N_Simple_Return_Statement =>
@@ -7567,10 +7567,10 @@ package body Flow.Control_Flow_Graph is
                   | N_Case_Statement
                   | N_Continue_Statement
                   | N_Elsif_Part
-                  | N_Exit_Statement          =>
+                  | N_Exit_Statement =>
                   Actual := Exp_SPARK.Implicit_Object (Call);
 
-               when others                    =>
+               when others =>
                   raise Program_Error;
             end case;
             Handle_Parameter
@@ -7694,7 +7694,7 @@ package body Flow.Control_Flow_Graph is
                --  We completely skip these.
                null;
 
-            when others                             =>
+            when others =>
                Process_Statement (P, FA, CM, Ctx);
                Statements.Append (Union_Id (P));
 
@@ -7729,54 +7729,54 @@ package body Flow.Control_Flow_Graph is
 
       --  Deal with the statement.
       case Nkind (N) is
-         when N_Assignment_Statement                                     =>
+         when N_Assignment_Statement =>
             Do_Assignment_Statement (N, FA, CM, Ctx);
 
-         when N_Block_Statement                                          =>
+         when N_Block_Statement =>
             Do_Subprogram_Or_Block (N, FA, CM, Ctx);
 
-         when N_Case_Statement                                           =>
+         when N_Case_Statement =>
             Do_Case_Statement (N, FA, CM, Ctx);
 
-         when N_Continue_Statement                                       =>
+         when N_Continue_Statement =>
             Do_Continue_Statement (N, FA, CM, Ctx);
 
-         when N_Object_Declaration                                       =>
+         when N_Object_Declaration =>
             Do_Object_Declaration (N, FA, CM, Ctx);
 
-         when N_Delay_Relative_Statement | N_Delay_Until_Statement       =>
+         when N_Delay_Relative_Statement | N_Delay_Until_Statement =>
             Do_Delay_Statement (N, FA, CM, Ctx);
 
-         when N_Entry_Call_Statement | N_Procedure_Call_Statement        =>
+         when N_Entry_Call_Statement | N_Procedure_Call_Statement =>
             Do_Call_Statement (N, FA, CM, Ctx);
 
          when N_Exception_Declaration | N_Exception_Renaming_Declaration =>
             Do_Null_Statement (N, FA, CM, Ctx);
 
-         when N_Exit_Statement                                           =>
+         when N_Exit_Statement =>
             Do_Exit_Statement (N, FA, CM, Ctx);
 
-         when N_Extended_Return_Statement                                =>
+         when N_Extended_Return_Statement =>
             Do_Extended_Return_Statement (N, FA, CM, Ctx);
 
          when N_Full_Type_Declaration
             | N_Private_Extension_Declaration
-            | N_Subtype_Declaration                                      =>
+            | N_Subtype_Declaration =>
             Do_Type_Declaration (N, FA, CM, Ctx);
 
-         when N_Handled_Sequence_Of_Statements                           =>
+         when N_Handled_Sequence_Of_Statements =>
             Do_Handled_Sequence_Of_Statements (N, FA, CM, Ctx);
 
-         when N_If_Statement                                             =>
+         when N_If_Statement =>
             Do_If_Statement (N, FA, CM, Ctx);
 
-         when N_Loop_Statement                                           =>
+         when N_Loop_Statement =>
             Do_Loop_Statement (N, FA, CM, Ctx);
 
-         when N_Null_Statement                                           =>
+         when N_Null_Statement =>
             Do_Null_Statement (N, FA, CM, Ctx);
 
-         when N_Package_Body | N_Package_Body_Stub                       =>
+         when N_Package_Body | N_Package_Body_Stub =>
 
             --  Skip bodies of generic packages and bodies of wrappers with
             --  instances of generic subprograms.
@@ -7789,40 +7789,40 @@ package body Flow.Control_Flow_Graph is
                   when E_Generic_Package =>
                      Add_Dummy_Vertex (N, FA, CM);
 
-                  when E_Package         =>
+                  when E_Package =>
                      if Is_Wrapper_Package (E) then
                         Add_Dummy_Vertex (N, FA, CM);
                      else
                         Do_Package_Body_Or_Stub (N, FA, CM, Ctx);
                      end if;
 
-                  when others            =>
+                  when others =>
                      raise Program_Error;
                end case;
             end;
 
-         when N_Package_Declaration                                      =>
+         when N_Package_Declaration =>
             Do_Package_Declaration (N, FA, CM, Ctx);
 
-         when N_Pragma                                                   =>
+         when N_Pragma =>
             Do_Pragma (N, FA, CM, Ctx);
 
-         when N_Raise_Statement                                          =>
+         when N_Raise_Statement =>
             Do_Raise_Statement (N, FA, CM, Ctx);
 
-         when N_Raise_xxx_Error                                          =>
+         when N_Raise_xxx_Error =>
             Do_Raise_xxx_Error (N, FA, CM, Ctx);
 
-         when N_Simple_Return_Statement                                  =>
+         when N_Simple_Return_Statement =>
             Do_Simple_Return_Statement (N, FA, CM, Ctx);
 
-         when N_Goto_Statement                                           =>
+         when N_Goto_Statement =>
             Do_Goto_Statement (N, FA, CM, Ctx);
 
-         when N_Label                                                    =>
+         when N_Label =>
             Do_Label (N, FA, CM, Ctx);
 
-         when others                                                     =>
+         when others =>
             Print_Node_Subtree (N);
             --  ??? To be added by various future tickets. Eventually we will
             --  replace this with a Why.Unexpected_Node exception.
@@ -7987,26 +7987,26 @@ package body Flow.Control_Flow_Graph is
          end if;
 
          case Nkind (N) is
-            when N_Aggregate                                        =>
+            when N_Aggregate =>
                return not Is_Container_Aggregate (N);
 
             when N_Delta_Aggregate | N_Identifier | N_Expanded_Name =>
                return True;
 
-            when N_Selected_Component                               =>
+            when N_Selected_Component =>
                return Is_Split_Useful (Prefix (N));
 
-            when N_Attribute_Reference                              =>
+            when N_Attribute_Reference =>
                return
                  Attribute_Name (N) in Name_At | Name_Update
                  and then Is_Split_Useful (Prefix (N));
 
             when N_Expression_With_Actions
                | N_Qualified_Expression
-               | N_Type_Conversion                                  =>
+               | N_Type_Conversion =>
                return Is_Split_Useful (Expression (N));
 
-            when others                                             =>
+            when others =>
                return False;
          end case;
       end Is_Split_Useful;
@@ -8093,10 +8093,10 @@ package body Flow.Control_Flow_Graph is
             when EC_Default | EC_Barrier | EC_Inf =>
                return True;
 
-            when EC_Abend                         =>
+            when EC_Abend =>
                return False;
 
-            when others                           =>
+            when others =>
                raise Program_Error;
          end case;
       end Ignore_Abend_Edges;
@@ -8545,10 +8545,10 @@ package body Flow.Control_Flow_Graph is
    function Pragma_Relevant_To_Flow (N : Node_Id) return Boolean is
    begin
       case Get_Pragma_Id (N) is
-         when Pragma_Check                =>
+         when Pragma_Check =>
             return not Is_Ignored_Pragma_Check (N);
 
-         when Pragma_Loop_Variant         =>
+         when Pragma_Loop_Variant =>
             return True;
 
          --  Do not issue a warning on invariant pragmas, as one is already
@@ -8698,7 +8698,7 @@ package body Flow.Control_Flow_Graph is
             | Pragma_Validity_Checks
             | Pragma_Volatile_Full_Access
             | Pragma_Warnings
-            | Pragma_Weak_External        =>
+            | Pragma_Weak_External =>
             return False;
 
          --  Group 1d - These pragmas are re-written and/or removed by the
@@ -8711,7 +8711,7 @@ package body Flow.Control_Flow_Graph is
             | Pragma_Compile_Time_Error
             | Pragma_Compile_Time_Warning
             | Pragma_Debug
-            | Pragma_Loop_Invariant       =>
+            | Pragma_Loop_Invariant =>
             return False;
 
          --  Group 2 - Remaining pragmas, enumerated here rather than a
@@ -8840,7 +8840,7 @@ package body Flow.Control_Flow_Graph is
             | Pragma_Remote_Types
             | Pragma_Shared_Passive
             | Pragma_Lock_Free
-            | Pragma_Storage_Size         =>
+            | Pragma_Storage_Size =>
             return False;
 
          --  Unknown_Pragma is treated here. We use an OTHERS case in order to
@@ -8849,7 +8849,7 @@ package body Flow.Control_Flow_Graph is
          --  issue a warning on unknown pragmas, as an error is issued in
          --  SPARK.Definition.
 
-         when others                      =>
+         when others =>
             return False;
       end case;
 
@@ -8918,7 +8918,7 @@ package body Flow.Control_Flow_Graph is
          when Kind_Subprogram | Kind_Task =>
             Body_N := Get_Body (FA.Spec_Entity);
 
-         when Kind_Package                =>
+         when Kind_Package =>
             Spec_N := Package_Specification (FA.Spec_Entity);
             Body_N :=
               (if Entity_Body_In_SPARK (FA.Spec_Entity)
@@ -8970,7 +8970,7 @@ package body Flow.Control_Flow_Graph is
                   FA.Type_Contracts);
             end loop;
 
-         when Kind_Task       =>
+         when Kind_Task =>
             --  Tasks see themselves as formal "in out" parameters
             --
             --  This includes, after flattening:
@@ -8979,7 +8979,7 @@ package body Flow.Control_Flow_Graph is
             --      formal in parameters)
             Create_Initial_And_Final_Vertices (FA.Spec_Entity, FA);
 
-         when Kind_Package    =>
+         when Kind_Package =>
             null;
       end case;
 
@@ -9026,7 +9026,7 @@ package body Flow.Control_Flow_Graph is
                   end loop;
                end;
 
-            when Kind_Package                =>
+            when Kind_Package =>
                --  Packages have no obvious globals, but we can extract a list
                --  of global variables used from the optional rhs of the
                --  initializes clause:
@@ -9412,11 +9412,11 @@ package body Flow.Control_Flow_Graph is
                end if;
             end;
 
-         when Kind_Task       =>
+         when Kind_Task =>
             --  No pre or post here
             null;
 
-         when Kind_Package    =>
+         when Kind_Package =>
             --  Flowgraph for initial_condition aspect
             declare
                NL : Union_Lists.List := Union_Lists.Empty_List;
@@ -9463,7 +9463,7 @@ package body Flow.Control_Flow_Graph is
             Linkup (FA, Excep_Cases_Block.Standard_Exits, FA.End_Vertex);
             Linkup (FA, Postcon_Block.Standard_Exits, FA.End_Vertex);
 
-         when Kind_Task       =>
+         when Kind_Task =>
             Do_Subprogram_Or_Block (Body_N, FA, Connection_Map, The_Context);
 
             Linkup
@@ -9476,7 +9476,7 @@ package body Flow.Control_Flow_Graph is
                FA.Helper_End_Vertex);
             Linkup (FA, FA.Helper_End_Vertex, FA.End_Vertex);
 
-         when Kind_Package    =>
+         when Kind_Package =>
             declare
                Nodes : Union_Lists.List := Union_Lists.Empty_List;
                Block : Graph_Connections;

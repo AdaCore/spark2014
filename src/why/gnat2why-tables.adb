@@ -201,7 +201,7 @@ package body Gnat2Why.Tables is
          when E_Record_Subtype
             | E_Record_Subtype_With_Private
             | E_Protected_Subtype
-            | E_Task_Subtype                             =>
+            | E_Task_Subtype =>
             return Find_Rec_Node_For_Variant (Etype (Ty));
 
          --  Record types always have their own variant part
@@ -213,14 +213,14 @@ package body Gnat2Why.Tables is
          --  nouveau. If they are derived types, use the variant type of their
          --  Etype.
 
-         when E_Protected_Type | E_Task_Type             =>
+         when E_Protected_Type | E_Task_Type =>
             return
               (if Nkind (Parent (Ty))
                   in N_Protected_Type_Declaration | N_Task_Type_Declaration
                then Ty
                else Find_Rec_Node_For_Variant (Etype (Ty)));
 
-         when others                                     =>
+         when others =>
             return Types.Empty;
       end case;
    end Find_Rec_Node_For_Variant;

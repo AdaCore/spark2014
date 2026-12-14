@@ -1,16 +1,16 @@
 data_structure-basic_operations.adb:28:16: info: implicit aspect Always_Terminates on "Next" has been proved, subprogram will terminate
-data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:117
-data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:138
-data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:68
-data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:73
-data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:82
-data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:99
-data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-higher_order-reachability.ads:167, instance at line 32
-data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-higher_order-reachability.ads:167, instance at line 32
-data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-higher_order-reachability.ads:210, instance at line 32
-data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-higher_order-reachability.ads:210, instance at line 32
-data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-higher_order-reachability.ads:184, instance at line 32
-data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-higher_order-reachability.ads:184, instance at line 32
+data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:100
+data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:118
+data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:139
+data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:69
+data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:74
+data_structure-basic_operations.adb:32:07: warning: in instantiation at spark-higher_order-reachability.ads:83
+data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-higher_order-reachability.ads:168, instance at line 32
+data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Is_Acyclic_Def" declared at spark-higher_order-reachability.ads:168, instance at line 32
+data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-higher_order-reachability.ads:211, instance at line 32
+data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Model_Def" declared at spark-higher_order-reachability.ads:211, instance at line 32
+data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-higher_order-reachability.ads:185, instance at line 32
+data_structure-basic_operations.adb:32:07: warning: potentially missing automatically instanciated lemma "Lemma_Reachable_Def" declared at spark-higher_order-reachability.ads:185, instance at line 32
 data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]
 data_structure-basic_operations.adb:32:07: warning: references between entities introduce a cycle in proof dependencies; (implicit) contract of mutually dependent functions might not be available on calls from contracts and assertions [cyclic-dependency]

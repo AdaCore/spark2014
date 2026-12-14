@@ -124,10 +124,10 @@ package body Why.Gen.Hardcoded is
          when Big_Integers =>
             Alias := EW_Int_Type;
 
-         when Big_Reals    =>
+         when Big_Reals =>
             Alias := EW_Real_Type;
 
-         when Real_Time    =>
+         when Real_Time =>
 
             --  If necessary, initialize Real_Time_Module as a clone of
             --  Real_Time_Model. It takes as parameters the numerator and
@@ -344,7 +344,7 @@ package body Why.Gen.Hardcoded is
          when Cut_Operations
             | System_Storage_Elements
             | Elementary_Functions
-            | System       =>
+            | System =>
             raise Program_Error;
       end case;
 
@@ -456,10 +456,10 @@ package body Why.Gen.Hardcoded is
          when Big_Integers =>
             return M_Integer.Bool_Eq;
 
-         when Big_Reals    =>
+         when Big_Reals =>
             return M_Real.Bool_Eq;
 
-         when Real_Time    =>
+         when Real_Time =>
             return M_Integer.Bool_Eq;
 
          --  No equal in the following units
@@ -467,7 +467,7 @@ package body Why.Gen.Hardcoded is
          when Cut_Operations
             | System_Storage_Elements
             | Elementary_Functions
-            | System       =>
+            | System =>
             raise Program_Error;
 
       end case;
@@ -643,7 +643,7 @@ package body Why.Gen.Hardcoded is
 
                else
                   case Chars (Subp) is
-                     when Name_Op_Add      =>
+                     when Name_Op_Add =>
                         Name := Int_Infix_Add;
 
                      when Name_Op_Subtract =>
@@ -652,52 +652,52 @@ package body Why.Gen.Hardcoded is
                      when Name_Op_Multiply =>
                         Name := Int_Infix_Mult;
 
-                     when Name_Op_Divide   =>
+                     when Name_Op_Divide =>
                         Name := M_Int_Div.Div;
 
-                     when Name_Op_Mod      =>
+                     when Name_Op_Mod =>
                         Name := M_Int_Div.Mod_Id;
 
-                     when Name_Op_Rem      =>
+                     when Name_Op_Rem =>
                         Name := M_Int_Div.Rem_Id;
 
-                     when Name_Op_Expon    =>
+                     when Name_Op_Expon =>
                         Name :=
                           (if Use_Pow2
                            then M_Int_Power.Power_2
                            else M_Int_Power.Power);
 
-                     when Name_Op_Eq       =>
+                     when Name_Op_Eq =>
                         Name :=
                           (if Domain = EW_Term
                            then M_Integer.Bool_Eq
                            else Why_Eq);
 
-                     when Name_Op_Lt       =>
+                     when Name_Op_Lt =>
                         Name :=
                           (if Domain = EW_Term
                            then M_Integer.Bool_Lt
                            else Int_Infix_Lt);
 
-                     when Name_Op_Le       =>
+                     when Name_Op_Le =>
                         Name :=
                           (if Domain = EW_Term
                            then M_Integer.Bool_Le
                            else Int_Infix_Le);
 
-                     when Name_Op_Gt       =>
+                     when Name_Op_Gt =>
                         Name :=
                           (if Domain = EW_Term
                            then M_Integer.Bool_Gt
                            else Int_Infix_Gt);
 
-                     when Name_Op_Ge       =>
+                     when Name_Op_Ge =>
                         Name :=
                           (if Domain = EW_Term
                            then M_Integer.Bool_Ge
                            else Int_Infix_Ge);
 
-                     when others           =>
+                     when others =>
                         raise Program_Error;
                   end case;
                end if;
@@ -826,10 +826,10 @@ package body Why.Gen.Hardcoded is
                      when Name_Op_Subtract =>
                         Name := Int_Unary_Minus;
 
-                     when Name_Op_Abs      =>
+                     when Name_Op_Abs =>
                         Name := M_Int_Abs.Abs_Id;
 
-                     when others           =>
+                     when others =>
                         raise Program_Error;
                   end case;
 
@@ -963,7 +963,7 @@ package body Why.Gen.Hardcoded is
 
                   else
                      case Chars (Subp) is
-                        when Name_Op_Add      =>
+                        when Name_Op_Add =>
                            Name := Real_Infix_Add;
 
                         when Name_Op_Subtract =>
@@ -972,7 +972,7 @@ package body Why.Gen.Hardcoded is
                         when Name_Op_Multiply =>
                            Name := Real_Infix_Mult;
 
-                        when Name_Op_Divide   =>
+                        when Name_Op_Divide =>
                            --  If the division is done on big integers, we need
                            --  to insert a conversion to real on both operands.
 
@@ -996,7 +996,7 @@ package body Why.Gen.Hardcoded is
 
                            Name := Real_Infix_Div;
 
-                        when Name_Op_Expon    =>
+                        when Name_Op_Expon =>
                            --  For exponentiation, a mathematical integer is
                            --  expected for the second parameter.
 
@@ -1008,7 +1008,7 @@ package body Why.Gen.Hardcoded is
                                 To       => EW_Int_Type);
                            Name := M_Real_Power.Power;
 
-                        when Name_Op_Eq       =>
+                        when Name_Op_Eq =>
                            Name :=
                              (if Domain = EW_Term
                               then M_Real.Bool_Eq
@@ -1016,31 +1016,31 @@ package body Why.Gen.Hardcoded is
                               then Why_Eq
                               else Real_Infix_Eq);
 
-                        when Name_Op_Lt       =>
+                        when Name_Op_Lt =>
                            Name :=
                              (if Domain = EW_Term
                               then M_Real.Bool_Lt
                               else Real_Infix_Lt);
 
-                        when Name_Op_Le       =>
+                        when Name_Op_Le =>
                            Name :=
                              (if Domain = EW_Term
                               then M_Real.Bool_Le
                               else Real_Infix_Le);
 
-                        when Name_Op_Gt       =>
+                        when Name_Op_Gt =>
                            Name :=
                              (if Domain = EW_Term
                               then M_Real.Bool_Gt
                               else Real_Infix_Gt);
 
-                        when Name_Op_Ge       =>
+                        when Name_Op_Ge =>
                            Name :=
                              (if Domain = EW_Term
                               then M_Real.Bool_Ge
                               else Real_Infix_Ge);
 
-                        when others           =>
+                        when others =>
                            raise Program_Error;
                      end case;
                   end if;
@@ -1147,10 +1147,10 @@ package body Why.Gen.Hardcoded is
                      when Name_Op_Subtract =>
                         Name := Real_Unary_Minus;
 
-                     when Name_Op_Abs      =>
+                     when Name_Op_Abs =>
                         Name := M_Real_Abs.Abs_Id;
 
-                     when others           =>
+                     when others =>
                         raise Program_Error;
                   end case;
 

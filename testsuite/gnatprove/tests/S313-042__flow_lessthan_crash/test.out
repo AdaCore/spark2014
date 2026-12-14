@@ -57,39 +57,39 @@ moth.ads:127:10: error: "moth.config.read_only_conf" is referenced in Pre but mi
 moth.ads:127:10: error: "moth.config.read_only_conf" is referenced in Pre but missing from the Global
 moth.ads:127:10: error: "moth.config.read_only_conf" is referenced in Pre but missing from the Global
 moth.ads:127:10: error: "moth.config.read_only_conf" is referenced in Pre but missing from the Global
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:143
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:1679
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:1679
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:1699
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:1699
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:207
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:222
-moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:64
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:225
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:228
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:228
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:231
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:231
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:234
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:234
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:244
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:247
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:251
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:251
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:255
-moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:255
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:144
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:1680
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:1680
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:1700
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:1700
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:208
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:223
+moth.ads:127:10: error: instantiation error at spark-containers-formal-ordered_sets.ads:65
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:230
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:233
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:233
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:236
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:236
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:239
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:239
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:249
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:252
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:256
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:256
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:260
+moth.ads:127:10: error: instantiation error at spark-containers-parameter_checks.ads:260
 moth.ads:142:19: info: implicit aspect Always_Terminates on overriding operator "=" has been proved, subprogram will terminate
 moth.ads:144:10: info: initialization of "Model" proved
 moth.ads:146:19: info: implicit aspect Always_Terminates on "os_ghost_task_list_is_well_formed" has been proved, subprogram will terminate
@@ -108,12 +108,12 @@ moth.ads:295:26: info: initialization of "status" proved
 moth.ads:296:26: info: initialization of "mbx_entry" proved
 moth.ads:306:23: info: initialization of "status" proved
 moth.ads:326:20: info: initialization of "task_id" proved
-spark-containers-parameter_checks.ads:225:57: high: "Config.State" must be listed in the Global aspect of "Lt_Irreflexive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:143, in instantiation at moth.ads:127
-spark-containers-parameter_checks.ads:228:37: high: "Config.State" must be listed in the Global aspect of "Lt_Asymmetric" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:143, in instantiation at moth.ads:127
-spark-containers-parameter_checks.ads:231:37: high: "Config.State" must be listed in the Global aspect of "Lt_Transitive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:143, in instantiation at moth.ads:127
-spark-containers-parameter_checks.ads:234:37: high: "Config.State" must be listed in the Global aspect of "Lt_Order" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:143, in instantiation at moth.ads:127
-spark-containers-parameter_checks.ads:244:36: high: "Config.State" must be listed in the Global aspect of "Eq_Reflexive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:143, in instantiation at moth.ads:127
-spark-containers-parameter_checks.ads:247:50: high: "Config.State" must be listed in the Global aspect of "Eq_Reflexive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:143, in instantiation at moth.ads:127
-spark-containers-parameter_checks.ads:251:35: high: "Config.State" must be listed in the Global aspect of "Eq_Symmetric" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:143, in instantiation at moth.ads:127
-spark-containers-parameter_checks.ads:255:35: high: "Config.State" must be listed in the Global aspect of "Eq_Transitive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:143, in instantiation at moth.ads:127
+spark-containers-parameter_checks.ads:230:57: high: "Config.State" must be listed in the Global aspect of "Lt_Irreflexive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:144, in instantiation at moth.ads:127
+spark-containers-parameter_checks.ads:233:37: high: "Config.State" must be listed in the Global aspect of "Lt_Asymmetric" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:144, in instantiation at moth.ads:127
+spark-containers-parameter_checks.ads:236:37: high: "Config.State" must be listed in the Global aspect of "Lt_Transitive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:144, in instantiation at moth.ads:127
+spark-containers-parameter_checks.ads:239:37: high: "Config.State" must be listed in the Global aspect of "Lt_Order" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:144, in instantiation at moth.ads:127
+spark-containers-parameter_checks.ads:249:36: high: "Config.State" must be listed in the Global aspect of "Eq_Reflexive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:144, in instantiation at moth.ads:127
+spark-containers-parameter_checks.ads:252:50: high: "Config.State" must be listed in the Global aspect of "Eq_Reflexive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:144, in instantiation at moth.ads:127
+spark-containers-parameter_checks.ads:256:35: high: "Config.State" must be listed in the Global aspect of "Eq_Symmetric" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:144, in instantiation at moth.ads:127
+spark-containers-parameter_checks.ads:260:35: high: "Config.State" must be listed in the Global aspect of "Eq_Transitive" (SPARK RM 6.1.4(15)), in instantiation at spark-containers-formal-ordered_sets.ads:144, in instantiation at moth.ads:127
 gnatprove: error during flow analysis and proof

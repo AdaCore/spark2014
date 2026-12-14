@@ -451,7 +451,7 @@ package body Flow_Generated_Globals.Partial is
                Contr.Globals.Proper := Contract_Globals (E, Refined => False);
                Contr.Globals.Refined := Contract_Globals (E, Refined => True);
 
-            when E_Package                                           =>
+            when E_Package =>
 
                --  Store objects from the LHSs of explicit Initializes
                --  contracts in the ALI file to know that are claimed to be
@@ -494,10 +494,10 @@ package body Flow_Generated_Globals.Partial is
                   --  ??? probably we should also give the RHS to the GG
                end loop;
 
-            when E_Protected_Type                                    =>
+            when E_Protected_Type =>
                null; --  ??? do nothing for now
 
-            when others                                              =>
+            when others =>
                raise Program_Error;
          end case;
       end if;
@@ -801,10 +801,10 @@ package body Flow_Generated_Globals.Partial is
                            when E_Function | E_Procedure =>
                               Contr.Direct_Calls.Include (S);
 
-                           when E_Operator               =>
+                           when E_Operator =>
                               pragma Assert (Is_Ignored_Internal (S));
 
-                           when others                   =>
+                           when others =>
                               raise Program_Error;
                         end case;
                      end loop;
@@ -1524,7 +1524,7 @@ package body Flow_Generated_Globals.Partial is
                if not Contr.Globals.Calls.Proof_Calls.Is_Empty
                  or else not Contr.Globals.Calls.Conditional_Calls.Is_Empty
                  or else not Contr.Globals.Calls.Definite_Calls.Is_Empty
-                 --                   or else not Contr.Remote_Calls.Is_Empty
+               --                   or else not Contr.Remote_Calls.Is_Empty
                then
                   Ada.Text_IO.Put_Line (Indent & Indent & "Calls:");
                   Dump
@@ -1559,7 +1559,7 @@ package body Flow_Generated_Globals.Partial is
                        (Indent & "Initializes  (refined)",
                         Contr.Globals.Initializes.Refined);
 
-                  when others    =>
+                  when others =>
                      null;
                end case;
 
@@ -2145,17 +2145,17 @@ package body Flow_Generated_Globals.Partial is
                   then Preanalyze_Body (E)
                   else Preanalyze_Spec (E));
 
-            when E_Package                                           =>
+            when E_Package =>
                Contr :=
                  (if Entity_In_SPARK (E)
                   then Preanalyze_Body (E)
                   else Preanalyze_Spec (E));
 
-            when E_Protected_Type                                    =>
+            when E_Protected_Type =>
                --   ??? perhaps we should do something, but now we don't
                null;
 
-            when others                                              =>
+            when others =>
                raise Program_Error;
          end case;
 
@@ -2491,9 +2491,9 @@ package body Flow_Generated_Globals.Partial is
 
                   return Inputs;
 
-                  --  ??? calls to Pick_Constants repeat iterations done by
-                  --  Has_Variables, but this stays in the same complexity
-                  --  class and makes the code shorter.
+               --  ??? calls to Pick_Constants repeat iterations done by
+               --  Has_Variables, but this stays in the same complexity
+               --  class and makes the code shorter.
                end if;
             end;
          else
