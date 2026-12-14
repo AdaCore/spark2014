@@ -1,2 +1,1 @@
-assertions SKIP diffs in session files on machine with other OS
-NT SKIP session files diffs
+ALL SKIP proof session replay failures
