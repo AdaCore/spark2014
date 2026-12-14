@@ -2726,11 +2726,14 @@ package body Gnat2Why.Expr.Aggregates is
                 Nkind (Expr_Or_Association)
                 in N_Component_Association | N_Iterated_Component_Association
             then
-               if Is_Others_Choice (Choice_List (Expr_Or_Association)) then
-                  Choice := Empty;
-               else
-                  Choice := First (Choice_List (Expr_Or_Association));
-               end if;
+               --  Others is not allowed in delta aggregates or Update
+               --  attributes.
+
+               pragma
+                 Assert
+                   (not Is_Others_Choice (Choice_List (Expr_Or_Association)));
+
+               Choice := First (Choice_List (Expr_Or_Association));
 
                --  Collect the choices as parameters. Populate Values with
                --  the parameters needed. Choices of delta aggregates can never
