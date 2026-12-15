@@ -7272,7 +7272,8 @@ package body SPARK_Definition is
             --  Even if legal, calls to functions with side effects inside
             --  subexpressions are not yet supported by flow analysis.
 
-            if Nkind (Parent (N)) in N_Subexpr then
+            if Nkind (Parent (N)) in N_Subexpr | N_Case_Expression_Alternative
+            then
                Mark_Unsupported (Lim_Side_Effect_Call_Subexpression, N);
                return;
             end if;
