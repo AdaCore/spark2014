@@ -27,7 +27,7 @@ with Interfaces.C; use Interfaces.C;
 with System;       use System;
 
 package body Named_Semaphores
-  with SPARK_Mode => Off
+with SPARK_Mode => Off
 is
 
    subtype Error_Code is unsigned_long;
