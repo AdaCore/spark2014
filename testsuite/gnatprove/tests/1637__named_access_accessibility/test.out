@@ -1,0 +1,7 @@
+main.adb:9:13: info: implicit aspect Always_Terminates on "Get" has been proved, subprogram will terminate
+main.adb:11:19: info: postcondition proved (CVC5: 1 VC)
+main.adb:16:14: info: null exclusion check proved (CVC5: 1 VC)
+main.adb:16:14: medium: dynamic accessibility check might fail [possible explanation: part of a local object has a local accessibility level]
+main.adb:20:35: info: precondition proved (CVC5: 1 VC)
+main.adb:22:19: info: assertion proved (CVC5: 1 VC)
+main.adb:22:21: info: pointer dereference check proved (CVC5: 1 VC)

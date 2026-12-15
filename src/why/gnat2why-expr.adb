@@ -9571,6 +9571,7 @@ package body Gnat2Why.Expr is
 
          if Is_Access_Type (Retysp (Etype (Path)))
            and then not Is_Anonymous_Access_Type (Etype (Path))
+           and then not Under_Access
          then
             return (Ok => True);
          end if;
