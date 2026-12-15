@@ -1,0 +1,6 @@
+side_effect_case.adb:12:03: error: "Value" is not allowed in SPARK (due to call to function with side effects as a subexpression)
+side_effect_case.adb:12:03: error: violation of aspect SPARK_Mode at line 2
+side_effect_case.adb:13:35: error: call to function with side effects as a subexpression is not yet supported
+side_effect_case.adb:13:62: error: call to function with side effects as a subexpression is not yet supported
+side_effect_case.adb:16:19: error: "Value" is not allowed in SPARK (due to call to function with side effects as a subexpression)
+side_effect_case.adb:16:19: error: violation of aspect SPARK_Mode at line 2
