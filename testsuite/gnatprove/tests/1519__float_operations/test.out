@@ -1,0 +1,6 @@
+test.adb:1:31: info: initialization of "Result" proved
+test.adb:3:16: high: divide by zero might fail (e.g. when Y = -0.0) [possible fix: add precondition (Y /= 0) to subprogram at line 1]
+test.adb:3:16: high: float overflow check might fail (e.g. when X = 1.6814281E+1 and Y = -6.4652170E-39) [reason for check: result of floating-point division must be bounded] [possible fix: subprogram at line 1 should mention X and Y in a precondition]
+test.adb:3:20: medium: float overflow check might fail [reason for check: result of floating-point addition must be bounded] [possible fix: subprogram at line 1 should mention X and Y in a precondition]
+test.adb:3:24: info: division check proved (CVC5: 1 VC; Trivial: 1 VC)
+test.adb:3:24: medium: float overflow check might fail [reason for check: result of floating-point exponentiation must be bounded] [possible fix: subprogram at line 1 should mention X in a precondition]
