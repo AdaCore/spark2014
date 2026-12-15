@@ -23,4 +23,3 @@ test_borrow.adb:65:43: error: part of dereference from "X" is not readable
 test_borrow.adb:65:60: error: launch "gnatprove --explain=E0010" for more information
 test_borrow.adb:65:60: error: object was moved at line 63 [E0010]
 test_borrow.adb:65:60: error: part of dereference from "X" is not readable
-gnatprove: error during flow analysis and proof

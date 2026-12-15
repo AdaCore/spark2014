@@ -17,4 +17,3 @@ bad_pledge_calls_4.adb:2:13: info: implicit aspect Always_Terminates on "Good" h
 bad_pledge_calls_4.adb:11:30: error: borrowed expression cannot depend on variable input "I" [E0007]
 bad_pledge_calls_4.adb:11:30: error: launch "gnatprove --explain=E0007" for more information
 bad_pledge_calls_4.adb:11:30: error: use instead a constant initialized to the expression with variable input
-gnatprove: error during flow analysis and proof

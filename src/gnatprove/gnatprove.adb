@@ -283,32 +283,20 @@ begin
    end loop;
 
    declare
-      --  These strings have to make sense when preceded by "error during".
-      Phase_Text : constant String :=
-        (case Configuration.Mode is
-           when GPM_Check           =>
-             "fast partial checking of SPARK legality rules",
-           when GPM_Check_All       => "full checking of SPARK legality rules",
-           when GPM_Flow            => "analysis of data and information flow",
-           when GPM_Prove | GPM_All => "flow analysis and proof");
-      Success    : Boolean;
+      Success : Boolean;
    begin
       Flow_Analysis_And_Proof
         (Tree, SPARK_Error_Files, Analyzed_Units, Success, Make_JS);
 
-      if not Success then
-         Generate_SPARK_Report (Tree, Errors => True);
-         Fail ("gnatprove: error during " & Phase_Text);
+      if Success and then Generate_Manifest_Path /= "" then
+         Manifest_Generator.Generate
+           (Units => Analyzed_Units, Output_Dir => Generate_Manifest_Path);
       end if;
+
+      Generate_SPARK_Report (Tree, Errors => not Success);
+
+      Cleanup (Tree, "", (if Success then Success_Exit_Code else 1));
    end;
-
-   if Generate_Manifest_Path /= "" then
-      Manifest_Generator.Generate
-        (Units => Analyzed_Units, Output_Dir => Generate_Manifest_Path);
-   end if;
-
-   Generate_SPARK_Report (Tree, Errors => False);
-   Cleanup (Tree, "", Success_Exit_Code);
 
 exception
    when E : GNATprove_Failure =>

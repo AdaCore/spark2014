@@ -122,4 +122,3 @@ user.ads:30:32: info: initialization of "G1" proved
 user.ads:33:11: info: flow dependencies proved
 user.ads:36:11: info: data dependencies proved
 user.ads:37:11: info: flow dependencies proved
-gnatprove: error during flow analysis and proof

@@ -44,4 +44,3 @@ q.ads:48:13: info: implicit aspect Always_Terminates on "Get_Arr_P2" has been pr
 r.ads:24:34: error: launch "gnatprove --explain=E0007" for more information
 r.ads:24:34: error: renamed index cannot depend on variable input "V" [E0007]
 r.ads:24:34: error: use instead a constant initialized to the expression with variable input
-gnatprove: error during flow analysis and proof

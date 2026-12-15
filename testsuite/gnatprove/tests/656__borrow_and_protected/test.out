@@ -74,4 +74,3 @@ p2.ads:8:16: info: implicit aspect Always_Terminates on "F1" has been proved, su
 p2.ads:9:17: error: launch "gnatprove --explain=E0010" for more information
 p2.ads:9:17: error: object was moved at p2.adb:18 [E0010]
 p2.ads:9:17: error: return from "P1" with moved value for "X"
-gnatprove: error during flow analysis and proof

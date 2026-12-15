@@ -42,4 +42,3 @@ main.adb:78:04: info: analyzing call to "Through_Array_Aggregate" in context
 main.adb:79:04: info: analyzing call to "Through_Delta_Aggregate" in context
 main.adb:80:04: info: analyzing call to "Through_Extension_Aggregate" in context
 main.adb:81:04: info: analyzing call to "Through_Multidimensional_Update" in context
-gnatprove: error during flow analysis and proof

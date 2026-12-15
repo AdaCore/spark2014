@@ -9,4 +9,3 @@ instance_sub.ads:8:44: error: use instead a constant initialized to the expressi
 instance_sub.ads:8:47: error: actual for formal object with mode in cannot depend on variable input "G" [E0007]
 instance_sub.ads:8:47: error: launch "gnatprove --explain=E0007" for more information
 instance_sub.ads:8:47: error: use instead a constant initialized to the expression with variable input
-gnatprove: error during flow analysis and proof

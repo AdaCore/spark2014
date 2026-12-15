@@ -271,4 +271,3 @@ linted-update.adb:101:09: info: analyzing call to "To_Bytes" in context
 linted-update.ads:40:38: info: initialization of "S" proved
 linted-update.ads:41:41: info: initialization of "U" proved
 linted-windows.ads:26:41: info: initialization of "W" proved
-gnatprove: error during flow analysis and proof

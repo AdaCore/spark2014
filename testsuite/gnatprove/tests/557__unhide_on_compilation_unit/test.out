@@ -10,4 +10,3 @@ main.adb:9:03: info: analyzing call to "My_Read" in context
 main.adb:9:03: info: in instantiation at gen.adb:10
 main.adb:9:12: info: implicit aspect Always_Terminates on "U" has been proved, subprogram will terminate
 main.adb:10:18: medium: precondition might fail
-gnatprove: error during flow analysis and proof

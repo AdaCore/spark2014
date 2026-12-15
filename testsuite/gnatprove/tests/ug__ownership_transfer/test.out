@@ -33,4 +33,3 @@
    11 |       Y := X;
       |            ^
       + launch "gnatprove --explain=E0010" for more information
-gnatprove: error during flow analysis and proof

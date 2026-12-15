@@ -14,4 +14,3 @@ test2.adb:12:07: warning: initialization of "C" has no effect
 test2.adb:26:37: error: launch "gnatprove --explain=E0007" for more information
 test2.adb:26:37: error: subtype constraint cannot depend on variable input "Outer" [E0007]
 test2.adb:26:37: error: use instead a constant initialized to the expression with variable input
-gnatprove: error during flow analysis and proof

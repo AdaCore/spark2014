@@ -14,4 +14,3 @@ pkg_two.ads:12:04: error: consider restructuring code to avoid "limited with"
 pkg_two.ads:12:04: error: limited view of type "Access_T" coming from limited with is not yet supported
 pkg_two.ads:15:09: error: consider restructuring code to avoid "limited with"
 pkg_two.ads:15:09: error: limited view of type "Access_T" coming from limited with is not yet supported
-gnatprove: error during flow analysis and proof

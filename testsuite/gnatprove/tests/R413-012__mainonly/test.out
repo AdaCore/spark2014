@@ -7,4 +7,3 @@ a~main.ads:5:17: info: initialization of "Y" proved
 a~main.ads:6:19: warning: assuming "Get" has no effect on global items
 a~main.ads:6:19: warning: no Global contract available for "Get" [assumed-global-null]
 b.ads:3:04: error: "State" is referenced in expression function but missing from the Global
-gnatprove: error during flow analysis and proof

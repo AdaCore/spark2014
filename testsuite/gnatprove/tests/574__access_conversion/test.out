@@ -3,4 +3,3 @@ m.adb:8:59: error: separate subprogram declaration from subprogram body to allow
 m.adb:8:59: error: violation of aspect SPARK_Mode at line 1
 m.adb:21:14: error: "X" is not allowed in SPARK
 m.adb:21:14: error: violation of aspect SPARK_Mode at line 1
-gnatprove: error during flow analysis and proof

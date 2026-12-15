@@ -38,4 +38,3 @@ main.adb:67:13: error: violation of aspect SPARK_Mode at line 4
 main.adb:69:13: error: launch "gnatprove --explain=E0027" for more information
 main.adb:69:13: error: unchecked conversion instance from a type with access subcomponents is not allowed in SPARK (SPARK RM 13.9(1)) [E0027]
 main.adb:69:13: error: violation of aspect SPARK_Mode at line 4
-gnatprove: error during flow analysis and proof

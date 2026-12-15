@@ -18,4 +18,3 @@ main.adb:99:24: error: object was borrowed at line 94
 main.adb:109:23: error: object was borrowed at line 106
 main.adb:133:42: error: object was borrowed at line 130
 main.adb:135:39: error: object was borrowed at line 130
-gnatprove: error during flow analysis and proof

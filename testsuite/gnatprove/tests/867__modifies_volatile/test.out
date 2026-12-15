@@ -20,4 +20,3 @@ test.adb:70:07: error: "Ext.Y" is not mentioned in the Modifies aspect
 test.adb:70:07: error: effectively volatile output of the subprogram not mentioned entirely in Modifies contract is not allowed in SPARK (SPARK RM 6.1.14(2)) [E0040]
 test.adb:70:07: error: launch "gnatprove --explain=E0040" for more information
 test.adb:70:07: error: violation of aspect SPARK_Mode at line 2
-gnatprove: error during flow analysis and proof

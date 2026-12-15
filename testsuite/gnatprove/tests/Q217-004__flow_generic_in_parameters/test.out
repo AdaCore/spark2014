@@ -10,4 +10,3 @@ foo.adb:16:16: high: constant with variable input "V" must be mentioned as an in
 foo.adb:23:34: error: actual for formal object with mode in cannot depend on variable input "O_Var" [E0007]
 foo.adb:23:34: error: launch "gnatprove --explain=E0007" for more information
 foo.adb:23:34: error: use instead a constant initialized to the expression with variable input
-gnatprove: error during flow analysis and proof

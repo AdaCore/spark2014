@@ -38,4 +38,3 @@ use_generics.adb:5:12: error: instance of a generic unit declared in a package w
 use_generics.adb:5:12: error: the private part of package "Illegal_Hide_Private" is hidden for proof
 use_generics.adb:7:14: error: instance of a generic unit declared in a package whose private part is hidden outside of this package is not yet supported
 use_generics.adb:7:14: error: the private part of package "Illegal_Hide_Private" is hidden for proof
-gnatprove: error during flow analysis and proof

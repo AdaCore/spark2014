@@ -24,4 +24,3 @@ illegal_mutable_in_parameters.adb:127:14: error: a subprogram with the "Automati
 illegal_mutable_in_parameters.adb:133:14: error: "Bad_Update_12" might mutate its "in" parameters
 illegal_mutable_in_parameters.adb:133:14: error: a subprogram with the "Automatic_Instantiation" annotation shall have no side-effects
 illegal_mutable_in_parameters.adb:143:04: error: subprogram with the "Mutable_In_Parameters" annotation shall have at least an "in" parameter of type "T"
-gnatprove: error during flow analysis and proof

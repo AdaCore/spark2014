@@ -12,4 +12,3 @@ unclear.ads:56:17: error: consider adding a class-wide precondition to subprogra
 unclear.ads:56:17: error: dispatching primitive subprogram overriding with class-wide precondition inherited from a potentially hidden ancestor is not yet supported
 unclear.ads:64:17: error: consider adding a class-wide precondition to subprogram "P"
 unclear.ads:64:17: error: dispatching primitive subprogram overriding with class-wide precondition inherited from a potentially hidden ancestor is not yet supported
-gnatprove: error during flow analysis and proof

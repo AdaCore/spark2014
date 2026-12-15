@@ -10,4 +10,3 @@ local_type_ext.adb:40:15: error: violation of aspect SPARK_Mode at line 2
 local_type_ext.adb:42:15: error: local derived type from non-local parent or interface is not allowed in SPARK (SPARK RM 3.9.1(1))
 local_type_ext.adb:42:15: error: violation of aspect SPARK_Mode at line 2
 local_type_ext.adb:48:04: warning: analyzing unreferenced procedure "OK" [unreferenced-procedure]
-gnatprove: error during flow analysis and proof

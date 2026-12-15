@@ -37,4 +37,3 @@ use_init.adb:4:04: info: data dependencies proved
 use_init.adb:4:15: low: unused global "Init.State"
 use_init.adb:13:10: medium: "B" might not be initialized after elaboration of main program "Use_Init"
 use_init.adb:15:10: medium: "E" might not be initialized after elaboration of main program "Use_Init"
-gnatprove: error during flow analysis and proof

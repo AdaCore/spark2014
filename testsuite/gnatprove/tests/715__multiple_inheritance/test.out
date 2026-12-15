@@ -20,4 +20,3 @@ main.adb:120:12: error: conflicting SPARK_Mode for subprogram "P", inherited fro
 main.adb:120:12: error: subprogram implicitly inherited from multiple progenitor types with conflicting SPARK mode is not yet supported
 main.adb:130:12: error: subprogram "P" is inherited from "T" and "I"
 main.adb:130:12: error: subprogram inherited from multiple sources is not yet supported
-gnatprove: error during flow analysis and proof

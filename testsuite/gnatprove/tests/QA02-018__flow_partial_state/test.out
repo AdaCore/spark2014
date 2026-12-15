@@ -12,4 +12,3 @@ p.ads:16:13: info: implicit aspect Always_Terminates on "Read5" has been proved,
 p.ads:16:56: info: data dependencies proved
 p.ads:17:13: info: implicit aspect Always_Terminates on "Read6" has been proved, subprogram will terminate
 p.ads:17:56: info: data dependencies proved
-gnatprove: error during flow analysis and proof

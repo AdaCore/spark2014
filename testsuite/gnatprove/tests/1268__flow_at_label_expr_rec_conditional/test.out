@@ -1,2 +1,1 @@
 test.adb:31:13: error: prefix of attribute "At" must denote an object
-gnatprove: error during flow analysis and proof

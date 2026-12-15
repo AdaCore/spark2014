@@ -28,4 +28,3 @@ t-tt.adb:13:09: warning: unused assignment, in call inlined at t-tt.adb:18
 t-tt.adb:17:04: info: analyzing call to "Set" in context
 t-tt.adb:18:04: info: analyzing call to "Set" in context
 t.ads:3:14: medium: the task might terminate, which is not allowed in SPARK
-gnatprove: error during flow analysis and proof

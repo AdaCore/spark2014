@@ -7,4 +7,3 @@ null_global.ads:9:27: high: "C" must be listed in the Global aspect of "Check_F1
 null_global.ads:16:07: error: "C" is referenced in Pre but missing from the Global
 null_global.ads:19:07: error: "C" is referenced in Pre but missing from the Global
 null_global.ads:20:27: high: "C" must be listed in the Global aspect of "Check_F2" (SPARK RM 6.1.4(15))
-gnatprove: error during flow analysis and proof

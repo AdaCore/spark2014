@@ -9,4 +9,3 @@ simple_types.ads:5:10: error: deriving "R" from "T" declared as untagged private
 simple_types.ads:5:10: error: violation of aspect SPARK_Mode at line 1
 types.ads:16:10: error: deriving "R" from "T" declared as untagged private is not allowed in SPARK (SPARK RM 3.4(1))
 types.ads:16:10: error: violation of aspect SPARK_Mode at line 1
-gnatprove: error during flow analysis and proof

@@ -1,8 +1,6 @@
 gnatprove: Error processing JSONs/Add_Array.json
 File not found
 Ensure the file follows the GNATtest JSON schema and matches the currently analyzed subprogram
-gnatprove: error during flow analysis and proof
 gnatprove: Error processing JSONs/Check_Family.json
 File not found
 Ensure the file follows the GNATtest JSON schema and matches the currently analyzed subprogram
-gnatprove: error during flow analysis and proof

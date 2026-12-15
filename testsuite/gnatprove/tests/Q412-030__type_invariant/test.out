@@ -34,4 +34,3 @@ varinput.ads:39:28: error: use instead a constant initialized to the expression 
 varinput.ads:47:31: error: actual for formal object with mode in cannot depend on variable input "G2" [E0007]
 varinput.ads:47:31: error: launch "gnatprove --explain=E0007" for more information
 varinput.ads:47:31: error: use instead a constant initialized to the expression with variable input
-gnatprove: error during flow analysis and proof

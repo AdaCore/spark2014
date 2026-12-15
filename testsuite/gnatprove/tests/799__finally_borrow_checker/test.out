@@ -65,4 +65,3 @@ finally_ownership.adb:247:08: error: part of dereference from "Y" is not writabl
 finally_ownership.adb:261:13: error: launch "gnatprove --explain=E0010" for more information
 finally_ownership.adb:261:13: error: object was moved at line 257 [E0010]
 finally_ownership.adb:261:13: error: part of dereference from "Y" is not writable
-gnatprove: error during flow analysis and proof

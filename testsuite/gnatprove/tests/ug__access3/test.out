@@ -6,4 +6,3 @@
     4 |       Tmp : Int_Ptr := X; --  ownership of X is moved to Tmp
       |                        ^
       + launch "gnatprove --explain=E0010" for more information
-gnatprove: error during flow analysis and proof

@@ -6,4 +6,3 @@ effects.adb:15:14: error: "P3" cannot return normally
 effects.adb:15:14: error: a subprogram with the "Higher_Order_Specialization" annotation shall have no side-effects
 effects.adb:19:14: error: "P4" might propagate exceptions
 effects.adb:19:14: error: a subprogram with the "Higher_Order_Specialization" annotation shall have no side-effects
-gnatprove: error during flow analysis and proof

@@ -29,4 +29,3 @@ test.adb:40:18: error: violation of aspect SPARK_Mode at line 1
 test.adb:44:18: error: clause of Modifies contract mentioning an object that is not an output of the subprogram is not allowed in SPARK (SPARK RM 6.1.14(1)) [E0039]
 test.adb:44:18: error: launch "gnatprove --explain=E0039" for more information
 test.adb:44:18: error: violation of aspect SPARK_Mode at line 1
-gnatprove: error during flow analysis and proof

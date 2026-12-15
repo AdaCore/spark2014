@@ -13,4 +13,3 @@ reject_images.adb:62:34: error: attribute "Image" with user-defined Put_Image is
 reject_images.adb:68:24: error: attribute "Image" with user-defined Put_Image is not yet supported
 reject_images.adb:70:08: error: attribute "Image" with user-defined Put_Image is not yet supported
 reject_images.adb:72:08: error: attribute "Img" with user-defined Put_Image is not yet supported
-gnatprove: error during flow analysis and proof

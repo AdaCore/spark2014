@@ -28,4 +28,3 @@ scaling.adb:3:16: error: non-static attribute "Scaling" is not yet supported
 signed_zeros.ads:1:10: info: implicit aspect Always_Terminates on "Signed_Zeros" has been proved, subprogram will terminate
 truncation.ads:1:10: info: implicit aspect Always_Terminates on "Truncation" has been proved, subprogram will terminate
 unbiased_rounding.adb:3:16: error: non-static attribute "Unbiased_Rounding" is not yet supported
-gnatprove: error during flow analysis and proof

@@ -13,4 +13,3 @@ test.adb:42:16: info: implicit aspect Always_Terminates on "Next" has been prove
 test.adb:44:16: info: implicit aspect Always_Terminates on "Has_Element" has been proved, subprogram will terminate
 test.adb:46:16: info: implicit aspect Always_Terminates on "Constant_Reference" has been proved, subprogram will terminate
 test.adb:52:24: error: object was observed at line 51
-gnatprove: error during flow analysis and proof

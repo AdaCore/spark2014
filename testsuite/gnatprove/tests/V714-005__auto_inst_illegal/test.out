@@ -23,4 +23,3 @@ test_illegal.adb:117:14: error: incorrect placement for entity with the "Automat
 test_illegal.adb:125:13: warning: volatile function "F11" has no volatile effects [volatile-no-effects]
 test_illegal.adb:129:14: error: "Lemma_F11" shall be declared directly after a function
 test_illegal.adb:129:14: error: incorrect placement for entity with the "Automatic_Instantiation" annotation
-gnatprove: error during flow analysis and proof

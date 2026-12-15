@@ -36,4 +36,3 @@ main.adb:36:22: error: "Device_Array_Access" is not allowed in SPARK (due to acc
 main.adb:36:22: error: violation of pragma SPARK_Mode at spark.adc:1
 main.adb:36:35: error: subtype of "Integer" is not allowed in SPARK (due to access type with Storage_Pool)
 main.adb:36:35: error: violation of pragma SPARK_Mode at spark.adc:1
-gnatprove: error during flow analysis and proof

@@ -17,4 +17,3 @@
 --> ownership_borrowing.adb:14:18
    14 |          Tmp   := X.all;      --  illegal
       |                   ~~^~~
-gnatprove: error during flow analysis and proof

@@ -12,4 +12,3 @@ test.adb:49:09: error: "pragma Annotate (GNATprove, Unhide_Info, "Package_Body"[
 test.adb:49:09: error: incorrect placement for "pragma Annotate (GNATprove, Unhide_Info[, ...])"
 test.adb:61:07: error: "Hide_Info" annotation cannot be applied to package bodies
 test.adb:61:07: error: unexpected third argument for "pragma Annotate (GNATprove, Hide_Info[, ...])"
-gnatprove: error during flow analysis and proof

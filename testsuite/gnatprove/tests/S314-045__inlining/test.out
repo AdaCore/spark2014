@@ -370,4 +370,3 @@ compiler.adb:1913:25: warning: assuming "Put" always terminates
 compiler.adb:1913:25: warning: no Always_Terminates aspect available for "Put" [assumed-always-terminates]
 compiler.adb:1913:47: warning: assuming "New_Line" always terminates
 compiler.adb:1913:47: warning: no Always_Terminates aspect available for "New_Line" [assumed-always-terminates]
-gnatprove: error during flow analysis and proof
