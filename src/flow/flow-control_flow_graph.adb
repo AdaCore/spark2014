@@ -780,7 +780,8 @@ package body Flow.Control_Flow_Graph is
       FA  : in out Flow_Analysis_Graphs;
       CM  : in out Connection_Maps.Map;
       Ctx : in out Context)
-   with Pre => Nkind (N) in N_Null_Statement
+   with Pre => Nkind (N) in N_Block_Statement
+                          | N_Null_Statement
                           | N_Exception_Declaration
                           | N_Exception_Renaming_Declaration;
    --  Deals with null statements. We create a new vertex that has control flow
@@ -4011,6 +4012,19 @@ package body Flow.Control_Flow_Graph is
            (E_Loc     => N,
             Execution => Normal_Execution),
          V);
+      --  Preserve inlined procedure calls for checks in phase 2. Their
+      --  inlined bodies still supply the variable reads and writes.
+
+      if Nkind (N) = N_Block_Statement then
+         declare
+            Subp : constant Entity_Id := Get_Called_Entity (Original_Node (N));
+            pragma Assert (Ekind (Subp) = E_Procedure);
+         begin
+            FA.Atr (V).Subprogram_Calls.Insert
+              (Subprogram_Call'(E => Subp, N => N));
+         end;
+      end if;
+
       CM.Insert (Union_Id (N), Trivial_Connection (V));
    end Do_Null_Statement;
 
@@ -6117,6 +6131,16 @@ package body Flow.Control_Flow_Graph is
       --  Record current position of the borrows stack
 
    begin
+      --  Keep phase 1 global generation unchanged on the release branch.
+      --  Phase 2 needs the original call as well as the inlined body.
+
+      if not FA.Generating_Globals
+        and then Nkind (Original_Node (N)) in N_Subprogram_Call
+      then
+         Do_Null_Statement (N, FA, CM, Ctx);
+         L.Append (Union_Id (N));
+      end if;
+
       if Present (Decls) then
          Process_Statement_List (Decls, FA, CM, Ctx);
          L.Append (Union_Id (Decls));

@@ -262,6 +262,33 @@ package body Flow_Utility is
       function Proc (N : Node_Id) return Traverse_Result is
          P : Node_Id;
       begin
+         --  Recover calls replaced by inlined expressions in both phases.
+         --  Continue traversing the rewritten expression for its own effects.
+
+         if Is_Rewrite_Substitution (N)
+           and then Nkind (Original_Node (N)) in N_Function_Call | N_Op
+         then
+            declare
+               Call : constant Node_Id := Original_Node (N);
+               Subp : constant Entity_Id :=
+                 (if Nkind (Call) in N_Op
+                  then Entity (Call)
+                  else Get_Called_Entity (Call));
+            begin
+               if Ekind (Subp) = E_Function
+                 and then Is_Local_Subprogram_Always_Inlined (Subp)
+               then
+                  --  The frontend never inlines protected operations. Their
+                  --  calls retain the normal lock tracking below.
+
+                  pragma Assert (Ekind (Scope (Subp)) /= E_Protected_Type);
+
+                  Function_Calls.Include
+                    (Subprogram_Call'(E => Subp, N => Call));
+               end if;
+            end;
+         end if;
+
          case Nkind (N) is
             when N_Function_Call =>
                declare
