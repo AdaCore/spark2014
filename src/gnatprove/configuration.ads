@@ -29,19 +29,18 @@ with Ada.Directories;
 with Ada.Environment_Variables;
 with Ada.Strings.Hash;
 with Ada.Text_IO;
-with Call;             use Call;
+with Call;           use Call;
 with GNAT.Strings;
 with GPR2.Build.Compilation_Unit;
 with GPR2.Build.Compilation_Unit.Maps;
 with GPR2.Path_Name;
 with GPR2.Project.Tree;
 use GPR2;
-with Gnat2Why_Opts;    use Gnat2Why_Opts;
+with Gnat2Why_Opts;  use Gnat2Why_Opts;
 with Gnat2Why_Opts.Writing;
-with GNATCOLL.Utils;   use GNATCOLL.Utils;
-with Named_Semaphores; use Named_Semaphores;
-with String_Utils;     use String_Utils;
-with VC_Kinds;         use VC_Kinds;
+with GNATCOLL.Utils; use GNATCOLL.Utils;
+with String_Utils;   use String_Utils;
+with VC_Kinds;       use VC_Kinds;
 
 package Configuration is
 
@@ -270,9 +269,6 @@ package Configuration is
    Socket_Name : GNAT.Strings.String_Access;
    --  Name of the socket used by why3server, based on a hash of the main
    --  object directory.
-
-   Why3_Semaphore : Semaphore;
-   --  The semaphore object used to synchronize spawned gnatwhy3 processes
 
    function Create_Dir_And_Parents (Dir : String) return Boolean;
    --  Ensure that Dir and its parents exist. Report an error and return False

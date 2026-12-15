@@ -1,5 +1,6 @@
 with Ada.Directories;
 with Ada.Environment_Variables;
+with Ada.Exceptions;        use Ada.Exceptions;
 with Ada.Strings.Hash;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 with Ada.Text_IO;
@@ -29,11 +30,12 @@ with VC_Kinds;              use VC_Kinds;
 
 package body Gnatprove_Build is
 
-   function Spawn_VC_Server_And_Semaphore
+   use type GNAT.OS_Lib.Process_Id;
+
+   function Spawn_VC_Server
      (Tree : Project.Tree.Object) return GNAT.OS_Lib.Process_Id;
-   --  Spawn the VC server of Why3 and create the semaphore used for gnatwhy3
-   --  processes. Also set the environment variables used by the binaries that
-   --  access these resources.
+   --  Set GNATPROVE_SOCKET and spawn a Why3 VC server unless an external
+   --  server was requested. Return Invalid_Pid if no process was spawned.
 
    function Non_Blocking_Spawn
      (Command : String; Arguments : String_Lists.List)
@@ -203,14 +205,17 @@ package body Gnatprove_Build is
       Success           : out Boolean;
       Make_JS           : in out GPR2.Build.Jobserver.Object)
    is
-      Act_Sched : GPR2.Build.Actions_Scheduler.JSON.Object;
-      Exec_Opts : GPR2.Build.Actions_Scheduler.Options;
-      Id        : GNAT.OS_Lib.Process_Id := GNAT.OS_Lib.Invalid_Pid;
+      Act_Sched      : GPR2.Build.Actions_Scheduler.JSON.Object;
+      Exec_Opts      : GPR2.Build.Actions_Scheduler.Options;
+      Id             : GNAT.OS_Lib.Process_Id := GNAT.OS_Lib.Invalid_Pid;
+      Why3_Semaphore : aliased Semaphore;
       use type GPR2.Build.Actions_Scheduler.Execution_Status;
-      use type GNAT.OS_Lib.Process_Id;
 
       procedure Cleanup;
       --  Delete temp files, close semaphore, kill VC server
+
+      procedure Report_Semaphore_Error (Error : Exception_Occurrence);
+      --  Report an error and record that the run failed
 
       function Insert_Actions
         (Mains             : Unit_Set;
@@ -222,6 +227,17 @@ package body Gnatprove_Build is
       --  Return False if an object directory cannot be created.
 
       Object_Path_File : constant String := Create_Object_Path_File (Tree);
+
+      ----------------------------
+      -- Report_Semaphore_Error --
+      ----------------------------
+
+      procedure Report_Semaphore_Error (Error : Exception_Occurrence) is
+      begin
+         Ada.Text_IO.Put_Line
+           (Ada.Text_IO.Standard_Error, Exception_Message (Error));
+         Success := False;
+      end Report_Semaphore_Error;
 
       -------------
       -- Cleanup --
@@ -242,10 +258,19 @@ package body Gnatprove_Build is
                pragma Assert (Pid = Id);
             end;
          end if;
-         if Use_Semaphores and then Configuration.Mode in GPM_All | GPM_Prove
-         then
-            Close (Why3_Semaphore);
-            Delete (Semaphore_Name);
+         if Is_Open (Why3_Semaphore) then
+            begin
+               Close (Why3_Semaphore);
+            exception
+               when Error : Semaphore_Error =>
+                  Report_Semaphore_Error (Error);
+            end;
+            begin
+               Delete (Semaphore_Name, Missing_OK => True);
+            exception
+               when Error : Semaphore_Error =>
+                  Report_Semaphore_Error (Error);
+            end;
          end if;
          if not Configuration.Debug then
             Tree.Artifacts_Database.Clear_Temp_Files;
@@ -461,7 +486,16 @@ package body Gnatprove_Build is
             "gnatprove_build.json",
             Directory => True));
       if Configuration.Mode in GPM_All | GPM_Prove then
-         Id := Spawn_VC_Server_And_Semaphore (Tree);
+         Id := Spawn_VC_Server (Tree);
+         if Why3_Server = "" and then Id = GNAT.OS_Lib.Invalid_Pid then
+            return;
+         end if;
+         if Use_Semaphores then
+            Delete (Semaphore_Name, Missing_OK => True);
+            Create (Semaphore_Name, Max_Why3_Processes, Why3_Semaphore);
+            Ada.Environment_Variables.Set
+              ("GNATPROVE_SEMAPHORE", Semaphore_Name);
+         end if;
       end if;
       if Configuration.Debug then
          Exec_Opts.Keep_Temp_Files := True;
@@ -581,9 +615,12 @@ package body Gnatprove_Build is
         Tree.Artifacts_Database.Execute (Act_Sched, Exec_Opts, Make_JS)
         = GPR2.Build.Actions_Scheduler.Success;
 
-      --  ??? Delete why3 conf files.
-      --  ??? In debug mode, output should not be buffered.
+   --  ??? Delete why3 conf files.
+   --  ??? In debug mode, output should not be buffered.
 
+   exception
+      when Error : Semaphore_Error =>
+         Report_Semaphore_Error (Error);
    finally
       Cleanup;
    end Flow_Analysis_And_Proof;
@@ -753,7 +790,8 @@ package body Gnatprove_Build is
          Ada.Text_IO.Put_Line
            (Ada.Text_IO.Standard_Error,
             "Could not find executable " & Command);
-         GNAT.OS_Lib.OS_Exit (1);
+         Free (Args);
+         return GNAT.OS_Lib.Invalid_Pid;
       end if;
       if Debug then
          Ada.Text_IO.Put (Executable.all);
@@ -765,6 +803,11 @@ package body Gnatprove_Build is
       Proc := GNAT.OS_Lib.Non_Blocking_Spawn (Executable.all, Args);
       Free (Args);
       Free (Executable);
+      if Proc = GNAT.OS_Lib.Invalid_Pid then
+         Ada.Text_IO.Put_Line
+           (Ada.Text_IO.Standard_Error,
+            "Could not spawn executable " & Command);
+      end if;
       return Proc;
    end Non_Blocking_Spawn;
 
@@ -772,7 +815,7 @@ package body Gnatprove_Build is
    -- Spawn_VC_Server --
    ---------------------
 
-   function Spawn_VC_Server_And_Semaphore
+   function Spawn_VC_Server
      (Tree : Project.Tree.Object) return GNAT.OS_Lib.Process_Id
    is
       Args : String_Lists.List;
@@ -794,13 +837,8 @@ package body Gnatprove_Build is
       else
          Ada.Environment_Variables.Set ("GNATPROVE_SOCKET", Why3_Server);
       end if;
-      if Use_Semaphores then
-         Delete (Semaphore_Name);
-         Create (Semaphore_Name, Max_Why3_Processes, Why3_Semaphore);
-         Ada.Environment_Variables.Set ("GNATPROVE_SEMAPHORE", Semaphore_Name);
-      end if;
       return Id;
-   end Spawn_VC_Server_And_Semaphore;
+   end Spawn_VC_Server;
 
    --------------------------
    -- Write_Why3_Conf_File --

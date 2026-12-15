@@ -25,6 +25,7 @@
 
 with Ada.Command_Line; use Ada.Command_Line;
 with Ada.Environment_Variables;
+with Ada.Exceptions;   use Ada.Exceptions;
 with Ada.Text_IO;
 with GNAT.OS_Lib;      use GNAT.OS_Lib;
 with Named_Semaphores; use Named_Semaphores;
@@ -43,7 +44,21 @@ is
    --  Invocation:
    --  spark_semaphore_wrapper command <args>
 
-   Ret : Integer;
+   Ret : Integer := 1;
+
+   procedure Report_Semaphore_Error (Error : Exception_Occurrence);
+   --  Report an error and make the wrapper exit with status 1
+
+   ----------------------------
+   -- Report_Semaphore_Error --
+   ----------------------------
+
+   procedure Report_Semaphore_Error (Error : Exception_Occurrence) is
+   begin
+      Ada.Text_IO.Put_Line
+        (Ada.Text_IO.Standard_Error, Exception_Message (Error));
+      Ret := 1;
+   end Report_Semaphore_Error;
 
    Args : String_List (1 .. Argument_Count - 1);
    --  Holds the arguments that will be passed to program to be spawned. We
@@ -67,14 +82,29 @@ begin
       Args (I) := new String'(Argument (I + 1));
    end loop;
    declare
-      Sem  : Semaphore;
+      Sem  : aliased Semaphore;
       Prog : constant String_Access := Locate_Exec_On_Path (Argument (1));
    begin
+      if Prog = null then
+         Ada.Text_IO.Put_Line
+           (Ada.Text_IO.Standard_Error,
+            "Could not find executable " & Argument (1));
+         OS_Exit (1);
+      end if;
       Open (Ada.Environment_Variables.Value (Env_Var_Name), Sem);
-      Wait (Sem);
-      Ret := Spawn (Prog.all, Args);
-      Release (Sem);
+      begin
+         Wait (Sem);
+         Ret := Spawn (Prog.all, Args);
+         Release (Sem);
+      exception
+         when Error : Semaphore_Error =>
+            Report_Semaphore_Error (Error);
+      end;
       Close (Sem);
    end;
    OS_Exit (Ret);
+exception
+   when Error : Semaphore_Error =>
+      Report_Semaphore_Error (Error);
+      OS_Exit (Ret);
 end SPARK_Semaphore_Wrapper;

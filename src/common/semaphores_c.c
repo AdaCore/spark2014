@@ -23,108 +23,109 @@
  *                                                                           *
  *****************************************************************************/
 
+/* The operations return zero on success and a native error code on failure. */
+
+#include <stdio.h>
+
 #ifndef _WIN32
 
+#include <errno.h>
 #include <fcntl.h>
 #include <semaphore.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include <string.h>
 
-sem_t* create_semaphore (const char *name, unsigned int init) {
+unsigned long create_semaphore (const char *name, unsigned int init, void **s) {
   sem_t* r = sem_open (name, O_CREAT | O_EXCL, 0600, init);
   if (r == SEM_FAILED) {
-    perror("failed to create semaphore");
-    exit(1);
+    *s = NULL;
+    return errno;
   }
-  return r;
+  *s = r;
+  return 0;
 }
 
-sem_t* open_semaphore (const char *name) {
+unsigned long open_semaphore (const char *name, void **s) {
   sem_t* r = sem_open (name, 0);
   if (r == SEM_FAILED) {
-    perror("failed to open semaphore");
-    exit(1);
+    *s = NULL;
+    return errno;
   }
-  return r;
+  *s = r;
+  return 0;
 }
 
-void close_semaphore (sem_t *s) {
-  if (sem_close(s) == -1) {
-    perror("failed to close semaphore");
-    exit(1);
-  }
+unsigned long close_semaphore (void *s) {
+  return sem_close(s) == -1 ? errno : 0;
 }
 
-void wait_semaphore (sem_t *s) {
-  if (sem_wait(s) == -1) {
-    perror("failed to wait for semaphore");
-    exit(1);
-  }
+unsigned long wait_semaphore (void *s) {
+  return sem_wait(s) == -1 ? errno : 0;
 }
 
-void release_semaphore (sem_t *s) {
-  if (sem_post(s) == -1) {
-    perror("failed to release semaphore");
-    exit(1);
-  }
+unsigned long release_semaphore (void *s) {
+  return sem_post(s) == -1 ? errno : 0;
 }
 
-void delete_semaphore (const char *name) {
-  if (sem_unlink(name) == -1) {
-    //  ignore errors of deleting on purpose
-  }
+unsigned long delete_semaphore (const char *name, int missing_ok) {
+  if (sem_unlink(name) == -1)
+    return missing_ok && errno == ENOENT ? 0 : errno;
+  return 0;
+}
+
+void semaphore_error_message (unsigned long error, char *message, size_t size) {
+  snprintf(message, size, "%s", strerror((int) error));
 }
 
 #else
 
-#include <stdio.h>
-#include <stdlib.h>
 #include <windows.h>
 
-HANDLE create_semaphore (const char *name, unsigned int init) {
-  HANDLE r = CreateSemaphore(NULL, init, init, name);
-  if (r == NULL) {
-    printf("failed to create semaphore");
-    exit(1);
-  }
-  return r;
+unsigned long create_semaphore (const char *name, unsigned int init, void **s) {
+  *s = CreateSemaphore(NULL, init, init, name);
+  return *s == NULL ? GetLastError() : 0;
 }
 
-HANDLE open_semaphore (const char *name) {
-  HANDLE r = OpenSemaphore(SEMAPHORE_ALL_ACCESS, FALSE, name);
-  if (r == NULL) {
-    printf("failed to open semaphore\n");
-    exit(1);
-  }
-  return r;
+unsigned long open_semaphore (const char *name, void **s) {
+  *s = OpenSemaphore(SEMAPHORE_ALL_ACCESS, FALSE, name);
+  return *s == NULL ? GetLastError() : 0;
 }
 
-void close_semaphore (HANDLE s) {
-  if (!CloseHandle(s)) {
-    printf("failed to close semaphore\n");
-    exit(1);
-  }
+unsigned long close_semaphore (void *s) {
+  return CloseHandle(s) ? 0 : GetLastError();
 }
 
-void wait_semaphore (HANDLE s) {
+unsigned long wait_semaphore (void *s) {
   DWORD waitresult = WaitForSingleObject(s, INFINITE);
-  if (waitresult != WAIT_OBJECT_0) {
-    printf("failed to wait for semaphore\n");
-    exit(1);
-  }
+  if (waitresult == WAIT_OBJECT_0)
+    return 0;
+  if (waitresult == WAIT_FAILED)
+    return GetLastError();
+  return ERROR_GEN_FAILURE;
 }
 
-void release_semaphore (HANDLE s) {
-  if (!ReleaseSemaphore(s, 1, NULL)) {
-    printf("failed to release semaphore\n");
-    exit(1);
-  }
+unsigned long release_semaphore (void *s) {
+  return ReleaseSemaphore(s, 1, NULL) ? 0 : GetLastError();
 }
 
-void delete_semaphore (const char *name) {
-  //  On windows, semaphores can't be deleted and go away when the last process
-  //  has closed the semaphore. We do a no-op here.
-  ;
+unsigned long delete_semaphore (const char *name, int missing_ok) {
+  //  Windows removes semaphores when the last handle is closed.
+  (void) name;
+  (void) missing_ok;
+  return 0;
+}
+
+void semaphore_error_message (unsigned long error, char *message, size_t size) {
+  DWORD length = FormatMessageA(FORMAT_MESSAGE_FROM_SYSTEM
+                                | FORMAT_MESSAGE_IGNORE_INSERTS,
+                                NULL, error, 0, message, (DWORD) size, NULL);
+  if (length == 0) {
+    snprintf(message, size, "Windows error %lu", error);
+  } else {
+    //  The system message usually ends in a newline.
+    while (length > 0 && (message[length - 1] == '\r'
+                          || message[length - 1] == '\n'))
+      message[--length] = '\0';
+  }
 }
 
 #endif
