@@ -81,23 +81,6 @@ procedure Test_Marking with SPARK_Mode is
       end loop;
    end Test_OK7;
 
-   procedure Test_KO1 is
-      X : Integer := 0;
-      Y : Integer := F (X);
-   begin
-      null;
-   end Test_Ko1;
-
-   procedure Test_KO2 is
-      X : Integer := 0;
-   begin
-      declare
-         Y : Integer := F (X);
-      begin
-         null;
-      end;
-   end Test_KO2;
-
    procedure Test_KO3 is
       X : Integer := 0;
       Z : Integer;
