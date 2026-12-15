@@ -401,7 +401,12 @@ package body Gnat2Why.Expr.Loops is
       type State is
         (Before_Selected_Block, In_Selected_Block, Past_Selected_Block);
 
-      Cur_State : State := Before_Selected_Block;
+      Cur_State                : State := Before_Selected_Block;
+      Overlay_In_Initial_Stmts : Boolean := False
+      with Ghost;
+      --  Record overlays in Initial_Stmts so the assertion below checks that
+      --  marking rejects them when a loop (in)variant follows. Without one,
+      --  Initial_Stmts is moved to Final_Stmts and overlays are permitted.
 
       use Node_Lists;
 
@@ -429,14 +434,41 @@ package body Gnat2Why.Expr.Loops is
                else
                   Initial_Stmts.Append (N);
 
-                  --  Store all constant encountered before the invariant in
-                  --  Frame_Constants. When a statement is encountered, move
-                  --  constants from Frame_Constants to Imprecise_Constants.
+                  --  Retain the values of constants declared immediately
+                  --  before the invariant. A declaration with side effects
+                  --  ends this sequence, just like a statement.
 
-                  if Nkind (N) = N_Object_Declaration
-                    and then Ekind (Defining_Identifier (N)) = E_Constant
-                  then
-                     Frame_Constants.Insert (Defining_Identifier (N));
+                  if Nkind (N) = N_Object_Declaration then
+                     declare
+                        Obj  : constant Entity_Id := Defining_Identifier (N);
+                        Expr : constant Node_Id := Expression (N);
+
+                     begin
+                        --  Declarations of overlays can have side effects.
+                        --  Check_Loop_Invariant_Placement rejects overlays
+                        --  before loop (in)variants.
+
+                        Overlay_In_Initial_Stmts :=
+                          Overlay_In_Initial_Stmts
+                          or else Present (Overlaid_Entity (Obj));
+
+                        if Present (Expr) and then Expr_Has_Side_Effects (Expr)
+                        then
+                           Imprecise_Constants.Union (Frame_Constants);
+                           Frame_Constants.Clear;
+
+                           if Ekind (Obj) = E_Constant then
+                              Imprecise_Constants.Insert (Obj);
+                           end if;
+
+                        elsif Ekind (Obj) = E_Constant then
+                           if not Contains_Volatile_Function_Call (Expr) then
+                              Frame_Constants.Insert (Obj);
+                           else
+                              Imprecise_Constants.Insert (Obj);
+                           end if;
+                        end if;
+                     end;
 
                   elsif Nkind (N) not in N_Declaration | N_Ignored_In_SPARK
                     and then not Frame_Constants.Is_Empty
@@ -489,6 +521,11 @@ package body Gnat2Why.Expr.Loops is
                Final_Stmts.Append (N);
          end case;
       end loop;
+
+      pragma
+        Assert
+          (Cur_State = Before_Selected_Block
+           or else not Overlay_In_Initial_Stmts);
 
       --  If no loop (in)variant was found, put all statements and declarations
       --  in the list Final_Stmts, leaving the list Initial_Stmts empty. Also

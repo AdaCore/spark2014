@@ -1,0 +1,15 @@
+direct_call.adb:8:11: info: data dependencies proved
+direct_call.adb:10:19: info: postcondition proved (CVC5: 2 VC)
+direct_call.adb:10:29: info: overflow check proved (CVC5: 2 VC)
+direct_call.adb:14:14: info: overflow check proved (CVC5: 2 VC)
+direct_call.adb:19:31: info: precondition proved (CVC5: 1 VC)
+direct_call.adb:20:30: info: loop invariant initialization proved (Trivial: 1 VC)
+function_call.adb:8:11: info: data dependencies proved
+function_call.adb:10:19: info: postcondition proved (CVC5: 2 VC)
+function_call.adb:10:29: info: overflow check proved (CVC5: 2 VC)
+function_call.adb:14:14: info: overflow check proved (CVC5: 2 VC)
+function_call.adb:20:22: info: precondition proved (CVC5: 1 VC)
+function_call.adb:22:30: info: loop invariant initialization proved (Trivial: 1 VC)
+function_call.adb:23:22: high: assertion might fail (e.g. when C = 0 and X = 1)
+function_call.adb:23:22: warning: The initial value of "C" declared before the loop invariant is not visible after the invariant; it shall be restated in the invariant if necessary [constants-in-loops]
+function_call.adb:24:22: info: assertion proved (CVC5: 1 VC)

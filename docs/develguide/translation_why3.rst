@@ -5095,7 +5095,9 @@ added as assumption in :code:`Transform_Loop_Statement`:
 
 - the dynamic invariant of variables modified in the loop;
 
-- the value of constants declared before the loop (in)variant;
+- the value of scalar constants declared immediately before the loop
+  (in)variant, provided their initializers can be translated as terms and no
+  intervening statement or side-effecting declaration has occurred;
 
 - the preservation of the value of record components not modified in the loop;
 
