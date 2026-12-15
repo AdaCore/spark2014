@@ -65,10 +65,11 @@ package body Why.Gen.Scalars is
      (Th : Theory_UC; E : Entity_Id; Base_Type : W_Type_Id);
    --  Define the attributes first, last, modulus, small for the given type.
 
-   function Num_Constant (Ty : Entity_Id; N : Node_Id) return W_Term_Id;
-   --  N must be a value whose value is known at compile time. This function
-   --  evaluates N as an Uint (if Ty is a discrete type or a fixed-point type)
-   --  or as real (if Ty is not discrete).
+   function Num_Constant (Ty : Entity_Id; N : Node_Id) return W_Term_Id
+   with Pre => Is_Scalar_Type (Ty);
+   --  N must have a value known at compile time. Evaluate it as a Uint for
+   --  discrete and fixed-point types, or as a Ureal for floating-point types,
+   --  then build a constant of the corresponding Why type.
 
    function Ureal_Name (R : Ureal) return String
    is (UI_Image (Norm_Num (R), Decimal)
@@ -1575,7 +1576,9 @@ package body Why.Gen.Scalars is
          return
            New_Fixed_Constant
              (Value => Expr_Value (N), Typ => Base_Why_Type (Ty));
-      elsif Is_Floating_Point_Type (Ty) then
+      else
+
+         pragma Assert (Is_Floating_Point_Type (Ty));
 
          --  Real ranges can use fixed point values, but they have to be static
          --  and the compiler inlines them; see acats c35704a.
@@ -1585,8 +1588,6 @@ package body Why.Gen.Scalars is
          return
            New_Float_Constant
              (Value => Expr_Value_R (N), Typ => Base_Why_Type (Ty));
-      else
-         return New_Real_Constant (Value => Expr_Value_R (N));
       end if;
    end Num_Constant;
 

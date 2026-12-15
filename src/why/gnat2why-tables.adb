@@ -171,6 +171,11 @@ package body Gnat2Why.Tables is
    -- Eq_Components --
    -------------------
 
+   pragma
+     Annotate
+       (Xcov,
+        Exempt_On,
+        "Component set equality is not used by the translator");
    function Eq_Components (Left, Right : Entity_Id) return Boolean is
       Original_Left  : constant Entity_Id :=
         (if Ekind (Left) = E_Component then Unique_Component (Left) else Left);
@@ -181,6 +186,7 @@ package body Gnat2Why.Tables is
    begin
       return Original_Left = Original_Right;
    end Eq_Components;
+   pragma Annotate (Xcov, Exempt_Off);
 
    -------------------------------
    -- Find_Rec_Node_For_Variant --

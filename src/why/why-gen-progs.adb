@@ -48,11 +48,6 @@ package body Why.Gen.Progs is
       Left := Sequence ((1 => Left, 2 => Right1, 3 => Right2));
    end Append;
 
-   procedure Append (Left : in out W_Expr_Id; Right : W_Prog_Id) is
-   begin
-      Left := +Sequence (+Left, Right);
-   end Append;
-
    procedure Append (Left : in out W_Expr_Id; Right1, Right2 : W_Prog_Id) is
    begin
       Left := +Sequence ((1 => +Left, 2 => Right1, 3 => Right2));

@@ -92,24 +92,6 @@ package body Why.Atree is
       return List_Table.Last_Index;
    end New_List;
 
-   ---------------------
-   -- New_Why_Node_Id --
-   ---------------------
-
-   function New_Why_Node_Id (Node : Why_Node) return Why_Node_Id is
-   begin
-      Node_Table.Append (Node);
-      return Node_Table.Last_Index;
-   end New_Why_Node_Id;
-
-   function New_Why_Node_Id (Kind : W_Any_Node) return Why_Node_Id is
-      New_Node : Why_Node (Kind);
-   begin
-      New_Node.Ada_Node := Empty;
-      New_Node.Checked := False;
-      return New_Why_Node_Id (New_Node);
-   end New_Why_Node_Id;
-
    --------------
    -- Set_Node --
    --------------

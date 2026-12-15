@@ -259,13 +259,7 @@ package body Gnat2Why.Expr.Loops is
       --  Contains_Loop_Invariant --
       ------------------------------
 
-      Blocks : Node_To_Bool_Maps.Map;
-      --  Map to memoize the results on nested blocks so that the code is
-      --  traversed at most twice in Get_Flat_Statement_And_Declaration_List.
-
       function Contains_Loop_Invariant (Block_Stmt : Node_Id) return Boolean is
-         Position     : constant Node_To_Bool_Maps.Cursor :=
-           Blocks.Find (Block_Stmt);
          Cur_Stmt     : Node_Id := First (Declarations (Block_Stmt));
          Decl_Scanned : Boolean := False;
          --  Track progress to go over main loop twice,
@@ -273,12 +267,6 @@ package body Gnat2Why.Expr.Loops is
          --  Loop invariants are allowed in both (SRM 5.5.{5,6}).
 
       begin
-         --  If Block_Stmt as already been traversed, return immediately
-
-         if Node_To_Bool_Maps.Has_Element (Position) then
-            return Node_To_Bool_Maps.Element (Position);
-         end if;
-
          return Found : Boolean := False do
             Main : loop
                while No (Cur_Stmt) loop
@@ -313,8 +301,6 @@ package body Gnat2Why.Expr.Loops is
 
                Nlists.Next (Cur_Stmt);
             end loop Main;
-
-            Blocks.Insert (Block_Stmt, Found);
          end return;
       end Contains_Loop_Invariant;
 
