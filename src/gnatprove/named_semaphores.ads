@@ -26,7 +26,7 @@
 private with System;
 
 package Named_Semaphores
-  with SPARK_Mode, Abstract_State => (OS_Semaphores with External)
+with SPARK_Mode, Abstract_State => (OS_Semaphores with External)
 is
 
    --  (Quite) Thin Ada binding for named semaphores, that works on Linux and
