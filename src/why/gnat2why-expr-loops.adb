@@ -24,6 +24,8 @@
 ------------------------------------------------------------------------------
 
 with Ada.Strings.Unbounded;   use Ada.Strings.Unbounded;
+with Flow_Types;              use Flow_Types;
+with Flow_Utility;            use Flow_Utility;
 with Gnat2Why_Args;
 with Gnat2Why.Error_Messages; use Gnat2Why.Error_Messages;
 with Gnat2Why.Expr.Loops.Inv; use Gnat2Why.Expr.Loops.Inv;
@@ -462,7 +464,14 @@ package body Gnat2Why.Expr.Loops is
                            end if;
 
                         elsif Ekind (Obj) = E_Constant then
-                           if not Contains_Volatile_Function_Call (Expr) then
+                           if not Contains_Snapshot_Attribute (Expr)
+                             and then
+                               not Contains_Volatile_Function_Call (Expr)
+                             and then
+                               (for all F of
+                                  Get_Variables_For_Proof (Expr, Expr) =>
+                                  not Has_Async_Writers (F))
+                           then
                               Frame_Constants.Insert (Obj);
                            else
                               Imprecise_Constants.Insert (Obj);

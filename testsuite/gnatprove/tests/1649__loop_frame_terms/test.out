@@ -1,0 +1,19 @@
+at_label.adb:12:33: info: loop invariant initialization proved (Trivial: 1 VC)
+guarded_function.adb:4:13: info: implicit aspect Always_Terminates on "Read" has been proved, subprogram will terminate
+guarded_function.adb:4:46: info: postcondition proved (CVC5: 1 VC)
+guarded_function.adb:13:33: info: loop invariant initialization proved (Trivial: 1 VC)
+guarded_function.adb:14:25: info: assertion proved (CVC5: 1 VC)
+indirect_call.adb:4:04: info: function contract feasibility proved (CVC5: 1 VC)
+indirect_call.adb:6:13: info: implicit aspect Always_Terminates on "Read" has been proved, subprogram will terminate
+indirect_call.adb:9:20: info: null exclusion check proved (Trivial: 1 VC)
+indirect_call.adb:16:33: info: loop invariant initialization proved (Trivial: 1 VC)
+indirect_call.adb:17:25: info: assertion proved (CVC5: 1 VC)
+internal_call.adb:7:22: warning: loop condition is stable
+internal_call.adb:12:39: info: loop invariant initialization proved (Trivial: 1 VC)
+internal_call.adb:13:31: info: assertion proved (CVC5: 1 VC)
+internal_call.ads:9:16: info: implicit aspect Always_Terminates on "Read" has been proved, subprogram will terminate
+protected_read.adb:13:36: info: loop invariant initialization proved (Trivial: 1 VC)
+protected_read.ads:6:16: info: implicit aspect Always_Terminates on "Read" has been proved, subprogram will terminate
+protected_read.ads:11:14: warning: subprogram "Test" has no effect
+volatile_read.adb:9:36: info: loop invariant initialization proved (Trivial: 1 VC)
+volatile_read.adb:10:28: info: assertion proved (Trivial)

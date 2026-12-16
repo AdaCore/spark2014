@@ -554,6 +554,11 @@ package SPARK_Util is
    --  @return True iff E has the specified property P of volatility, either
    --     directly or through its (base) type.
 
+   function Has_Pragma_Volatile_Function
+     (Subp : Callable_Kind_Id) return Boolean;
+   --  Whether Subp has Volatile_Function or is an unchecked conversion with
+   --  a volatile profile. Protected functions are not included by default.
+
    function Is_Constant_After_Elaboration (E : E_Variable_Id) return Boolean;
    --  @param E entity of a variable
    --  @return True iff a Constant_After_Elaboration applies to E
@@ -1231,10 +1236,8 @@ package SPARK_Util is
    --    generic in case of instances)
 
    function Contains_Volatile_Function_Call (N : Node_Id) return Boolean;
-   --  @param N any node
-   --  @return True iff the tree starting with N contains an N_Function_Call
-   --    node whose callee is a function with pragma/aspect Volatile_Function
-   --    set.
+   --  Return True if N contains a call to a volatile function or an external
+   --  protected function.
 
    function Contains_Allocator (N : Node_Id) return Boolean;
    --  @param N any node

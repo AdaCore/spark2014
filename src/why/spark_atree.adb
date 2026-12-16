@@ -149,6 +149,43 @@ package body SPARK_Atree is
    function Condition_Actions (N : Node_Id) return List_Id
    is (Sinfo.Nodes.Condition_Actions (N));
 
+   ---------------------------------
+   -- Contains_Snapshot_Attribute --
+   ---------------------------------
+
+   function Contains_Snapshot_Attribute (Expr : Node_Id) return Boolean is
+      use type Atree.Traverse_Result;
+
+      function Search_Snapshot_Attribute
+        (N : Node_Id) return Atree.Traverse_Result;
+      --  Search for attribute Old, Loop_Entry or At.
+
+      -------------------------------
+      -- Search_Snapshot_Attribute --
+      -------------------------------
+
+      function Search_Snapshot_Attribute
+        (N : Node_Id) return Atree.Traverse_Result is
+      begin
+         if Nkind (N) = N_Attribute_Reference
+           and then Attribute_Name (N) in Name_At | Name_Loop_Entry | Name_Old
+         then
+            --  There is no need to continue the traversal, as one such
+            --  attribute suffices.
+
+            return Atree.Abandon;
+         end if;
+
+         return Atree.OK;
+      end Search_Snapshot_Attribute;
+
+      function Search_Attrs is new
+        Sem_Util.Traverse_More_Func (Search_Snapshot_Attribute);
+
+   begin
+      return Search_Attrs (Expr) = Atree.Abandon;
+   end Contains_Snapshot_Attribute;
+
    -------------------
    -- Context_Items --
    -------------------
@@ -355,45 +392,6 @@ package body SPARK_Atree is
 
    function Expression (N : Node_Id) return Node_Id
    is (Sinfo.Nodes.Expression (N));
-
-   -------------------------------------------
-   -- Expression_Contains_Old_Or_Loop_Entry --
-   -------------------------------------------
-
-   function Expression_Contains_Old_Or_Loop_Entry
-     (Expr : Node_Id) return Boolean
-   is
-      use type Atree.Traverse_Result;
-
-      function Search_Old_Or_Loop_Entry
-        (N : Node_Id) return Atree.Traverse_Result;
-      --  Search for attribute old or loop_entry
-
-      ------------------------------
-      -- Search_Old_Or_Loop_Entry --
-      ------------------------------
-
-      function Search_Old_Or_Loop_Entry
-        (N : Node_Id) return Atree.Traverse_Result is
-      begin
-         if Nkind (N) = N_Attribute_Reference
-           and then Attribute_Name (N) in Name_Loop_Entry | Name_Old
-         then
-            --  There is no need to continue the traversal, as one such
-            --  attribute suffices.
-
-            return Atree.Abandon;
-         end if;
-
-         return Atree.OK;
-      end Search_Old_Or_Loop_Entry;
-
-      function Search_Attrs is new
-        Sem_Util.Traverse_More_Func (Search_Old_Or_Loop_Entry);
-
-   begin
-      return Search_Attrs (Expr) = Atree.Abandon;
-   end Expression_Contains_Old_Or_Loop_Entry;
 
    -----------------
    -- Expressions --

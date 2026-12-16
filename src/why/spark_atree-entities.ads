@@ -732,13 +732,6 @@ package SPARK_Atree.Entities is
 
    function Has_Controlling_Result (Subp : E_Function_Id) return Boolean;
 
-   function Has_Pragma_Volatile_Function
-     (Subp : Callable_Kind_Id) return Boolean;
-   --  Return True if Subp has a pragma Volatile_Function or if it is an
-   --  unchecked conversion with a volatile profile.
-   --  This is different from Sem_Util.Is_Volatile_Function as it does not
-   --  return True for protected functions.
-
    function Is_Abstract_Subprogram (Subp : Callable_Kind_Id) return Boolean;
    --  Same as Einfo.Is_Abstract_Subprogram
 
