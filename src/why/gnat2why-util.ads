@@ -1037,13 +1037,15 @@ package Gnat2Why.Util is
    --  current subprogram if any.
 
    Specialized_Call_Params : Node_Maps.Map;
-   --  Mapping of formal parameters of specialized calls to their actuals
+   --  Map specialized formal parameters to their actual function entities
+   --  while translating a specialization. Save and restore this map around
+   --  nested generation so that substitutions remain local to their context.
 
    function Get_Called_Entity_For_Proof (N : Node_Id) return Entity_Id
    with Pre => Nkind (N) in N_Subprogram_Call | N_Entry_Call_Statement | N_Op;
-   --  Call SPARK_Atree.Get_Called_Entity and use the Specialized_Call_Params
-   --  to inline specialized parameters of functions with higher order
-   --  specialization.
+   --  Call SPARK_Atree.Get_Called_Entity and use Specialized_Call_Params to
+   --  resolve indirect calls through specialized formals to their actual
+   --  function entities.
 
 private
    package Loop_Entry_Nodes is new

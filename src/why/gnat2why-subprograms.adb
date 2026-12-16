@@ -7461,10 +7461,10 @@ package body Gnat2Why.Subprograms is
          end if;
       end if;
 
-      --  Do not generate an axiom for the postcondition of volatile functions,
-      --  protected subprograms and functions with side effects.
+      --  Do not generate an axiom for the postcondition of volatile functions
+      --  or functions with side effects.
       --  Instances of unchecked conversion already have an axiom for their
-      --  dynamic property (and they cannot have posts).
+      --  dynamic property and cannot have explicit postconditions.
 
       if not Is_Function_Or_Function_Type (E)
         or else Is_Function_With_Side_Effects (E)
@@ -7474,17 +7474,17 @@ package body Gnat2Why.Subprograms is
          return;
       end if;
 
-      --  For recursive functions, we store the axiom in a different module,
-      --  so that we can make sure that it cannot be used to prove the function
-      --  itself.
+      --  Register functions with cyclic proof dependencies. These dependencies
+      --  restrict which verification contexts can include the axiom.
 
       if Ekind (E) = E_Function and then Proof_Module_Cyclic (E) then
          Register_Proof_Cyclic_Function (E);
       end if;
 
-      --  If the function has a postcondition and is not mutually recursive
-      --  then generate an axiom:
-      --  axiom def_axiom:
+      --  Generate the postcondition axiom under its input conditions and,
+      --  when used, its function guard.
+      --  Without the function guard, the schema is:
+      --  axiom post_axiom:
       --     forall args [f (args)]. pre (args) ->
       --           let result = f (args) in post (args)
 

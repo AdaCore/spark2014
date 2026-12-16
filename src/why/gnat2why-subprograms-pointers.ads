@@ -138,11 +138,17 @@ package Gnat2Why.Subprograms.Pointers is
    procedure Create_Theory_For_HO_Specialization_If_Needed (Call : Node_Id);
    --  Create a theory for a call to a subprogram annotated with higher order
    --  specialization if no theory has been declared for the same
-   --  specialization.
+   --  specialization. Callback globals become additional reads of the program
+   --  function and inputs of the logic function. Generation saves and restores
+   --  the callback substitution and uses an independent scope for global
+   --  bindings, as the call may occur inside another logic definition.
 
    function Get_Specialization_Theory_Name (Call : Node_Id) return Symbol;
    --  Get the theory name for a subprogram call with higher order
-   --  specialization.
+   --  specialization. Its identity combines the called subprogram with the
+   --  actual function for each specializable formal, or a placeholder if that
+   --  formal is not specialized. Resolve already specialized actual formals
+   --  through Specialized_Call_Params.
 
    function Get_Globals_From_Specialized_Parameters
      (Params : Node_Maps.Map) return Flow_Types.Flow_Id_Sets.Set;

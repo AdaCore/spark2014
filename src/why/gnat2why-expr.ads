@@ -992,7 +992,10 @@ package Gnat2Why.Expr is
    Result_Is_Mutable : Boolean := False;
    --  Name to use for occurrences of F'Result in the postcondition. It should
    --  be equal to Why_Empty when we are not translating a postcondition of a
-   --  function.
+   --  function. Program contracts use Why3's result identifier; postcondition
+   --  axioms bind a local result to the logic call, and body checks use the
+   --  reference holding the returned value. Result_Is_Mutable distinguishes
+   --  that reference from the immutable contract and axiom bindings.
 
    function Get_Valid_Id_For_Result (Fun : Entity_Id) return W_Term_Id;
    --  Return the valid flag used for Result_Name if Fun has a potentially
