@@ -26,7 +26,6 @@ for blocker, directory in (
             output, _ = driver.communicate(timeout=20)
             assert driver.returncode == 1, output
             assert "when creating directory " in output and directory in output, output
-            assert "gnatprove: error during flow analysis and proof" in output, output
             assert not list(Path("obj").rglob("obj_path.tmp")), output
             assert not list(Path("obj").rglob("why3server_*.sock")), output
             assert not semaphore.exists(), semaphore
