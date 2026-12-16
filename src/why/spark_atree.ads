@@ -492,10 +492,9 @@ package SPARK_Atree is
        No (Expression'Result)
        or else Nkind (Expression'Result) in N_Subexpr | N_Subtype_Indication;
 
-   function Expression_Contains_Old_Or_Loop_Entry
-     (Expr : Node_Id) return Boolean
+   function Contains_Snapshot_Attribute (Expr : Node_Id) return Boolean
    with Pre => Nkind (Expr) in N_Subexpr;
-   --  Traverse expression to find references to Old and Loop_Entry attributes
+   --  Traverse expression to find Old, Loop_Entry or At attributes.
 
    function Expression_Contains_Primitives_Calls_Of
      (Expr : Node_Id; Typ : Entity_Id) return Boolean

@@ -1795,8 +1795,7 @@ package body SPARK_Util is
    function Contains_Volatile_Function_Call (N : Node_Id) return Boolean is
 
       function Is_Volatile_Function_Call (N : Node_Id) return Traverse_Result;
-      --  Will return Abandon if we encounter a call to a function with
-      --  Volatile_Function set.
+      --  Return Abandon for a volatile function call
 
       -------------------------------
       -- Is_Volatile_Function_Call --
@@ -1805,15 +1804,25 @@ package body SPARK_Util is
       function Is_Volatile_Function_Call (N : Node_Id) return Traverse_Result
       is
       begin
-         if Nkind (N) = N_Function_Call
-           and then
-             Is_Enabled_Pragma
-               (Get_Pragma (Get_Called_Entity (N), Pragma_Volatile_Function))
-         then
-            return Abandon;
-         else
-            return OK;
+         if Nkind (N) = N_Function_Call then
+            declare
+               Callee : constant Entity_Id := Get_Called_Entity (N);
+
+            begin
+               --  External protected calls can observe changing state even
+               --  when their function has a logic translation.
+
+               if Has_Pragma_Volatile_Function (Callee)
+                 or else
+                   (Is_Protected_Operation (Callee)
+                    and then Is_External_Call (N))
+               then
+                  return Abandon;
+               end if;
+            end;
          end if;
+
+         return OK;
       end Is_Volatile_Function_Call;
 
       function Check_Volatile_Function is new
@@ -3391,6 +3400,18 @@ package body SPARK_Util is
             raise Program_Error;
       end case;
    end Has_Volatile_Property;
+
+   ----------------------------------
+   -- Has_Pragma_Volatile_Function --
+   ----------------------------------
+
+   function Has_Pragma_Volatile_Function
+     (Subp : Callable_Kind_Id) return Boolean
+   is ((Ekind (Subp) = E_Function
+        and then Is_Unchecked_Conversion_Instance (Subp)
+        and then Has_Effectively_Volatile_Profile (Subp))
+       or else
+         Is_Enabled_Pragma (Get_Pragma (Subp, Pragma_Volatile_Function)));
 
    -------------------------------
    -- Hide_For_Current_Analysis --

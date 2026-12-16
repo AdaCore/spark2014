@@ -1382,7 +1382,7 @@ package body Gnat2Why.Expr.Loops.Inv is
               Enclosing_Declaration (E);
             Expr : constant W_Expr_Id :=
               +Transform_Expr
-                 (Expression (Decl), Typ, EW_Pterm, Params => Body_Params);
+                 (Expression (Decl), Typ, EW_Term, Params => Body_Params);
             L_Id : constant W_Expr_Id :=
               Transform_Identifier
                 (Params => Body_Params,

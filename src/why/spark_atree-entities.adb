@@ -31,7 +31,6 @@ with Sinfo.Utils; use Sinfo.Utils;
 with Sem_Aux;
 with Sem_Ch7;     use Sem_Ch7;
 with Sem_Util;
-with Sem_Prag;
 with SPARK_Util.Types;
 
 package body SPARK_Atree.Entities is
@@ -320,19 +319,6 @@ package body SPARK_Atree.Entities is
 
    function Has_Overflow_Operations (T : Type_Kind_Id) return Boolean
    is (Einfo.Utils.Has_Overflow_Operations (SPARK_Util.Types.Retysp (T)));
-
-   ----------------------------------
-   -- Has_Pragma_Volatile_Function --
-   ----------------------------------
-
-   function Has_Pragma_Volatile_Function
-     (Subp : Callable_Kind_Id) return Boolean
-   is ((Ekind (Subp) = E_Function
-        and then Sem_Util.Is_Unchecked_Conversion_Instance (Subp)
-        and then Sem_Util.Has_Effectively_Volatile_Profile (Subp))
-       or else
-         Sem_Prag.Is_Enabled_Pragma
-           (Get_Pragma (Subp, Pragma_Volatile_Function)));
 
    --------------------
    -- Has_Predicates --
