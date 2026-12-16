@@ -6,6 +6,17 @@ Repository guidance for coding agents working on SPARK 2014.
 
 - GitLab project: `eng/spark/spark2014`
 
+## Issue Conventions
+
+- Use `mr/<author>/<issue>-<topic>` for an issue branch and
+  `testsuite/gnatprove/tests/<issue>__<topic>/` for its regression test.
+- Use a descriptive commit subject. Put the issue on the final line of the
+  commit body as `Issue: eng/spark/spark2014#<issue>`, separated from preceding
+  text by a blank line. For example, issue 1645 uses
+  `Issue: eng/spark/spark2014#1645`.
+- Use `no-issue-check` as the final line instead if the change is trivial and
+  cannot be attributed to an issue.
+
 ## Build And Test
 
 Assume the environment is already set up.
