@@ -600,7 +600,15 @@ package body Flow.Control_Flow_Graph.Utility is
       then
          pragma Assert (Is_Function_With_Side_Effects (Formal));
 
-         A.Variables_Defined := Flatten_Variable (Actual, Scope);
+         declare
+            Alias : constant Entity_Id := Ultimate_Overlaid_Entity (Actual);
+         begin
+            if Present (Alias) then
+               A.Variables_Defined := Flatten_Variable (Alias, Scope);
+            else
+               A.Variables_Defined := Flatten_Variable (Actual, Scope);
+            end if;
+         end;
 
       --  For a "null" appearing as actual parameter of mode IN where the
       --  formal parameter is of an owning access type do nothing. Such a
