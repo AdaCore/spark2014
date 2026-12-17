@@ -5979,8 +5979,8 @@ package body Configuration is
          else "");
 
    begin
-      --  The first "argument" is in fact the command name itself, because in
-      --  some cases we might want to change it.
+      --  The first element is the executable name, which may be the semaphore
+      --  wrapper.
 
       --  ??? If the semaphore is disabled via the --debug-no-semaphore switch,
       --  each gnat2why process may spawn many gnatwhy3 processes all at once.
@@ -5991,15 +5991,12 @@ package body Configuration is
          Args.Append ("spark_semaphore_wrapper");
       end if;
 
+      Args.Append ("gnatwhy3");
+
       if Memcached_Server /= "" then
-         Args.Append ("spark_memcached_wrapper");
-         --  The first argument of spark_memcached_wrapper is the salt. We
-         --  don't use the salt for gnatwhy3, so use any dummy string.
-         Args.Append ("salt");
+         Args.Append ("--cache");
          Args.Append (Memcached_Server);
       end if;
-
-      Args.Append ("gnatwhy3");
 
       Args.Append ("--timeout");
       Args.Append (Image (FS.Timeout, 1));

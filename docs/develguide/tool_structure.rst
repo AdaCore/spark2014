@@ -381,6 +381,15 @@ acquires a token before running it and releases the token on exit. The semaphore
 name is passed through ``GNATPROVE_SEMAPHORE``. ``--debug-no-semaphore`` disables
 this wrapper, allowing many memory-intensive ``gnatwhy3`` processes to run at once.
 
+When ``--memcached-server`` is configured, ``gnatprove`` passes it to
+``gnatwhy3`` as ``--cache`` so ``gnatwhy3`` can reuse a complete JSON report
+before generating VCs. When the run can reuse a saved session, its
+``why3session.xml`` also contributes to the report-cache key. Warnings about
+the current invocation, such as cache hostname resolution failures, appear
+only in the live report. The prover commands in ``why3.conf`` use
+``spark_memcached_wrapper`` to cache individual prover responses. On a hit,
+the wrapper appends a marker that ``gnatwhy3`` uses to attribute the proof.
+
 .. _report_generation:
 
 *****************
