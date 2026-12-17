@@ -1178,6 +1178,9 @@ can be modeled as mathematical functions of their inputs that always return
 the same result when taking the same values in arguments. GNAT compiler was
 modified to ensure this property (see https://blog.adacore.com/how-our-compiler-learnt-from-our-analyzers),
 which may not hold for other Ada compilers.
+Also, compiler optimizations can still violate this property, including with
+GNAT. See the :ref:`elementary-functions assumption
+<SPARK_ELEMENTARY_FUNCTIONS>` for compilation requirements.
 
 Project Scenarios
 =================

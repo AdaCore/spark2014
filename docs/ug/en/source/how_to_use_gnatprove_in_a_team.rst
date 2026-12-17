@@ -690,6 +690,25 @@ of a program:
   Floating Point Operations` as defined in IEEE-754. The compiler, OS, and
   hardware should all be configured so that IEEE-754 semantics are respected.
 
+.. _SPARK_ELEMENTARY_FUNCTIONS:
+
+* [SPARK_ELEMENTARY_FUNCTIONS]
+  Elementary functions (such as sine, cosine, and exponential) are assumed to
+  always return the same result for the same argument values. Compilation
+  should preserve this property, including when calls are evaluated at compile
+  time or vectorized. Different implementations of an elementary function can
+  return different results for the same arguments, even if each implementation
+  satisfies the accuracy requirements of Ada.
+
+  When compiling with GNAT, do not enable ``-funsafe-math-optimizations`` or
+  ``-ffast-math``. This also excludes ``-Ofast``, which enables these options.
+  These options can cause calls to elementary functions to use a SIMD
+  implementation whose results differ from those of scalar calls.
+  Older GNAT compilers can select SIMD implementations even without these
+  options; when using such a compiler, disable vectorization with
+  ``-fno-tree-vectorize``. |GNATprove| does not check this requirement: all
+  checks can be proved even though the executable behaves differently.
+
 * [SPARK_UNCHECKED_CONVERSION]
   Calls to instances of ``Unchecked_Conversion`` whose target subtype is an
   access type should return valid pointers designating valid data that do not
